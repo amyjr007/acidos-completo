@@ -1710,15 +1710,15 @@ var LEGENDAS = {
     [64.24, 67.52, "qualquer parte do assunto abordado, sem rodeios."],
     [67.52, 72.2, "No mais, é isso. Quando quiser, clique no play ali pra começar."]
   ],
-  "dialogo1_v4": [
-    [0.0, 4.14, "Parte 1 – O que são substâncias inorgânicas?"],
-    [4.68, 9.24, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
-    [9.24, 15.07, "os químicos já registraram mais de cem milhões de substâncias diferentes!"],
-    [15.07, 20.2, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos:"],
-    [20.2, 25.08, "as substâncias orgânicas, que, simplificando, são aquelas formadas principalmente"],
-    [25.08, 31.08, "por carbono, e as substâncias inorgânicas, que reúnem quase todo o resto da tabela"],
-    [31.08, 36.44, "periódica. Só um detalhe: algumas substâncias com carbono são estudadas como"],
-    [36.44, 40.32, "inorgânicas, como o gás carbônico e o ácido carbônico,"],
-    [40.32, 42.72, "que você vai conhecer daqui a pouco."]
+  "dialogo1_v5": [
+    [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
+    [4.28, 9.0, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
+    [9.0, 14.04, "os químicos de todo o mundo já descobriram ou criaram mais de cem milhões de"],
+    [14.04, 16.51, "substâncias diferentes!"],
+    [16.51, 22.0, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos."],
+    [22.04, 25.96, "De um lado, as substâncias orgânicas, que, simplificando,"],
+    [25.96, 31.08, "são aquelas formadas principalmente por carbono, com seus átomos ligados em cadeias"],
+    [31.08, 34.2, "espantosas, que podem ser enormes!"],
+    [34.2, 40.32, "Do outro, as substâncias inorgânicas, que reúnem quase todo o resto da tabela."]
   ]
 };
