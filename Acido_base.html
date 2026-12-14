@@ -60,13 +60,15 @@
     gap: 4px; text-align: center; color: var(--texto);
     font-family: system-ui, sans-serif; overflow: hidden;
     padding: 0 20px;
+    /* a capa é parte do cenário: o laboratório 3D aparece por trás (CAM_CAPA), escurecido em 90% */
     background:
-      radial-gradient(circle at 50% 20%, rgba(166,229,52,.16), transparent 45%),
-      radial-gradient(circle at 85% 88%, rgba(109,191,29,.10), transparent 42%),
-      linear-gradient(165deg, #060d06 0%, #0c1c0b 55%, #050f06 100%);
+      radial-gradient(circle at 50% 20%, rgba(166,229,52,.12), transparent 45%),
+      rgba(4, 10, 5, .90);
     transition: opacity .5s;
   }
   #cover.saindo { opacity: 0; pointer-events: none; }
+  /* com a capa aberta (translúcida), os controles do audiobook não aparecem por trás dela */
+  body:has(#cover:not(.saindo)) :is(#homeBtn, #quickNav, #playBtn, #ajudaBtn) { visibility: hidden; }
 
   /* fundo: equações químicas animadas */
   #eqBg {
@@ -2243,7 +2245,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.216.0</div>
+<div id="versao">v1.217.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4703,7 +4705,7 @@ function endBulbPress(drag) {
 // ---------- Controles de câmera ----------
 // Câmera padrão de entrada (enquadramento de fundo do audiobook)
 const target = new THREE.Vector3(0.32, 10.93, 0.42);
-let theta = -0.012, phi = 1.534, dist = 9.03;
+let theta = 0.435, phi = 1.551, dist = 9.03;   // começa no enquadramento da capa (CAM_CAPA); o INICIAR leva pra posição 1
 const MIN_D = 5, MAX_D = 40;
 let camLocked = true;  // câmera travada por padrão; tecla L libera/trava
 let freeCam = false;   // modo dev de câmera livre (toque no selo de versão)
@@ -6314,6 +6316,7 @@ const $id = s => document.getElementById(s);
 
 // posições de câmera nomeadas
 const CAM_1 = { theta: -0.012, phi: 1.534, dist: 9.03,  target: [0.32, 10.93, 0.42] };   // posição 1 — vista padrão do lab
+const CAM_CAPA = { theta: 0.435, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // fundo da capa (o cenário atrás do título)
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
@@ -6549,12 +6552,14 @@ function setIconePlay(tocando) {
 // ---------- Capa / Home ----------
 $id('btnIniciar').addEventListener('click', () => {
   $id('cover').classList.add('saindo');
+  irParaCamera(CAM_1, true, 1400);          // a capa some e a câmera desliza do enquadramento da capa pra posição 1
 });
 $id('homeBtn').addEventListener('click', () => {
   player.pause();
   limparStory();
   $id('ajudaBtn').style.display = 'none';
   $id('cover').classList.remove('saindo');
+  irParaCamera(CAM_CAPA, true, 1200);       // de volta ao enquadramento da capa
 });
 
 // ---------- Navegação rápida (sumário) ----------
@@ -10583,6 +10588,7 @@ async function atualizarApp() {
   let modo = null;                         // null | 'camera' | 'textos'
   const css = document.createElement('style');
   css.textContent = `
+    #edBar[hidden]{display:none !important}
     #edBar{position:fixed;top:10px;left:50%;translate:-50% 0;z-index:100000;display:flex;gap:10px;align-items:center;
       background:rgba(14,22,17,.92);color:#e9f3e4;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:12px;
       border:1px solid rgba(166,229,52,.55);box-shadow:0 6px 24px rgba(0,0,0,.45);max-width:94vw;pointer-events:auto}
