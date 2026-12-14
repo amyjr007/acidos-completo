@@ -2243,7 +2243,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.214.0</div>
+<div id="versao">v1.215.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3418,6 +3418,69 @@ scene.add(armario);
   sg.fillStyle = '#fff'; sg.font = '800 54px "Segoe UI", sans-serif'; sg.textAlign = 'center'; sg.fillText('LAVA-OLHOS', 256, 400);
   const placa = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(sc), roughness: 0.4 }));
   placa.rotation.y = Math.PI / 2; placa.position.set(SALA.x0 + 0.06, 9.5, 20); scene.add(placa);
+})();
+
+// ---------- cavalete com a foto do Arrhenius (parede nova, embaixo da tabela, lado do armário) ----------
+// mesmo modelo dos cavaletes do app de distribuição eletrônica; de frente para a sala (+X)
+const CAVALETE = { x: SALA.x0 + 5.2, z: -4.6, piso: SALA.piso };   // entre a tabela periódica e o armário
+(function montarCavalete() {
+  const cav = new THREE.Group();
+  cav.position.set(CAVALETE.x, 0, CAVALETE.z);
+  cav.rotation.y = Math.PI / 2 + 0.22;                    // frente (+z local) virada pra sala, levemente pro centro
+  scene.add(cav);
+  window._cavalete = cav;                                 // updateCamera esconde o cavalete quando a câmera entra no espaço dele (câmera lateral do 1.8E/F)
+  const madeira = new THREE.MeshStandardMaterial({ color: 0xa87a45, roughness: 0.6, metalness: 0.05 });
+  const madeiraClara = new THREE.MeshStandardMaterial({ color: 0xbf9561, roughness: 0.55, metalness: 0.05 });
+  const CHAO = CAVALETE.piso;
+  const barra = (a, b, esp, mat) => {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(esp, A.distanceTo(B), esp), mat);
+    m.position.copy(A).add(B).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+    m.castShadow = true; m.receiveShadow = true; cav.add(m); return m;
+  };
+  const caixaC = (w, h, d, mat, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; cav.add(m); return m;
+  };
+  const alt = 8, larg = alt * 361 / 554;                  // proporção da foto
+  const yQ = CHAO + 7.6;                                  // centro do quadro
+  const base = yQ - alt / 2 - 0.9;                        // bandeja
+  // pernas: duas na frente, abertas; uma atrás, apoiando
+  barra([-3.1, CHAO, 0.2], [-0.45, yQ + alt / 2 + 2.2, -0.9], 0.36, madeira);
+  barra([ 3.1, CHAO, 0.2], [ 0.45, yQ + alt / 2 + 2.2, -0.9], 0.36, madeira);
+  barra([0, CHAO, -4.2], [0, yQ + alt / 2 + 1.2, -1.2], 0.34, madeira);
+  // mastro central e prendedor de cima
+  barra([0, base, -0.7], [0, yQ + alt / 2 + 2.6, -0.9], 0.3, madeiraClara);
+  caixaC(1.6, 0.5, 0.9, madeira, 0, yQ + alt / 2 + 0.6, 0.05);
+  // bandeja e borda
+  caixaC(larg + 3, 0.45, 1.6, madeira, 0, base, 0.55);
+  caixaC(larg + 3, 0.5, 0.18, madeiraClara, 0, base + 0.4, 1.3);
+  // quadro: moldura, passe-partout e a foto (levemente inclinado pra trás)
+  const quadro = new THREE.Group(); quadro.position.set(0, yQ, 0.75); quadro.rotation.x = -0.05; cav.add(quadro);
+  const moldura = new THREE.Mesh(new THREE.BoxGeometry(larg + 1.3, alt + 1.3, 0.35), madeiraClara);
+  moldura.castShadow = true; quadro.add(moldura);
+  const passe = new THREE.Mesh(new THREE.PlaneGeometry(larg + 0.7, alt + 0.7), new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.9 }));
+  passe.position.z = 0.18; quadro.add(passe);
+  const tFoto = new THREE.TextureLoader().load('imagens/arrhenius.jpeg');
+  tFoto.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const foto = new THREE.Mesh(new THREE.PlaneGeometry(larg, alt), new THREE.MeshBasicMaterial({ map: tFoto }));
+  foto.position.z = 0.19; quadro.add(foto);
+  // plaquinha dourada com o nome, na frente da bandeja
+  const c = _cv(512, 128), g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#e9cf8a'); gr.addColorStop(0.5, '#c79a3e'); gr.addColorStop(1, '#8f6a22');
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = 'rgba(60,40,10,.6)'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116);
+  g.fillStyle = '#2a1c05'; g.textAlign = 'center';
+  g.font = '700 46px "Segoe UI", system-ui, sans-serif'; g.fillText('Svante Arrhenius', 256, 62);
+  g.font = '600 32px Consolas, monospace'; g.fillText('1887', 256, 106);
+  const placa = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
+  placa.position.set(0, base - 1.2, 1.0); cav.add(placa);
+  // luz quente de cima, como num estúdio (sem sombra, pra não pesar)
+  const spot = new THREE.SpotLight(0xffd9a0, 0.9, 30, 0.5, 0.7, 1.4);
+  spot.position.set(CAVALETE.x + 9, yQ + 11, CAVALETE.z);
+  spot.target.position.set(CAVALETE.x, yQ - 1, CAVALETE.z);
+  scene.add(spot, spot.target);
 })();
 
 // relógio de parede (fundo, no alto)
@@ -4665,6 +4728,8 @@ function updateCamera() {
     target.z + dist * Math.sin(phi) * Math.cos(theta)
   );
   camera.lookAt(target);
+  const cv = window._cavalete;
+  if (cv) cv.visible = Math.hypot(camera.position.x - cv.position.x, camera.position.z - cv.position.z) > 7.5;
 }
 updateCamera();
 
