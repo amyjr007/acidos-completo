@@ -1628,8 +1628,8 @@ var LEGENDAS = {
     [14.0, 16.36, "É isso! Conseguimos!"]
   ],
   "dialogo1_v2": [
-    [0.0, 4.23, "Parte um. O que são substâncias inorgânicas?"],
-    [4.88, 9.36, "Desde que a química se firmou como ciência, lá pelo fim do século dezoito,"],
+    [0.0, 4.23, "Parte 1. O que são substâncias inorgânicas?"],
+    [4.88, 9.36, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
     [9.36, 14.55, "os químicos já registraram mais de cem milhões de substâncias diferentes!"],
     [14.91, 20.16, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos:"],
     [20.16, 25.12, "as substâncias orgânicas, que, simplificando, são aquelas formadas principalmente"],
@@ -1709,5 +1709,16 @@ var LEGENDAS = {
     [59.24, 64.24, "Dá pra mudar a velocidade de fala, colocar legendas e também dá pra ir direto pra"],
     [64.24, 67.52, "qualquer parte do assunto abordado, sem rodeios."],
     [67.52, 72.2, "No mais, é isso. Quando quiser, clique no play ali pra começar."]
+  ],
+  "dialogo1_v3": [
+    [0.0, 3.68, "Parte 1 – O que são substâncias inorgânicas?"],
+    [3.68, 8.24, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
+    [8.24, 14.07, "os químicos já registraram mais de cem milhões de substâncias diferentes!"],
+    [14.07, 19.2, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos:"],
+    [19.2, 24.08, "as substâncias orgânicas, que, simplificando, são aquelas formadas principalmente"],
+    [24.08, 30.08, "por carbono, e as substâncias inorgânicas, que reúnem quase todo o resto da tabela"],
+    [30.08, 35.44, "periódica. Só um detalhe: algumas substâncias com carbono são estudadas como"],
+    [35.44, 39.32, "inorgânicas, como o gás carbônico e o ácido carbônico,"],
+    [39.32, 41.72, "que você vai conhecer daqui a pouco."]
   ]
 };
