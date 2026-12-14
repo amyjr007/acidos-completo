@@ -305,6 +305,12 @@
     text-shadow: 0 0 6px rgba(0, 0, 0, .6);
   }
 
+  /* (v1.222) véu do tutorial: durante o dialogo0 o laboratório escurece 90 %,
+     abaixo dos textos (z 40+), da mãozinha e dos botões */
+  #veuTut { position: fixed; inset: 0; z-index: 39; pointer-events: none;
+    background: rgba(2,6,3,.90); opacity: 0; transition: opacity .8s ease; }
+  #veuTut.on { opacity: 1; }
+
   /* ---------- Camada de textos das narrações ---------- */
   #storyLayer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
   #stTop {
@@ -2317,7 +2323,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.221.0</div>
+<div id="versao">v1.222.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2827,6 +2833,7 @@
 </div>
 
 <!-- Mãozinha do tutorial (dialogo0) -->
+<div id="veuTut" aria-hidden="true"></div>
 <div id="tutorHand" aria-hidden="true"><span class="mao"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><i class="onda"></i></span></div>
 
 <!-- Seta-tutorial (1.8G): aponta pra lâmpada / eletrodos -->
@@ -5387,17 +5394,21 @@ document.getElementById('camDevGo').addEventListener('click', () => {
 
 // Move a câmera para uma posição salva (usar nos EVENTOS dos diálogos).
 // suave = true anima; caso contrário, salta direto.
+let camGen = 0;
 function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: relógio de verdade (transições da capa/Home, que acontecem com o áudio parado)
   const alvo = { theta: pos.theta, phi: pos.phi, dist: pos.dist,
                  tx: pos.target[0], ty: pos.target[1], tz: pos.target[2] };
   if (!suave) {
+    camGen++;
     theta = alvo.theta; phi = alvo.phi; dist = alvo.dist;
     target.set(alvo.tx, alvo.ty, alvo.tz); updateCamera(); return;
   }
   const ini = { theta, phi, dist, tx: target.x, ty: target.y, tz: target.z };
+  const gen = ++camGen;   // um movimento novo (ou um salto) cancela o que estiver em andamento
   const relogio = real ? () => performance.now() : animNow;
   const t0 = relogio();
   (function passo() {
+    if (gen !== camGen) return;
     let k = Math.min(1, (relogio() - t0) / dur);
     k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3) / 2; // easeInOutCubic
     theta = ini.theta + (alvo.theta - ini.theta) * k;
@@ -5518,7 +5529,7 @@ const EVENTOS = {
   // dialogo0_v3 (regravado): toca no botão TUTORIAL da capa — apresentação + tutorial da navegação (o antigo dialogo0.1 não existe mais).
   // A mãozinha só DEMONSTRA; nada é clicado de verdade. O play do fim leva ao dialogo1.
   'dialogo0': () => rodarStory([
-    { t: 0.0,  fn: () => stShow('top',    'Olá!') },                    // "Olá…"
+    { t: 0.0,  fn: () => { $id('veuTut').classList.add('on'); stShow('top', 'Olá!'); } },   // o fundo escurece 90 % no tutorial todo                    // "Olá…"
     { t: 1.2,  fn: () => stShow('center', 'Bem-Vindo') },               // "bem-vindo"
     { t: 3.6,  fn: stSair },
     { t: 4.2,  fn: () => stShow('center', '<img class="st-foto" src="imagens/amauri_jr.jpg" alt="">Desenvolvido por<br>Amauri Junior', 'st-credito') },   // "desenvolvida pelo professor Amauri Junior"
@@ -6764,6 +6775,7 @@ $id('btnComecar').addEventListener('click', () => {
 $id('homeBtn').addEventListener('click', () => {
   player.pause();
   limparStory();
+  $id('veuTut').classList.remove('on');
   $id('ajudaBtn').style.display = 'none';
   $id('cover').classList.remove('saindo');
   irParaCamera(CAM_CAPA, true, 1200, true); // de volta ao enquadramento da capa (relógio real: o áudio acabou de pausar)
@@ -10909,6 +10921,7 @@ function tut0Vel() {
 function tut0Limpar() {
   if (tut0CapaAberta) { tut0CapaAberta = false; $id('cover').classList.add('saindo'); }
   tutorHand.style.zIndex = ''; tutorHand.classList.remove('show', 'tap');
+  $id('veuTut').classList.remove('on');
   $id('playBtn').classList.remove('pisca');
   if (sheet.classList.contains('open')) fecharSumario();
   Velocidade.botao(); LEGENDA.botao();
@@ -11156,6 +11169,40 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
       if (modo === 'camera') sair(); else if (!modo) entraCamera(true);
     } else ultimoToque = agora;
   });
+})();
+
+/* (v1.222) RECARREGAR VOLTA DE ONDE PAROU — Ctrl+Shift+R (ou F5): ao sair, a faixa, o
+   ponto do áudio e a câmera ficam guardados na aba (sessionStorage); ao recarregar, a
+   capa é pulada, a faixa volta no mesmo segundo (os eventos até ali disparam de uma
+   vez) e a câmera volta ao mesmo enquadramento. Uma aba nova começa pela capa. */
+(function () {
+  const K = 'acidos-retomar';
+  function salvar() {
+    try {
+      const naCapa = !$id('cover').classList.contains('saindo') && !tut0CapaAberta;
+      if (faixaAtual < 0 || naCapa) { sessionStorage.removeItem(K); return; }
+      sessionStorage.setItem(K, JSON.stringify({
+        i: faixaAtual, t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
+        cam: { theta, phi, dist, target: [target.x, target.y, target.z] }
+      }));
+    } catch (e) {}
+  }
+  addEventListener('pagehide', salvar);
+  addEventListener('beforeunload', salvar);
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem(K)); } catch (e) {}
+  sessionStorage.removeItem(K);
+  if (!s || !FAIXAS[s.i]) return;
+  const cv = $id('cover'); cv.style.transition = 'none'; cv.classList.add('saindo');
+  requestAnimationFrame(() => { cv.style.transition = ''; });
+  tocarFaixa(s.i);
+  player.addEventListener('loadedmetadata', () => {
+    try { player.currentTime = Math.min(s.t, player.duration || s.t); } catch (e) {}
+    if (!s.tocando || s.fim) player.pause();
+    // espera os eventos até ali dispararem e então salta a câmera para onde estava
+    setTimeout(() => irParaCamera(s.cam, false), 300);
+    if (s.fim) { faixaTerminou = true; setIconePlay(false); $id('playBtn').style.display = ''; }
+  }, { once: true });
 })();
 </script>
 </body>
