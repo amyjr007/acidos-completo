@@ -2335,7 +2335,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.227.0</div>
+<div id="versao">v1.228.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5441,7 +5441,7 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: 
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
 const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
-  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v3.mp3',     titulo: 'Diálogo 1' },
+  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v4.mp3',     titulo: 'Diálogo 1' },
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1.mp3',   titulo: 'Diálogo 1.1' },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A.mp3',  titulo: 'Diálogo 1.1A' },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B.mp3',  titulo: 'Diálogo 1.1B' },
@@ -5590,25 +5590,25 @@ const EVENTOS = {
     { t: 70.36, fn: () => { maoClique(); $id('btnComecar').classList.add('pisca'); } },  // "play": o COMEÇAR pisca até o aluno apertar
     { t: 71.4, fn: () => tutorHand.classList.remove('show') },
   ]),
-  // (v1.227) dialogo1_v3: "Parte 1 – O que são…" na voz 2 (Leonardo); o resto na voz 1 (Lendário)
+  // (v1.228) dialogo1_v4: "Parte 1 – O que são…" na voz 2 (Leonardo); 1 s de silêncio; o resto na voz 1 (Lendário)
   'dialogo1': () => rodarStory([
     { t: 0.0,  fn: () => irParaCamera(CAM_COMECO, true, 1600, true) },      // parede da frente (vindo do Começar da capa ou do play do fim do tutorial)
     { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },            // "Parte um"
     { t: 0.85, fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "O que são…"
-    { t: 3.3,  fn: stSair },                                                // antes de "Desde que a química"
-    { t: 6.0,  fn: () => mostrarImg2('imagens/lab.png', { fit: 'cover', pos: '0% 50%', from: 'scale(1.06)', w: 'calc(min(74vw, 320px) * 1.21)', h: 'calc(min(74vw, 320px) * 1.56)' }) },   // "lá pelo fim do século 18": a imagem aparece
-    { t: 7.2,  fn: () => kenBurns(12500, { transform: 'scale(1.06)', pos: '100% 50%' }) },   // "os químicos": começa o pan esq→dir
-    { t: 13.7, fn: esconderImg2 },                                          // antes de "Pra facilitar"
-    { t: 17.3, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
-    { t: 19.44, fn: () => mostrarSubstTitulo('Substâncias Orgânicas') },    // "as substâncias orgânicas"
-    { t: 22.5, fn: () => mostrarSubstDesc('Formadas principalmente por carbono') },   // "formadas principalmente por carbono"
-    { t: 25.5, fn: () => { stSair(); esconderSubstTd(); } },                // "e as…"
-    { t: 26.56, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "substâncias inorgânicas"
-    { t: 27.8, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto"
-    { t: 31.3, fn: () => substDesc.classList.remove('show') },              // "Só um detalhe:"
-    { t: 32.4, fn: () => mostrarSubstDesc('Exceções com carbono:') },       // "algumas substâncias com carbono…"
-    { t: 36.96, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">CO<sub>2</sub> (gás carbônico)</span>'); } },     // "o gás carbônico"
-    { t: 38.16, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">H<sub>2</sub>CO<sub>3</sub> (ácido carbônico)</span>'); } },   // "o ácido carbônico"
+    { t: 4.3,  fn: stSair },                                                // antes de "Desde que a química"
+    { t: 7.0,  fn: () => mostrarImg2('imagens/lab.png', { fit: 'cover', pos: '0% 50%', from: 'scale(1.06)', w: 'calc(min(74vw, 320px) * 1.21)', h: 'calc(min(74vw, 320px) * 1.56)' }) },   // "lá pelo fim do século 18": a imagem aparece
+    { t: 8.2,  fn: () => kenBurns(12500, { transform: 'scale(1.06)', pos: '100% 50%' }) },   // "os químicos": começa o pan esq→dir
+    { t: 14.7, fn: esconderImg2 },                                          // antes de "Pra facilitar"
+    { t: 18.3, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
+    { t: 20.44, fn: () => mostrarSubstTitulo('Substâncias Orgânicas') },    // "as substâncias orgânicas"
+    { t: 23.5, fn: () => mostrarSubstDesc('Formadas principalmente por carbono') },   // "formadas principalmente por carbono"
+    { t: 26.5, fn: () => { stSair(); esconderSubstTd(); } },                // "e as…"
+    { t: 27.56, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "substâncias inorgânicas"
+    { t: 28.8, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto"
+    { t: 32.3, fn: () => substDesc.classList.remove('show') },              // "Só um detalhe:"
+    { t: 33.4, fn: () => mostrarSubstDesc('Exceções com carbono:') },       // "algumas substâncias com carbono…"
+    { t: 37.96, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">CO<sub>2</sub> (gás carbônico)</span>'); } },     // "o gás carbônico"
+    { t: 39.16, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">H<sub>2</sub>CO<sub>3</sub> (ácido carbônico)</span>'); } },   // "o ácido carbônico"
   ]),
   'dialogo1.1':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena11 },                                   // título "Substâncias Inorgânicas" fica na tela
