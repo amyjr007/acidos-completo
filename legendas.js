@@ -36,7 +36,7 @@ var LEGENDAS = {
     [21.94, 24.02, "químico Svante Arrhenius."],
     [24.3, 27.9, "Também abordarei alguns critérios de classificação e,"],
     [27.98, 31.36, "principalmente, as regras de nomenclatura para esse grupo de substâncias,"],
-    [31.36, 35.8, "tá bom? É o tipo de coisa que se aprende no primeiro ano do ensino médio."]
+    [31.36, 35.8, "tá bom? É o tipo de coisa que se aprende no 1º ano do ensino médio."]
   ],
   "dialogo1.1": [
     [0.0, 4.76, "Dentro do universo inorgânico, as substâncias são organizadas em categorias de"],
@@ -954,8 +954,8 @@ var LEGENDAS = {
     [26.64, 32.0, "Depois, sobre os ácidos, vamos ver a definição do químico sueco Svante Arrhenius,"],
     [32.0, 35.48, "alguns critérios de classificação e, principalmente,"],
     [35.48, 38.43, "as regras de nomenclatura desse grupo de substâncias,"],
-    [38.43, 43.88, "tá bom?! Tudo isso é assunto do primeiro ano do ensino médio e é extremamente"],
-    [43.88, 46.2, "importante pra quem vai fazer o Enem."]
+    [38.43, 43.88, "tá bom?! Tudo isso é assunto do 1º ano do ensino médio e é extremamente"],
+    [43.88, 46.2, "importante pra quem vai fazer o ENEM."]
   ],
   "dialogo1.1_v2": [
     [0.0, 4.8, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
@@ -1689,5 +1689,25 @@ var LEGENDAS = {
     [0.0, 4.56, "O professor Amauri Junior testou a condutibilidade elétrica de três ácidos"],
     [4.56, 9.24, "diferentes, na mesma concentração, e montou a imagem a seguir."],
     [9.24, 14.68, "Pelo que você sabe sobre força dos ácidos, qual deles é o ácido fraco?"]
+  ],
+  "dialogo0_v3": [
+    [0.0, 5.16, "Olá… Seja bem-vindo a mais uma aula audiovisual interativa desenvolvida pelo"],
+    [5.16, 7.08, "professor Amauri Junior!"],
+    [7.08, 9.12, "E o assunto da vez éé…"],
+    [9.12, 13.03, "ácidos! Na verdade, ácidos inorgânicos."],
+    [13.4, 17.32, "A ideia aqui é aprender o geralzão, nada de aprofundar."],
+    [17.63, 22.72, "Primeiro, vamos aprender os tipos de substâncias inorgânicas e como diferenciá-las."],
+    [22.72, 27.92, "Depois, sobre os ácidos, vamos ver a definição do químico sueco Svante Arrhenius,"],
+    [27.92, 31.4, "alguns critérios de classificação e, principalmente,"],
+    [31.4, 34.4, "as regras de nomenclatura desse grupo de substâncias,"],
+    [34.4, 39.52, "tá bom?! Tudo isso é assunto do 1º ano do ensino médio e é extremamente"],
+    [39.52, 41.99, "importante pra quem vai fazer o ENEM."],
+    [41.99, 46.15, "A navegação do app é simples: clique aqui pra entrar no assunto."],
+    [46.15, 51.28, "Quando tiver piscando, clique no play pra ouvir a aula e clique de novo pra pausar."],
+    [51.28, 55.04, "Se precisar voltar a última fala, você clica bem aqui."],
+    [55.04, 59.24, "Se precisar navegar por outros subtópicos, clique aqui no sumário."],
+    [59.24, 64.24, "Dá pra mudar a velocidade de fala, colocar legendas e também dá pra ir direto pra"],
+    [64.24, 67.52, "qualquer parte do assunto abordado, sem rodeios."],
+    [67.52, 72.2, "No mais, é isso. Quando quiser, clique no play ali pra começar."]
   ]
 };

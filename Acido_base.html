@@ -177,6 +177,12 @@
     cursor: pointer; transition: transform .15s;
   }
   #playBtn:active { transform: scale(.92); }
+  /* play piscando (tutorial do dialogo0): chama o toque até o aluno apertar */
+  #playBtn.pisca { animation: playPisca 1s ease-in-out infinite; }
+  @keyframes playPisca {
+    0%, 100% { transform: scale(1);    box-shadow: 0 6px 18px var(--acid-glow); }
+    50%      { transform: scale(1.1);  box-shadow: 0 0 0 10px rgba(166,229,52,.22), 0 0 34px var(--acid-glow); }
+  }
   #playBtn > svg:not(#playRing) { width: 24px; height: 24px; fill: #0a1a06; }
   /* anel que marca o tempo da narração ao redor do play */
   #playRing {
@@ -2289,7 +2295,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.219.0</div>
+<div id="versao">v1.220.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2798,7 +2804,7 @@
   <div id="stBottom"></div>
 </div>
 
-<!-- Mãozinha do tutorial (dialogo0.1) -->
+<!-- Mãozinha do tutorial (dialogo0) -->
 <div id="tutorHand"><span class="mao">&#128070;</span></div>
 
 <!-- Seta-tutorial (1.8G): aponta pra lâmpada / eletrodos -->
@@ -5388,8 +5394,7 @@ function irParaCamera(pos, suave = true, dur = 1100) {
 
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
 const FAIXAS = [
-  { id: 'dialogo0',     arquivo: 'audios/dialogo0.mp3',     titulo: 'Diálogo 0' },
-  { id: 'dialogo0.1',   arquivo: 'audios/dialogo0.1.mp3',   titulo: 'Diálogo 0.1' },
+  { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo1',     arquivo: 'audios/dialogo1.mp3',     titulo: 'Diálogo 1' },
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1.mp3',   titulo: 'Diálogo 1.1' },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A.mp3',  titulo: 'Diálogo 1.1A' },
@@ -5487,32 +5492,54 @@ const FAIXAS = [
 // EVENTOS: cada função roda quando a faixa correspondente COMEÇA a tocar.
 // É aqui que entram as animações da cena 3D durante cada narração.
 const EVENTOS = {
+  // dialogo0_v3 (regravado): apresentação + tutorial da navegação (a mãozinha só DEMONSTRA; nada é clicado de verdade)
   'dialogo0': () => rodarStory([
-    { t: 0.0,  fn: () => stShow('top',    'Olá!') },
-    { t: 1.0,  fn: () => stShow('center', 'Bem-Vindo') },
-    { t: 2.0,  fn: stSair },
-    { t: 2.7,  fn: () => stShow('center', '<img class="st-foto" src="imagens/amauri_jr.jpg" alt="">Desenvolvido por<br>Amauri Junior', 'st-credito') },
-    { t: 7.5,  fn: () => stShow('center', 'Ácidos', 'st-grande') },
-    { t: 10.0, fn: () => stShow('center', 'Inorgânicos', 'st-medio') },
-    { t: 14.0, fn: stSair },
-    { t: 15.0, fn: () => stShow('center', 'Não vamos aprofundar') },
-    { t: 17.0, fn: stSair },
-    { t: 21.0, fn: () => stShow('center', '<b>1.</b> Definição de Arrhenius', 'st-lista') },
-    { t: 25.0, fn: () => stShow('center', '<b>2.</b> Classificação', 'st-lista') },
-    { t: 28.0, fn: () => stShow('center', '<b>3.</b> Nomenclatura', 'st-lista') },
-    { t: 33.8, fn: () => stShow('bottom', '1º ano do E. Médio', 'st-ano') },
-  ]),
-  // Tutorial (só demonstração — a mãozinha não clica de verdade)
-  'dialogo0.1': () => rodarStory([
-    { t: 2.0,  fn: () => maoMostrar({ x: innerWidth * 0.5, y: innerHeight * 0.6 }) },
-    { t: 4.0,  fn: () => maoMover(centro($id('quickNav'), 12), 2000) },       // chega ~6s
-    { t: 7.0,  fn: () => { maoClique(); abrirSumario(); } },                  // "clica" e abre os tópicos
-    { t: 8.5,  fn: () => maoMover(centro($id('sheetList').children[0]), 1000) },
-    { t: 10.0, fn: () => maoMover(centro($id('sheetList').children[1]), 1000) },
-    { t: 11.5, fn: () => maoMover(centro($id('sheetList').children[2]), 1000) },
-    { t: 12.5, fn: () => maoMover(centro($id('sheetClose')), 800) },
-    { t: 13.0, fn: () => { maoClique(); fecharSumario(); } },                 // "clica" em fechar
-    { t: 13.9, fn: () => tutorHand.classList.remove('show') },
+    { t: 0.0,  fn: () => stShow('top',    'Olá!') },                    // "Olá…"
+    { t: 1.2,  fn: () => stShow('center', 'Bem-Vindo') },               // "bem-vindo"
+    { t: 3.6,  fn: stSair },
+    { t: 4.2,  fn: () => stShow('center', '<img class="st-foto" src="imagens/amauri_jr.jpg" alt="">Desenvolvido por<br>Amauri Junior', 'st-credito') },   // "desenvolvida pelo professor Amauri Junior"
+    { t: 8.2,  fn: stSair },                                            // "éé…"
+    { t: 9.1,  fn: () => stShow('center', 'Ácidos', 'st-grande') },     // "ácidos!"
+    { t: 11.5, fn: () => stShow('center', 'Inorgânicos', 'st-medio') }, // "inorgânicos"
+    { t: 13.3, fn: stSair },
+    { t: 15.7, fn: () => stShow('center', 'Não vamos aprofundar') },    // "nada de aprofundar"
+    { t: 17.3, fn: stSair },
+    { t: 18.9, fn: () => stShow('center', '<b>1.</b> Substâncias inorgânicas', 'st-lista') },   // "os tipos de substâncias inorgânicas"
+    { t: 25.0, fn: () => stShow('center', '<b>2.</b> Definição de Arrhenius', 'st-lista') },     // "a definição"
+    { t: 28.9, fn: () => stShow('center', '<b>3.</b> Classificação', 'st-lista') },              // "critérios de classificação"
+    { t: 32.2, fn: () => stShow('center', '<b>4.</b> Nomenclatura', 'st-lista') },               // "regras de nomenclatura"
+    { t: 36.7, fn: () => stShow('bottom', '1º ano do E. Médio', 'st-ano') },                     // "1º ano do ensino médio"
+    { t: 41.4, fn: stSair },                                            // pausa antes de "A navegação"
+    // "clique aqui pra entrar no assunto": a capa volta e a mão clica no INICIAR
+    { t: 41.6, fn: () => { tut0Capa(true); maoMostrar({ x: innerWidth * 0.5, y: innerHeight * 0.85 }); } },
+    { t: 42.4, fn: () => maoMover(centro($id('btnIniciar'), 14), 1400) },
+    { t: 44.3, fn: () => { maoClique(); tut0Capa(false); } },           // "aqui"
+    // "Quando tiver piscando, clique no play pra ouvir a aula e clique de novo pra pausar"
+    { t: 45.6, fn: () => { setIconePlay(false); maoMover(centro($id('playBtn'), 14), 1100); } },
+    { t: 46.7, fn: () => $id('playBtn').classList.add('pisca') },       // "piscando"
+    { t: 48.0, fn: () => { maoClique(); $id('playBtn').classList.remove('pisca'); setIconePlay(true); } },   // "play"
+    { t: 49.7, fn: () => { maoClique(); setIconePlay(false); } },       // "de novo" (o ícone vira play = pausado)
+    { t: 50.9, fn: () => setIconePlay(!player.paused) },
+    // "Se precisar voltar a última fala, você clica bem aqui" (↺)
+    { t: 51.4, fn: () => maoMover(centro($id('repete'), 12), 1000) },
+    { t: 54.2, fn: maoClique },                                         // "aqui"
+    // "clique aqui no sumário"
+    { t: 55.4, fn: () => maoMover(centro($id('quickNav'), 12), 1200) },
+    { t: 57.9, fn: () => { maoClique(); abrirSumario(); } },            // "aqui no sumário"
+    { t: 58.7, fn: () => maoMover(centro($id('navVel'), 10), 700) },
+    { t: 59.9, fn: () => { maoClique(); tut0Vel(); } },                 // "velocidade"
+    { t: 60.9, fn: () => maoMover(centro($id('navLeg'), 10), 600) },
+    { t: 61.8, fn: () => { maoClique(); $id('navLeg').classList.add('ligada'); } },      // "legendas": liga…
+    { t: 62.6, fn: () => { maoClique(); $id('navLeg').classList.remove('ligada'); } },   // …e desliga
+    { t: 63.3, fn: () => maoMover(centro($id('sheetList').children[0]), 700) },          // "ir direto pra qualquer parte"
+    { t: 64.2, fn: () => maoMover(centro($id('sheetList').children[1]), 700) },
+    { t: 65.1, fn: () => maoMover(centro($id('sheetList').children[2]), 700) },
+    { t: 66.6, fn: () => maoMover(centro($id('sheetClose')), 700) },
+    { t: 67.5, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // "No mais, é isso"
+    // "Quando quiser, clique no play ali pra começar"
+    { t: 68.6, fn: () => maoMover(centro($id('playBtn'), 14), 1100) },
+    { t: 70.3, fn: () => { maoClique(); $id('playBtn').classList.add('pisca'); } },     // "play": pisca até o aluno apertar
+    { t: 71.4, fn: () => tutorHand.classList.remove('show') },
   ]),
   'dialogo1': () => rodarStory([
     { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },
@@ -10827,6 +10854,26 @@ $id('navVel').addEventListener('click', e => { e.stopPropagation(); Velocidade.t
      cenas interativas do 1.8, que não podem ser desmontadas). O que o fim dela abriu
      (quiz, botões) é fechado pelo próprio tocarFaixa e volta a abrir quando ela acabar.
    · a última fala foi solta (pergunta ou resposta de quiz): só a VOZ volta; a tela fica como está. */
+/* tutorial do dialogo0: a capa volta só pra mão "clicar" no INICIAR; a velocidade e as legendas
+   mudam só na aparência (a escolha do aluno não muda). tut0Limpar desfaz tudo se ele pular. */
+let tut0CapaAberta = false;
+function tut0Capa(on) {
+  const c = $id('cover');
+  if (on) { tut0CapaAberta = true; tutorHand.style.zIndex = '110'; c.classList.remove('saindo'); irParaCamera(CAM_CAPA, true, 1000); }
+  else { tut0CapaAberta = false; c.classList.add('saindo'); irParaCamera(CAM_1, true, 1400); setTimeout(() => { tutorHand.style.zIndex = ''; }, 600); }
+}
+function tut0Vel() {
+  const N = Velocidade.NIVEIS, v = N[(N.indexOf(Velocidade.v) + 1) % N.length], b = $id('navVel');
+  b.querySelector('.nav-vel-v').textContent = String(v).replace('.', ',') + '×'; b.classList.toggle('rapido', v !== 1);
+}
+function tut0Limpar() {
+  if (tut0CapaAberta) { tut0CapaAberta = false; $id('cover').classList.add('saindo'); }
+  tutorHand.style.zIndex = ''; tutorHand.classList.remove('show', 'tap');
+  $id('playBtn').classList.remove('pisca');
+  if (sheet.classList.contains('open')) fecharSumario();
+  Velocidade.botao(); LEGENDA.botao();
+}
+$id('playBtn').addEventListener('click', () => $id('playBtn').classList.remove('pisca'));
 const REPETE = {
   el: $id('repete'),
   ultima: null,          // o <audio> da última fala que começou
@@ -10852,7 +10899,7 @@ const REPETE = {
 };
 {
   const _tf = tocarFaixa, _tfs = tocarFaixaSuave;
-  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); return _tf.apply(this, arguments); };
+  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); tut0Limpar(); return _tf.apply(this, arguments); };
   tocarFaixaSuave = function () { REPETE.suave = true; REPETE.calaVoz(); return _tfs.apply(this, arguments); };
 }
 REPETE.el.addEventListener('click', e => { e.stopPropagation(); REPETE.clique(); });
