@@ -147,15 +147,22 @@
     margin: 6px 0 0; font-size: clamp(15px, 4.4vw, 20px); font-style: italic;
     color: #dceec0; opacity: .9;
   }
-  #btnIniciar {
-    position: relative; z-index: 2;
-    margin-top: 42px; padding: 17px 74px; border: none; border-radius: 999px;
-    background: linear-gradient(145deg, #baf34f, var(--acid-2));
-    color: #0a1a06; font-size: 22px; font-weight: 800; letter-spacing: 3px;
-    cursor: pointer; box-shadow: 0 0 26px var(--acid-glow), 0 8px 20px rgba(0,0,0,.4);
-    transition: transform .15s;
+  /* capa: dois botões — Tutorial (toca o dialogo0) e Começar (vai direto ao dialogo1) */
+  .capa-botoes { position: relative; z-index: 2; margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  #btnComecar, #btnTutorial {
+    padding: 16px 0; width: 230px; border-radius: 999px; cursor: pointer;
+    font-size: 21px; font-weight: 800; letter-spacing: 2.5px; transition: transform .15s;
   }
-  #btnIniciar:active { transform: scale(.95); }
+  #btnComecar {
+    border: none; background: linear-gradient(145deg, #baf34f, var(--acid-2)); color: #0a1a06;
+    box-shadow: 0 0 26px var(--acid-glow), 0 8px 20px rgba(0,0,0,.4);
+  }
+  #btnTutorial {
+    border: 2px solid var(--acid); background: rgba(10, 26, 6, .55); color: var(--acid);
+    box-shadow: 0 8px 20px rgba(0,0,0,.4);
+  }
+  #btnComecar:active, #btnTutorial:active { transform: scale(.95); }
+  @media (max-width: 520px) { .capa-botoes { gap: 12px; margin-top: 34px; } #btnComecar, #btnTutorial { width: min(78vw, 280px); } }
 
   /* ---------- Botão Home ---------- */
   #homeBtn {
@@ -2165,10 +2172,22 @@
                 opacity .4s;
   }
   #tutorHand.show { opacity: 1; }
-  #tutorHand .mao { display: inline-block; font-size: 46px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
-  #tutorHand.tap .mao { animation: maoTap .45s ease; }
-  #tutorHand.tapLoop .mao { animation: maoTap .8s ease infinite; }   /* dedinho apertando o botão (1.8C) */
-  @keyframes maoTap { 0%, 100% { transform: scale(1); } 42% { transform: scale(.68); } }
+  /* (v1.221) a mesma mãozinha do app da tabela: o ícone de um dedo a tocar, em SVG,
+     com a onda do toque nascendo na ponta do dedo. Continua centrada no ponto
+     (a ponta do dedo fica ~17 px acima, como a do emoji antigo). */
+  #tutorHand .mao { display: block; position: relative; width: 48px; height: 48px;
+    filter: drop-shadow(0 3px 7px rgba(0,0,0,.55)); }
+  #tutorHand .mao svg { display: block; width: 100%; height: 100%;
+    fill: #FFFDF8; stroke: #1c2a1f; stroke-width: 1.1; stroke-linejoin: round;
+    transform-origin: 22px 7px; }
+  #tutorHand .onda { position: absolute; left: 22px; top: 7px; width: 12px; height: 12px;
+    margin: -6px 0 0 -6px; border-radius: 50%; border: 2.5px solid #c6ff5a; opacity: 0; }
+  #tutorHand.tap .mao svg { animation: maoTap .5s ease; }
+  #tutorHand.tap .onda { animation: maoOnda .62s ease-out; }
+  #tutorHand.tapLoop .mao svg { animation: maoTap .8s ease infinite; }   /* dedinho apertando o botão (1.8C) */
+  #tutorHand.tapLoop .onda { animation: maoOnda .8s ease-out infinite; }
+  @keyframes maoTap { 0%, 100% { transform: scale(1); } 42% { transform: scale(.8); } }
+  @keyframes maoOnda { 0% { opacity: .95; transform: scale(.35); } 100% { opacity: 0; transform: scale(4.4); } }
   /* Seta-tutorial (1.8G) — aponta pra lâmpada/eletrodos, com fade e leve balanço */
   #setaTut {
     position: fixed; left: 50%; top: 50%; z-index: 80; pointer-events: none; opacity: 0;
@@ -2290,12 +2309,15 @@
   <div class="subtema">&Aacute;CIDOS</div>
   <p class="lema">"Um Audiobook Interativo"</p>
 
-  <button id="btnIniciar">INICIAR</button>
+  <div class="capa-botoes">
+    <button id="btnTutorial" type="button">TUTORIAL</button>
+    <button id="btnComecar" type="button">COMEÇAR</button>
+  </div>
   <p class="credito"><img class="cred-foto" src="imagens/amauri_jr.jpg" alt="">Designed by Professor Amauri Junior</p>
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.220.0</div>
+<div id="versao">v1.221.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2805,7 +2827,7 @@
 </div>
 
 <!-- Mãozinha do tutorial (dialogo0) -->
-<div id="tutorHand"><span class="mao">&#128070;</span></div>
+<div id="tutorHand" aria-hidden="true"><span class="mao"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><i class="onda"></i></span></div>
 
 <!-- Seta-tutorial (1.8G): aponta pra lâmpada / eletrodos -->
 <div id="setaTut"><svg viewBox="0 0 100 44" width="88" height="39" aria-hidden="true"><path d="M2 22 H70 M52 6 L74 22 L52 38" fill="none" stroke="#ffd21e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -5365,7 +5387,7 @@ document.getElementById('camDevGo').addEventListener('click', () => {
 
 // Move a câmera para uma posição salva (usar nos EVENTOS dos diálogos).
 // suave = true anima; caso contrário, salta direto.
-function irParaCamera(pos, suave = true, dur = 1100) {
+function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: relógio de verdade (transições da capa/Home, que acontecem com o áudio parado)
   const alvo = { theta: pos.theta, phi: pos.phi, dist: pos.dist,
                  tx: pos.target[0], ty: pos.target[1], tz: pos.target[2] };
   if (!suave) {
@@ -5373,9 +5395,10 @@ function irParaCamera(pos, suave = true, dur = 1100) {
     target.set(alvo.tx, alvo.ty, alvo.tz); updateCamera(); return;
   }
   const ini = { theta, phi, dist, tx: target.x, ty: target.y, tz: target.z };
-  const t0 = animNow();
+  const relogio = real ? () => performance.now() : animNow;
+  const t0 = relogio();
   (function passo() {
-    let k = Math.min(1, (animNow() - t0) / dur);
+    let k = Math.min(1, (relogio() - t0) / dur);
     k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3) / 2; // easeInOutCubic
     theta = ini.theta + (alvo.theta - ini.theta) * k;
     phi   = ini.phi   + (alvo.phi   - ini.phi)   * k;
@@ -5492,7 +5515,8 @@ const FAIXAS = [
 // EVENTOS: cada função roda quando a faixa correspondente COMEÇA a tocar.
 // É aqui que entram as animações da cena 3D durante cada narração.
 const EVENTOS = {
-  // dialogo0_v3 (regravado): apresentação + tutorial da navegação (a mãozinha só DEMONSTRA; nada é clicado de verdade)
+  // dialogo0_v3 (regravado): toca no botão TUTORIAL da capa — apresentação + tutorial da navegação (o antigo dialogo0.1 não existe mais).
+  // A mãozinha só DEMONSTRA; nada é clicado de verdade. O play do fim leva ao dialogo1.
   'dialogo0': () => rodarStory([
     { t: 0.0,  fn: () => stShow('top',    'Olá!') },                    // "Olá…"
     { t: 1.2,  fn: () => stShow('center', 'Bem-Vindo') },               // "bem-vindo"
@@ -5512,8 +5536,8 @@ const EVENTOS = {
     { t: 41.4, fn: stSair },                                            // pausa antes de "A navegação"
     // "clique aqui pra entrar no assunto": a capa volta e a mão clica no INICIAR
     { t: 41.6, fn: () => { tut0Capa(true); maoMostrar({ x: innerWidth * 0.5, y: innerHeight * 0.85 }); } },
-    { t: 42.4, fn: () => maoMover(centro($id('btnIniciar'), 14), 1400) },
-    { t: 44.3, fn: () => { maoClique(); tut0Capa(false); } },           // "aqui"
+    { t: 42.4, fn: () => maoMover(centro($id('btnComecar'), 14), 1400) },   // "clique aqui pra entrar no assunto" = o COMEÇAR
+    { t: 44.3, fn: () => { maoClique(); tut0Capa(false); } },           // "aqui" (só demonstração: o tutorial continua)
     // "Quando tiver piscando, clique no play pra ouvir a aula e clique de novo pra pausar"
     { t: 45.6, fn: () => { setIconePlay(false); maoMover(centro($id('playBtn'), 14), 1100); } },
     { t: 46.7, fn: () => $id('playBtn').classList.add('pisca') },       // "piscando"
@@ -5542,6 +5566,7 @@ const EVENTOS = {
     { t: 71.4, fn: () => tutorHand.classList.remove('show') },
   ]),
   'dialogo1': () => rodarStory([
+    { t: 0.0,  fn: () => irParaCamera(CAM_COMECO, true, 1600, true) },      // parede da frente (vindo do Começar da capa ou do play do fim do tutorial)
     { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },
     { t: 1.2,  fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },
     { t: 5.0,  fn: stSair },
@@ -6484,6 +6509,7 @@ const $id = s => document.getElementById(s);
 // posições de câmera nomeadas
 const CAM_1 = { theta: -0.012, phi: 1.534, dist: 9.03,  target: [0.32, 10.93, 0.42] };   // posição 1 — vista padrão do lab
 const CAM_CAPA = { theta: 0.435, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // fundo da capa (o cenário atrás do título)
+const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // parede da frente: botão Começar / início do dialogo1
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
@@ -6717,16 +6743,30 @@ function setIconePlay(tocando) {
 }
 
 // ---------- Capa / Home ----------
-$id('btnIniciar').addEventListener('click', () => {
+// Tutorial: a capa some, a câmera vai pra posição 1 e toca o dialogo0 (apresentação + tutorial)
+$id('btnTutorial').addEventListener('click', () => {
+  vib18(10);
   $id('cover').classList.add('saindo');
-  irParaCamera(CAM_1, true, 1400);          // a capa some e a câmera desliza do enquadramento da capa pra posição 1
+  const s = { theta, phi, dist, t: target.clone() };
+  tocarFaixa(idxFaixa('dialogo0'));
+  theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // o tocarFaixa põe a vista padrão na hora: volta, pra câmera deslizar da capa
+  irParaCamera(CAM_1, true, 1400, true);
+});
+// Começar: a capa some, a câmera desliza até a parede da frente e toca o dialogo1
+$id('btnComecar').addEventListener('click', () => {
+  vib18(10);
+  $id('cover').classList.add('saindo');
+  const s = { theta, phi, dist, t: target.clone() };
+  tocarFaixa(idxFaixa('dialogo1'));
+  theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // a câmera sai da capa…
+  irParaCamera(CAM_COMECO, true, 1600, true);   // …e vira para a parede da frente já no clique
 });
 $id('homeBtn').addEventListener('click', () => {
   player.pause();
   limparStory();
   $id('ajudaBtn').style.display = 'none';
   $id('cover').classList.remove('saindo');
-  irParaCamera(CAM_CAPA, true, 1200);       // de volta ao enquadramento da capa
+  irParaCamera(CAM_CAPA, true, 1200, true); // de volta ao enquadramento da capa (relógio real: o áudio acabou de pausar)
 });
 
 // ---------- Navegação rápida (sumário) ----------
