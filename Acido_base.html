@@ -67,6 +67,18 @@
     transition: opacity .5s;
   }
   #cover.saindo { opacity: 0; pointer-events: none; }
+  /* (v1.225) no tutorial a capa se MONTA de novo, peça por peça, sobre o laboratório */
+  #cover.montando { transition: opacity .35s; }
+  #cover.montando :is(#eqBg, .topo, .titulo, .subtema, .lema, .capa-botoes, .credito) {
+    animation: capaMonta .6s cubic-bezier(.2,.8,.2,1) both; }
+  #cover.montando #eqBg        { animation-delay: .15s; }
+  #cover.montando .topo        { animation-delay: .3s; }
+  #cover.montando .titulo      { animation-delay: .55s; }
+  #cover.montando .subtema     { animation: capaMonta .6s cubic-bezier(.2,.8,.2,1) .8s both, pulsarNeon 3s ease-in-out infinite; }
+  #cover.montando .lema        { animation-delay: 1.05s; }
+  #cover.montando .capa-botoes { animation-delay: 1.25s; }
+  #cover.montando .credito     { animation-delay: 1.45s; }
+  @keyframes capaMonta { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
   /* com a capa aberta (translúcida), os controles do audiobook não aparecem por trás dela */
   body:has(#cover:not(.saindo)) :is(#homeBtn, #quickNav, #playBtn, #ajudaBtn, #legenda, #repete) { visibility: hidden; }
 
@@ -2323,7 +2335,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.224.0</div>
+<div id="versao">v1.225.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5572,7 +5584,7 @@ const EVENTOS = {
     { t: 66.2, fn: () => maoMover(centro($id('sheetClose')), 600) },
     { t: 67.0, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // fecha o sumário antes do "No mais"
     { t: 67.5, fn: () => maoMover(centro($id('homeBtn'), 12), 650) },                   // "No mais…"
-    { t: 68.2, fn: () => { maoClique(); $id('veuTut').classList.remove('on'); tut0Capa(true); } },   // "…É isso": clica na casinha e volta pra capa
+    { t: 68.2, fn: () => { maoClique(); tut0Capa(true, true); } },   // "…É isso": clica na casinha e volta pra capa
     // "Quando quiser, clique no play ali pra começar" — na capa, o play é o COMEÇAR
     { t: 69.0, fn: () => maoMover(centro($id('btnComecar'), 14), 1100) },
     { t: 70.36, fn: () => { maoClique(); $id('btnComecar').classList.add('pisca'); } },  // "play": o COMEÇAR pisca até o aluno apertar
@@ -10911,10 +10923,18 @@ $id('navVel').addEventListener('click', e => { e.stopPropagation(); Velocidade.t
 /* tutorial do dialogo0: a capa volta só pra mão "clicar" no INICIAR; a velocidade e as legendas
    mudam só na aparência (a escolha do aluno não muda). tut0Limpar desfaz tudo se ele pular. */
 let tut0CapaAberta = false;
-function tut0Capa(on) {
-  const c = $id('cover');
-  if (on) { tut0CapaAberta = true; tutorHand.style.zIndex = '110'; c.classList.remove('saindo'); irParaCamera(CAM_CAPA, true, 1000); }
-  else { tut0CapaAberta = false; c.classList.add('saindo'); irParaCamera(CAM_1, true, 1400); setTimeout(() => { tutorHand.style.zIndex = ''; }, 600); }
+function tut0Capa(on, comCamera = false) {   // sem mexer na câmera: os textos saem e a capa se monta por cima do laboratório
+  const c = $id('cover'), veu = $id('veuTut');
+  if (on) {
+    tut0CapaAberta = true; tutorHand.style.zIndex = '110';
+    veu.classList.remove('on');                     // a capa já escurece 90 %: o véu sai pra não escurecer duas vezes
+    stSair(); setTimeout(() => storyLayer.querySelectorAll('.st-item').forEach(el => el.remove()), 550);   // os textos atuais saem de vez
+    c.classList.remove('montando'); void c.offsetWidth; c.classList.add('montando'); c.classList.remove('saindo');
+    if (comCamera) irParaCamera(CAM_CAPA, true, 1200);
+  } else {
+    tut0CapaAberta = false; c.classList.add('saindo'); veu.classList.add('on');
+    setTimeout(() => { tutorHand.style.zIndex = ''; c.classList.remove('montando'); }, 600);
+  }
 }
 function tut0Vel() {
   const N = Velocidade.NIVEIS, v = N[(N.indexOf(Velocidade.v) + 1) % N.length], b = $id('navVel');
@@ -10922,6 +10942,7 @@ function tut0Vel() {
 }
 function tut0Limpar() {
   if (tut0CapaAberta) { tut0CapaAberta = false; $id('cover').classList.add('saindo'); }
+  $id('cover').classList.remove('montando');
   tutorHand.style.zIndex = ''; tutorHand.classList.remove('show', 'tap');
   $id('veuTut').classList.remove('on');
   $id('playBtn').classList.remove('pisca'); $id('btnComecar').classList.remove('pisca');
