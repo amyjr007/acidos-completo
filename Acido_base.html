@@ -2245,7 +2245,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.217.0</div>
+<div id="versao">v1.218.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3090,6 +3090,88 @@ caixa(0.12, 0.18, SZ, matAcoEsc, SALA.x1 - 0.06, SALA.azulejoAte, CZ);
 caixa(SX, 0.7, 0.16, matRodape, CX, SALA.piso + 0.35, SALA.z0 + 0.08);
 caixa(0.16, 0.7, SZ, matRodape, SALA.x0 + 0.08, SALA.piso + 0.35, CZ);
 caixa(0.16, 0.7, SZ, matRodape, SALA.x1 - 0.08, SALA.piso + 0.35, CZ);
+// ---------- parede da FRENTE (z = SALA.z1): fundo escurecido com textura temática (painel para textos) ----------
+// vista: irParaCamera({ theta: -3.147, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] })
+// o centro fica mais limpo (é onde os textos vão aparecer); os desenhos ficam mais visíveis nas bordas
+function texParedeTematica(larg, alt) {
+  const W = 2048, H = Math.round(W * alt / larg), cv = _cv(W, H), g = cv.getContext('2d');
+  let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;   // sorteio fixo (sempre o mesmo desenho)
+  const fundo = g.createLinearGradient(0, 0, 0, H); fundo.addColorStop(0, '#1a2a20'); fundo.addColorStop(1, '#121d16');
+  g.fillStyle = fundo; g.fillRect(0, 0, W, H);
+  _ruido(g, W, H, 26000, 0.05, true);                                          // reboco
+  g.strokeStyle = 'rgba(166,229,52,0.035)'; g.lineWidth = 1;                    // papel quadriculado bem sutil
+  for (let x = 0; x <= W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // força do desenho: fraca no centro (área dos textos), mais forte nas bordas
+  const cx = W / 2, cy = H * 0.46;
+  const forca = (x, y) => Math.min(1, 0.18 + 0.82 * Math.pow(Math.hypot((x - cx) / (W * 0.5), (y - cy) / (H * 0.5)), 1.6));
+  const cor = (a) => `rgba(166,229,52,${a.toFixed(3)})`;
+  // fórmula com índices: "H_{2}SO_{4}" · cargas: "^{+}"
+  function formula(txt, x, y, px, a, ang) {
+    g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = cor(a);
+    let cx2 = 0; const partes = txt.match(/_\{[^}]*\}|\^\{[^}]*\}|[^_^]+/g);
+    partes.forEach(p => {
+      if (p[0] === '_' || p[0] === '^') {
+        const t = p.slice(2, -1); g.font = `600 ${Math.round(px * 0.62)}px Consolas, "Courier New", monospace`;
+        g.fillText(t, cx2, p[0] === '_' ? px * 0.28 : -px * 0.42); cx2 += g.measureText(t).width;
+      } else { g.font = `600 ${px}px Consolas, "Courier New", monospace`; g.fillText(p, cx2, 0); cx2 += g.measureText(p).width; }
+    });
+    g.restore();
+  }
+  function hexagono(x, y, r, a, ang) {
+    g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = cor(a); g.lineWidth = 3;
+    g.beginPath(); for (let i = 0; i <= 6; i++) { const t = Math.PI / 3 * i; g[i ? 'lineTo' : 'moveTo'](r * Math.cos(t), r * Math.sin(t)); } g.stroke();
+    g.restore();
+  }
+  function molecula(x, y, s, a) {                                               // bolinhas e ligações (tipo H-X / oxiácido)
+    g.save(); g.translate(x, y); g.strokeStyle = cor(a); g.fillStyle = cor(a * 0.6); g.lineWidth = 3;
+    const n = 2 + Math.floor(rnd() * 3), pts = [[0, 0, s * 0.42]];
+    for (let i = 0; i < n; i++) { const t = rnd() * Math.PI * 2; pts.push([Math.cos(t) * s, Math.sin(t) * s, s * (0.2 + rnd() * 0.12)]); }
+    pts.slice(1).forEach(p => { g.beginPath(); g.moveTo(0, 0); g.lineTo(p[0], p[1]); g.stroke(); });
+    pts.forEach(p => { g.beginPath(); g.arc(p[0], p[1], p[2], 0, Math.PI * 2); g.fill(); g.stroke(); });
+    g.restore();
+  }
+  function erlenmeyer(x, y, s, a) {
+    g.save(); g.translate(x, y); g.strokeStyle = cor(a); g.lineWidth = 3; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-s * 0.18, -s); g.lineTo(-s * 0.18, -s * 0.35); g.lineTo(-s * 0.55, s * 0.5); g.lineTo(s * 0.55, s * 0.5);
+    g.lineTo(s * 0.18, -s * 0.35); g.lineTo(s * 0.18, -s); g.stroke();
+    g.beginPath(); g.moveTo(-s * 0.42, s * 0.18); g.lineTo(s * 0.42, s * 0.18); g.stroke();
+    g.restore();
+  }
+  const FORMULAS = ['HCl', 'H_{2}SO_{4}', 'HNO_{3}', 'H_{3}PO_{4}', 'H_{2}CO_{3}', 'HCN', 'HBr', 'HI', 'H_{2}S', 'HClO_{4}', 'HF',
+    'H^{+}', 'Cl^{−}', 'SO_{4}^{2−}', 'NO_{3}^{−}', 'H_{3}O^{+}', 'pH < 7', 'HCl → H^{+} + Cl^{−}', 'H_{2}SO_{4} → 2H^{+} + SO_{4}^{2−}',
+    'HA + H_{2}O ⇌ H_{3}O^{+} + A^{−}', 'α = ionizadas / dissolvidas', 'Arrhenius · 1887', 'ídrico', 'ico', 'oso'];
+  // espalha os desenhos numa grade com sorteio (sem amontoar)
+  const COL = 9, LIN = 6, cw = W / COL, ch = H / LIN;
+  for (let i = 0; i < COL; i++) for (let j = 0; j < LIN; j++) {
+    const x = cw * (i + 0.15 + rnd() * 0.7), y = ch * (j + 0.2 + rnd() * 0.6), f = forca(x, y), a = 0.08 + 0.2 * f, tipo = rnd();
+    if (tipo < 0.5) { const fm = FORMULAS[Math.floor(rnd() * FORMULAS.length)];   // as compridas não passam da borda direita
+      formula(fm, Math.max(24, Math.min(x - cw * 0.3, W - fm.replace(/[_^{}]/g, '').length * 30 - 40)), y, 34 + rnd() * 26, a, (rnd() - 0.5) * 0.25); }
+    else if (tipo < 0.68) hexagono(x, y, 30 + rnd() * 26, a, rnd());
+    else if (tipo < 0.86) molecula(x, y, 34 + rnd() * 22, a);
+    else erlenmeyer(x, y, 46 + rnd() * 22, a);
+  }
+  // faixa da escala de pH embaixo (0 a 14), bem apagada
+  const yP = H * 0.9, x0 = W * 0.2, x1 = W * 0.8, passo = (x1 - x0) / 15;
+  for (let k = 0; k <= 14; k++) {
+    const h = k < 7 ? 6 + k * 10 : k === 7 ? 120 : 120 + (k - 7) * 18;          // vermelho → verde → azul
+    g.fillStyle = `hsla(${h},70%,45%,0.16)`; g.fillRect(x0 + k * passo, yP, passo - 4, 22);
+    g.fillStyle = 'rgba(220,235,210,0.16)'; g.font = '600 22px Consolas, monospace'; g.textAlign = 'center';
+    g.fillText(String(k), x0 + k * passo + passo / 2 - 2, yP + 50);
+  }
+  g.textAlign = 'left';
+  // vinheta: bordas e cantos mais escuros (deixa o centro em destaque para os textos)
+  const vin = g.createRadialGradient(cx, cy, Math.min(W, H) * 0.25, cx, cy, Math.max(W, H) * 0.72);
+  vin.addColorStop(0, 'rgba(0,0,0,0)'); vin.addColorStop(1, 'rgba(0,0,0,0.45)');
+  g.fillStyle = vin; g.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(cv); t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+const hFrente = SALA.teto - SALA.piso;
+const matParedeFrente = new THREE.MeshStandardMaterial({ map: texParedeTematica(SX, hFrente), roughness: 0.93, metalness: 0, envMapIntensity: 0.15 });
+const paredeFrente = plano(SX, hFrente, matParedeFrente, [CX, SALA.piso + hFrente / 2, SALA.z1], [0, Math.PI, 0]);
+caixa(SX, 0.7, 0.16, matRodape, CX, SALA.piso + 0.35, SALA.z1 - 0.08);           // rodapé
+caixa(SX, 0.18, 0.12, matAcoEsc, CX, SALA.teto - 0.6, SALA.z1 - 0.06);            // friso de acabamento perto do teto
 
 // luminárias de LED embutidas no teto (painéis que "brilham" + moldura de alumínio)
 const matPainel = new THREE.MeshBasicMaterial({ color: 0xf7fbff, fog: false });
