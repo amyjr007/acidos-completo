@@ -1,0 +1,1693 @@
+/* AS LEGENDAS DAS NARRAÇÕES — cada uma: [início, fim, texto], em segundos do áudio.
+   Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
+   (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
+var LEGENDAS = {
+  "Ex. essaémaisdificil": [
+    [0.0, 2.22, "Essa é um pouco mais difícil."]
+  ],
+  "Ex. lávaia1a": [
+    [0.0, 1.54, "Lá vai a primeira."]
+  ],
+  "agoraesse": [
+    [0.0, 1.38, "Agora esse."]
+  ],
+  "boa!": [
+    [0.0, 1.2, "Boa!"]
+  ],
+  "dialofo1.8M": [
+    [0.0, 4.8, "Agora vamos para o último exemplo, ácido hipocloroso aqui."],
+    [4.8, 9.9, "Certo, repare que ele tem só um oxigênio aqui e só um hidrogênio ionizável,"],
+    [9.9, 13.04, "ou seja, 1 menos 1."],
+    [13.04, 19.02, "Isso dá zero. Pronto, quando a diferença é zero, o ácido é..."]
+  ],
+  "dialogo0.1": [
+    [0.0, 4.08, "Assim, para facilitar a organização desse audiobook interativo,"],
+    [4.08, 6.92, "coloquei uma barra de navegação rápida aqui embaixo,"],
+    [6.92, 11.14, "caso você queira pular para uma parte específica do assunto ou ir direto para o"],
+    [11.14, 12.44, "exercício, tá bom?"],
+    [12.66, 16.46, "No mais, é isso. Dá o play ali para a gente começar."]
+  ],
+  "dialogo0": [
+    [0.0, 5.76, "Olá! Seja bem -vindo a mais um aplicativo desenvolvido pelo professor Amauri Júnior."],
+    [5.76, 7.82, "E o assunto da vez é..."],
+    [7.82, 11.54, "Ácidos. Na verdade, ácidos inorgânicos."],
+    [12.34, 16.62, "Só para deixar claro, o meu objetivo aqui não é abordar esse tema de forma"],
+    [16.62, 21.94, "aprofundada. O foco mesmo será o geralzão sobre os ácidos segundo a definição do"],
+    [21.94, 24.02, "químico Svante Arrhenius."],
+    [24.3, 27.9, "Também abordarei alguns critérios de classificação e,"],
+    [27.98, 31.36, "principalmente, as regras de nomenclatura para esse grupo de substâncias,"],
+    [31.36, 35.8, "tá bom? É o tipo de coisa que se aprende no primeiro ano do ensino médio."]
+  ],
+  "dialogo1.1": [
+    [0.0, 4.76, "Dentro do universo inorgânico, as substâncias são organizadas em categorias de"],
+    [4.76, 7.1, "acordo com as suas propriedades."],
+    [7.1, 11.32, "No ensino médio, então, estudamos principalmente quatro grandes grupos de"],
+    [11.32, 17.52, "substâncias inorgânicas, os ácidos, as bases, os sais e os óxidos."],
+    [17.52, 22.68, "Porém, como já dito aqui, este app vai focar exclusivamente no grupo dos ácidos,"],
+    [22.68, 27.82, "mas, por uma questão puramente didática, eu quero te mostrar primeiro como que a"],
+    [27.82, 32.02, "gente diferencia os grupos de substâncias só olhando para a fórmula química,"],
+    [32.02, 35.98, "tá bom? Só preciso deixar uma coisa muito clara antes."],
+    [35.98, 40.28, "Essa diferenciação visual pela fórmula é só para ajudar a gente mesmo,"],
+    [40.28, 44.86, "mas do ponto de vista químico, cada grupo é identificado através de uma análise"],
+    [44.86, 47.6, "química que a gente vai ver depois, ok?"],
+    [47.68, 49.88, "Então é isso. Vamos começar?"]
+  ],
+  "dialogo1.1A": [
+    [0.0, 3.4, "Muito bem, vamos começar com os ácidos, então."],
+    [3.52, 6.84, "Eles são fáceis de identificar pela fórmula, quer ver?"],
+    [6.84, 12.28, "Tirando a água e a água oxigenada, todos os ácidos começam com H na frente da"],
+    [12.28, 15.3, "fórmula. Olha só, facinho, né?"],
+    [15.3, 19.92, "Então, não esquece, se tiver H na frente, não sendo as exceções que mencionei,"],
+    [19.92, 22.68, "a substância deve ser um ácido, sacou?"],
+    [22.74, 26.58, "Olhe direitinho para os exemplos aí e vamos para o próximo grupo."]
+  ],
+  "dialogo1.1B": [
+    [0.0, 1.86, "Vamos para as bases agora."],
+    [1.86, 3.84, "A regra geral é simples."],
+    [3.84, 7.88, "Todas as bases terminam com o grupo OH na fórmula química."],
+    [7.88, 10.78, "Dá uma olhada em todos esses exemplos de bases."],
+    [10.8, 13.28, "Percebe que todos terminam em OH?"],
+    [13.4, 18.44, "Então já sabe, se a fórmula terminar em OH, a substância é básica."]
+  ],
+  "dialogo1.1C": [
+    [0.0, 2.38, "Agora vamos ver os óxidos."],
+    [2.38, 5.84, "É bem facinho. A regra geral é a seguinte."],
+    [5.84, 10.56, "Se o composto tiver só dois elementos e o oxigênio tiver do lado direito,"],
+    [10.56, 12.46, "pronto, é um óxido."],
+    [12.46, 15.24, "Dá uma olhada bem de perto nesses exemplos."],
+    [15.24, 19.68, "Não esquece, tem que ter só dois elementos e o oxigênio tem que estar do lado"],
+    [19.68, 21.76, "direito da fórmula, tá bom?"],
+    [22.12, 25.7, "Para fechar, vamos para o último grupo, os sais."]
+  ],
+  "dialogo1.1D": [
+    [0.0, 3.7, "Para os sais, a gente vai usar a regra de exclusão, ou seja,"],
+    [3.7, 9.0, "se não tiver H na frente ou OH no final, nem for binário com oxigênio,"],
+    [9.0, 13.88, "pronto, é um sal. Olha aqui esses exemplos."],
+    [13.88, 18.52, "Perceba que nenhum deles começa com H, nem terminam em OH."],
+    [18.76, 22.32, "Alguns podem até ter oxigênio, mas eles não são binários,"],
+    [22.32, 24.82, "ou seja, não tem só dois elementos."],
+    [24.82, 27.32, "Por isso, todos aí são sais."]
+  ],
+  "dialogo1.1E": [
+    [0.0, 3.9, "Certo, vamos ver se você entendeu através de um joguinho."],
+    [4.04, 7.82, "Essa aqui é nossa prateleira de substâncias inorgânicas."],
+    [7.84, 9.48, "O jogo é bem simples."],
+    [9.48, 11.56, "Vou colocar uns frascos na tela."],
+    [11.56, 15.32, "Você vai olhar para a fórmula e arrastar para a prateleira correta,"],
+    [15.32, 17.72, "de acordo com o que você aprendeu, tá bom?"],
+    [17.86, 19.84, "Aperta o Play ali para começar."]
+  ],
+  "dialogo1.2": [
+    [0.0, 5.18, "Pronto! Agora que você já sabe diferenciar as principais substâncias inorgânicas,"],
+    [5.18, 7.58, "vamos voltar pro foco do aplicativo."],
+    [7.7, 10.66, "Vamos falar sobre os ácidos."],
+    [10.66, 14.22, "Historicamente, a palavra ácido quer dizer azedo."],
+    [14.22, 18.66, "Então, no dia a dia, substâncias azedas costumam ter algum caráter ácido,"],
+    [18.66, 24.04, "sacou? Porém, você sabe que não é nada seguro ficar provando produtos químicos por"],
+    [24.04, 25.7, "aí para saber se são azedos, né?"],
+    [25.7, 30.9, "Ainda mais que alguns ácidos são extremamente corrosivos e perigosos."],
+    [30.9, 34.56, "Para resolver isso, os químicos usam a definição clássica,"],
+    [34.56, 37.6, "criada pelo químico sueco Svante -Arrhenius."],
+    [37.76, 41.06, "Arrhenius criou uma definição muito mais prática e segura,"],
+    [41.06, 44.26, "para que a gente não precise provar nenhum reagente no laboratório,"],
+    [44.26, 47.8, "entende? Deixe -me te mostrar logo essa definição."]
+  ],
+  "dialogo1.3": [
+    [0.0, 3.84, "Segundo Arrhenius, ácidos são substâncias moleculares que,"],
+    [3.84, 10.46, "quando dissolvidas em água, liberam como o único cátion o íon H⁺."],
+    [10.46, 13.28, "Ok, parece complicado, mas não é não."],
+    [13.28, 15.9, "O mecanismo é bem simples, na verdade."],
+    [15.96, 18.92, "Tudo o que a gente precisa é de um pouco de água."],
+    [18.92, 23.5, "Está aqui. Certo, agora vamos pegar uma substância como exemplo."],
+    [23.5, 28.76, "Essa aqui. Para saber se essa substância é um ácido de Arrhenius,"],
+    [28.76, 31.32, "a gente pega uma porção dela, assim,"],
+    [32.06, 34.54, "e joga na água, bem assim."],
+    [35.24, 39.5, "Agora, vamos ver se aparece o cátion H⁺ na solução."],
+    [40.02, 46.76, "Está aí, o H⁺. Então sim, se liberou H⁺, então a substância é um ácido de Arrhenius."],
+    [46.76, 48.24, "Bem simples, né?"]
+  ],
+  "dialogo1.3A": [
+    [0.0, 2.24, "Olha essa outra substância aqui."],
+    [2.24, 3.68, "Será que é um ácido?"],
+    [3.74, 5.96, "Só tenho um jeito de saber."],
+    [6.78, 8.02, "Enche,"],
+    [8.4, 12.28, "agora joga na água e pronto."],
+    [12.96, 17.88, "Olha só, tem vários íons aí dentro, mas nenhum é H⁺."],
+    [18.66, 22.66, "A conclusão mais óbvia é que esse becker não contém nenhum ácido,"],
+    [22.66, 25.16, "certo? É isso mesmo."],
+    [25.16, 28.94, "Se tivesse algum ácido, deveria aparecer íons H⁺."],
+    [28.94, 30.56, "Simples assim."]
+  ],
+  "dialogo1.3B": [
+    [0.0, 2.42, "Olha essa outra substância agora."],
+    [2.46, 3.92, "Será que é um ácido?"],
+    [4.16, 7.62, "Só tem um jeito de saber, testando na água."],
+    [7.8, 10.66, "Mas agora quem vai fazer o teste é você, tá bom?"],
+    [11.34, 16.54, "Vamos lá. Primeiro arraste a pipeta para dentro da substância desconhecida e aperte"],
+    [16.54, 19.56, "na ponta dela para sugar um pouco da solução."]
+  ],
+  "dialogo1.3B1": [
+    [0.0, 4.8, "Pronto. Agora, rache a pipeta para a água e aperte de novo na ponta para espelir no"],
+    [4.8, 5.72, "becker."]
+  ],
+  "dialogo1.3B2": [
+    [0.0, 7.24, "Isso! Agora olha aqui, também libera H +, ou seja, essa substância também é um ácido"],
+    [7.24, 9.58, "de arrênios. Deu para entender?"],
+    [9.9, 14.0, "Vou colocar a etiqueta aqui só para você saber que ácido é esse."],
+    [14.08, 17.4, "Olha aí, esse é o ácido fosfórico."],
+    [17.52, 22.06, "Um detalhe legal sobre esse ácido é que, enquanto a maioria dos refrigerantes usa o"],
+    [22.06, 26.72, "ácido carbônico para dar acidez, as bebidas de cola utilizam o ácido fosfórico."],
+    [26.72, 30.8, "Ele confere aquele sabor azedo mais marcante e picante,"],
+    [30.8, 34.38, "que consegue equilibrar a quantidade enorme de açúcar que esses refrigerantes"],
+    [34.38, 36.56, "possuem. Bacana, né?"]
+  ],
+  "dialogo1.3R": [
+    [0.0, 3.76, "Só para você saber, esse ácido é o ácido clorídrico,"],
+    [3.76, 6.52, "de fórmula química HCl."],
+    [6.72, 9.86, "Só por curiosidade, ele é encontrado em nosso estômago,"],
+    [9.86, 12.08, "na forma de suco gástrico."],
+    [12.16, 17.64, "O HCl ajuda na digestão do bolo alimentar, por ser um ácido bastante forte e"],
+    [17.64, 18.78, "corrosivo."]
+  ],
+  "dialogo1.4": [
+    [0.0, 4.3, "Perfeito! Está explicado, então, como a rênios identificava ácidos."],
+    [4.42, 6.62, "Agora, deixa eu esclarecer uma coisa."],
+    [6.62, 10.22, "É claro que não dá para ver os íons H⁺ numa solução ácida,"],
+    [10.22, 13.22, "já que eles são da ordem de grandeza dos átomos."],
+    [13.24, 17.56, "Isso aqui é um recurso didático, só para facilitar o entendimento mesmo."],
+    [17.64, 21.38, "Então, para saber se, de fato, uma mistura libera H⁺,"],
+    [21.38, 25.52, "a gente usa substâncias que interagem com esse íon, acusando a presença dele."],
+    [25.52, 29.4, "São os chamados indicadores ácido -base."]
+  ],
+  "dialogo1.4A": [
+    [0.0, 5.56, "Então, existem vários indicadores, mas um dos mais comuns usados em laboratório é o"],
+    [5.56, 7.18, "papel de torna -sol."],
+    [7.18, 9.48, "Um papelzinho como esse bem aqui."],
+    [11.1, 13.34, "Esse é o papel de torna -sol azul."],
+    [13.4, 15.54, "Basta encostá -lo na mistura."],
+    [15.56, 19.6, "Quando em contato com um ácido, essa versão do torna -sol fica vermelha."],
+    [19.6, 21.58, "Quer ver? Testa aí!"]
+  ],
+  "dialogo1.4B": [
+    [0.0, 5.5, "Pronto! O vermelho aí indica a presença de íons H⁺ na solução."],
+    [5.52, 10.76, "E se tem H⁺, pela definição de Arrhenius, é porque a solução é ácida."],
+    [11.14, 14.44, "Se precisar de outro papel, é só puxar do bloquinho."],
+    [14.44, 18.06, "Se não, quando quiser, aperta no Play para continuar."]
+  ],
+  "dialogo1.5": [
+    [0.0, 3.46, "Muito bem. Jogar ácidos em água libera H⁺."],
+    [3.46, 5.32, "Certo. Já sabemos."],
+    [5.32, 9.72, "Agora a gente precisa saber representar isso através de equações químicas."],
+    [10.14, 14.7, "Mas, assim, a gente vai fazer a forma simplificada da equação,"],
+    [14.7, 18.76, "que é a mesma usada por Arrhenius lá no finalzinho do século XIX."],
+    [19.2, 22.24, "Existe, sim, uma versão moderna dessa representação,"],
+    [22.24, 25.8, "mas como estamos falando de Arrhenius, ela não cabe nesse contexto,"],
+    [25.8, 26.62, "tá bom?"]
+  ],
+  "dialogo1.5A": [
+    [0.0, 3.14, "Certo. Deixe -me te mostrar como monta essa equação."],
+    [3.14, 4.82, "É bem fácil, quer ver?"],
+    [4.82, 7.34, "Vamos pegar os mesmos ácidos de antes."],
+    [7.34, 8.22, "Então,"],
+    [8.92, 11.32, "vamos começar com o HCl aqui."],
+    [11.32, 12.82, "Vamos lá."],
+    [14.94, 23.0, "HCl dissolve na água, e o resultado é 1H⁺, aqui, e um ânion Cl⁻,"],
+    [23.0, 26.04, "aqui. Pronto. Simples assim."],
+    [26.48, 29.1, "Antes de continuar, dois detalhes importantes."],
+    [29.1, 33.34, "O primeiro é simples, o HCl é uma molécula, certo?"],
+    [33.34, 36.86, "Mas quando dissolveu na água, a molécula se transformou em íons,"],
+    [36.86, 38.58, "um cátion e um ânion."],
+    [38.58, 42.48, "Então, a gente chama esse tipo de transformação de ionização."],
+    [42.48, 47.08, "Essa aí é, portanto, a equação de ionização do ácido clorídrico."],
+    [47.68, 52.6, "O segundo detalhe é o seguinte, as cargas positivas em solução sempre são iguais em"],
+    [52.6, 55.1, "quantidades as cargas negativas, tá bom?"],
+    [55.1, 58.54, "Como tem uma carga positiva aqui, tem que ter uma negativa aqui."],
+    [58.54, 62.44, "A gente chama isso de equilíbrio de cargas, ou seja,"],
+    [62.44, 67.4, "na ionização, as cargas positivas e negativas sempre estarão em igual quantidade na"],
+    [67.4, 68.42, "solução."]
+  ],
+  "dialogo1.5B": [
+    [0.0, 1.86, "Vejamos mais um exemplo."],
+    [1.88, 3.84, "O ácido carbônico aqui."],
+    [3.84, 6.5, "Como é que fica a equação de ionização dele?"],
+    [6.5, 10.32, "É fácil. Joga ele na água e libera..."],
+    [10.32, 14.66, "Hum, peraí. Tem dois hidrogênios na molécula do ácido."],
+    [14.74, 19.02, "Se os dois hidrogênios do ácido saírem, teremos dois H⁺ liberados,"],
+    [19.02, 24.9, "concorda? É isso. Só toma cuidado para não colocar no lugar do H⁺ um H²⁺,"],
+    [24.9, 26.56, "como se fosse um composto."],
+    [26.56, 28.32, "Esse íon nem existe."],
+    [28.46, 31.5, "Lembre -se que Arrhenius falava em H⁺."],
+    [31.56, 36.52, "Então, são dois hidrogênios aqui, então libera dois H⁺ aqui."],
+    [36.56, 38.32, "Agora vamos para o ânion."],
+    [38.32, 42.22, "Tirando o H da molécula, todo o resto da fórmula vira o ânion."],
+    [42.22, 43.28, "Assim."],
+    [43.94, 45.48, "Agora falta carga."],
+    [45.6, 47.4, "Lembre -se do que falei antes."],
+    [47.4, 50.18, "A soma das cargas dos íons deve ser zero."],
+    [50.18, 54.3, "Se tem dois H⁺, então a carga do ânion tem que ser dois menos,"],
+    [54.3, 56.54, "certo? Pronto! Tá aí!"],
+    [56.54, 57.9, "Deu para sacar?"]
+  ],
+  "dialogo1.5C": [
+    [0.0, 3.32, "Só mais um exemplo, o ácido fosfórico aqui."],
+    [3.32, 5.04, "Vamos direto ao ponto."],
+    [5.38, 10.48, "H₃, PO₄. Joga na água."],
+    [10.62, 13.86, "Ih, agora são 3 hidrogênios aqui."],
+    [13.86, 17.72, "Se os 3 saírem, teremos 3 H⁺, assim."],
+    [18.16, 21.22, "Já o resto da molécula vai formar o ânion, certo?"],
+    [21.22, 26.0, "Então fica PO₄."],
+    [26.52, 28.22, "Calma, agora só falta a carga."],
+    [28.22, 31.08, "A gente já sabe que é negativa, né?"],
+    [31.08, 32.28, "Mas de quanto?"]
+  ],
+  "dialogo1.5Cn": [
+    [0.0, 4.88, "Não, calma aí. Se tem 3H⁺, então tem 3 cargas positivas."],
+    [4.88, 8.76, "Para a soma ser zero, só pode ter 3 cargas negativas,"],
+    [8.76, 10.7, "ou seja, menos 3."]
+  ],
+  "dialogo1.5Cy": [
+    [0.0, 4.86, "Isso! Se tem três H +, então são três cargas positivas."],
+    [4.92, 7.82, "A carga do ânion só pode ser menos três, né?"],
+    [8.0, 10.84, "Perfeito! Parabéns, você entendeu!"]
+  ],
+  "dialogo1.5D": [
+    [0.0, 4.36, "Olha, sobre equações de ionização é basicamente isso."],
+    [4.38, 8.58, "Vamos fazer um quiz rapidinho e ver o que você já aprendeu até aqui."],
+    [8.58, 10.22, "Clique ali para a gente começar."]
+  ],
+  "dialogo1.6": [
+    [0.0, 2.76, "Muito bem, vamos dar continuidade ao assunto."],
+    [2.76, 6.92, "Agora vamos aprender a classificar os ácidos diarrênios."],
+    [8.12, 12.08, "Certo, a gente vai começar com a classificação mais geral primeiro,"],
+    [12.08, 15.28, "quanto à presença ou não de oxigênio na molécula."],
+    [15.28, 18.26, "Dê uma olhada nessas duas colunas de ácidos."],
+    [19.06, 22.96, "Perceba que, nessa coluna, nenhum ácido tem oxigênio."],
+    [22.96, 26.1, "Nesse caso, chamamos eles de hidrácidos."],
+    [26.1, 29.18, "Esses são os hidrácidos mais comuns na química."],
+    [30.0, 32.18, "Agora, olhe essa outra coluna."],
+    [32.18, 34.72, "Todos os ácidos aqui contêm oxigênio."],
+    [34.72, 38.2, "Nesse caso, chamamos eles de oxiácidos."],
+    [38.44, 41.58, "Pegou? Sem oxigênio, hidrácidos."],
+    [41.58, 44.0, "Com oxigênio, oxiácidos."],
+    [44.0, 45.16, "Moleza, né?"]
+  ],
+  "dialogo1.6A": [
+    [0.0, 1.96, "Vamos ver se você entendeu."],
+    [1.96, 3.8, "Esse ácido aqui é..."]
+  ],
+  "dialogo1.6R": [
+    [0.0, 4.22, "Não, calma aí. Se tem oxigênio na molécula, é oxiácido,"],
+    [4.22, 4.98, "não é?"]
+  ],
+  "dialogo1.6W": [
+    [0.0, 4.36, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
+  ],
+  "dialogo1.7": [
+    [0.0, 4.2, "A próxima forma de classificação de ácidos é bem simples também."],
+    [4.2, 8.86, "Diz respeito à quantidade de hidrogênios que são liberados na ionização."],
+    [9.14, 11.76, "Vejamos esses quatro exemplos aqui."],
+    [11.78, 15.5, "Agora, vamos montar a equação de ionização deles."],
+    [16.06, 22.48, "Pronto! Agora veja, o HCl aqui tem só um hidrogênio ionizável."],
+    [22.48, 25.24, "A gente chama ele de monoácido."],
+    [25.24, 33.12, "Já o H₂S aqui tem dois hidrogênios ionizáveis, chamamos de diácido."],
+    [33.82, 40.62, "O H₃PO₄ agora tem três hidrogênios ionizáveis, é um triácido."],
+    [41.14, 46.54, "Por último, o H₄S e O₄ aqui, quatro hidrogênios ionizáveis,"],
+    [46.54, 50.44, "é um T -trácido. Facinho, né?"]
+  ],
+  "dialogo1.7A": [
+    [0.0, 2.4, "Só um alerta aqui antes de continuar."],
+    [2.4, 6.5, "Nem sempre todos os hidrogênios da fórmula são ionizáveis."],
+    [6.5, 10.24, "Vou te dar três exceções importantes para você ficar ligado."],
+    [10.24, 12.32, "São esses ácidos aqui."],
+    [13.42, 18.6, "O H₃PO₃ tem três hidrogênios na fórmula, mas só dois são ionizáveis."],
+    [18.6, 19.7, "Olha aí."],
+    [20.1, 25.54, "Ou seja, ele é um diácido, apesar de ter três hidrogênios na fórmula."],
+    [25.54, 31.06, "Sacou? Já o H₃PO₂ também tem três hidrogênios na fórmula,"],
+    [31.06, 32.86, "mas só um é ionizável."],
+    [32.86, 37.7, "Olha aqui. Esse ácido, portanto, é monoácido."],
+    [38.04, 41.72, "Por fim, o ácido bórico, H₃BO₃."],
+    [41.72, 43.5, "Olha a ionização dele."],
+    [43.86, 46.28, "É um monoácido."],
+    [46.66, 50.68, "Só para fechar, é claro que existe uma explicação química que justifica essas"],
+    [50.68, 54.4, "exceções, mas o objetivo aqui é trabalhar com a regra,"],
+    [54.4, 56.9, "sem detalhar muito as exceções Tá bom?"],
+    [57.14, 59.96, "Vamos continuar com a classificação dos ácidos."]
+  ],
+  "dialogo1.7B": [
+    [0.0, 2.9, "Muito bem, vamos ver se você entendeu."],
+    [2.98, 5.16, "Esse ácido aqui é..."]
+  ],
+  "dialogo1.7R1": [
+    [0.0, 2.4, "Que pena, você errou."],
+    [2.86, 6.4, "Se só tem um H ionizável, é um monoácido."]
+  ],
+  "dialogo1.7R2": [
+    [0.0, 2.58, "Que pena! Você errou."],
+    [2.58, 7.82, "Nesse ácido tem dois H -ionizáveis, então é um de ácido."]
+  ],
+  "dialogo1.7R2H3PO2.H3BO3": [
+    [0.0, 3.72, "Isso! De novo você acertou a exceção."],
+    [3.72, 4.98, "Próximo exemplo."]
+  ],
+  "dialogo1.7R3": [
+    [0.0, 2.38, "Que pena, você errou."],
+    [2.38, 8.1, "Nesse ácido tem três H ionizáveis, então só pode ser um triácido."]
+  ],
+  "dialogo1.7R4": [
+    [0.0, 2.34, "Que pena, você errou."],
+    [2.34, 7.2, "Nesse ácido tem 4 H ionizáveis, então só pode ser um tetrácido."]
+  ],
+  "dialogo1.7REH3PO3": [
+    [0.0, 2.9, "Caramba! Você acertou a exceção!"],
+    [2.96, 6.86, "Esse ácido tem 3H na fórmula, mas só dois ionizam."],
+    [6.86, 8.72, "Por isso é um diácido."],
+    [8.72, 10.36, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7RH3BO3.H3PO2": [
+    [0.0, 2.94, "Caramba! Você acertou a exceção!"],
+    [3.1, 9.1, "Esse ácido tem 3H na fórmula, mas só um ioniza, por isso é um monoácido."],
+    [9.12, 10.58, "Está ali na equação."],
+    [10.58, 12.22, "Parabéns por ter notado."]
+  ],
+  "dialogo1.7WH3PO2.H3BO3": [
+    [0.0, 2.0, "Caramba, você errou!"],
+    [2.0, 4.44, "Esse ácido aí é uma exceção, tá bom?"],
+    [4.44, 9.7, "Tem 3H na fórmula, mas só um ioniza, por isso é um monoácido."],
+    [9.7, 11.42, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7WH3PO3": [
+    [0.0, 5.64, "Poxa, você errou! Esse ácido tem 3H na fórmula, mas só 2 ionizam,"],
+    [5.64, 7.32, "por isso é um diácido."],
+    [7.32, 8.98, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.8": [
+    [0.0, 4.22, "Uma outra forma de classificar os ácidos diz respeito à sua força,"],
+    [4.22, 9.3, "ou seja, precisamos saber se um ácido é fraco, forte ou moderado."],
+    [9.3, 12.46, "Mas antes, vamos tirar logo uma coisa do caminho."],
+    [12.52, 16.94, "A força de um ácido nada tem a ver com seu poder de corrosão."],
+    [16.94, 22.42, "Ou seja, um ácido forte ou fraco não significa que ele é mais ou menos corrosivo."],
+    [22.62, 27.64, "A força de um ácido tem a ver com sua capacidade de liberar íons em solução aquosa."],
+    [27.64, 32.28, "Entenda assim, quanto mais fácil um ácido liberar H +,"],
+    [32.28, 36.92, "mais forte ele é. Deixa eu te mostrar na prática para você entender."],
+    [37.48, 41.86, "Olhe esses dois ácidos aqui na nossa bancada, o ácido clorídrico e o ácido"],
+    [41.86, 46.62, "isociânico. Considere ambos puros em seus respectivos recipientes."],
+    [46.7, 49.88, "Agora vem a ideia chave para você entender isso."],
+    [49.88, 54.3, "Quando jogamos um ácido desses na água, nem todas as moléculas deles sofrem"],
+    [54.3, 56.72, "ionização. Quer ver?"],
+    [56.74, 60.26, "Vamos começar com o ácido isociânico primeiro."],
+    [60.26, 63.16, "Pegue a pipeta aí e encha com o ácido ali."]
+  ],
+  "dialogo1.8A": [
+    [0.0, 5.8, "Pronto, agora só um detalhe, considere que cada sugada da pipeta puxa somente 100"],
+    [5.8, 8.0, "moléculas do ácido puro."],
+    [8.0, 10.98, "Como isso é só uma simulação, a gente pode fazer isso,"],
+    [10.98, 11.68, "certo?"],
+    [12.02, 15.86, "Enfim, vai lá, jogue essas 100 moléculas na água."]
+  ],
+  "dialogo1.8B": [
+    [0.0, 4.7, "Olha só que legal, das 100 moléculas de HNCO que você jogou ali,"],
+    [4.7, 10.46, "somente 3 ionizaram e liberaram o H +, ou seja, o percentual de ionização desse"],
+    [10.46, 13.06, "ácido é de apenas 3%."],
+    [13.06, 14.66, "Isso é pouquíssimo."],
+    [14.66, 20.02, "Na química, um ácido com grau de ionização de 3 % é classificado como fraco,"],
+    [20.02, 20.92, "ok?"],
+    [21.64, 23.6, "Agora olha que coisa curiosa."],
+    [23.6, 28.84, "Apesar de fraco, o ácido isociânico é extremamente corrosivo e perigoso para de"],
+    [28.84, 32.22, "saúde humana, reforçando o que falei ali no início."],
+    [32.22, 36.92, "A força de um ácido tem a ver com a capacidade de liberar H⁺ em solução,"],
+    [36.92, 39.16, "e não com seu poder de corrosão."],
+    [39.16, 40.46, "Lembre -se disso."]
+  ],
+  "dialogo1.8C": [
+    [0.0, 4.88, "Muito bem, vamos trocar a água, e agora vamos para o ácido clorídrico aqui."],
+    [5.02, 9.22, "Repare que puro ele é gasoso, ou seja, não dá para usar uma pipeta para misturá -lo"],
+    [9.22, 12.82, "na água. Vamos precisar de um aparato mais sofisticado,"],
+    [12.82, 14.2, "tipo esse aqui."],
+    [14.66, 19.26, "Pronto, basta apertar aquele botão bem ali para abrir a tubulação e borbulhar as"],
+    [19.26, 24.6, "exatas 100 moléculas de HCl na água, só para a gente ver quantas vão ionizar."]
+  ],
+  "dialogo1.8D": [
+    [0.0, 4.36, "Olha que legal a quantidade de H⁺ que esse ácido libera em água para a mesma"],
+    [4.36, 6.92, "quantidade de moléculas."],
+    [6.92, 8.42, "Vamos para os números."],
+    [8.42, 12.8, "Das 100 moléculas borbulhadas na água, 92 ionizaram."],
+    [12.8, 17.5, "Ou seja, o grau de ionização desse ácido é de 92%."],
+    [17.5, 20.72, "Esse ácido, então, é extremamente forte."],
+    [21.48, 26.12, "E agora, deu para sacar a diferença de força entre esses dois ácidos?"]
+  ],
+  "dialogo1.8E": [
+    [0.0, 4.96, "Tá, agora deixe -me te mostrar a convenção química que decide a força dos ácidos com"],
+    [4.96, 8.74, "base no grau de ionização, que, como você já deve ter notado,"],
+    [8.74, 11.6, "é representado pela letra grega α."],
+    [11.68, 15.98, "Se o percentual de ionização for menor ou igual a 5%,"],
+    [15.98, 18.28, "dizemos que o ácido é fraco."],
+    [18.28, 24.44, "Já se o grau de ionização estiver entre 5 % e 50%, ele é considerado moderado."],
+    [24.44, 30.74, "E se o grau de ionização for maior que 50%, dizemos que o ácido é forte."],
+    [30.94, 33.0, "É isso. Simples assim."]
+  ],
+  "dialogo1.8F": [
+    [0.0, 5.1, "Muito bem, mas você lembra que mostrar os íons em solução é só um recurso didático,"],
+    [5.1, 10.22, "né? Na prática, eles são invisíveis, do tamanho de átomos."],
+    [10.52, 15.04, "Mas então, como é que os químicos sabem se liberou mais ou menos íons para"],
+    [15.04, 18.42, "classificar os ácidos com base no grau de ionização?"],
+    [18.9, 21.86, "Será que um indicador ácido -base faz isso?"],
+    [22.2, 26.96, "Olha, até dá para determinar a quantidade de íons usando indicadores desse tipo,"],
+    [26.96, 32.42, "mas tem um método muito mais simples, direto e bem visual para testar a força de um"],
+    [32.42, 37.4, "ácido. Basta medir a condutibilidade elétrica dele na solução."],
+    [38.24, 40.58, "Tá, mas como a gente faz isso?"],
+    [40.74, 45.32, "É bem simples, a gente vai precisar de um aparelho como esse bem aqui."]
+  ],
+  "dialogo1.8G": [
+    [0.0, 4.08, "Note que tem uma lâmpada aqui que está conectado a uma fonte de energia,"],
+    [4.08, 7.46, "e bem aqui tem dois eletrodos fixos."],
+    [7.46, 8.72, "A lógica é simples."],
+    [8.72, 11.02, "Primeiro você vai ligar o circuito ali."]
+  ],
+  "dialogo1.8G1": [
+    [0.0, 5.02, "Certo, agora você aperta aqui para escolher um dos ácidos da lista para testar."]
+  ],
+  "dialogo1.8G2": [
+    [0.0, 4.36, "Agora você aperta aqui no suporte para baixar o eletrodo no líquido."]
+  ],
+  "dialogo1.8G3": [
+    [0.0, 5.5, "Perfeito! A intensidade do brilho da lâmpada dá uma pista sobre a força do ácido."],
+    [5.5, 8.72, "Teste outras substâncias aí e veja você mesmo!"]
+  ],
+  "dialogo1.8H": [
+    [0.0, 1.32, "Muito bem, meu querido."],
+    [1.32, 4.78, "Falta só mais uma coisa para falar sobre força dos ácidos."],
+    [4.86, 8.42, "Você sabia que tem um jeito bem simples de estimar a força deles,"],
+    [8.42, 12.66, "sem precisar do grau de ionização ou do teste de condutibilidade?"],
+    [13.34, 17.18, "Sim, dá para saber isso só olhando para a fórmula do ácido."],
+    [17.18, 19.04, "É isso que vou te mostrar agora."],
+    [19.04, 20.3, "Clica no Play aí."]
+  ],
+  "dialogo1.8I": [
+    [0.0, 4.02, "Certo, vamos ver como estima a força do ácido pela fórmula."],
+    [4.02, 5.86, "Vamos começar pelos hidrácidos."],
+    [5.86, 8.32, "Os fortes primeiro, são eles."],
+    [8.32, 11.04, "Ácido clorídrico, HCl."],
+    [11.04, 13.66, "Ácido bromídrico, HBr."],
+    [13.66, 16.26, "E ácido iodídrico, Hi."],
+    [16.32, 20.38, "Pronto, esses são os hidrácidos fortes."],
+    [20.38, 25.36, "Moderados agora. Na verdade, tem apenas um hidrácido moderado."],
+    [25.36, 28.04, "É o ácido fluorídrico, HF."],
+    [28.04, 29.66, "Só esse mesmo."],
+    [30.6, 33.32, "Por fim, os hidrácidos fracos."],
+    [33.32, 37.0, "Tirando os quatro mencionados acima, todo o resto é fraco."],
+    [37.0, 38.84, "Veja alguns exemplos aqui."]
+  ],
+  "dialogo1.8I1": [
+    [0.0, 3.26, "É isso! Vamos para os oxiácidos agora!"]
+  ],
+  "dialogo1.8J": [
+    [0.0, 4.56, "Pros oxiácidos, tem um macete bem legal para prever a força deles."],
+    [4.56, 8.76, "Basta subtrair o número de oxigênios na fórmula pelo número de hidrogênios"],
+    [8.76, 11.92, "ionizáveis. Sim, é só isso mesmo."],
+    [11.92, 14.08, "Agora vamos para os resultados."],
+    [14.34, 18.92, "Se a subtração der 3 ou 2, dizemos que o ácido é forte."],
+    [20.1, 24.0, "Se a diferença der 1, dizemos que o ácido é moderado."],
+    [25.06, 28.58, "Já se a subtração der zero, dizemos que o ácido é fraco."],
+    [28.58, 31.0, "É isso, facinho, né?"]
+  ],
+  "dialogo1.8K": [
+    [0.0, 2.62, "Vamos pegar um exemplo aqui para treinar."],
+    [2.62, 4.48, "O ácido sulfúrico."],
+    [4.54, 9.62, "Repare na fórmula que ele tem 4 oxigênios e só 2 hidrogênios ionizáveis."],
+    [9.62, 14.74, "Ou seja, 4 menos 2 dá 2."],
+    [14.94, 19.98, "Pronto. E quando essa diferença é 3 ou 2, dizemos que o ácido é..."]
+  ],
+  "dialogo1.8KR": [
+    [0.76, 3.88, "Forte! Isso! 3 ou 2 é forte."],
+    [3.88, 4.7, "Pegou?"]
+  ],
+  "dialogo1.8KW": [
+    [0.0, 3.42, "Opa! Olha de novo para a nossa tabela ali em cima."],
+    [3.42, 6.18, "Se a diferença é 2, o ácido é forte."],
+    [6.18, 7.18, "Olha aqui!"]
+  ],
+  "dialogo1.8L": [
+    [0.0, 4.4, "Agora veja esse outro exemplo aqui, o ácido fosfórico."],
+    [4.4, 9.9, "Vejamos, agora são 4 oxigênios aqui e 3 hidrogênios ionizáveis,"],
+    [9.9, 15.88, "ou seja, 4 menos 3, isso dá 1."],
+    [16.04, 20.42, "Isso! E quando a diferença dá 1, o ácido é o quê mesmo?"]
+  ],
+  "dialogo1.8LR": [
+    [0.0, 2.16, "Isso! Moderado!"]
+  ],
+  "dialogo1.8LW": [
+    [0.0, 2.44, "Calma aí, olha para a tabela ali."],
+    [2.44, 5.88, "Quando a diferença é 1, o ácido é moderado, tá bom?"]
+  ],
+  "dialogo1.8M": [
+    [0.0, 4.98, "Agora vamos para o último exemplo, ácido hipocloroso aqui,"],
+    [4.98, 10.24, "certo? Repare que ele tem só um oxigênio aqui e só um hidrogênio ionizável,"],
+    [10.24, 16.22, "ou seja, 1 menos 1, isso dá zero."],
+    [16.34, 20.06, "Pronto, quando a diferença é zero, o ácido é..."]
+  ],
+  "dialogo1.8MR": [
+    [0.0, 3.2, "Perfeito! Fraco! Parabéns!"],
+    [3.2, 7.5, "Você entendeu! Sobre classificação de ácidos, basicamente é isso."],
+    [7.5, 11.22, "No tópico a seguir, vamos aprender a dar nomes para esses ácidos,"],
+    [11.22, 13.44, "que é a última parte desse aplicativo."],
+    [13.44, 18.36, "Mas antes, clique no quiz ali para a gente ver o quanto você aprendeu nesse tópico."]
+  ],
+  "dialogo1.8MW": [
+    [0.0, 1.92, "Olha para a tabela de novo ali."],
+    [1.92, 5.06, "Quando a diferença é zero, o ácido é fraco."],
+    [5.06, 9.68, "Lembre -se disso. Se ficou alguma dúvida, pode rever esse tópico quantas vezes"],
+    [9.68, 14.18, "quiser, tá bom? Basta usar a barra de navegação rápida ali embaixo."],
+    [14.72, 18.1, "Sobre classificação de ácidos, basicamente é isso."],
+    [18.1, 21.82, "No tópico a seguir, vamos aprender a dar nomes para esses ácidos,"],
+    [21.82, 24.18, "que é a última parte desse aplicativo."],
+    [24.3, 27.24, "Mas antes, precisamos fazer nosso quiz, né?"]
+  ],
+  "dialogo1.8h2o": [
+    [0.0, 1.64, "Olha que interessante!"],
+    [1.74, 4.48, "A água pura não acende a lâmpada."],
+    [4.48, 8.42, "Isso ocorre porque ela não tem íons detectáveis pelo aparelho."],
+    [8.42, 11.28, "Sem íons, sem condutibilidade."]
+  ],
+  "dialogo1.9": [
+    [0.0, 2.78, "Ufff, chegamos ao final."],
+    [2.94, 7.1, "A última coisa que falta são as regras de nomenclatura para os ácidos,"],
+    [7.1, 9.6, "usando como base a fórmula química."],
+    [9.6, 13.4, "E, claro, vou ser o mais direto possível para não demorar."],
+    [13.46, 15.96, "Vamos começar com os hidrácidos."],
+    [17.8, 20.9, "Para esses ácidos, usamos a seguinte regra."],
+    [20.9, 25.72, "Dizemos ácido mais nome do ânion que vai formar mais ídrico."],
+    [25.72, 27.54, "Pronto, só isso."],
+    [28.1, 30.42, "Vamos fazer um exemplo."],
+    [30.42, 37.3, "O HCl aqui. Pela regra fica ácido, cloro, mais ídrico."],
+    [37.3, 39.6, "Ácido clorídrico. Tá aí!"]
+  ],
+  "dialogo1.9B": [
+    [0.0, 1.92, "Vamos fazer outro exemplo."],
+    [2.02, 6.94, "O HBr aqui. Como fica o nome dele pela regra?"],
+    [6.94, 9.34, "Vamos lá. Ácido,"],
+    [9.84, 14.78, "bromo, mais ídrico, bromídrico."],
+    [14.8, 16.38, "Ácido -bromídrico."],
+    [16.38, 17.24, "Pegou?"]
+  ],
+  "dialogo1.9C": [
+    [0.0, 1.74, "Vamos para mais um exemplo?"],
+    [1.74, 3.84, "O HCN aqui."],
+    [5.64, 7.2, "Vamos para a regra."],
+    [7.2, 8.12, "Ácido,"],
+    [8.52, 10.5, "o CN é o grupo ciano,"],
+    [10.96, 12.56, "mais ídrico,"],
+    [12.9, 15.8, "cianhídrico, ácido cianhídrico."],
+    [15.8, 16.96, "Legal, né?"]
+  ],
+  "dialogo1.9D": [
+    [0.0, 1.72, "Por enquanto, está fácil, não é?"],
+    [1.72, 5.82, "Vamos para o último exemplo, H₂S."],
+    [6.98, 12.82, "Pela regra, ácido, o S aqui é o enxofre, mas a gente usa o nome dele em latim na"],
+    [12.82, 17.44, "nomenclatura, tá? O nome é sulfur, então fica ácido,"],
+    [17.44, 22.5, "sulfur, ídrico, ácido sulfídrico, é isso."],
+    [23.44, 27.76, "Tá, agora vamos ver a regra para os oxiácidos, dá o play ali."]
+  ],
+  "dialogo1.9E": [
+    [0.0, 4.06, "Muito bem, a regra para os oxiácidos é um pouco mais complicada,"],
+    [4.06, 8.46, "porque não dá para usar a mesma para todos, como a gente faz com os hidrácidos."],
+    [8.46, 13.08, "Isso porque o mesmo elemento pode formar vários oxiácidos diferentes,"],
+    [13.08, 16.48, "a depender do número de oxigênios na molécula."],
+    [16.48, 18.78, "Olhe o caso do cloro, por exemplo."],
+    [18.9, 23.76, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes."],
+    [26.34, 30.06, "E agora, como fica a regra de nomenclatura?"]
+  ],
+  "dialogo1.9F": [
+    [0.0, 4.56, "Bom, para resolver esse problema, os químicos criaram um sistema de nomenclatura"],
+    [4.56, 8.0, "baseado no número de oxidação do átomo central."],
+    [8.28, 10.68, "Sim, é isso mesmo que você ouviu."],
+    [10.68, 15.14, "A gente vai precisar fazer cálculo de NOX para dar nome aos oxiácidos."],
+    [15.14, 18.88, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
+    [19.24, 24.56, "E, assim, não vamos aprofundar nos conceitos de NOX porque o assunto nem é esse."],
+    [24.56, 29.54, "Vamos usar um sistema de cálculo bem objetivo só para a gente aprender a dar mesmo,"],
+    [29.54, 30.42, "tá bom?"],
+    [30.76, 34.9, "Tá, vamos lá. Vamos começar com esse exemplo aqui, o HCl,"],
+    [34.9, 35.5, "ó."]
+  ],
+  "dialogo1.9G": [
+    [0.0, 3.78, "Para calcular o NOX do elemento central, que aqui é o cloro,"],
+    [3.78, 8.38, "precisamos da carga total dos extremos aqui, que nos óxiaácidos são sempre os"],
+    [8.38, 11.3, "mesmos, o hidrogênio e o oxigênio."],
+    [11.64, 14.42, "Certo, agora vem a parte importante."],
+    [14.42, 18.68, "O NOX do oxigênio nos ácidos é via de regra, menos 2."],
+    [18.68, 20.36, "Guarde essa informação."],
+    [20.46, 23.84, "Já o hidrogênio aqui na frente é sempre mais 1."],
+    [23.94, 29.04, "Pronto, agora o NOX do cloro pode ser calculado porque a soma das cargas totais em"],
+    [29.04, 31.5, "qualquer molécula é sempre zero."],
+    [31.74, 36.16, "Então, qual o número precisamos colocar aqui em cima do cloro para que a soma desses"],
+    [36.16, 37.66, "números seja zero?"]
+  ],
+  "dialogo1.9GR": [
+    [0.0, 6.38, "Exato! Mais um aqui com mais um aqui dá mais dois, com menos dois daqui dá zero."],
+    [6.38, 10.12, "Então está certo, o NOX aqui só pode ser mais um."]
+  ],
+  "dialogo1.9GW": [
+    [0.0, 1.88, "Calma, vamos pensar."],
+    [1.88, 6.68, "O oxigênio aqui é menos 2, o hidrogênio aqui é mais 1."],
+    [6.68, 10.54, "Para a soma ser zero, aqui só pode ser mais 1."],
+    [10.58, 12.28, "Vamos somar para ver."],
+    [12.36, 15.76, "Mais 1 aqui com mais 1 aqui dá mais 2."],
+    [15.76, 18.16, "Com menos 2 daqui dá zero."],
+    [18.16, 22.46, "Então está certo. O NOX aqui só pode ser mais 1."]
+  ],
+  "dialogo1.9H": [
+    [0.0, 4.74, "Muito bem, com o valor do NOX calculado, a gente vai precisar de uma tabela para dar"],
+    [4.74, 8.4, "nome ao ácido, mas a gente vai construir essa tabela juntos."],
+    [8.4, 10.76, "Você vai ver que é bem simples."],
+    [10.76, 12.02, "Vamos lá!"],
+    [12.9, 17.7, "O NOX do elemento central em ácidos varia de mais 1 até mais 7."],
+    [17.7, 21.86, "De mais 1 até mais 4, a gente diz que o NOX é..."],
+    [21.86, 22.78, "baixo."],
+    [23.94, 28.0, "E quando o NOX é baixo, a terminação do nome será OSO."],
+    [28.0, 32.18, "Pegou? E se além de baixo forem os menores NOX possíveis,"],
+    [32.18, 37.16, "ou seja, mais um e mais dois, a gente coloca o prefixo hypo."],
+    [38.1, 42.82, "Agora se o NOX for mais cinco até mais sete, a gente diz que ele é alto."],
+    [42.82, 47.14, "Quando o NOX é alto, a terminação do nome é ICO."],
+    [48.3, 52.34, "Se além de alto for o maior possível, ou seja, mais sete,"],
+    [52.34, 57.36, "a gente coloca o sufixo hiper ou per, sendo o per mais usado."],
+    [57.36, 61.94, "Pronto! É isso! Agora vamos usar a tabela aí para dar nome para o ácido."],
+    [61.94, 63.24, "É só dar o Play."]
+  ],
+  "dialogo1.9H1": [
+    [0.0, 4.06, "Pronto, agora vamos usar a tabela para dar nome ao ácido."],
+    [4.06, 6.82, "O NOX do cloro calculado é mais 1."],
+    [6.82, 9.32, "Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo1.9H1R": [
+    [0.0, 4.3, "Bom, se é baixo, então a terminação é oso, certo?"]
+  ],
+  "dialogo1.9H1W": [
+    [0.0, 2.3, "Calma, olhe para a tabela aí."],
+    [2.3, 4.82, "O NOX do cloro na molécula é mais 1."],
+    [4.82, 8.7, "De mais 1 até mais 4, o NOX é considerado baixo."],
+    [8.7, 11.64, "E se é baixo, a terminação é osu, né?"]
+  ],
+  "dialogo1.9H2": [
+    [0.0, 4.42, "Tá. Além de baixo, tá entre os menores NOX possíveis?"]
+  ],
+  "dialogo1.9H2R": [
+    [0.0, 5.54, "Muito bem, mais um e mais dois são os menores NOX possíveis,"],
+    [5.58, 8.12, "então a gente põe o prefixo HIPO."]
+  ],
+  "dialogo1.9H2W": [
+    [0.0, 1.96, "Peraí, olha a tabela."],
+    [1.96, 5.06, "Os NOX mais baixos são mais 1 e mais 2."],
+    [5.06, 10.52, "No caso do cloro aí deu mais 1, ou seja, nesse caso tem o prefixo HIPO."]
+  ],
+  "dialogo1.9H3": [
+    [0.0, 3.3, "Então, pronto! Agora vamos dar nome à substância."],
+    [3.3, 7.68, "O nome dela é... é ácido cloro."],
+    [7.68, 11.56, "Aí tem o prefixo hypo e o sufixo oso."],
+    [11.86, 13.62, "Ácido hipocloroso."],
+    [13.7, 15.72, "É isso! Conseguimos!"]
+  ],
+  "dialogo1": [
+    [0.0, 5.14, "Parte 1. O que são substâncias inorgânicas?"],
+    [6.84, 11.68, "Até hoje, desde que a química se consolidou como ciência por volta de 1800,"],
+    [11.68, 16.62, "os químicos já isolaram e catalogaram em laboratórios mundo afora dezenas de milhões"],
+    [16.62, 18.36, "de substâncias químicas."],
+    [18.36, 22.54, "E, para facilitar o estudo, eles decidiram dividir esse mundo gigante em dois"],
+    [22.54, 27.0, "grandes grupos. As substâncias orgânicas, que, para simplificar,"],
+    [27.0, 29.62, "são aquelas que têm o carbono como elemento principal."],
+    [29.62, 34.48, "e as substâncias inorgânicas, que reúnem todas as outras combinações da tabela"],
+    [34.48, 35.66, "periódica."]
+  ],
+  "dialogo2": [
+    [0.0, 4.0, "Próximo exemplo, H₃PO₄."],
+    [5.18, 8.94, "Antes de dar nome, precisamos do NOX do elemento central,"],
+    [8.94, 11.26, "nesse caso, o fósforo aqui."],
+    [11.26, 12.64, "Vamos lá!"],
+    [12.98, 17.82, "O oxigênio aqui é menos 2, só que tem 4 oxigênios na molécula,"],
+    [17.82, 21.36, "ou seja, menos 2 vezes 4."],
+    [21.36, 27.24, "Isso dá menos 8. Carga total do oxigênio é menos 8."],
+    [27.48, 34.02, "O hidrogênio tem nox fixo nos ácidos, mais um, só que são três hidrogênios aqui,"],
+    [34.02, 39.06, "ou seja, mais um vezes três é três."],
+    [39.14, 42.88, "Pronto, falta só o nox do fósforo."],
+    [42.88, 47.8, "Sabendo que a soma aqui em cima deve ser zero, qual deve ser o nox do fósforo?"]
+  ],
+  "dialogo2A": [
+    [0.0, 4.22, "Muito bem, agora vamos usar a tabela para dar nome ao ácido."],
+    [5.5, 8.48, "O NOX do fósforo calculado é mais 5."],
+    [8.48, 10.98, "Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo2AR": [
+    [0.0, 4.52, "Certo, se é alto pela tabela, a terminação é ICO."]
+  ],
+  "dialogo2AW": [
+    [0.0, 1.86, "Calma, olhe para a tabela."],
+    [1.86, 5.1, "De mais 5 em diante, o NOX é considerado alto."],
+    [5.1, 7.72, "E se é alto, a terminação é ícone, não é?"]
+  ],
+  "dialogo2B": [
+    [0.0, 3.1, "Além de alto, é o maior NOX possível?"]
+  ],
+  "dialogo2BR": [
+    [0.0, 5.08, "Perfeito! E se não é o maior NOX possível, então não tem prefixo."]
+  ],
+  "dialogo2BW": [
+    [0.0, 1.9, "Não, olha direito!"],
+    [1.9, 7.0, "O NOX do fósforo é mais 5 e o maior NOX é mais 7."],
+    [7.0, 9.56, "Logo, não tem o prefixo hiper."]
+  ],
+  "dialogo2C": [
+    [0.0, 5.0, "Então, pronto! Pela tabela, descobrimos que não tem prefixos ipo nem hiper,"],
+    [5.0, 7.7, "e a terminação é icu."],
+    [7.94, 15.42, "Agora o nome é ácido fósforo icu."],
+    [15.42, 18.22, "Fosfórico. Ácido fosfórico."],
+    [18.22, 21.66, "É isso! Está aí mais um nome de oxiácido."]
+  ],
+  "dialogo2R": [
+    [0.0, 2.42, "Exatamente! Pronto!"],
+    [2.42, 4.6, "Você calculou o NOX do fósforo."],
+    [4.6, 5.76, "Mais 5!"]
+  ],
+  "dialogo2W": [
+    [0.0, 4.42, "Tá, você não entendeu bem o cálculo do NOX, então vou te dar uma solução rápida para"],
+    [4.42, 5.84, "você não errar mais."],
+    [5.84, 10.66, "É assim, pega o número de oxigênios na molécula e multiplica por 2,"],
+    [10.66, 15.8, "ou seja, 4 vezes 2, isso dá 8."],
+    [15.8, 21.52, "Aí você subtrai do número de hidrogênios aqui, 8 menos 3 dá 5."],
+    [21.52, 24.36, "Pronto, tá aí o NOX do elemento central."],
+    [24.36, 25.56, "Legal, né?"]
+  ],
+  "dialogo3": [
+    [0.0, 4.22, "Ok, vamos para mais um exemplo, o H e O₄."],
+    [4.22, 6.62, "Vamos começar pelo NOX do iodo."],
+    [8.08, 10.78, "Certo, deixa eu te dar um atalho para o NOX."],
+    [10.78, 14.6, "É útil e muito prático, mas só funciona para ácidos."],
+    [14.6, 16.46, "É bem fácil."],
+    [17.46, 21.24, "Pega o número de oxigênios na molécula e multiplica por 2."],
+    [21.24, 23.92, "Depois subtrai do número de hidrogênios."],
+    [23.92, 26.38, "Só isso. Vamos testar?"],
+    [27.26, 28.96, "Aqui tem 4 oxigênios."],
+    [28.96, 34.0, "4 vezes 2, isso dá 8,"],
+    [34.92, 39.32, "aí você subtrai do número de hidrogênio aqui, no caso só tem 1,"],
+    [39.32, 46.52, "8 menos 1, dá 7, pronto, tá aí o NOX do elemento central,"],
+    [46.52, 51.36, "rápido e prático. Agora vamos para o nome, mas dessa vez sem a tabela,"],
+    [51.36, 52.68, "clica no Play aí."]
+  ],
+  "dialogo3A": [
+    [0.0, 3.2, "O NOX do iodo calculado é mais 7."],
+    [3.2, 5.82, "Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo3AR": [
+    [0.0, 5.42, "Muito bem. E se é alto, lembre -se que a terminação é ICO."]
+  ],
+  "dialogo3AW": [
+    [0.0, 5.04, "Calma, vamos lembrar que de mais 5 em diante, o NOX é considerado alto."],
+    [5.04, 8.24, "E se o NOX for alto, a terminação é ícone, não é?"]
+  ],
+  "dialogo3B": [
+    [0.0, 3.12, "Além de alto, é o maior NOX possível?"]
+  ],
+  "dialogo3BR": [
+    [0.0, 5.0, "Perfeito! Se é o maior NOX possível, usamos o prefixo híper aqui."],
+    [5.0, 6.38, "Não esqueça!"],
+    [8.2, 12.32, "Muito bem! Já temos tudo o que precisamos para dar nome para o ácido."],
+    [12.32, 19.02, "Ele tem prefixo híper e a terminação é ICO, então o nome dele é ácido,"],
+    [19.02, 25.58, "iodo, híper, ICO. Ácido hiperiódico."],
+    [25.58, 27.14, "Ácido hiperiódico."],
+    [27.14, 28.54, "Tá aí!"],
+    [28.94, 34.3, "Só um detalhe, quando o ácido tem o prefixo hiper, é comum usar o termo PER no"],
+    [34.3, 38.62, "lugar. Nesse caso aí, podemos chamá -lo de ácido periódico."],
+    [38.62, 39.72, "Legal, né?"]
+  ],
+  "dialogo3BW": [
+    [0.0, 6.74, "Não, pensa bem. O NOX do iodo é mais 7, e esse é o maior NOX possível."],
+    [6.84, 9.64, "Então tem o prefixo híper, né?"],
+    [10.86, 15.32, "Muito bem. Já temos tudo o que precisamos para dar nome para o ácido."],
+    [15.42, 19.08, "Ele tem prefixo híper e a terminação é ICO."],
+    [19.14, 26.04, "Então o nome dele é ácido -híper -iodo -ico."],
+    [27.16, 29.04, "Ácido -híperiódico."],
+    [29.54, 32.44, "Ácido hiperiódico, tá aí!"],
+    [33.08, 38.14, "Só um detalhe, quando o ácido tem o prefixo hiper, é comum usar o termo pér no"],
+    [38.14, 42.82, "lugar. Nesse caso aí, podemos chamá -lo de ácido periódico."],
+    [42.82, 43.88, "Legal, né?"]
+  ],
+  "dialogo4": [
+    [0.0, 4.84, "Então, amigos, chegamos ao fim do nosso aplicativo sobre ácidos inorgânicos."],
+    [4.84, 7.16, "Espero muito que você tenha gostado."],
+    [7.16, 11.68, "Faça o último quiz aí para ver o que você aprendeu sobre nomenclatura dos ácidos,"],
+    [11.68, 14.68, "e a gente se vê no próximo audiobook interativo."],
+    [14.68, 15.64, "Valeu!"]
+  ],
+  "dica1": [
+    [0.0, 4.98, "Para saber qual frasco contém o ácido, basta olhar para os íons em solução."],
+    [4.98, 8.44, "Procure o frasco que contém Cátions H+."]
+  ],
+  "dica2": [
+    [0.0, 5.58, "Para saber qual frasco contém o ácido, basta mergulhar o tornaçol azul em cada"],
+    [5.58, 9.98, "solução. Na presença de ácido, ele fica vermelho."]
+  ],
+  "dica3": [
+    [0.0, 4.28, "O íon liberado pelos ácidos é sempre o H⁺."],
+    [4.28, 8.28, "Já o ânion será formado com o que sobra da molécula,"],
+    [8.28, 10.38, "ou seja, Br⁻."]
+  ],
+  "eesseaqui": [
+    [0.0, 1.3, "E esse aqui?"]
+  ],
+  "essaagora": [
+    [0.0, 1.26, "Essa agora."]
+  ],
+  "isso!": [
+    [0.0, 1.36, "Isso!"]
+  ],
+  "maisesse": [
+    [0.0, 1.2, "mais esse."]
+  ],
+  "maisuma": [
+    [0.0, 1.34, "Mais uma."]
+  ],
+  "muitobem!": [
+    [0.0, 1.28, "Muito bem!"]
+  ],
+  "próxima": [
+    [0.0, 1.28, "Próxima."]
+  ],
+  "próximo": [
+    [0.0, 1.3, "Próximo."]
+  ],
+  "quiz1": [
+    [0.0, 4.68, "Observando os recipientes abaixo, toque no frasco que contém o ácido."]
+  ],
+  "quiz2": [
+    [0.0, 5.58, "Usando papel de torna -sol azul aí embaixo, diga qual substância contém um ácido de"],
+    [5.58, 6.6, "arrênios."]
+  ],
+  "quiz2_extra": [
+    [0.0, 4.5, "Agora você vai usar a pipeta aí para descobrir qual becker contém a substância"],
+    [4.5, 5.46, "ácida."]
+  ],
+  "quiz3": [
+    [0.0, 5.9, "Observando a molécula do ácido bromídrico HBr, qual alternativa contém os íons que"],
+    [5.9, 8.02, "essa molécula produz em solução?"]
+  ],
+  "quiz4-1": [
+    [0.0, 2.98, "Muito bem, vamos para a primeira questão."],
+    [3.26, 7.76, "Olhe atentamente para todos os ácidos abaixo e me ajude a organizá -los de acordo"],
+    [7.76, 9.48, "com o que você aprendeu."]
+  ],
+  "quiz4-1A": [
+    [0.0, 3.12, "Certo, e a primeira organização é essa."],
+    [3.26, 7.78, "Arraste um a um os frascos com os hidrácidos e oxiácidos nas prateleiras"],
+    [7.78, 9.16, "corretamente."]
+  ],
+  "quiz4-2": [
+    [0.0, 5.12, "Agora você vai organizar os ácidos quanto ao número de hidrogênios ionizáveis."],
+    [5.12, 6.98, "As categorias são essas."],
+    [8.04, 9.56, "Agora é sua vez."],
+    [10.06, 12.86, "Arraste um por um para o quadro corretamente."]
+  ],
+  "quiz4-3": [
+    [0.0, 3.36, "Considerando o que você aprendeu sobre a força dos ácidos,"],
+    [3.36, 5.82, "essa grandeza está relacionada a..."]
+  ],
+  "quiz4-4": [
+    [0.0, 3.8, "Analisando os bécaris a seguir com três ácidos diferentes,"],
+    [3.8, 7.72, "você vai tocar neles organizando em ordem crescente de força."]
+  ],
+  "quiz4-5": [
+    [0.0, 4.88, "O professor Amauri Júnior testou a condutibilidade elétrica de três ácidos"],
+    [4.88, 8.1, "diferentes e montou a imagem a seguir."],
+    [8.72, 12.1, "Considerando seu conhecimento sobre força dos ácidos,"],
+    [12.12, 14.36, "qual deles é o ácido fraco?"]
+  ],
+  "quiz5-1": [
+    [0.0, 4.14, "Primeira questão, qual o nome dos hidrácidos a seguir?"]
+  ],
+  "quiz5-2": [
+    [0.0, 3.98, "Agora vou te dar o nome e você marca a fórmula do hidrácido."],
+    [4.32, 6.88, "O primeiro é ácido iodídrico."]
+  ],
+  "quiz5-3": [
+    [0.0, 2.92, "Próximo. Ácido sulfídrico."]
+  ],
+  "quiz5-4": [
+    [0.0, 2.84, "Mais um, ácido cianídrico."]
+  ],
+  "quiz5-5": [
+    [0.0, 2.96, "Vamos trabalhar com o oxiácidos agora."],
+    [2.96, 6.72, "Qual o nóxido elemento central dos oxiácidos a seguir?"]
+  ],
+  "sómaisesse": [
+    [0.0, 1.56, "Só mais esse."]
+  ],
+  "dialogo0.1_v2": [
+    [0.0, 3.92, "Pra facilitar, coloquei uma barra de navegação rápida aqui embaixo."],
+    [3.92, 8.56, "Com ela, você pode pular pra uma parte específica do assunto ou ir direto pros"],
+    [8.56, 10.12, "exercícios, tá bom?"],
+    [10.46, 14.6, "No mais… é isso! Dá o play ali pra gente começar."]
+  ],
+  "dialogo0_v2": [
+    [0.0, 5.24, "Olá… Seja bem-vindo a mais uma aula audiovisual interativa desenvolvida pelo"],
+    [5.24, 7.24, "professor Amauri Junior!"],
+    [7.24, 9.36, "E o assunto da vez éé…"],
+    [9.36, 13.56, "ácidos! Na verdade, ácidos inorgânicos."],
+    [13.84, 17.8, "Só pra deixar claro: o objetivo aqui não é aprofundar o tema."],
+    [17.8, 20.92, "O foco é o geralzão do assunto, tá bom?"],
+    [21.39, 26.64, "Primeiro, vamos aprender os tipos de substâncias inorgânicas e como diferenciá-las."],
+    [26.64, 32.0, "Depois, sobre os ácidos, vamos ver a definição do químico sueco Svante Arrhenius,"],
+    [32.0, 35.48, "alguns critérios de classificação e, principalmente,"],
+    [35.48, 38.43, "as regras de nomenclatura desse grupo de substâncias,"],
+    [38.43, 43.88, "tá bom?! Tudo isso é assunto do primeiro ano do ensino médio e é extremamente"],
+    [43.88, 46.2, "importante pra quem vai fazer o Enem."]
+  ],
+  "dialogo1.1_v2": [
+    [0.0, 4.8, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
+    [4.8, 6.64, "com as suas propriedades."],
+    [6.64, 10.8, "No ensino médio, estudamos principalmente quatro grandes grupos:"],
+    [10.8, 15.03, "os ácidos, as bases, os sais e os óxidos."],
+    [15.28, 18.88, "Como eu já disse, este app vai focar só nos ácidos."],
+    [18.88, 23.88, "Maaaaasssss… por uma questão puramente didática, quero te mostrar primeiro como"],
+    [23.88, 27.12, "diferenciar esses grupos só olhando pra fórmula química,"],
+    [27.12, 32.88, "tá bom?! Uma coisa importante antes: essa diferenciação pela fórmula é só um macete"],
+    [32.88, 34.2, "pra ajudar a gente."],
+    [34.2, 39.2, "Do ponto de vista químico, cada grupo é definido pelo comportamento da substância,"],
+    [39.2, 41.49, "como você vai ver mais à frente, ok?"],
+    [41.49, 43.72, "Então é isso! Vamos começar?"]
+  ],
+  "dialogo1.1A_v2": [
+    [0.0, 2.92, "Muito bem, vamos começar pelos ácidos…"],
+    [2.92, 6.71, "Eles são fáceis de identificar pela fórmula, quer ver?!"],
+    [6.71, 11.28, "Nas substâncias inorgânicas, os ácidos começam com H na fórmula."],
+    [11.28, 16.12, "Olha só… Mas fica de olho em três exceções: o gás hidrogênio,"],
+    [16.12, 22.56, "H₂, a água, H₂O, e a água oxigenada, H₂O₂."],
+    [22.56, 26.03, "Eles começam com H, mas não entram no grupo dos ácidos,"],
+    [26.03, 31.92, "tá? Facinho, né? Então não esquece: se começar com H e não for uma dessas"],
+    [31.92, 35.08, "exceções, a substância deve ser um ácido."],
+    [35.08, 39.16, "Sacou?! Olhe bem pros exemplos aí e vamos pro próximo."]
+  ],
+  "dialogo1.1B_v2": [
+    [0.0, 6.72, "Agora, as bases… A regra geral é simples: as bases terminam com o grupo OH na"],
+    [6.72, 10.12, "fórmula química. Dá uma olhada nesses exemplos…"],
+    [10.61, 13.36, "Percebe que todos terminam em OH?"],
+    [13.36, 18.04, "Repare também que, antes do OH, quase sempre vem um metal."],
+    [18.29, 24.44, "Então já sabe: se a fórmula terminar em OH, a substância deve ser uma base."]
+  ],
+  "dialogo1.1C_v2": [
+    [0.0, 3.12, "Agora, os óxidos. É bem facinho!"],
+    [3.12, 7.88, "A regra geral é esta: se a substância tiver só dois elementos,"],
+    [7.88, 12.16, "e um deles for o oxigênio, escrito do lado direito da fórmula,"],
+    [12.16, 13.88, "pronto: é um óxido!"],
+    [13.88, 16.79, "Dá uma olhada bem de perto nesses exemplos!"],
+    [17.12, 22.08, "Não esquece: só dois elementos, com o oxigênio do lado direito da fórmula,"],
+    [22.08, 26.92, "tá bom? Pra fechar, vamos pro último grupo: os sais."]
+  ],
+  "dialogo1.1D_v2": [
+    [0.0, 3.32, "Pros sais, a gente vai usar a regra da exclusão…"],
+    [3.32, 8.96, "Ou seja: se não começa com H, não termina em OH e não é um óxido,"],
+    [8.96, 12.47, "pronto, é um sal! Olha aqui esses exemplos."],
+    [13.0, 17.52, "Perceba que nenhum deles começa com H nem termina em OH."],
+    [17.52, 21.32, "Alguns até têm oxigênio, mas têm mais de dois elementos,"],
+    [21.32, 23.08, "então não são óxidos."],
+    [23.08, 25.8, "Por isso, todos aí são sais!"]
+  ],
+  "dialogo1.1E_v2": [
+    [0.0, 3.48, "Certo, vamos ver se você entendeu com um joguinho!"],
+    [3.79, 7.36, "Esta aqui é a nossa prateleira de substâncias inorgânicas."],
+    [7.36, 10.96, "O jogo é bem simples: vou colocar uns frascos na tela."],
+    [10.96, 15.0, "Você olha a fórmula e arrasta cada frasco pra prateleira certa,"],
+    [15.0, 17.08, "de acordo com o que aprendeu, tá bom?"],
+    [17.08, 19.24, "Aperta o play ali pra começar."]
+  ],
+  "dialogo1.2_v2": [
+    [0.0, 5.04, "Pronto! Agora que você já sabe diferenciar as principais substâncias inorgânicas,"],
+    [5.04, 9.4, "vamos voltar pro foco do aplicativo: os ácidos."],
+    [9.43, 14.12, "A palavra ácido vem do latim acidus, que quer dizer “azedo”."],
+    [14.12, 18.44, "Por isso, no dia a dia, coisas azedas, como o limão e o vinagre,"],
+    [18.44, 19.84, "costumam ter ácidos."],
+    [19.84, 20.84, "Sacou?"],
+    [21.25, 26.24, "Porém… você sabe que não dá pra sair provando produtos químicos por aí pra saber se"],
+    [26.24, 31.36, "são azedos, né? Ainda mais porque alguns ácidos são extremamente corrosivos e"],
+    [31.36, 37.12, "perigosos! Por isso, os químicos precisavam de uma definição que não dependesse do"],
+    [37.12, 42.48, "paladar. Uma das mais importantes foi criada no fim do século dezenove pelo químico"],
+    [42.48, 44.64, "sueco Svante Arrhenius."],
+    [44.64, 49.16, "Ela explica o que é um ácido pelo que acontece quando ele vai pra água."],
+    [49.36, 51.88, "Deixa eu te mostrar logo essa definição."]
+  ],
+  "dialogo1.3_v2": [
+    [0.0, 4.2, "Segundo Arrhenius, ácidos são substâncias moleculares que,"],
+    [4.2, 9.48, "quando dissolvidas em água, liberam como único cátion o íon H⁺,"],
+    [9.48, 13.68, "o H⁺. Ok, parece complicado, mas não é não!"],
+    [13.68, 16.0, "Na verdade, é bem simples."],
+    [16.0, 19.2, "Tudo que a gente precisa é de um pouco de áááágua."],
+    [19.2, 23.52, "Tá aqui! Agora, vamos pegar uma substância como exemplo."],
+    [23.52, 27.24, "Esta aqui… Pra saber se ela é um ácido de Arrhenius,"],
+    [27.24, 30.23, "a gente pega uma porção dela, assim…"],
+    [30.23, 32.68, "e coloca na água, bem assim."],
+    [33.1, 37.27, "Agora, vamos ver se aparece o cátion H⁺ na solução…"],
+    [37.27, 39.32, "Tá aí… o H⁺!"],
+    [39.65, 44.48, "Então, sim: se liberou H⁺, a substância é um ácido de Arrhenius."],
+    [44.48, 46.12, "Bem simples, né?"]
+  ],
+  "dialogo1.3A_v2": [
+    [0.0, 2.32, "Olha esta outra substância aqui…"],
+    [2.32, 3.84, "Será que é um ácido?"],
+    [3.84, 5.64, "Só tem um jeito de saber…"],
+    [5.64, 9.72, "Eeeencheeee… agora coloca na água eeeeee…"],
+    [9.72, 11.76, "pronto. Olha aqui…"],
+    [11.76, 15.88, "liberou H⁺! Então a substância também é um ácido."],
+    [15.88, 20.48, "Num é facinho?! Só pra você saber: esse é o ácido carbônico,"],
+    [20.48, 23.28, "de fórmula H₂ cê ó três."],
+    [23.28, 28.28, "Ele é um dos responsáveis pelo sabor azedinho dos refrigerantes e da água com gás."],
+    [28.28, 32.16, "E ele se forma quando o gás carbônico é borbulhado na água."],
+    [32.16, 33.64, "Legal, né?"]
+  ],
+  "dialogo1.3B_v2": [
+    [0.0, 2.4, "Olha esta outra substância agora…"],
+    [2.4, 3.92, "Será que é um ácido?"],
+    [3.92, 7.84, "Só tem um jeito de saber: testando na água."],
+    [7.84, 12.0, "Mas, agora, quem vai fazer o teste é você, tá bom?!"],
+    [12.0, 17.76, "Vamos lá! Primeiro, arraste a pipeta até a substância desconhecida e aperte a ponta"],
+    [17.76, 20.44, "dela pra sugar um pouco do líquido."]
+  ],
+  "dialogo1.3B1_v2": [
+    [0.0, 6.08, "Pronto… Agora, arraste a pipeta até a água e aperte de novo a ponta pra soltar o"],
+    [6.08, 7.8, "líquido no béquer."]
+  ],
+  "dialogo1.3B2_v2": [
+    [0.0, 2.6, "Isso! Agora, olha aqui…"],
+    [2.79, 4.56, "Também liberou H⁺."],
+    [4.56, 8.64, "Ou seja, essa substância também é um ácido de Arrhenius."],
+    [8.64, 13.36, "Deu pra entender? Vou colocar a etiqueta aqui pra você saber que ácido é esse."],
+    [13.36, 16.39, "Olha aí: é o ácido fosfórico!"],
+    [16.39, 21.44, "Um detalhe legal sobre ele: todo refrigerante com gás tem ácido carbônico,"],
+    [21.44, 25.68, "mas os refrigerantes de cola também levam ácido fosfórico."],
+    [25.68, 30.48, "Ele dá aquele sabor azedo mais marcante, que equilibra a quantidade enorme de açúcar"],
+    [30.48, 33.24, "dessas bebidas. Bacana, né?!"]
+  ],
+  "dialogo1.3R_v2": [
+    [0.0, 5.84, "Só pra você saber: esse é o ácido clorídrico, de fórmula H cê éli."],
+    [5.84, 10.76, "E, por curiosidade, ele está no nosso estômago: é um dos componentes do suco"],
+    [10.76, 11.96, "gástrico."],
+    [12.38, 17.68, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
+    [17.68, 21.4, "muitos micro-organismos que chegam junto com a comida."]
+  ],
+  "dialogo1.4_v2": [
+    [0.0, 5.04, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre os ácidos."],
+    [5.04, 9.92, "Mas deixa eu esclarecer uma coisa: é claro que não dá pra ver os íons H⁺ numa"],
+    [9.92, 14.4, "solução. Eles são pequenos demais, menores até que um átomo!"],
+    [14.4, 18.88, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
+    [18.91, 24.12, "Então, pra saber se uma solução tem H⁺, a gente usa substâncias que mudam de"],
+    [24.12, 26.12, "cor na presença desse íon."],
+    [26.12, 29.8, "São os chamados indicadores ácido-base."]
+  ],
+  "dialogo1.4A_v2": [
+    [0.0, 5.36, "Existem vários indicadores, mas um dos mais usados em laboratório é o papel de"],
+    [5.36, 8.52, "tornassol. Um papelzinho como este aqui."],
+    [8.98, 11.28, "Este é o papel de tornassol azul."],
+    [11.28, 13.36, "Basta encostar ele na solução."],
+    [13.36, 17.36, "Em contato com um ácido, essa versão do tornassol fica vermelha."],
+    [17.36, 19.48, "Quer ver? Testa aí!"]
+  ],
+  "dialogo1.4B_v2": [
+    [0.0, 5.32, "Pronto… O vermelho aí indica a presença de íons H⁺ na solução."],
+    [5.32, 11.12, "E, se tem H⁺, pela definição de Arrhenius, a solução é ácida."],
+    [11.12, 14.44, "Se precisar de outro papel, é só puxar do bloquinho."],
+    [14.44, 18.12, "Se não, quando quiser, aperta o play pra continuar."]
+  ],
+  "dialogo1.5_v2": [
+    [0.0, 3.6, "Muito bem! Ácido na água libera H⁺."],
+    [3.6, 5.12, "Isso a gente já sabe."],
+    [5.12, 9.56, "Agora, precisamos aprender a representar isso numa equação química."],
+    [9.68, 14.04, "Mas, assim… a gente vai usar a forma simplificada da equação,"],
+    [14.04, 17.76, "do jeito que Arrhenius fazia lá no fim do século dezenove."],
+    [17.76, 22.08, "Existe uma forma mais moderna, em que a água também participa da reação,"],
+    [22.08, 25.08, "mas ela não cabe aqui, já que estamos falando de Arrhenius,"],
+    [25.08, 26.2, "tá bom?!"]
+  ],
+  "dialogo1.5A_v2": [
+    [0.14, 3.4, "Certo, deixa eu te mostrar como se monta essa equação."],
+    [3.4, 5.04, "É bem fácil, quer ver?!"],
+    [5.04, 7.72, "Vamos usar os mesmos ácidos de antes."],
+    [7.73, 9.76, "Vamos começar pelo H cê éli aqui!"],
+    [9.76, 13.1, "Vamos lá! H… cê éli…"],
+    [13.1, 15.36, "Dissolve na áágua…"],
+    [15.36, 16.72, "E o resultado é um…"],
+    [16.72, 20.32, "H⁺! Aqui! E um ânion cê éli menos!"],
+    [20.32, 23.44, "Aqui. Pronto! Simples assim!"],
+    [23.44, 26.32, "Antes de continuar, dois detalhes importantes."],
+    [26.32, 29.92, "O primeiro: o H cê éli é uma molécula, certo?!"],
+    [29.92, 33.8, "Mas, quando foi pra água, a molécula se transformou em íons:"],
+    [33.8, 35.56, "um cátion e um ânion!"],
+    [35.56, 39.32, "A gente chama esse tipo de transformação de ionização."],
+    [39.32, 43.91, "Então essa aí é a equação de ionização do ácido clorídrico!"],
+    [43.91, 49.36, "O segundo detalhe: numa solução, a quantidade de cargas positivas é sempre igual à"],
+    [49.36, 51.36, "de cargas negativas, tá bom?!"],
+    [51.36, 55.48, "Como tem uma carga positiva aqui, tem que ter uma negativa aqui."],
+    [55.48, 59.0, "A gente diz que a solução é eletricamente neutra."],
+    [59.0, 64.2, "Ou seja, na ionização, a soma das cargas sempre dá zero!"]
+  ],
+  "dialogo1.5B_v2": [
+    [0.0, 5.2, "Vejamos mais um exemplo: o ácido carbônico, H₂ cê ó três."],
+    [5.2, 7.76, "Como fica a equação de ionização dele?"],
+    [7.76, 10.12, "É fácil… Coloca na água…"],
+    [10.12, 12.8, "e libera… hum, pera aí."],
+    [12.8, 15.6, "Tem dois hidrogênios na molécula do ácido."],
+    [15.6, 19.68, "Se os dois saírem, teremos dois H⁺ liberados, concorda?"],
+    [19.68, 24.64, "É isso! Só toma cuidado pra não escrever H₂ mais no lugar."],
+    [24.64, 29.08, "Arrhenius falava em H⁺: cada hidrogênio sai sozinho,"],
+    [29.08, 34.48, "como um H⁺. Então: dois hidrogênios aqui, dois H⁺ aqui."],
+    [34.48, 38.76, "Agora, o ânion… O ânion é todo o resto da fórmula."],
+    [38.76, 40.72, "Assim! Falta a carga."],
+    [40.72, 44.6, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
+    [44.6, 48.56, "Se tem dois H⁺, a carga do ânion tem que ser dois menos,"],
+    [48.56, 50.64, "certo? Pronto, tá aí!"],
+    [50.64, 51.96, "Deu pra sacar?!"]
+  ],
+  "dialogo1.5C_v2": [
+    [0.0, 3.12, "Só mais um exemplo: o ácido fosfórico aqui."],
+    [3.12, 4.56, "Vamos direto ao ponto!"],
+    [4.56, 6.48, "H três pê ó quatro!"],
+    [6.48, 9.92, "Coloca na água… Agora são três hidrogênios."],
+    [9.92, 14.24, "Se os três saírem, teremos três H⁺, assim!"],
+    [14.24, 17.08, "Já o resto da molécula forma o ânion, certo?"],
+    [17.08, 19.04, "Então fica pê ó quatro!"],
+    [19.04, 20.6, "Agora falta a carga…"],
+    [20.6, 22.72, "A gente já sabe que é negativa."],
+    [22.72, 24.36, "Mas de quanto?"]
+  ],
+  "dialogo1.5Cn_v2": [
+    [0.0, 4.88, "Calma aí! Se tem três H⁺, são três cargas positivas."],
+    [4.88, 8.64, "Pra soma dar zero, só pode ter três cargas negativas."],
+    [8.64, 11.16, "Ou seja, menos três."]
+  ],
+  "dialogo1.5Cy_v2": [
+    [0.0, 4.56, "Isso! Se tem três H⁺, são três cargas positivas."],
+    [4.56, 7.36, "A carga do ânion só pode ser menos três, né?!"],
+    [7.36, 10.76, "Perfeito! Parabéns, você entendeu!"]
+  ],
+  "dialogo1.5D_v2": [
+    [0.0, 4.32, "Olha, sobre equações de ionização, é basicamente isso."],
+    [4.32, 8.08, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
+    [8.08, 10.04, "Toca ali pra gente começar!"]
+  ],
+  "dialogo1.6_v2": [
+    [0.0, 2.88, "Muito bem, vamos dar continuidade ao assunto!"],
+    [2.88, 7.08, "Agora, vamos aprender a classificar os ácidos de Arrhenius."],
+    [7.44, 13.6, "Certo, vamos começar pela classificação mais óbvia: a presença ou não de oxigênio."],
+    [13.6, 16.68, "Dê uma olhada nestas duas colunas de ácidos."],
+    [17.17, 21.04, "Perceba que, nesta coluna, nenhum ácido tem oxigênio."],
+    [21.04, 24.4, "Nesse caso, chamamos eles de hidrácidos!"],
+    [24.4, 27.88, "Estes são os hidrácidos mais comuns na química!"],
+    [28.14, 33.2, "Agora, olha esta outra coluna: todos os ácidos aqui têm oxigênio!"],
+    [33.2, 36.48, "Nesse caso, chamamos eles de oxiácidos."],
+    [36.48, 40.08, "Pegou?! Sem oxigênio: hidrácidos."],
+    [40.08, 42.44, "Com oxigênio: oxiácidos!"],
+    [42.44, 44.04, "Moleza, né?!"]
+  ],
+  "dialogo1.6A_v2": [
+    [0.0, 1.92, "Vamos ver se você entendeu."],
+    [1.92, 4.52, "Este ácido aqui é…"]
+  ],
+  "dialogo1.6R_v2": [
+    [0.0, 4.32, "Não, calma aí. Se tem oxigênio na molécula, é oxiácido,"],
+    [4.32, 5.48, "não é?"]
+  ],
+  "dialogo1.6W_v2": [
+    [0.0, 4.92, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
+  ],
+  "dialogo1.7_v2": [
+    [0.0, 3.12, "A próxima classificação também é bem simples."],
+    [3.12, 7.2, "Ela leva em conta quantos hidrogênios são liberados na ionização,"],
+    [7.2, 10.52, "os chamados hidrogênios ionizáveis."],
+    [10.64, 13.18, "Vejamos estes quatro exemplos aqui."],
+    [13.36, 16.92, "Agora, vamos montar a equação de ionização deles…"],
+    [16.92, 22.12, "Pronto! Repare que o H cê éli tem só um hidrogênio ionizável."],
+    [22.12, 24.84, "A gente chama ele de monoácido!"],
+    [24.88, 29.04, "Já o H₂ éssi aqui tem dois hidrogênios ionizáveis."],
+    [29.04, 31.32, "Chamamos de diácido!"],
+    [31.35, 35.84, "O H três pê ó quatro, agora: tem três hidrogênios ionizáveis."],
+    [35.84, 41.16, "É um triácido! Por último, o H quatro ésse i ó quatro aqui:"],
+    [41.16, 43.16, "quatro hidrogênios ionizáveis."],
+    [43.16, 46.28, "É um tetrácido! Facinho, né?!"]
+  ],
+  "dialogo1.7A_v2": [
+    [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
+    [5.44, 9.16, "Vou te dar três exceções importantes pra você ficar ligado:"],
+    [9.16, 16.4, "H três pê ó três, H três pê ó dois e H três bê ó três."],
+    [16.55, 20.08, "O H três pê ó três tem três hidrogênios na fórmula,"],
+    [20.08, 22.2, "mas só dois são ionizáveis."],
+    [22.2, 28.36, "Olha aqui! Ou seja, ele é um diácido, apesar de ter três hidrogênios na fórmula."],
+    [28.36, 29.26, "Sacou?!"],
+    [29.72, 34.08, "Já o H três pê ó dois também tem três hidrogênios na fórmula,"],
+    [34.08, 35.88, "mas só um é ionizável!"],
+    [35.88, 40.16, "Olha aqui! Esse ácido, portanto, é um monoácido."],
+    [40.16, 44.0, "Por fim, o ácido bórico, H três bê ó três."],
+    [44.0, 45.75, "Olha a ionização dele!"],
+    [45.89, 48.06, "Também é um monoácido!"],
+    [48.36, 52.96, "Só pra fechar: é claro que existe uma explicação química pra essas exceções,"],
+    [52.96, 56.44, "mas o objetivo aqui é trabalhar com a regra, sem detalhar muito,"],
+    [56.44, 57.35, "tá bom?"],
+    [57.65, 61.0, "Vamos continuar com a classificação dos ácidos."]
+  ],
+  "dialogo1.7B_v2": [
+    [0.0, 2.72, "Muito bem, vamos ver se você entendeu."],
+    [2.72, 5.32, "Este ácido aqui é…"]
+  ],
+  "dialogo1.7R1_v2": [
+    [0.0, 2.24, "Que pena, você errou."],
+    [2.24, 6.36, "Se só tem um H ionizável, é um monoácido."]
+  ],
+  "dialogo1.7R2_v2": [
+    [0.0, 2.24, "Que pena! Você errou."],
+    [2.24, 7.48, "Esse ácido tem dois H ionizáveis, então é um diácido."]
+  ],
+  "dialogo1.7R2H3PO2.H3BO3_v2": [
+    [0.0, 3.52, "Isso! De novo você acertou a exceção."],
+    [3.52, 5.24, "Próximo exemplo."]
+  ],
+  "dialogo1.7R3_v2": [
+    [0.0, 2.08, "Que pena, você errou."],
+    [2.08, 7.72, "Esse ácido tem três H ionizáveis, então só pode ser um triácido."]
+  ],
+  "dialogo1.7R4_v2": [
+    [0.0, 2.16, "Que pena, você errou."],
+    [2.16, 7.64, "Esse ácido tem quatro H ionizáveis, então só pode ser um tetrácido."]
+  ],
+  "dialogo1.7REH3PO3_v2": [
+    [0.0, 3.04, "Caramba! Você acertou a exceção!"],
+    [3.04, 7.52, "Esse ácido tem três H na fórmula, mas só dois se ionizam."],
+    [7.52, 9.33, "Por isso, é um diácido."],
+    [9.33, 11.32, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7RH3BO3.H3PO2_v2": [
+    [0.0, 2.96, "Caramba! Você acertou a exceção!"],
+    [2.96, 7.28, "Esse ácido tem três H na fórmula, mas só um se ioniza."],
+    [7.28, 9.32, "Por isso, é um monoácido."],
+    [9.32, 10.52, "Tá ali na equação."],
+    [10.52, 12.6, "Parabéns por ter notado!"]
+  ],
+  "dialogo1.7WH3PO2.H3BO3_v2": [
+    [0.0, 2.16, "Caramba, você errou!"],
+    [2.16, 4.48, "Esse ácido aí é uma exceção, tá bom?"],
+    [4.48, 8.12, "Tem três H na fórmula, mas só um se ioniza."],
+    [8.12, 10.12, "Por isso, é um monoácido."],
+    [10.12, 12.12, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7WH3PO3_v2": [
+    [0.0, 4.48, "Poxa, você errou! Esse ácido tem três H na fórmula,"],
+    [4.48, 6.36, "mas só dois se ionizam."],
+    [6.36, 8.2, "Por isso, é um diácido."],
+    [8.2, 10.2, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.8_v2": [
+    [0.0, 3.48, "Outra forma de classificar os ácidos é pela força!"],
+    [3.48, 8.68, "Ou seja, saber se um ácido é forte, moderado ou fraco!"],
+    [8.77, 14.24, "Mas antes, vamos tirar logo uma coisa do caminho: a força de um ácido não tem nada a"],
+    [14.24, 16.64, "ver com o poder de corrosão dele."],
+    [16.64, 22.48, "Um ácido ser forte ou fraco não quer dizer que ele seja mais ou menos corrosivo."],
+    [22.48, 27.2, "A força de um ácido tem a ver com a facilidade com que ele se ioniza na água,"],
+    [27.2, 28.72, "liberando H⁺."],
+    [28.72, 34.16, "Entenda assim: pra mesma quantidade de ácido, quanto mais H⁺ ele libera,"],
+    [34.16, 36.69, "mais forte ele é! Sacou?!"],
+    [36.72, 38.71, "Deixa eu te mostrar na prática."],
+    [38.96, 43.84, "Olhe estes dois ácidos aqui na nossa bancada: o ácido clorídrico e o ácido"],
+    [43.84, 48.12, "isociânico, os dois puros, cada um no seu recipiente."],
+    [48.3, 52.8, "Agora vem a ideia-chave: quando colocamos um ácido desses na água,"],
+    [52.8, 55.2, "nem todas as moléculas se ionizam!"],
+    [55.2, 58.88, "Quer ver?! Vamos começar pelo ácido isociânico."],
+    [58.88, 61.8, "Pegue a pipeta aí e encha com o ácido!"]
+  ],
+  "dialogo1.8A_v2": [
+    [0.0, 6.0, "Pronto! Agora, só um detalhe: considere que cada sugada da pipeta pega só cem"],
+    [6.0, 8.0, "moléculas do ácido puro."],
+    [8.0, 12.6, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
+    [12.6, 15.6, "mas, como isso é uma simulação, a gente pode fazer assim,"],
+    [15.6, 16.6, "certo?!"],
+    [17.17, 21.24, "Enfim… Vai lá! Coloca essas cem moléculas na água!"]
+  ],
+  "dialogo1.8B_v2": [
+    [0.0, 1.64, "Olha só que legal…"],
+    [1.64, 5.04, "Das cem moléculas de H ene cê ó que você colocou ali,"],
+    [5.04, 8.55, "só três se ionizaram e liberaram H⁺!"],
+    [8.68, 13.48, "Ou seja, o grau de ionização desse ácido é de apenas três por cento."],
+    [13.48, 15.04, "Isso é pouquíssimo!"],
+    [15.04, 19.36, "Um ácido com grau de ionização de três por cento é classificado como fraco,"],
+    [19.36, 26.2, "ok?! Agora, olha que curioso: apesar de fraco, o ácido isociânico é tóxico e muito"],
+    [26.2, 28.0, "perigoso pra saúde humana."],
+    [28.0, 32.32, "Isso reforça o que eu falei lá no início: a força de um ácido tem a ver com a"],
+    [32.32, 37.24, "capacidade de liberar H⁺ na água, e não com o quanto ele é perigoso!"],
+    [37.24, 38.84, "Lembre-se disso."]
+  ],
+  "dialogo1.8C_v2": [
+    [0.0, 3.44, "Muito bem, agora vamos pro ácido clorídrico."],
+    [3.44, 8.4, "Repare que, puro, ele é um gás, ou seja, não dá pra usar a pipeta."],
+    [8.4, 13.04, "Vamos precisar de um aparelho mais sofisticado, tipo este aqui."],
+    [13.44, 18.8, "Pronto, basta apertar aquele botão ali pra abrir a tubulação e borbulhar exatamente"],
+    [18.8, 21.36, "cem moléculas de H cê éli na água."],
+    [21.36, 23.8, "Vamos ver quantas se ionizam."]
+  ],
+  "dialogo1.8D_v2": [
+    [0.0, 4.52, "Olha que legal a quantidade de H⁺ que esse ácido libera na água,"],
+    [4.52, 7.2, "com a mesma quantidade de moléculas!"],
+    [7.2, 10.88, "Vamos aos números: das cem moléculas borbulhadas na água,"],
+    [10.88, 13.24, "noventa e dois se ionizaram!"],
+    [13.24, 18.24, "Ou seja, o grau de ionização desse ácido é de noventa e dois por cento!"],
+    [18.24, 20.4, "Por isso, ele é um ácido forte!"],
+    [20.4, 25.0, "E aí, deu pra sacar a diferença de força entre esses dois ácidos?"]
+  ],
+  "dialogo1.8E_v2": [
+    [0.0, 4.8, "Agora, deixa eu te mostrar a convenção que os químicos usam pra classificar a força"],
+    [4.8, 7.68, "dos ácidos pelo grau de ionização."],
+    [7.68, 12.68, "Como você já deve ter reparado, ele é representado pela letra grega alfa."],
+    [13.12, 17.48, "Se o alfa for menor que cinco por cento, o ácido é fraco."],
+    [17.82, 21.12, "Se ficar entre cinco por cento e cinquenta por cento,"],
+    [21.12, 25.88, "ele é moderado. E, se o alfa for maior que cinquenta por cento,"],
+    [25.88, 29.16, "o ácido é forte. É isso!"]
+  ],
+  "dialogo1.8F_v2": [
+    [0.0, 5.52, "Muito bem! Mas você lembra que mostrar os íons na solução é só um recurso didático,"],
+    [5.52, 9.28, "né? Na prática, eles são invisíveis!"],
+    [9.33, 13.64, "Então, como os químicos sabem se um ácido liberou mais ou menos íons,"],
+    [13.64, 15.6, "pra classificar a força dele?"],
+    [15.6, 19.0, "Será que um indicador ácido-base resolve?"],
+    [19.15, 24.48, "Até dá pra estimar usando indicadores, mas tem um jeito bem mais direto e visual de"],
+    [24.48, 29.98, "comparar a força dos ácidos: medir a condutibilidade elétrica da solução!"],
+    [30.16, 31.8, "E sabe o que é mais legal?"],
+    [31.8, 36.4, "Foi justamente estudando a condutibilidade elétrica das soluções que o próprio"],
+    [36.4, 38.87, "Arrhenius chegou à ideia dos íons!"],
+    [39.2, 41.68, "Tá, mas como a gente faz isso?"],
+    [41.68, 45.91, "É bem simples: a gente vai precisar de um aparelho como este aqui."]
+  ],
+  "dialogo1.8G_v2": [
+    [0.0, 4.24, "Repare que tem uma lâmpada aqui, ligada numa fonte de energia,"],
+    [4.24, 6.44, "e aqui tem dois eletrodos."],
+    [6.44, 10.92, "A lógica é simples: primeiro, você liga o circuito ali."]
+  ],
+  "dialogo1.8G1_v2": [
+    [0.0, 5.64, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
+  ],
+  "dialogo1.8G2_v2": [
+    [0.0, 5.64, "Pronto! Agora, toque aqui no suporte pra descer os eletrodos até o líquido."]
+  ],
+  "dialogo1.8G3_v2": [
+    [0.0, 6.08, "Perfeito! Quanto mais íons na solução, mais corrente elétrica passa e mais forte é o"],
+    [6.08, 7.4, "brilho da lâmpada."],
+    [7.4, 11.08, "Então, o brilho dá uma pista da força do ácido."],
+    [11.36, 16.16, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma"],
+    [16.16, 17.72, "concentração, tá bom?"],
+    [17.72, 20.84, "Teste os outros ácidos e veja você mesmo!"]
+  ],
+  "dialogo1.8H_v2": [
+    [0.0, 1.72, "Muito bem, meu querido…"],
+    [1.72, 5.32, "Falta só mais uma coisa sobre a força dos ácidos…"],
+    [5.57, 10.56, "Você sabia que dá pra estimar a força deles sem precisar do grau de ionização nem do"],
+    [10.56, 12.48, "teste de condutibilidade?!"],
+    [12.48, 16.32, "Sim! Dá pra estimar só olhando pra fórmula do ácido!"],
+    [16.32, 18.29, "É isso que vou te mostrar agora."],
+    [18.29, 19.88, "Toca no play aí!"]
+  ],
+  "dialogo1.8I_v2": [
+    [0.0, 4.4, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
+    [4.4, 6.76, "Vamos começar pelos hidrácidos."],
+    [7.28, 8.72, "Os fortes primeiro."],
+    [8.72, 13.76, "São três: ácido clorídrico, H cê éli; ácido bromídrico,"],
+    [13.76, 17.6, "H bê érri; e ácido iodídrico, H í."],
+    [17.6, 20.84, "Pronto! Esses são os hidrácidos fortes."],
+    [21.2, 23.32, "Agora, os moderados…"],
+    [23.32, 27.96, "Na verdade, tem só um hidrácido moderado: o ácido fluorídrico,"],
+    [27.96, 30.36, "H éfi. Só esse mesmo!"],
+    [30.55, 36.36, "E olha que curioso: mesmo sem ser forte, ele é tão perigoso que corrói até o vidro!"],
+    [36.36, 40.17, "Mais uma prova de que força não tem nada a ver com corrosão."],
+    [40.56, 44.32, "Por fim, os hidrácidos fracos: tirando esses quatro,"],
+    [44.32, 46.08, "todos os outros são fracos."],
+    [46.08, 48.12, "Veja alguns exemplos aqui…"]
+  ],
+  "dialogo1.8I1_v2": [
+    [0.0, 3.48, "É isso. Vamos pros oxiácidos agora!"]
+  ],
+  "dialogo1.8J_v2": [
+    [0.0, 4.32, "Pros ókissiácidos, tem um macete bem legal pra prever a força:"],
+    [4.32, 8.96, "basta pegar o número de oxigênios da fórmula e subtrair o número de hidrogênios"],
+    [8.96, 12.38, "ionizáveis! Sim, é só isso mesmo!"],
+    [12.38, 16.76, "Agora, os resultados: se a subtração der três ou dois,"],
+    [16.76, 20.88, "o ácido é forte. Se der um, o ácido é moderado."],
+    [20.88, 23.76, "E, se der zero, o ácido é fraco!"],
+    [23.76, 27.89, "Só fica de olho numa exceção famosa: o ácido carbônico."],
+    [27.89, 31.76, "Pela conta, ele seria moderado, mas, na verdade, é fraco,"],
+    [31.76, 33.96, "tá? Facinho, né?!"]
+  ],
+  "dialogo1.8K_v2": [
+    [0.0, 3.6, "Vamos treinar com um exemplo: o ácido sulfúrico."],
+    [3.6, 8.04, "Repare que ele tem quatro oxigênios e dois hidrogênios ionizáveis."],
+    [8.04, 11.36, "Ou seja, quatro menos dois dáááá…"],
+    [11.36, 13.0, "dois! Pronto!"],
+    [13.36, 18.36, "E, quando a diferença é três ou dois, o ácido é…"]
+  ],
+  "dialogo1.8KR_v2": [
+    [0.0, 3.68, "Forte! Isso. três ou dois é forte!"],
+    [3.68, 5.0, "Pegou?!"]
+  ],
+  "dialogo1.8KW_v2": [
+    [0.0, 3.24, "Opa, olha de novo pra nossa tabela ali em cima."],
+    [3.24, 6.32, "Se a diferença é dois, o ácido é forte."],
+    [6.32, 7.56, "Olha aqui."]
+  ],
+  "dialogo1.8L_v2": [
+    [0.0, 4.24, "Agora, veja este outro exemplo: o ácido fosfórico."],
+    [4.24, 8.56, "Agora são quatro oxigênios e três hidrogênios ionizáveis."],
+    [8.56, 11.6, "Ou seja: quatro… menos três…"],
+    [11.6, 16.88, "dá… um! E, quando a diferença dá um, o ácido é o quê,"],
+    [16.88, 18.12, "mesmo?"]
+  ],
+  "dialogo1.8LR_v2": [
+    [0.0, 2.44, "Isso, moderado!"]
+  ],
+  "dialogo1.8LW_v2": [
+    [0.0, 2.4, "Calma aí. Olha pra tabela ali."],
+    [2.4, 6.68, "Quando a diferença é um, o ácido é moderado, tá bom?!"]
+  ],
+  "dialogo1.8M_v2": [
+    [0.0, 4.56, "Agora, vamos pro último exemplo: o ácido hipocloroso aqui."],
+    [4.56, 8.92, "Repare que ele tem só um oxigênio e um hidrogênio ionizável."],
+    [8.92, 11.64, "Ou seja: um… menos um…"],
+    [11.64, 17.72, "dá… zero! Pronto… Quando a diferença é zero, o ácido é…"]
+  ],
+  "dialogo1.8MR_v2": [
+    [0.0, 4.12, "Perfeito: fraco! Parabéns, você entendeu!"],
+    [4.24, 8.24, "Sobre classificação de ácidos, é basicamente isso…"],
+    [8.24, 11.88, "No próximo tópico, vamos aprender a dar nome a esses ácidos,"],
+    [11.88, 14.32, "que é a última parte deste aplicativo."],
+    [14.32, 19.88, "Mas, antes, toque no quiz ali pra gente ver o quanto você aprendeu neste tópico."]
+  ],
+  "dialogo1.8MW_v2": [
+    [0.0, 1.76, "Olha a tabela de novo ali."],
+    [1.76, 4.96, "Quando a diferença é zero, o ácido é fraco."],
+    [4.96, 6.52, "Lembre-se disso…"],
+    [6.94, 10.8, "Se ficou alguma dúvida, pode rever este tópico quantas vezes quiser,"],
+    [10.8, 14.84, "tá bom? É só usar a barra de navegação rápida aqui embaixo."],
+    [14.96, 18.64, "Sobre classificação de ácidos, é basicamente isso…"],
+    [18.64, 22.32, "No próximo tópico, vamos aprender a dar nome a esses ácidos,"],
+    [22.32, 24.84, "que é a última parte deste aplicativo."],
+    [24.84, 28.44, "Mas, antes, precisamos fazer o nosso quiz, né?!"]
+  ],
+  "dialogo1.8h2o_v2": [
+    [0.0, 1.52, "Olha que interessante!"],
+    [1.52, 4.16, "A água pura não acende a lâmpada."],
+    [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
+    [8.4, 11.32, "Sem íons, sem condutibilidade."]
+  ],
+  "dialogo1.9_v2": [
+    [0.08, 3.4, "Uuufffaa… Chegamos à última parte!"],
+    [3.43, 6.48, "Falta só aprender as regras de nomenclatura dos ácidos,"],
+    [6.48, 8.76, "usando a fórmula química como base."],
+    [8.76, 12.28, "E, claro, vou ser o mais direto possível pra não demorar."],
+    [12.28, 14.55, "Vamos começar pelos hidrácidos!"],
+    [14.55, 20.48, "Pra esses ácidos, a regra é esta: ácido, mais o nome do elemento ligado ao H,"],
+    [20.48, 22.44, "mais ídrico. Pronto!"],
+    [22.44, 26.53, "Só isso! Vamos fazer um exemplo: o H cê éli aqui."],
+    [26.53, 28.8, "Pela regra, fica: ácido…"],
+    [28.8, 30.88, "cloro… mais ídrico…"],
+    [30.88, 33.32, "Ácido clorídrico! Tá aí!"]
+  ],
+  "dialogo1.9B_v2": [
+    [0.0, 3.92, "Vamos fazer outro exemplo: o H bê érri aqui…"],
+    [3.92, 6.2, "Como fica o nome dele pela regra?"],
+    [6.32, 9.24, "Vamos lá: ácido… bromo…"],
+    [9.24, 11.92, "mais ídrico… bromídrico."],
+    [11.92, 14.76, "Ácido bromídrico! Pegou?!"]
+  ],
+  "dialogo1.9C_v2": [
+    [0.0, 3.72, "Vamos pra mais um exemplo: o H í agora…"],
+    [3.84, 7.12, "Ácido… iodo… mais ídrico…"],
+    [7.12, 9.92, "iodídrico. Ácido iodídrico!"],
+    [9.92, 11.4, "Legal, né?"]
+  ],
+  "dialogo1.9D_v2": [
+    [0.0, 1.76, "Por enquanto tá fácil, né?"],
+    [1.76, 5.48, "Vamos pro último exemplo: H₂ éssi."],
+    [5.59, 8.16, "Pela regra… ácido…"],
+    [8.16, 13.36, "O éssi aqui é o enxofre, mas, na nomenclatura, a gente usa o nome dele em latim,"],
+    [13.36, 15.6, "tá? O nome é sulfur."],
+    [15.6, 17.84, "Então fica: ácido…"],
+    [17.84, 21.28, "sulf… ídrico. Ácido sulfídrico!"],
+    [21.28, 25.68, "É isso! Tá, agora vamos ver a regra pros oxiácidos."],
+    [25.68, 27.16, "Dá o play ali."]
+  ],
+  "dialogo1.9E_v2": [
+    [0.0, 4.8, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
+    [4.8, 9.74, "porque não dá pra usar a mesma pra todos, como a gente faz com os hidrácidos."],
+    [9.74, 14.16, "Isso porque o mesmo elemento pode formar vários oxiácidos diferentes,"],
+    [14.16, 17.2, "dependendo do número de oxigênios na molécula."],
+    [17.2, 19.44, "Olha o caso do cloro, por exemplo."],
+    [19.44, 24.47, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes!"],
+    [24.52, 27.96, "E agora? Como fica a regra de nomenclatura?"]
+  ],
+  "dialogo1.9F_v2": [
+    [0.0, 4.56, "Bom, pra resolver esse problema, a gente pode usar o número de oxidação,"],
+    [4.56, 7.04, "o nox, do átomo central…"],
+    [7.04, 10.04, "Sim… é isso mesmo que você ouviu…"],
+    [10.04, 14.6, "a gente vai precisar calcular o nox pra dar nome aos oxiácidos."],
+    [14.95, 18.8, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
+    [18.8, 23.01, "E, como o assunto aqui não é nox, não vamos aprofundar o conceito."],
+    [23.01, 27.31, "Vamos usar um jeito de calcular bem objetivo, só pra aprender a dar nome mesmo,"],
+    [27.31, 29.57, "tá bom?! Tá, vamos lá!"],
+    [29.57, 33.96, "Vamos começar por este exemplo aqui: o H cê éli ó."]
+  ],
+  "dialogo1.9G_v2": [
+    [0.0, 3.64, "Pra calcular o nox do elemento central, que aqui é o cloro,"],
+    [3.64, 8.52, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
+    [8.52, 10.8, "o hidrogênio e o oxigênio."],
+    [10.8, 15.88, "Agora vem a parte importante: O nox do oxigênio nos ácidos é,"],
+    [15.88, 18.24, "via de regra, menos dois."],
+    [18.24, 20.04, "Guarde essa informação."],
+    [20.08, 23.76, "Já o hidrogênio aqui na frente é sempre mais um."],
+    [23.76, 29.84, "Pronto! Agora dá pra calcular o nox do cloro, porque a soma dos nox numa molécula é"],
+    [29.84, 32.24, "sempre zero! Então…"],
+    [32.24, 37.24, "que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
+  ],
+  "dialogo1.9GR_v2": [
+    [0.0, 5.4, "Exatamente! Pronto, você calculou o nox do cloro: mais um!"]
+  ],
+  "dialogo1.9GW_v2": [
+    [0.0, 4.48, "Calma, vamos pensar: o oxigênio aqui é menos dois."],
+    [4.48, 6.77, "O hidrogênio aqui é mais um."],
+    [6.77, 10.12, "Pra soma dar zero, aqui só pode ser mais um."],
+    [10.12, 13.92, "Vamos conferir: mais um com mais um dá mais dois."],
+    [13.92, 16.28, "Com o menos dois daqui, dá zero."],
+    [16.28, 20.04, "Então tá certo: o nox do cloro é mais um."]
+  ],
+  "dialogo1.9H_v2": [
+    [0.0, 5.16, "Muito bem… Com o nox calculado, a gente vai precisar de uma tabela pra dar nome ao"],
+    [5.16, 8.16, "ácido. Mas a gente vai montar essa tabela juntos."],
+    [8.16, 10.48, "Você vai ver que é beeemmm simples."],
+    [10.48, 11.56, "Vamos lá!"],
+    [11.91, 17.16, "O nox do elemento central nos oxiácidos varia de mais um a mais sete!"],
+    [17.52, 21.72, "De mais um a mais quatro, a gente diz que o nox éééé…"],
+    [21.72, 27.36, "baixo! E, quando o nox é baixo, a terminação do nome é oso."],
+    [27.36, 32.96, "Pegou? E, se além de baixo ele for um dos menores, mais um ou mais dois,"],
+    [32.96, 35.74, "a gente coloca o prefixo hipo."],
+    [35.74, 40.84, "Agora, se o nox for de mais cinco a mais sete, a gente diz que ele é alto!"],
+    [40.84, 44.72, "Quando o nox é alto, a terminação do nome é ico."],
+    [44.72, 50.16, "E, se além de alto ele for o maior, mais sete, a gente coloca o prefixo hiper,"],
+    [50.16, 52.38, "ou per, que é o mais usado."],
+    [52.38, 57.72, "Pronto. É isso! Ah, uma exceção importante: quando o elemento forma um único"],
+    [57.72, 63.36, "oxiácido, como o carbono, o boro e o silício, a terminação é sempre ico."],
+    [63.36, 67.56, "É por isso que o H₂ cê ó três se chama ácido carbônico,"],
+    [67.56, 69.58, "e não “carbonoso”."],
+    [69.58, 72.72, "Agora, vamos usar a tabela aí pra dar nome pro ácido."],
+    [72.72, 74.36, "É só dar o play."]
+  ],
+  "dialogo1.9H1_v2": [
+    [0.0, 4.52, "Pronto… Agora, vamos usar a tabela pra dar nome ao ácido."],
+    [4.52, 6.8, "O nox do cloro é mais um."],
+    [6.8, 9.64, "Esse nox é alto ou baixo?"]
+  ],
+  "dialogo1.9H1R_v2": [
+    [0.0, 4.28, "Certo! Se é baixo, a terminação é oso."]
+  ],
+  "dialogo1.9H1W_v2": [
+    [0.0, 5.32, "Calma, olhe a tabela: até mais quatro, o nox é considerado baixo."],
+    [5.32, 8.76, "E, se é baixo, a terminação é oso, né?"]
+  ],
+  "dialogo1.9H2_v2": [
+    [0.0, 5.44, "Tá… E, além de baixo, ele é um dos menores nox possíveis,"],
+    [5.44, 7.8, "mais um ou mais dois?"]
+  ],
+  "dialogo1.9H2R_v2": [
+    [0.0, 4.92, "Isso! Se é um dos menores, a gente coloca o prefixo hipo."]
+  ],
+  "dialogo1.9H2W_v2": [
+    [0.0, 2.72, "Pera aí… Olhe a tabela…"],
+    [2.72, 6.36, "Os menores nox são mais um e mais dois."],
+    [6.36, 8.08, "O do cloro deu mais um!"],
+    [8.08, 11.4, "Então, nesse caso, tem o prefixo hipo."]
+  ],
+  "dialogo1.9H3_v2": [
+    [0.0, 3.96, "Então pronto! Agora, vamos dar nome à substância…"],
+    [3.96, 6.96, "O nome dela é… ácido…"],
+    [6.96, 9.88, "cloro… Tem o prefixo hipo…"],
+    [9.88, 12.12, "e a terminação oso…"],
+    [12.12, 14.0, "Ácido hipocloroso!"],
+    [14.0, 16.36, "É isso! Conseguimos!"]
+  ],
+  "dialogo1_v2": [
+    [0.0, 4.23, "Parte um. O que são substâncias inorgânicas?"],
+    [4.88, 9.36, "Desde que a química se firmou como ciência, lá pelo fim do século dezoito,"],
+    [9.36, 14.55, "os químicos já registraram mais de cem milhões de substâncias diferentes!"],
+    [14.91, 20.16, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos:"],
+    [20.16, 25.12, "as substâncias orgânicas, que, simplificando, são aquelas formadas principalmente"],
+    [25.12, 31.12, "por carbono, e as substâncias inorgânicas, que reúnem quase todo o resto da tabela"],
+    [31.12, 36.64, "periódica. Só um detalhe: algumas substâncias com carbono são estudadas como"],
+    [36.64, 40.68, "inorgânicas, como o gás carbônico e o ácido carbônico,"],
+    [40.68, 43.0, "que você vai conhecer daqui a pouco."]
+  ],
+  "dica1_v2": [
+    [0.0, 3.52, "Pra descobrir, olhe os íons em cada solução."],
+    [3.52, 7.72, "Procure o frasco em que o único cátion é o H⁺."]
+  ],
+  "dica2_v2": [
+    [0.0, 3.84, "Mergulhe o papel de tornassol azul em cada solução."],
+    [3.84, 7.16, "Na presença de ácido, ele fica vermelho."]
+  ],
+  "dica3_v2": [
+    [0.0, 4.24, "O cátion liberado pelos ácidos é sempre o H⁺!"],
+    [4.24, 8.32, "Já o ânion é formado com o que sobra da molécula, ou seja,"],
+    [8.32, 10.28, "bê érri menos."]
+  ],
+  "quiz1_v2": [
+    [0.0, 3.56, "Qual dos frascos contém um ácido de Arrhenius?"]
+  ],
+  "quiz2_v2": [
+    [0.0, 5.36, "Usando o papel de tornassol azul aí embaixo, descubra qual frasco contém um ácido de"],
+    [5.36, 6.76, "Arrhenius."]
+  ],
+  "quiz2_extra_v2": [
+    [0.0, 6.12, "Agora você vai usar a pipeta aí pra descobrir qual béquer contém a substância ácida."]
+  ],
+  "quiz3_v2": [
+    [0.0, 4.28, "Observando a molécula do ácido bromídrico, H bê érri,"],
+    [4.28, 8.28, "qual alternativa mostra os íons que ela produz na água?"]
+  ],
+  "quiz4-1_v2": [
+    [0.0, 6.04, "Muito bem, vamos pra primeira questão: olhe com atenção pra todos os ácidos abaixo e"],
+    [6.04, 9.72, "me ajude a organizá-los de acordo com o que você aprendeu."]
+  ],
+  "quiz4-1A_v2": [
+    [0.0, 5.28, "A primeira organização é esta: arraste, um por um, os frascos de hidrácidos e"],
+    [5.28, 8.28, "oxiácidos pras prateleiras certas."]
+  ],
+  "quiz4-2_v2": [
+    [0.0, 4.72, "Agora, organize os ácidos pelo número de hidrogênios ionizáveis."],
+    [4.72, 6.72, "As categorias são estas…"],
+    [6.72, 10.6, "Vai lá: arraste um por um pro quadro certo."]
+  ],
+  "quiz4-3_v2": [
+    [0.0, 6.04, "Pelo que você aprendeu sobre a força dos ácidos, essa grandeza está relacionada a…"]
+  ],
+  "quiz4-4_v2": [
+    [0.0, 5.04, "Os béqueres a seguir têm três ácidos diferentes, na mesma concentração."],
+    [5.04, 8.28, "Toque neles em ordem crescente de força."]
+  ],
+  "quiz4-5_v2": [
+    [0.0, 4.56, "O professor Amauri Junior testou a condutibilidade elétrica de três ácidos"],
+    [4.56, 9.24, "diferentes, na mesma concentração, e montou a imagem a seguir."],
+    [9.24, 14.68, "Pelo que você sabe sobre força dos ácidos, qual deles é o ácido fraco?"]
+  ]
+};

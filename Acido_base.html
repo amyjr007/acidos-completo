@@ -68,7 +68,7 @@
   }
   #cover.saindo { opacity: 0; pointer-events: none; }
   /* com a capa aberta (translúcida), os controles do audiobook não aparecem por trás dela */
-  body:has(#cover:not(.saindo)) :is(#homeBtn, #quickNav, #playBtn, #ajudaBtn) { visibility: hidden; }
+  body:has(#cover:not(.saindo)) :is(#homeBtn, #quickNav, #playBtn, #ajudaBtn, #legenda, #repete) { visibility: hidden; }
 
   /* fundo: equações químicas animadas */
   #eqBg {
@@ -209,16 +209,18 @@
     position: fixed; inset: 0; z-index: 69;
     background: rgba(4, 10, 4, 0.55);
   }
-  #sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  #sheet {   /* fino e centralizado: a largura do maior título da lista */
+    position: fixed; left: 50%; bottom: 0; z-index: 70;
+    width: max-content; max-width: 94vw;
     background: #0d2110; color: var(--texto);
-    border-top: 2px solid var(--acid); border-radius: 20px 20px 0 0;
+    border: 2px solid var(--acid); border-bottom: 0; border-radius: 20px 20px 0 0;
     max-height: 72vh; display: flex; flex-direction: column;
-    transform: translateY(105%); transition: transform .35s ease;
+    transform: translate(-50%, 105%); transition: transform .35s ease;
     font-family: system-ui, sans-serif;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  #sheet.open { transform: translateY(0); }
+  #sheet.open { transform: translate(-50%, 0); }
+  @media (max-width: 520px) { #sheetList li { white-space: normal; } }   /* celular: o título longo quebra a linha em vez de passar da tela */
   .sheet-head {
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 18px 10px; border-bottom: 1px solid rgba(166,229,52,.22);
@@ -232,12 +234,54 @@
     margin: 0; padding: 6px 18px 18px 40px; overflow-y: auto;
   }
   #sheetList li {
-    padding: 13px 10px; font-size: 15px; cursor: pointer;
+    padding: 13px 10px; white-space: nowrap; font-size: 15px; cursor: pointer;
     border-bottom: 1px solid rgba(166, 229, 52, 0.12);
   }
   #sheetList li::marker { color: var(--acid); font-weight: 800; }
   #sheetList li.ativa { color: var(--acid); font-weight: 800; }
   #sheetList li:active { background: rgba(166, 229, 52, 0.1); }
+  /* VELOCIDADE DA FALA e LEGENDAS no sumário (lado a lado, acima da lista) */
+  .sheet-opcoes { display: flex; gap: 10px; padding: 12px 18px 4px; }
+  .nav-vel, .nav-leg {
+    flex: 1 1 auto; display: flex; align-items: center; gap: 9px; padding: 10px 13px;
+    border-radius: 14px; cursor: pointer; font: 700 14.5px system-ui, sans-serif; text-align: left;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .nav-vel:active, .nav-leg:active { transform: scale(.97); }
+  .nav-vel svg, .nav-leg svg { flex: none; width: 22px; height: 22px; }
+  .nav-vel-txt, .nav-leg-txt { flex: 1 1 auto; white-space: nowrap; }
+  .nav-vel { border: 0; color: #0a1a06; background: linear-gradient(135deg, #c8f76a, var(--acid-2)); box-shadow: 0 6px 16px rgba(166,229,52,.28); }
+  .nav-vel svg { fill: #0a1a06; }
+  .nav-vel-v { flex: none; min-width: 3.2ch; padding: 3px 8px; border-radius: 9px; text-align: center;
+    font-weight: 800; color: var(--acid-2); background: #0d2110; font-variant-numeric: tabular-nums; }
+  .nav-leg { border: 2px solid rgba(166,229,52,.55); color: var(--acid); background: transparent; }
+  .nav-leg svg { fill: none; stroke: currentColor; stroke-width: 2; }
+  .nav-leg-chave { flex: none; position: relative; width: 40px; height: 22px; border-radius: 11px; background: rgba(166,229,52,.22); transition: background .2s ease; }
+  .nav-leg-chave::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: #eaf7d9; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .2s ease; }
+  .nav-leg.ligada { color: #0a1a06; background: var(--acid); border-color: var(--acid); }
+  .nav-leg.ligada .nav-leg-chave { background: #0d2110; }
+  .nav-leg.ligada .nav-leg-chave::after { transform: translateX(18px); background: var(--acid); }
+  @media (max-width: 420px) { .sheet-opcoes { gap: 8px; padding: 10px 14px 2px; } .nav-vel, .nav-leg { font-size: 13px; padding: 8px 10px; gap: 6px; } }
+  /* a faixa da legenda, embaixo (acima da navegação rápida); não pega o toque */
+  #legenda {
+    position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 59; transform: translateX(-50%);
+    max-width: min(920px, 88vw); width: max-content; padding: 7px 16px; border-radius: 12px; pointer-events: none;
+    background: rgba(6, 14, 8, .84); color: #fff; font: 600 clamp(15px, 4vw, 22px)/1.3 system-ui, sans-serif;
+    text-align: center; opacity: 0; transition: opacity .15s ease;
+  }
+  #legenda.on { opacity: 1; }
+  /* ↺ OUVIR DE NOVO A ÚLTIMA FALA: círculo menor à esquerda do play */
+  #repete {
+    position: fixed; right: 84px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
+    width: 41px; height: 41px; border-radius: 50%; padding: 0; cursor: pointer;
+    display: grid; place-items: center; color: var(--acid);
+    background: var(--painel); border: 1.5px solid rgba(166, 229, 52, .6);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .4); transition: transform .15s ease, opacity .3s ease;
+  }
+  #repete[hidden] { display: none; }
+  #repete svg { width: 20px; height: 20px; }
+  #repete:active { transform: scale(.9); }
 
   /* ---------- Selo de versão ---------- */
   #versao {
@@ -2245,7 +2289,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.218.0</div>
+<div id="versao">v1.219.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2805,8 +2849,22 @@
     <span>Sum&aacute;rio</span>
     <button id="sheetClose" aria-label="Fechar sumário">&#10005;</button>
   </div>
+  <div class="sheet-opcoes">
+    <button id="navVel" class="nav-vel" type="button" aria-label="Velocidade da fala: normal. Toque para trocar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/></svg>
+      <span class="nav-vel-txt">Velocidade</span><span class="nav-vel-v">1&times;</span>
+    </button>
+    <button id="navLeg" class="nav-leg" type="button" aria-pressed="false" aria-label="Legendas desligadas. Toque para ligar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h4M13 11h4M7 15h7"/></svg>
+      <span class="nav-leg-txt">Legendas</span><span class="nav-leg-chave"></span>
+    </button>
+  </div>
   <ol id="sheetList"></ol>
 </div>
+<div id="legenda" aria-hidden="true"></div>
+<button id="repete" type="button" hidden title="Ouvir de novo a última fala" aria-label="Ouvir de novo a última fala">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const scene = new THREE.Scene();
@@ -10654,6 +10712,153 @@ async function atualizarApp() {
     startY = null; pulling = false;
   });
 })();
+</script>
+<!-- o texto das narrações, para as legendas (gerado a partir das transcrições; pode corrigir à mão) -->
+<script src="legendas.js"></script>
+<script>
+/* =====================================================================
+   VELOCIDADE DA FALA e LEGENDAS — no sumário (como no app da tabela periódica)
+   · velocidade: 1× → 1,1× → 1,2× → 1×; a voz acelera sem mudar de tom. A coreografia
+     acompanha sozinha (os eventos leem player.currentTime). Vale para todas as falas
+     (narração e falas dos quizzes), não para os efeitos sonoros. Fica guardada no aparelho.
+   · legendas: liga/desliga; a frase de cada fala aparece embaixo, no tempo do áudio.
+   ===================================================================== */
+const EFEITOS = /\/(applause|click_sound|error|funfare|lowscore|moving_arm|right|statistics)\.(mp3|m4a)$/i;
+const ehFala = a => { try { const u = decodeURIComponent(a.currentSrc || a.src || ''); return /\/audios\//i.test(u) && !EFEITOS.test(u); } catch (_) { return false; } };
+const Velocidade = {
+  CHAVE: 'acidos-velocidade',
+  NIVEIS: [1, 1.1, 1.2],
+  v: (() => { try { const g = Number(localStorage.getItem('acidos-velocidade')); return [1, 1.1, 1.2].includes(g) ? g : 1; } catch (_) { return 1; } })(),
+  aplicar(a) {
+    if (!a || !('playbackRate' in a)) return;
+    a.preservesPitch = true; a.defaultPlaybackRate = this.v; a.playbackRate = this.v;
+  },
+  trocar() {
+    const N = this.NIVEIS;
+    this.v = N[(N.indexOf(this.v) + 1) % N.length];
+    try { localStorage.setItem(this.CHAVE, String(this.v)); } catch (_) {}
+    this.aplicar(player);
+    LEGENDA.falas.forEach(a => this.aplicar(a));
+    this.botao();
+  },
+  botao() {
+    const b = $id('navVel'); if (!b) return;
+    const txt = String(this.v).replace('.', ',');
+    b.querySelector('.nav-vel-v').textContent = txt + '×';
+    b.classList.toggle('rapido', this.v !== 1);
+    b.setAttribute('aria-label', 'Velocidade da fala: ' + (this.v !== 1 ? txt + ' vezes' : 'normal') + '. Toque para trocar');
+  }
+};
+const LEGENDA = {
+  CHAVE: 'acidos-legendas',
+  liga: (() => { try { return localStorage.getItem('acidos-legendas') === '1'; } catch (_) { return false; } })(),
+  el: $id('legenda'),
+  falas: new Set(),
+  texto: '',
+  tab: null,
+  // o nome do arquivo, sem a pasta e sem o .mp3 (em minúsculas): é a chave em LEGENDAS
+  chave(a) {
+    if (a._legSrc !== a.src) {
+      a._legSrc = a.src;
+      try { a._legChave = decodeURIComponent(new URL(a.src, location.href).pathname.split('/').pop()).replace(/\.mp3$/i, '').toLowerCase(); }
+      catch (_) { a._legChave = ''; }
+    }
+    return a._legChave;
+  },
+  cues(k) {
+    if (!this.tab) { this.tab = {}; if (typeof LEGENDAS !== 'undefined') for (const n in LEGENDAS) this.tab[n.toLowerCase()] = LEGENDAS[n]; }
+    return this.tab[k];
+  },
+  ve(a) {
+    if (!this.cues(this.chave(a))) return;
+    this.falas.add(a);
+    if (this.liga) this.anda();
+  },
+  trocar() {
+    this.liga = !this.liga;
+    try { localStorage.setItem(this.CHAVE, this.liga ? '1' : '0'); } catch (_) {}
+    this.botao();
+    if (this.liga) this.anda(); else this.mostra('');
+  },
+  botao() {
+    const b = $id('navLeg'); if (!b) return;
+    b.classList.toggle('ligada', this.liga);
+    b.setAttribute('aria-pressed', String(this.liga));
+    b.setAttribute('aria-label', 'Legendas ' + (this.liga ? 'ligadas. Toque para desligar' : 'desligadas. Toque para ligar'));
+  },
+  mostra(t) {
+    if (t === this.texto) return;
+    this.texto = t;
+    if (t) this.el.textContent = t;
+    this.el.classList.toggle('on', !!t);
+  },
+  // a cada quadro: a fala que está tocando (a última que começou) e a frase dela neste segundo
+  anda() {
+    if (this._quadro) return;
+    const passo = () => {
+      this._quadro = 0;
+      if (!this.liga) { this.mostra(''); return; }
+      let a = null;
+      for (const f of this.falas) {
+        if (!f.paused && !f.ended) a = f;
+        else if (f !== player) this.falas.delete(f);
+      }
+      if (!a && this.falas.has(player) && !player.ended && player.currentTime > 0) a = player;   // pausada: a frase fica
+      let t = '';
+      if (a) { const cs = this.cues(this.chave(a)) || [], s = a.currentTime; for (const c of cs) if (s >= c[0] && s < c[1]) { t = c[2]; break; } }
+      this.mostra(t);
+      if (a || this.falas.size) this._quadro = requestAnimationFrame(passo);
+    };
+    this._quadro = requestAnimationFrame(passo);
+  }
+};
+{ // toda fala passa pelo play: é ali que a velocidade e a legenda ficam sabendo dela
+  const toca = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    if (ehFala(this)) { Velocidade.aplicar(this); LEGENDA.ve(this); if (typeof REPETE !== 'undefined' && this !== REPETE.voz) REPETE.ultima = this; }
+    return toca.apply(this, arguments);
+  };
+}
+$id('navVel').addEventListener('click', e => { e.stopPropagation(); Velocidade.trocar(); });
+
+/* ↺ OUVIR DE NOVO A ÚLTIMA FALA (como no app da tabela periódica)
+   · a última fala foi a narração: a faixa toca de novo desde o começo, com os eventos
+     (do mesmo jeito que tinha começado: tocarFaixa, como o sumário, ou tocarFaixaSuave nas
+     cenas interativas do 1.8, que não podem ser desmontadas). O que o fim dela abriu
+     (quiz, botões) é fechado pelo próprio tocarFaixa e volta a abrir quando ela acabar.
+   · a última fala foi solta (pergunta ou resposta de quiz): só a VOZ volta; a tela fica como está. */
+const REPETE = {
+  el: $id('repete'),
+  ultima: null,          // o <audio> da última fala que começou
+  suave: false,          // a faixa atual começou por tocarFaixaSuave?
+  voz: null,
+  calaVoz() { if (this.voz) { this.voz.pause(); this.voz = null; } },
+  clique() {
+    const a = this.ultima;
+    if (!a) return;
+    this.calaVoz();
+    if (a === player) {
+      if (faixaAtual < 0) return;
+      if (this.suave) tocarFaixaSuave(FAIXAS[faixaAtual].id); else tocarFaixa(faixaAtual);
+      return;
+    }
+    const v = new Audio(a.src);
+    this.voz = v;
+    const fim = () => { if (this.voz === v) this.voz = null; };
+    v.addEventListener('ended', fim); v.addEventListener('error', fim);
+    v.play().catch(fim);
+  },
+  tique() { this.el.hidden = !this.ultima; }
+};
+{
+  const _tf = tocarFaixa, _tfs = tocarFaixaSuave;
+  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); return _tf.apply(this, arguments); };
+  tocarFaixaSuave = function () { REPETE.suave = true; REPETE.calaVoz(); return _tfs.apply(this, arguments); };
+}
+REPETE.el.addEventListener('click', e => { e.stopPropagation(); REPETE.clique(); });
+setInterval(() => REPETE.tique(), 200);
+$id('navLeg').addEventListener('click', e => { e.stopPropagation(); LEGENDA.trocar(); });
+Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
 </script>
 <script>
 /* =====================================================================
