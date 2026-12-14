@@ -185,7 +185,7 @@
   }
   #playBtn:active { transform: scale(.92); }
   /* play piscando (tutorial do dialogo0): chama o toque até o aluno apertar */
-  #playBtn.pisca { animation: playPisca 1s ease-in-out infinite; }
+  #playBtn.pisca, #btnComecar.pisca { animation: playPisca 1s ease-in-out infinite; }   /* (v1.224) o COMEÇAR também, no fim do tutorial */
   @keyframes playPisca {
     0%, 100% { transform: scale(1);    box-shadow: 0 6px 18px var(--acid-glow); }
     50%      { transform: scale(1.1);  box-shadow: 0 0 0 10px rgba(166,229,52,.22), 0 0 34px var(--acid-glow); }
@@ -2323,7 +2323,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.223.0</div>
+<div id="versao">v1.224.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5569,11 +5569,13 @@ const EVENTOS = {
     { t: 63.3, fn: () => maoMover(centro($id('sheetList').children[0]), 700) },          // "ir direto pra qualquer parte"
     { t: 64.2, fn: () => maoMover(centro($id('sheetList').children[1]), 700) },
     { t: 65.1, fn: () => maoMover(centro($id('sheetList').children[2]), 700) },
-    { t: 66.6, fn: () => maoMover(centro($id('sheetClose')), 700) },
-    { t: 67.5, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // "No mais, é isso"
-    // "Quando quiser, clique no play ali pra começar"
-    { t: 68.6, fn: () => maoMover(centro($id('playBtn'), 14), 1100) },
-    { t: 70.3, fn: () => { maoClique(); $id('playBtn').classList.add('pisca'); } },     // "play": pisca até o aluno apertar
+    { t: 66.2, fn: () => maoMover(centro($id('sheetClose')), 600) },
+    { t: 67.0, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // fecha o sumário antes do "No mais"
+    { t: 67.5, fn: () => maoMover(centro($id('homeBtn'), 12), 650) },                   // "No mais…"
+    { t: 68.2, fn: () => { maoClique(); $id('veuTut').classList.remove('on'); tut0Capa(true); } },   // "…É isso": clica na casinha e volta pra capa
+    // "Quando quiser, clique no play ali pra começar" — na capa, o play é o COMEÇAR
+    { t: 69.0, fn: () => maoMover(centro($id('btnComecar'), 14), 1100) },
+    { t: 70.36, fn: () => { maoClique(); $id('btnComecar').classList.add('pisca'); } },  // "play": o COMEÇAR pisca até o aluno apertar
     { t: 71.4, fn: () => tutorHand.classList.remove('show') },
   ]),
   'dialogo1': () => rodarStory([
@@ -10922,7 +10924,7 @@ function tut0Limpar() {
   if (tut0CapaAberta) { tut0CapaAberta = false; $id('cover').classList.add('saindo'); }
   tutorHand.style.zIndex = ''; tutorHand.classList.remove('show', 'tap');
   $id('veuTut').classList.remove('on');
-  $id('playBtn').classList.remove('pisca');
+  $id('playBtn').classList.remove('pisca'); $id('btnComecar').classList.remove('pisca');
   if (sheet.classList.contains('open')) fecharSumario();
   Velocidade.botao(); LEGENDA.botao();
 }
@@ -11179,7 +11181,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   const K = 'acidos-retomar';
   function salvar() {
     try {
-      const naCapa = !$id('cover').classList.contains('saindo') && !tut0CapaAberta;
+      const naCapa = !$id('cover').classList.contains('saindo') && !(tut0CapaAberta && !faixaTerminou);   // o fim do tutorial também é capa
       if (faixaAtual < 0 || naCapa) { sessionStorage.removeItem(K); return; }
       sessionStorage.setItem(K, JSON.stringify({
         i: faixaAtual, t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
