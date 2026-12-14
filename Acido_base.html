@@ -2243,7 +2243,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.215.0</div>
+<div id="versao">v1.216.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4740,8 +4740,8 @@ renderer.domElement.addEventListener('pointerdown', e => {
   renderer.domElement.setPointerCapture(e.pointerId);
   hideHint();
 
-  if (freeCam) {   // modo livre: sem pipeta; 1 dedo gira, 2 dedos pan, pinça zoom
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (freeCam) {   // modo livre: sem pipeta; 1 dedo gira, 2 dedos pan, pinça zoom · mouse: Ctrl/Shift/botão direito + arrastar = pan
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.ctrlKey || e.shiftKey || e.button === 2 });
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       lastPinch = Math.hypot(a.x - b.x, a.y - b.y);
@@ -4858,8 +4858,8 @@ renderer.domElement.addEventListener('pointermove', e => {
   if (pointers.size === 1) {
     if (freeCam) {
       holdMaybeCancel(e);
-      theta -= dx * 0.006;
-      phi -= dy * 0.006;
+      if (prev.pan || e.ctrlKey) pan(dx, dy);   // Ctrl + arrastar (ou botão direito / Shift) = mover a câmera
+      else { theta -= dx * 0.006; phi -= dy * 0.006; }
       updateCamera();
     } else if (prev.button === 2 || prev.shift) {
       pan(dx, dy);
@@ -5200,7 +5200,7 @@ function fecharCamLivre() {
   freeCam = false; camLocked = true;
   camDevBox.hidden = true; camBox.hidden = true; holdClear();
 }
-document.getElementById('versao').addEventListener('click', () => { freeCam ? fecharCamLivre() : abrirCamLivre(); });
+// selo de versão: 2 toques = modo câmera · segurar ~1 s = modo textos (ver MODOS DE EDIÇÃO no fim do arquivo)
 // (selo de versão: v1.109.0 — Q6/7/8 (força: 1 hidrácido + 2 oxiácidos), pontuação e card final com nota + statistics + play)
 document.getElementById('camDevClose').addEventListener('click', fecharCamLivre);
 document.getElementById('camDevGo').addEventListener('click', () => {
@@ -10565,6 +10565,216 @@ async function atualizarApp() {
       pr.style.transform = '';
     }
     startY = null; pulling = false;
+  });
+})();
+</script>
+<script>
+/* =====================================================================
+   MODOS DE EDIÇÃO (para ajustar o app e colar o resultado na conversa)
+   · F = modo CÂMERA  — arrastar gira · Ctrl + arrastar (ou botão direito / Shift) move (pan) · roda = zoom
+                        celular: 2 toques rápidos na versão · 1 dedo gira · 2 dedos pan/pinça
+   · G = modo TEXTOS  — arrastar move textos e fórmulas · roda (ou pinça) muda o tamanho
+                        Shift + arrastar pega o bloco de fora (ex.: a fórmula inteira em vez de um pedaço)
+                        celular: segurar o dedo ~1 s na versão
+   · a MESMA letra, Esc ou o botão "Salvar e sair" fecha o modo e copia para a área de transferência:
+     câmera → a posição atual (irParaCamera(...)) · textos → as mudanças feitas
+   ===================================================================== */
+(() => {
+  let modo = null;                         // null | 'camera' | 'textos'
+  const css = document.createElement('style');
+  css.textContent = `
+    #edBar{position:fixed;top:10px;left:50%;translate:-50% 0;z-index:100000;display:flex;gap:10px;align-items:center;
+      background:rgba(14,22,17,.92);color:#e9f3e4;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:12px;
+      border:1px solid rgba(166,229,52,.55);box-shadow:0 6px 24px rgba(0,0,0,.45);max-width:94vw;pointer-events:auto}
+    #edBar .ed-dica{font-weight:500;opacity:.8;font-size:12px}
+    #edBar button{font:700 12px system-ui,sans-serif;background:#a6e534;color:#10200a;border:0;border-radius:8px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+    body.ed-textos *{pointer-events:auto !important;user-select:none !important}
+    body.ed-textos canvas{pointer-events:none !important}
+    body.ed-textos, body.ed-textos *{cursor:default}
+    .ed-hover{outline:2px dashed #ffd54a !important;outline-offset:3px}
+    .ed-sel{outline:2px solid #ffd54a !important;outline-offset:3px;cursor:move !important}
+    .ed-mudou{outline-color:#7cf08a !important}`;
+  document.head.appendChild(css);
+  const bar = document.createElement('div'); bar.id = 'edBar'; bar.hidden = true;
+  bar.innerHTML = '<span class="ed-tit"></span><span class="ed-dica"></span><button type="button">Salvar e sair</button>';
+  document.body.appendChild(bar);
+  const setBar = (tit, dica) => { bar.querySelector('.ed-tit').textContent = tit; bar.querySelector('.ed-dica').textContent = dica; bar.hidden = false; };
+  bar.querySelector('button').addEventListener('click', e => { e.stopPropagation(); sair(); });
+  const toque = matchMedia('(pointer: coarse)').matches;
+  const onde = () => {
+    const f = (typeof FAIXAS !== 'undefined' && FAIXAS[faixaAtual]) ? FAIXAS[faixaAtual].id : '—';
+    return `faixa ${f} @ ${(player.currentTime || 0).toFixed(1)} s · tela ${innerWidth}×${innerHeight}`;
+  };
+  const versao = () => (document.getElementById('versao').textContent || '').trim();
+  function pausar() { clearTimeout(_pausaTimer); if (!player.paused) player.pause(); }
+
+  /* ---------------- câmera ---------------- */
+  function entraCamera(viaToque) {
+    if (modo) return;
+    modo = 'camera'; pausar();
+    abrirCamLivre(true);
+    setBar('📷 Câmera', viaToque || toque ? '1 dedo gira · 2 dedos move · pinça zoom · 2 toques na versão salva'
+                                          : 'arrastar gira · Ctrl+arrastar move · roda zoom · F ou Esc salva');
+  }
+  function saiCamera() {
+    const trecho = trechoCamera(snapshotCamera());
+    fecharCamLivre();
+    copiar(trecho);
+    showMsg('Câmera copiada: ' + trecho);
+  }
+
+  /* ---------------- textos e fórmulas ---------------- */
+  const mexidos = new Map();               // elemento → { t0, s0, desc }
+  let hover = null, sel = null, arrasto = null, pinca = null;
+  const dedos = new Map();
+  const NAO = '#edBar, #versao, script, style, canvas';
+  const lerT = el => { const p = (el.style.translate || '0px 0px').split(' ').map(parseFloat); return { x: p[0] || 0, y: p[1] || 0 }; };
+  const lerS = el => parseFloat(el.style.scale) || 1;
+  function visivel(el) {
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+    let op = 1;
+    for (let a = el; a && a !== document.body; a = a.parentElement) { op *= parseFloat(getComputedStyle(a).opacity); if (op < 0.05) return false; }
+    const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2;
+  }
+  const temTexto = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || /^(svg|img)$/i.test(el.tagName);
+  // sobe até o "bloco" com nome: um id ou uma legenda (.st-item)
+  function bloco(el, fora) {
+    let a = el;
+    while (a && a !== document.body && !(a.id || a.classList.contains('st-item'))) a = a.parentElement;
+    if (fora && a && a !== document.body) { let b = a.parentElement; while (b && b !== document.body && !b.id) b = b.parentElement; if (b && b !== document.body && visivel(b)) a = b; }
+    return a && a !== document.body ? a : null;
+  }
+  function pega(x, y, fora) {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el.closest(NAO) || el === document.body || el === document.documentElement) continue;
+      const alvo = el.closest('svg') || el;
+      if (!temTexto(alvo) || !visivel(alvo)) continue;
+      const b = bloco(alvo, fora); if (b) return b;
+    }
+    return null;
+  }
+  function descreve(el) {
+    let s = el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + [...el.classList].filter(c => !c.startsWith('ed-')).join('.');
+    const txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    return s + (txt ? ` "${txt.length > 50 ? txt.slice(0, 50) + '…' : txt}"` : '');
+  }
+  const registra = el => { if (!mexidos.has(el)) mexidos.set(el, { t0: lerT(el), s0: lerS(el), desc: descreve(el) }); };
+  const marcaHover = el => { if (hover === el) return; if (hover) hover.classList.remove('ed-hover'); hover = el; if (el) el.classList.add('ed-hover'); };
+  const marcaSel = el => { if (sel) sel.classList.remove('ed-sel'); sel = el; if (el) el.classList.add('ed-sel'); };
+
+  function entraTextos() {
+    if (modo) return;
+    modo = 'textos'; pausar();
+    document.body.classList.add('ed-textos');
+    setBar('✎ Textos e fórmulas', toque ? 'arrastar move · pinça muda o tamanho · segure na versão pra salvar'
+                                        : 'arrastar move · roda muda o tamanho · Shift pega o bloco todo · G ou Esc salva');
+  }
+  function relatorioTextos() {
+    const linhas = [];
+    mexidos.forEach((v, el) => {
+      const t = lerT(el), s = lerS(el);
+      const mt = Math.abs(t.x - v.t0.x) > 0.5 || Math.abs(t.y - v.t0.y) > 0.5, ms = Math.abs(s - v.s0) > 0.005;
+      if (!mt && !ms) return;
+      linhas.push('• ' + v.desc);
+      if (mt) {
+        const dx = Math.round(t.x - v.t0.x), dy = Math.round(t.y - v.t0.y);
+        linhas.push(`  posição: ${dx >= 0 ? '→' : '←'} ${Math.abs(dx)}px, ${dy >= 0 ? '↓' : '↑'} ${Math.abs(dy)}px` +
+                    `  (${Math.abs(dx / innerWidth * 100).toFixed(1)}% da largura, ${Math.abs(dy / innerHeight * 100).toFixed(1)}% da altura)`);
+      }
+      if (ms) linhas.push(`  tamanho: ${v.s0.toFixed(2)} → ${s.toFixed(2)}`);
+    });
+    return linhas.length ? `ALTERAÇÕES DE TEXTOS · ${versao()} · ${onde()}\n\n` + linhas.join('\n') : '';
+  }
+  function saiTextos() {
+    const txt = relatorioTextos();
+    marcaHover(null); marcaSel(null);
+    mexidos.forEach((v, el) => el.classList.remove('ed-mudou'));
+    mexidos.clear(); dedos.clear(); arrasto = pinca = null;
+    document.body.classList.remove('ed-textos');
+    if (!txt) { showMsg('Modo textos: nada foi alterado.'); return; }
+    copiar(txt);
+    showMsg('Alterações dos textos copiadas!');
+  }
+  // no modo textos nada chega ao app: só a barra e a versão continuam funcionando
+  const bloqueia = e => modo === 'textos' && !e.target.closest('#edBar, #versao');
+  ['click', 'dblclick', 'contextmenu', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(tipo =>
+    addEventListener(tipo, e => { if (bloqueia(e)) { e.stopImmediatePropagation(); if (e.cancelable && tipo !== 'touchstart') e.preventDefault(); } }, { capture: true, passive: false }));
+  addEventListener('pointerdown', e => {
+    if (!bloqueia(e)) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2 && sel) {
+      const [a, b] = [...dedos.values()]; arrasto = null;
+      pinca = { d0: Math.hypot(a.x - b.x, a.y - b.y), s0: lerS(sel) }; registra(sel); return;
+    }
+    const el = pega(e.clientX, e.clientY, e.shiftKey);
+    marcaSel(el);
+    if (el) { registra(el); arrasto = { id: e.pointerId, x0: e.clientX, y0: e.clientY, base: lerT(el) }; }
+  }, true);
+  addEventListener('pointermove', e => {
+    if (modo !== 'textos') return;
+    if (!dedos.has(e.pointerId)) {                           // mouse passando por cima: mostra o que vai pegar
+      if (e.pointerType === 'mouse' && !e.target.closest('#edBar')) marcaHover(pega(e.clientX, e.clientY, e.shiftKey));
+      return;
+    }
+    e.stopImmediatePropagation(); e.preventDefault();
+    const p = dedos.get(e.pointerId); p.x = e.clientX; p.y = e.clientY;
+    if (pinca && sel && dedos.size === 2) {
+      const [a, b] = [...dedos.values()];
+      sel.style.scale = Math.max(0.2, Math.min(5, pinca.s0 * Math.hypot(a.x - b.x, a.y - b.y) / pinca.d0)).toFixed(3);
+      sel.classList.add('ed-mudou');
+    } else if (arrasto && arrasto.id === e.pointerId && sel) {
+      sel.style.translate = `${Math.round(arrasto.base.x + e.clientX - arrasto.x0)}px ${Math.round(arrasto.base.y + e.clientY - arrasto.y0)}px`;
+      sel.classList.add('ed-mudou');
+    }
+  }, true);
+  const solta = e => {
+    if (modo !== 'textos' || !dedos.has(e.pointerId)) return;
+    e.stopImmediatePropagation();
+    dedos.delete(e.pointerId);
+    if (dedos.size < 2) pinca = null;
+    if (arrasto && arrasto.id === e.pointerId) arrasto = null;
+  };
+  addEventListener('pointerup', solta, true);
+  addEventListener('pointercancel', solta, true);
+  addEventListener('wheel', e => {
+    if (modo !== 'textos') return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const el = pega(e.clientX, e.clientY, e.shiftKey) || sel; if (!el) return;
+    marcaSel(el); registra(el);
+    el.style.scale = Math.max(0.2, Math.min(5, lerS(el) * (e.deltaY > 0 ? 0.96 : 1.04))).toFixed(3);
+    el.classList.add('ed-mudou');
+  }, { capture: true, passive: false });
+
+  /* ---------------- teclado e versão (celular) ---------------- */
+  function sair() { const m = modo; modo = null; bar.hidden = true; if (m === 'camera') saiCamera(); else if (m === 'textos') saiTextos(); }
+  addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (modo && (k === 'escape' || (k === 'f' && modo === 'camera') || (k === 'g' && modo === 'textos'))) { e.preventDefault(); e.stopImmediatePropagation(); sair(); return; }
+    if (modo) return;
+    if (k === 'f') { e.preventDefault(); entraCamera(false); }
+    else if (k === 'g') { e.preventDefault(); entraTextos(); }
+  }, true);
+  const ver = document.getElementById('versao');
+  let ultimoToque = 0, timerSegura = null, segurou = false;
+  ver.addEventListener('pointerdown', () => {
+    segurou = false; clearTimeout(timerSegura);
+    timerSegura = setTimeout(() => {                         // segurar ~1 s: liga/desliga o modo textos
+      segurou = true;
+      if (modo === 'textos') sair(); else if (!modo) entraTextos();
+    }, 900);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => ver.addEventListener(t, () => clearTimeout(timerSegura)));
+  ver.addEventListener('click', e => {
+    e.stopPropagation();
+    if (segurou) { segurou = false; return; }
+    const agora = Date.now();
+    if (agora - ultimoToque < 450) {                          // 2 toques rápidos: liga/desliga o modo câmera
+      ultimoToque = 0;
+      if (modo === 'camera') sair(); else if (!modo) entraCamera(true);
+    } else ultimoToque = agora;
   });
 })();
 </script>
