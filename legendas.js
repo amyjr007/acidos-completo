@@ -1710,6 +1710,23 @@ var LEGENDAS = {
     [64.24, 67.52, "qualquer parte do assunto abordado, sem rodeios."],
     [67.52, 72.2, "No mais, é isso. Quando quiser, clique no play ali pra começar."]
   ],
+  "dialogo1.1A_v3": [
+    [0.0, 3.12, "Muito bem, vamo começar pelos ácidos…"],
+    [3.12, 6.16, "Eles são bem fáceis de identificar pela fórmula."],
+    [6.16, 12.5, "Quer ver?! Vamo lá: Nas substâncias inorgânicas, a fórmula dos ácidos sempre vai"],
+    [12.5, 15.18, "começar com o H na frente."],
+    [15.5, 19.98, "Tá, dá uma olhada nesses exemplos de ácidos inorgânicos bem aqui."],
+    [19.98, 23.9, "Veja que em todos eles, o hidrogênio fica na frente da fórmula,"],
+    [23.9, 25.74, "exatamente como mencionamos."],
+    [25.74, 26.82, "Tá vendo?"],
+    [27.31, 31.62, "Mas fica de olho que existem duas exceções entre as substâncias compostas:"],
+    [31.62, 36.86, "a água, H₂O, e a água oxigenada, H₂O₂."],
+    [36.86, 40.57, "Elas começam com H, mas não entram no grupo dos ácidos,"],
+    [40.57, 42.53, "tá bom? Facinho, né?"],
+    [42.74, 47.54, "Então não esquece: se começar com H e não for uma dessas exceções,"],
+    [47.54, 50.46, "a substância deve ser um ácido, sacou?!"],
+    [50.46, 55.14, "Olhe de novo pros exemplos aí e clica em “ok” pra gente ir pro próximo."]
+  ],
   "dialogo1.1_v3": [
     [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
     [4.96, 6.72, "com as suas propriedades."],

@@ -331,6 +331,15 @@
     font: 700 15px/1 system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; white-space: nowrap;
     color: var(--acid); text-shadow: 0 0 10px var(--acid-glow); opacity: 0; }
   #toqueTela.on span { animation: toqueRespira 2.2s ease-in-out .3s infinite; }
+  /* (v1.237) botão OK: fim do 1.1A, no lugar do play */
+  #okBtn { position: fixed; left: 50%; bottom: calc(120px + env(safe-area-inset-bottom)); z-index: 60;
+    transform: translateX(-50%) scale(.8); padding: 13px 44px; border: none; border-radius: 999px; cursor: pointer;
+    font: 900 19px/1 system-ui, sans-serif; letter-spacing: 1px; color: #0a1a06;
+    background: linear-gradient(145deg, #baf34f, var(--acid-2)); box-shadow: 0 0 22px var(--acid-glow);
+    opacity: 0; visibility: hidden; pointer-events: none; -webkit-tap-highlight-color: transparent;
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .25, 1.4), visibility 0s .3s; }
+  #okBtn.on { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .25, 1.4); }
   @keyframes toqueRespira { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   /* ---------- Camada de textos das narrações ---------- */
@@ -1096,6 +1105,11 @@
   }
   /* sobe o texto das regras em relação ao centro */
   .st-sobe { position: relative; top: -4.1rem; }
+  /* (v1.237) frase digitada junto com a fala: o cursor não ocupa lugar e o que falta fica invisível */
+  .st-digita { max-width: 620px; line-height: 1.35; }
+  .st-digita .falta { visibility: hidden; }
+  .st-digita .caret { position: relative; }
+  .st-digita .caret::after { content: ''; position: absolute; left: 1px; top: .1em; width: 2px; height: 1.05em; background: var(--acid); }
   /* trecho destacado que pulsa dentro de uma frase */
   .dest { display: inline-block; }
   .dest.pulsar { animation: destPulsa .6s ease-in-out 2; }
@@ -2357,7 +2371,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.236.0</div>
+<div id="versao">v1.237.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2870,6 +2884,7 @@
 <!-- Mãozinha do tutorial (dialogo0) -->
 <div id="veuTut" aria-hidden="true"></div>
 <div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela</span></div>
+<button id="okBtn" type="button">OK</button>
 <div id="tutorHand" aria-hidden="true"><span class="mao"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><i class="onda"></i></span></div>
 
 <!-- Seta-tutorial (1.8G): aponta pra lâmpada / eletrodos -->
@@ -5514,7 +5529,7 @@ const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo1',     arquivo: 'audios/dialogo1_v5.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1' },
-  { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A.mp3',  titulo: 'Diálogo 1.1A' },
+  { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v3.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B.mp3',  titulo: 'Diálogo 1.1B' },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C.mp3',  titulo: 'Diálogo 1.1C' },
   { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D.mp3',  titulo: 'Diálogo 1.1D' },
@@ -5703,14 +5718,17 @@ const EVENTOS = {
   ]),
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade
-    { t: 2.0,  fn: () => c11aAcidos.classList.add('show') },    // "Ácidos" com o brilho da capa
-    { t: 6.4,  fn: pausaCurta },                                // pausa de 1s e volta o áudio
-    { t: 7.0,  fn: () => c11aH2O.classList.add('show') },       // H2O
-    { t: 7.8,  fn: () => c11aH2O2.classList.add('show') },      // H2O2 vermelho neon + aviso
-    { t: 13.0, fn: () => c11aFrascos.classList.add('show') },   // frascos (vidros) dos ácidos aparecem
-    { t: 13.6, fn: pausaCurta },                                // pausa de 1s e volta ao normal
-    { t: 17.0, fn: () => pulsarH() },                           // pulsada rápida com brilho no "H" de cada ácido
-    { t: 22.0, fn: pausaCurta },                                // pausa de 1s e continua
+    { t: 2.0,  fn: () => { c11aAcidos.classList.add('show'); irParaCamera(CAM_11A, true, 2200); } },   // "ácidos": o título com o brilho da capa, e a câmera vai para a parede da frente
+    { t: 8.5,  fn: () => digitarFala(DEF_11A) },                // voz 2: a definição é digitada junto com a fala, com som de teclado
+    { t: 14.9, fn: () => toqueNoMeio(15.45) },                  // silêncio depois de "na frente": espera o toque na tela
+    { t: 15.5, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
+    { t: 16.7, fn: () => c11aFrascos.classList.add('show') },   // "nesses exemplos": frascos dos ácidos
+    { t: 21.6, fn: () => pulsarH() },                           // "o hidrogênio fica na frente": o H de cada ácido pulsa
+    { t: 31.7, fn: () => c11aH2O.classList.add('show') },       // "a água"
+    { t: 33.7, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
+    { t: 44.3, fn: () => pulsarH() },                           // "se começar com H": pulsa de novo
+    { t: 50.4, fn: () => pausarAudio(1000) },                   // "sacou?!": pausa de 1s
+    { t: 52.3, fn: okMostrar },                                 // "clica em ok": o botão OK entra no lugar do play
   ]),
   'dialogo1.1B': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11B },                            // some tudo do 1.1A (saída dramática)
@@ -6632,7 +6650,7 @@ function tocarFaixa(i) {
   const pb = $id('playBtn'); pb.classList.remove('jogar'); pb.style.display = '';
   if (typeof resetJogo === 'function') resetJogo();
   // volta pra vista padrão (e restaura os ácidos) se for um diálogo ANTERIOR à virada de câmera (1.2)
-  if (i < idxFaixa('dialogo1.2')) { irParaCamera(FAIXAS[i].id === 'dialogo1.1' ? CAM_COMECO : CAM_PADRAO, false);   // (o 1.1 começa na parede da frente, onde o dialogo1 termina)
+  if (i < idxFaixa('dialogo1.2')) { irParaCamera(FAIXAS[i].id === 'dialogo1.1' ? CAM_COMECO : FAIXAS[i].id === 'dialogo1.1A' ? CAM_ESTANTE : CAM_PADRAO, FAIXAS[i].id === 'dialogo1.1B', 1500);   // (o 1.1 começa na parede da frente, onde o dialogo1 termina; o 1.1A, na estante, onde o 1.1 termina; no 1.1B a câmera volta girando)
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
@@ -6745,9 +6763,27 @@ function pedirToque() {
   $id('playBtn').style.display = 'none';
   $id('toqueTela').classList.add('on');
 }
-function toqueEsconder() { $id('toqueTela').classList.remove('on'); }
+// toque no MEIO da faixa (ex.: 1.1A): a fala para, espera o dedo e continua de onde estava.
+// 'ate' = onde a fala recomeça: quem já passou dali (recarregou a página mais adiante) não para.
+let toqueMeio = false;
+function toqueNoMeio(ate) {
+  if (player.currentTime > ate) return;
+  player.pause(); toqueMeio = true; pedirToque();
+}
+function toqueEsconder() { toqueMeio = false; $id('toqueTela').classList.remove('on'); }
+// botão OK no fim da faixa (FAIXAS com ok: true): entra no lugar do play e leva à próxima (regra 7)
+function okMostrar() { $id('playBtn').style.display = 'none'; $id('okBtn').classList.add('on'); }
+function okEsconder() { $id('okBtn').classList.remove('on'); }
+$id('okBtn').addEventListener('click', () => {
+  vib18(20); okEsconder();
+  if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
+});
+// se a fala voltar por outro caminho (ex.: botão do fone), o convite também sai
+player.addEventListener('play', () => { if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; } });
 $id('toqueTela').addEventListener('click', () => {
-  vib18(10); toqueEsconder();
+  vib18(10);
+  if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; const p = player.play(); if (p && p.catch) p.catch(() => {}); return; }
+  toqueEsconder();
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
 });
 player.addEventListener('ended', () => {
@@ -6758,6 +6794,7 @@ player.addEventListener('ended', () => {
   $id('playBtn').style.display = '';   // volta o botão (caso a faixa que acabou o tivesse escondido)
   // faixa que termina pedindo "toque na tela": o play some e o toque leva à faixa seguinte (regra 7)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].toque) { pedirToque(); return; }
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].ok) { okMostrar(); return; }
   // fim do 1.5C: em vez do play, abre o quiz da carga do ânion
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5C') { $id('playBtn').style.display = 'none'; mostrarQuizCarga(); return; }
   // fim do 1.9G: em vez do play, entram as 3 opções da carga do Cl (-1 / +1 / +2)
@@ -7487,6 +7524,73 @@ function montarFrascosAcidos() {
   frascosAcidosMontados = true;
 }
 
+// câmera do 1.1A (posição do professor: theta -3.156; aqui +2π, o mesmo enquadramento, para vir da estante pelo caminho curto)
+const CAM_11A = { theta: 3.127, phi: 1.536, dist: 5, target: [0.32, 10.89, 1.77] };
+// a definição, [palavra, início, fim] da fala (dialogo1.1A_v3)
+const DEF_11A = [['Nas', 8.58, 8.74], ['substâncias', 8.94, 9.38], ['inorgânicas,', 9.46, 10.50], ['a', 10.54, 10.58], ['fórmula', 10.66, 11.06], ['dos', 11.14, 11.22], ['ácidos', 11.30, 11.86], ['sempre', 11.94, 12.26], ['vai', 12.34, 12.42], ['começar', 12.50, 12.90], ['com', 12.98, 13.14], ['o', 13.18, 13.22], ['H', 13.30, 13.62], ['na', 13.70, 13.86], ['frente.', 13.90, 14.58]];
+
+// O SOM DAS TECLAS (o mesmo do app da tabela periódica): o arquivo tem 1 s com sete toques; cada
+// letra nova toca um deles, sorteado, com altura e volume um pouco diferentes, para não soar em loop.
+const TECLAS = {
+  TOQUES: [[0.025, 0.095, 1.6], [0.13, 0.08, 1.0], [0.36, 0.1, 1.0], [0.5, 0.08, 1.7],
+           [0.58, 0.12, 1.15], [0.705, 0.095, 0.95], [0.8, 0.1, 1.9]],   // [início, duração, ganho]
+  ctx: null, buf: null, pedido: false, ultimo: -1, proximo: 0,
+  libera() {   // num toque do aluno: abre o Web Audio e carrega o som
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      this.ctx = new AC();
+      this.saida = this.ctx.createGain(); this.saida.gain.value = 0.9; this.saida.connect(this.ctx.destination);
+    }
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (this.buf || this.pedido) return;
+    this.pedido = true;
+    fetch('audios/teclado.mp3').then(r => r.arrayBuffer())
+      .then(b => new Promise((ok, erro) => this.ctx.decodeAudioData(b, ok, erro)))
+      .then(b => { this.buf = b; }).catch(() => { this.pedido = false; });
+  },
+  bate() {
+    const A = this.ctx, ms = performance.now();
+    if (document.hidden || !A || !this.buf || A.state !== 'running' || ms < this.proximo) return;
+    let k; do { k = Math.floor(Math.random() * this.TOQUES.length); } while (k === this.ultimo);
+    this.ultimo = k;
+    const [ini, dur, g] = this.TOQUES[k], quando = A.currentTime + Math.random() * 0.025;
+    const f = A.createBufferSource(), v = A.createGain();
+    f.buffer = this.buf; f.playbackRate.value = 0.9 + Math.random() * 0.22;
+    v.gain.setValueAtTime(g * (0.55 + Math.random() * 0.45), quando);
+    v.gain.setTargetAtTime(0, quando + dur * 0.7, 0.015);
+    f.connect(v); v.connect(this.saida); f.start(quando, ini, dur + 0.03);
+    this.proximo = ms + 55 + Math.random() * 60;
+  }
+};
+addEventListener('pointerdown', () => TECLAS.libera(), true);
+
+// digita uma frase no centro, letra a letra, dentro do tempo de cada palavra da fala (pausou o áudio, pausa a escrita).
+// O resto da frase já ocupa o lugar, invisível: as linhas não pulam enquanto se escreve.
+function digitarFala(pal) {
+  const el = stShow('center', '', 'st-credito st-branco st-sobe st-digita');
+  const txt = pal.map(p => p[0]).join(' ');
+  let antes = -1;
+  const passo = () => {
+    if (!el.isConnected) return;
+    const t = player.currentTime;
+    let n = 0;
+    for (const [w, a, b] of pal) {
+      if (t >= b) { n += w.length + 1; continue; }
+      if (t > a) n += Math.ceil(w.length * (t - a) / (b - a));
+      break;
+    }
+    n = Math.min(n, txt.length);
+    if (n !== antes) {
+      if (n > antes && antes >= 0) TECLAS.bate();
+      antes = n;
+      el.innerHTML = txt.slice(0, n) + '<span class="caret"></span><span class="falta">' + txt.slice(n) + '</span>';
+    }
+    if (n < txt.length) requestAnimationFrame(passo);
+    else el.querySelector('.caret').remove();
+  };
+  passo();
+}
+
 function iniciarCena11A() {
   cena11aEl.classList.remove('saindo');    // reverte a saída dramática caso volte pra cá
   // "Substâncias Inorgânicas" continua no topo (sem re-animar, vindo do 1.1)
@@ -7501,6 +7605,7 @@ function iniciarCena11A() {
   if (!frascosAcidosMontados) montarFrascosAcidos();
 }
 function resetCena11A() {
+  okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show');
   c11aH2O.classList.remove('show');
   c11aH2O2.classList.remove('show');
@@ -11439,7 +11544,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
     if (!s.tocando || s.fim) player.pause();
     // espera os eventos até ali dispararem e então salta a câmera para onde estava
     setTimeout(() => irParaCamera(s.cam, false), 300);
-    if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else $id('playBtn').style.display = ''; }
+    if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else if (FAIXAS[s.i].ok) okMostrar(); else $id('playBtn').style.display = ''; }
   }, { once: true });
 })();
 </script>
