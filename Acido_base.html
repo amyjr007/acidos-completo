@@ -2371,7 +2371,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.240.0</div>
+<div id="versao">v1.241.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5770,7 +5770,6 @@ const EVENTOS = {
     { t: 27.3, fn: () => $id('veuTut').classList.add('on') },   // "Mas fica de olho": a câmera fica na prateleira e o fundo escurece 90 %
     { t: 31.7, fn: () => c11aH2O.classList.add('show') },       // "a água"
     { t: 33.7, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
-    { t: 50.4, fn: () => pausarAudio(1000) },                   // "sacou?!": pausa de 1s
     { t: 50.5, fn: () => {                                      // "Olhe de novo pros exemplos aí": as exceções saem, a tela acende e a câmera passeia de novo
         $id('veuTut').classList.remove('on');
         c11aH2O.classList.remove('show'); c11aH2O2.classList.remove('show');
