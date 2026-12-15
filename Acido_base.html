@@ -2400,7 +2400,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.250.0</div>
+<div id="versao">v1.251.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6805,7 +6805,8 @@ function tocarFaixa(i) {
     else if (['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D'].includes(id)) { if (target.z > -10 || Math.abs(theta - CAM_PRAT.theta) > 0.2) irParaCamera(CAM_PRAT_FIM, false); }   // na prateleira, onde a faixa anterior termina (vindo dela, continua o passeio)
     else if (id === 'dialogo1.1Q1') irParaCamera(CAM_11A, true, 2000);   // quiz: volta para a parede escura da frente
     else if (/^dialogo1\.1Q/.test(id)) irParaCamera(CAM_11A, false);
-    else irParaCamera(CAM_PADRAO, id === 'dialogo1.1E', 1500);         // no 1.1E volta da prateleira girando
+    else if (id === 'dialogo1.1E') irParaCamera(CAM_11A, true, 1500);    // o joguinho da prateleira também é na parede escura (vindo do quiz, já está nela)
+    else irParaCamera(CAM_PADRAO, false);
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
@@ -8192,7 +8193,8 @@ function irParaMinigame() {
   player.pause();
   limparStory();
   prateleira(null);
-  irParaCamera(CAM_PADRAO, false);             // vista padrão (o minigame é anterior à virada)
+  irParaCamera(CAM_11A, false);                // parede escura com as fórmulas, como no 1.1E
+  mesaTransparente(true);                      // como nas faixas 1.1: a mesa do centro não aparece
   mostrarAcidosBancada();
   faixaAtual = idxFaixa('dialogo1.1E');
   faixaTerminou = true;
