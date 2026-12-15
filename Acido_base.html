@@ -1329,7 +1329,8 @@
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .25, 1.35);
     animation: pulsarNeon 3s ease-in-out infinite;
   }
-  .c11a-acidos.show { opacity: 1; transform: none; }
+  .c11a-acidos.show { opacity: 1; transform: none; transform-origin: 50% 0; }
+  .c11a-acidos.show.prat { transform: translateY(-4vh) scale(.6); }   /* câmera na prateleira dos ácidos: o título não cobre os frascos */
   /* ---------- Cena do dialogo1.1B (Bases): "Bases" em rosa, mesma fonte/brilho ---------- */
   #cena11b { position: fixed; inset: 0; z-index: 41; pointer-events: none; }
   .c11b-titulo {
@@ -2371,7 +2372,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.237.0</div>
+<div id="versao">v1.238.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3560,18 +3561,46 @@ poe(erlenmeyer(0.8, 0xe8a33d, 0.45), 13.6, YT, ZB - 0.4);
 poe(proveta(1.0, 0xbfe6ff, 0.6), 15.4, YT, ZB - 0.3);
 poe(pisseta(), 16.6, YT, ZB + 0.9);
 // vidrarias e frascos nas prateleiras de parede
-[[-17, 0x6fc3df], [-14.6, 0xf3d36b], [-12.4, 0xe57373]].forEach(([x, c], i) => poe(erlenmeyer(0.75, c, 0.4 + i * 0.1), x, 10.7, SALA.z0 + 1.2));
+const pratComum = [];   // o que fica ali normalmente (sai enquanto os ácidos do 1.1A estão na prateleira)
+function poePrat(...a) { const o = poe(...a); pratComum.push(o); return o; }
+[[-17, 0x6fc3df], [-14.6, 0xf3d36b], [-12.4, 0xe57373]].forEach(([x, c], i) => poePrat(erlenmeyer(0.75, c, 0.4 + i * 0.1), x, 10.7, SALA.z0 + 1.2));
 [[-8.8, 'H₂O', 'água destilada'], [-6.4, 'C2H5OH', 'etanol'], [-4.0, 'CH3COOH', 'ácido acético']].forEach(([x, f, n], i) => {
   const fr = frascoComRotulo(f.replace('₂', '2'), n, i === 0 ? 0xdff1ff : 0xf2e6c8, { liquido: true, ambar: i > 0, nivel: 0.7, tampa: i ? matMadeiraEsc : matPlastico });
-  poe(fr, x, 10.7, SALA.z0 + 1.2, -Math.PI / 2);
+  poePrat(fr, x, 10.7, SALA.z0 + 1.2, -Math.PI / 2);
 });
-[0.6, 2.2, 3.8].forEach((x, i) => poe(becker(0.7 + i * 0.12, null, 0), x, 10.7, SALA.z0 + 1.2));
-[[6.6, 0x6fd3a0], [9.0, 0xa98bdc]].forEach(([x, c]) => poe(proveta(0.85, c, 0.5), x, 10.7, SALA.z0 + 1.2));
+[0.6, 2.2, 3.8].forEach((x, i) => poePrat(becker(0.7 + i * 0.12, null, 0), x, 10.7, SALA.z0 + 1.2));
+[[6.6, 0x6fd3a0], [9.0, 0xa98bdc]].forEach(([x, c]) => poePrat(proveta(0.85, c, 0.5), x, 10.7, SALA.z0 + 1.2));
 [[-15, 'NaHCO3', 'bicarbonato'], [-12.4, 'CaCO3', 'calcário'], [-9.8, 'KMnO4', 'permanganato']].forEach(([x, f, n], i) => {
-  poe(frascoComRotulo(f, n, [0xf4f4f0, 0xe9e6df, 0x5b1f6b][i], { ambar: i === 2, nivel: 0.6, tampa: matPlastico }), x, 15.17, SALA.z0 + 1.2, -Math.PI / 2);
+  poePrat(frascoComRotulo(f, n, [0xf4f4f0, 0xe9e6df, 0x5b1f6b][i], { ambar: i === 2, nivel: 0.6, tampa: matPlastico }), x, 15.17, SALA.z0 + 1.2, -Math.PI / 2);
 });
-[[-5, 0xf0f8ff], [-2.4, 0xcfeaff]].forEach(([x, c]) => poe(balaoFundoRedondo(0.7, c), x, 15.17, SALA.z0 + 1.2));
-[1.2, 3.4, 5.6, 7.8].forEach((x, i) => poe(erlenmeyer(0.6, [0xd9f0ff, 0xffe08a, 0xc5f2c0, 0xffc6a8][i], 0.45), x, 15.17, SALA.z0 + 1.2));
+[[-5, 0xf0f8ff], [-2.4, 0xcfeaff]].forEach(([x, c]) => poePrat(balaoFundoRedondo(0.7, c), x, 15.17, SALA.z0 + 1.2));
+[1.2, 3.4, 5.6, 7.8].forEach((x, i) => poePrat(erlenmeyer(0.6, [0xd9f0ff, 0xffe08a, 0xc5f2c0, 0xffc6a8][i], 0.45), x, 15.17, SALA.z0 + 1.2));
+
+// (v1.238) as mesmas prateleiras só com ÁCIDOS INORGÂNICOS, para o dialogo1.1A: [fórmula, nome, cor, opções]
+const PRAT_ACIDOS = [
+  [15.17, [['HBr', 'ác. bromídrico', 0xf3e3b5], ['HCl', 'ác. clorídrico', 0xf4e6b0], ['H2SO4', 'ác. sulfúrico', 0xf2f2ee], ['HNO3', 'ác. nítrico', 0xf6edd0, { ambar: true }],
+    ['H3PO4', 'ác. fosfórico', 0xe8f1f4], ['H2CO3', 'ác. carbônico', 0xdff1ff], ['H2S', 'ác. sulfídrico', 0xeef3d8], ['HI', 'ác. iodídrico', 0xd9a441, { ambar: true }],
+    ['HClO4', 'ác. perclórico', 0xe6f2f6], ['HNO2', 'ác. nitroso', 0xcfe6f7], ['H3BO3', 'ác. bórico', 0xfafaf7, { liquido: false }], ['HMnO4', 'ác. permangânico', 0x7a1f7d]]],
+  [10.7, [['HCN', 'ác. cianídrico', 0xe6f2f6], ['HF', 'ác. fluorídrico', 0xe6f2f6, { plastico: true }], ['H2SO3', 'ác. sulfuroso', 0xeaf3e6], ['H3PO3', 'ác. fosforoso', 0xf7f7f4, { liquido: false }],
+    ['HClO', 'ác. hipocloroso', 0xe9f2c4, { ambar: true }], ['HClO3', 'ác. clórico', 0xe6f2f6], ['H2CrO4', 'ác. crômico', 0xe0561f], ['HBrO3', 'ác. brômico', 0xf1ecc8],
+    ['HIO3', 'ác. iódico', 0xf8f8f4, { liquido: false }], ['H3AsO4', 'ác. arsênico', 0xe6f2f6], ['H4P2O7', 'ác. pirofosfórico', 0xeef1ee], ['H4SiO4', 'ác. silícico', 0xdfe9ec]]]
+];
+const pratAcidos = new THREE.Group(); pratAcidos.visible = false; scene.add(pratAcidos);
+const _filaAcidos = PRAT_ACIDOS.flatMap(([y, fila]) => fila.map((a, i) => [y, i, a]));
+function montarAcidoPrat() {   // monta um frasco da fila; a textura do rótulo já vai para a GPU (sem engasgo quando a câmera vira)
+  const [y, i, [f, n, cor, op]] = _filaAcidos.shift(), o = Object.assign({ liquido: true, nivel: 0.68, tampa: matMadeiraEsc }, op);
+  let fr;
+  if (o.plastico) { fr = frascoReagente(0.95, 2.7, matPlastico, cor, o.nivel, true, matPreto); fr.add(rotulo(f, n, 0.95, 2.7, 2.7 * 0.4)); }   // o HF corrói o vidro: fica em frasco de plástico
+  else fr = frascoComRotulo(f, n, cor, o);
+  fr.position.set(-18 + i * 2.6, y, SALA.z0 + 1.2); fr.rotation.y = -Math.PI / 2;
+  fr.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); } });
+  pratAcidos.add(fr);
+}
+function prepararAcidosPrat() { if (_filaAcidos.length) { montarAcidoPrat(); setTimeout(prepararAcidosPrat, 90); } }   // aos poucos, durante o começo da fala
+function prateleiraSoAcidos(on) {
+  if (on) while (_filaAcidos.length) montarAcidoPrat();
+  pratAcidos.visible = on; pratComum.forEach(o => { o.visible = !on; });
+}
 
 // ---------- ARMÁRIO DE REAGENTES na parede nova (esquerda), organizado pelos critérios do app ----------
 // Ácidos: começam com H · Bases: terminam em OH · Sais: o resto · Óxidos: só 2 elementos, O à direita
@@ -5493,7 +5522,7 @@ document.getElementById('camDevGo').addEventListener('click', () => {
 // Move a câmera para uma posição salva (usar nos EVENTOS dos diálogos).
 // suave = true anima; caso contrário, salta direto.
 let camGen = 0;
-function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: relógio de verdade (transições da capa/Home, que acontecem com o áudio parado)
+function irParaCamera(pos, suave = true, dur = 1100, real = false, passeio = false) {   // real: relógio de verdade (transições da capa/Home, que acontecem com o áudio parado)
   const alvo = { theta: pos.theta, phi: pos.phi, dist: pos.dist,
                  tx: pos.target[0], ty: pos.target[1], tz: pos.target[2] };
   if (!suave) {
@@ -5508,7 +5537,7 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: 
   (function passo() {
     if (gen !== camGen) return;
     let k = Math.min(1, (relogio() - t0) / dur);
-    k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3) / 2; // easeInOutCubic
+    k = passeio ? k*k*(3 - 2*k) : k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3) / 2; // easeInOutCubic (passeio: velocidade mais constante)
     theta = ini.theta + (alvo.theta - ini.theta) * k;
     phi   = ini.phi   + (alvo.phi   - ini.phi)   * k;
     dist  = ini.dist  + (alvo.dist  - ini.dist)  * k;
@@ -5719,11 +5748,13 @@ const EVENTOS = {
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade
     { t: 2.0,  fn: () => { c11aAcidos.classList.add('show'); irParaCamera(CAM_11A, true, 2200); } },   // "ácidos": o título com o brilho da capa, e a câmera vai para a parede da frente
-    { t: 8.5,  fn: () => digitarFala(DEF_11A) },                // voz 2: a definição é digitada junto com a fala, com som de teclado
+    { t: 8.5,  fn: () => { digitarFala(DEF_11A); prateleiraSoAcidos(true); } },   // voz 2: a definição é digitada junto com a fala, com som de teclado; atrás da câmera, a prateleira fica só com ácidos
     { t: 14.9, fn: () => toqueNoMeio(15.45) },                  // silêncio depois de "na frente": espera o toque na tela
     { t: 15.5, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
-    { t: 16.7, fn: () => c11aFrascos.classList.add('show') },   // "nesses exemplos": frascos dos ácidos
-    { t: 21.6, fn: () => pulsarH() },                           // "o hidrogênio fica na frente": o H de cada ácido pulsa
+    { t: 16.0, fn: () => { irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
+    { t: 20.0, fn: () => irParaCamera(CAM_PRAT_FIM, true, 6800, false, true) },   // "Veja que em todos eles…": passeia para a direita, mostrando os ácidos
+    { t: 27.3, fn: () => { irParaCamera(CAM_11A, true, 1700); c11aAcidos.classList.remove('prat'); } },   // "Mas fica de olho": volta para a parede da frente
+    { t: 28.6, fn: () => c11aFrascos.classList.add('show') },   // os frascos com as fórmulas entram (são os "exemplos aí" do fim)
     { t: 31.7, fn: () => c11aH2O.classList.add('show') },       // "a água"
     { t: 33.7, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
     { t: 44.3, fn: () => pulsarH() },                           // "se começar com H": pulsa de novo
@@ -7526,6 +7557,9 @@ function montarFrascosAcidos() {
 
 // câmera do 1.1A (posição do professor: theta -3.156; aqui +2π, o mesmo enquadramento, para vir da estante pelo caminho curto)
 const CAM_11A = { theta: 3.127, phi: 1.536, dist: 5, target: [0.32, 10.89, 1.77] };
+// prateleira dos ácidos: a posição do professor e o fim do passeio para a direita
+const CAM_PRAT = { theta: 0.093, phi: 1.296, dist: 5, target: [-12.79, 16.71, -13.87] };
+const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
 // a definição, [palavra, início, fim] da fala (dialogo1.1A_v3)
 const DEF_11A = [['Nas', 8.58, 8.74], ['substâncias', 8.94, 9.38], ['inorgânicas,', 9.46, 10.50], ['a', 10.54, 10.58], ['fórmula', 10.66, 11.06], ['dos', 11.14, 11.22], ['ácidos', 11.30, 11.86], ['sempre', 11.94, 12.26], ['vai', 12.34, 12.42], ['começar', 12.50, 12.90], ['com', 12.98, 13.14], ['o', 13.18, 13.22], ['H', 13.30, 13.62], ['na', 13.70, 13.86], ['frente.', 13.90, 14.58]];
 
@@ -7603,10 +7637,12 @@ function iniciarCena11A() {
   c11aH2O.innerHTML = fmtFormula('H2O');
   c11aH2O2.innerHTML = fmtFormula('H2O2') + '<span class="aviso">⚠️</span>';
   if (!frascosAcidosMontados) montarFrascosAcidos();
+  prepararAcidosPrat();
 }
 function resetCena11A() {
+  prateleiraSoAcidos(false);
   okEsconder(); toqueEsconder();
-  c11aAcidos.classList.remove('show');
+  c11aAcidos.classList.remove('show', 'prat');
   c11aH2O.classList.remove('show');
   c11aH2O2.classList.remove('show');
   c11aFrascos.classList.remove('show', 'pulseH');
