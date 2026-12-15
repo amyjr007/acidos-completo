@@ -370,7 +370,6 @@
   #quizG.jogo .qg-conf { opacity: 1; pointer-events: auto; }
   #quizG .qg-conf:disabled { opacity: .45; filter: grayscale(.8); box-shadow: none; cursor: default; }
   #quizG:not(.jogo) .qg-conf { opacity: 0; pointer-events: none; }
-  #quizG.fim .qg-perg { top: 32vh; }
   #quizG.fim .qg-pontos { opacity: 0; }
   @media (min-aspect-ratio: 1/1) {   /* tela deitada: uma fileira só */
     .qg-grade, .qg-grade.n4 { max-width: 1000px; flex-wrap: nowrap; }
@@ -2401,7 +2400,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.247.0</div>
+<div id="versao">v1.248.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7852,19 +7851,39 @@ const QG_DICA = {
   falta: 'Tá quase! Ainda falta marcar algum. Olha de novo.',
 };
 const quizGEl = $id('quizG'), qgPerg = quizGEl.querySelector('.qg-perg'), qgGrade = quizGEl.querySelector('.qg-grade'), qgConf = quizGEl.querySelector('.qg-conf');
-const qg = { vez: 0, g: 0, r: 0, dica: 0, pergunta: '', trava: true, acabou: false, voz: null };
+const qg = { vez: 0, g: 0, r: 0, dica: 0, pergunta: '', trava: true, acabou: false, voz: null, notas: {} };   // notas: 'grupo-rodada' -> acertou de primeira?
 function qgDepois(ms, fn) { const v = qg.vez; setTimeout(() => { if (v === qg.vez) fn(); }, ms); }   // cancelado se o aluno sair do quiz
 function qgCala() { if (qg.voz) { qg.voz.pause(); qg.voz = null; } if (typeof REPETE !== 'undefined') REPETE.calaVoz(); }
 function qgFala(nome) { qgCala(); const a = qg.voz = new Audio('audios/' + nome + '.mp3'); const p = a.play(); if (p && p.catch) p.catch(() => {}); return a; }
 function qgTexto(t, dica) { qgPerg._dig = (qgPerg._dig || 0) + 1; qgPerg.textContent = t; qgPerg.classList.toggle('dica', !!dica); }
+// os aplausos e o "yes" saem em fade, para não ficarem por cima da próxima pergunta
+function qgFestaSai() {
+  [sfx.yes, sfx.applause].forEach(a => {
+    if (!a._qg) return;
+    a._qg = false;
+    let n = 8;
+    const id = setInterval(() => {
+      if (a._qg) { clearInterval(id); return; }   // já começou outra festa
+      a.volume = Math.max(0, --n / 8);
+      if (n <= 0) { clearInterval(id); a.pause(); a.volume = 1; }
+    }, 50);
+  });
+}
+function qgFesta() {
+  sfx.right.pause();
+  [sfx.yes, sfx.applause].forEach(a => { a._qg = true; a.volume = 1; tocar18(a); });
+  festaConfete();
+}
 function qgFechar() {
-  qg.vez++; qgCala(); qg.trava = true; qg.acabou = false;
+  if (qg.acabou) fecharQuizFim();
+  qg.vez++; qgCala(); qgFestaSai(); qg.trava = true; qg.acabou = false;
   quizGEl.classList.remove('on', 'jogo', 'fim');
   qgGrade.innerHTML = ''; qgTexto('');
 }
 function qgAbrir(g) {
   qgFechar();
   qg.g = g; qg.r = 0; qg.dica = 0;
+  Object.keys(qg.notas).forEach(k => { if (+k[0] >= g) delete qg.notas[k]; });   // refazendo este grupo: a nota dele (e dos seguintes) recomeça
   qg.pergunta = QG[g].def.map(p => p[0]).join(' ');
   quizGEl.style.setProperty('--g', QG[g].cor);
   quizGEl.classList.add('on');
@@ -7894,7 +7913,9 @@ function qgRodada(r) {
     b.addEventListener('click', () => {
       if (qg.trava) return;
       vib18(8);
-      b.setAttribute('aria-pressed', String(b.classList.toggle('sel')));
+      const sel = b.classList.toggle('sel');
+      b.setAttribute('aria-pressed', String(sel));
+      if (sel) tocar18(sfx.right);   // som de marcar (toca em qualquer frasco, não diz se está certo)
       if (qgPerg.classList.contains('dica')) qgTexto(qg.pergunta);   // leu a dica e voltou a escolher: a pergunta volta
       qgConf.disabled = !qgGrade.querySelector('.sel');
     });
@@ -7924,31 +7945,41 @@ function qgErrou(nome, limpar) {
 }
 function qgConfirmar() {
   const bs = [...qgGrade.querySelectorAll('.qg-f')], sel = bs.filter(b => b.classList.contains('sel')), errados = sel.filter(b => !b._ok);
+  const certo = !errados.length && sel.length === bs.filter(b => b._ok).length, chave = qg.g + '-' + qg.r;
+  if (!(chave in qg.notas)) qg.notas[chave] = certo;   // a nota conta só a primeira tentativa
   if (errados.length) {
     errados.forEach(b => b.classList.add('errado'));
     const d = QG[qg.g].dicas;
     qgErrou(qg.g === 0 && errados.every(b => b.dataset.f === 'H2O') ? 'agua' : d[qg.dica++ % d.length], true);
     return;
   }
-  if (sel.length < bs.filter(b => b._ok).length) { qgErrou('falta', false); return; }
+  if (!certo) { qgErrou('falta', false); return; }
   qg.trava = true; qgConf.disabled = true; qgCala();
   sel.forEach(b => b.classList.add('certo'));
   qgTexto(qg.pergunta);
-  tocar18(sfx.right);
+  qgFesta();
   quizGEl.querySelectorAll('.qg-pontos i')[qg.r].classList.add('feito');
-  qgDepois(1500, () => {
+  qgDepois(2600, () => {
+    qgFestaSai();
     if (qg.r < 2) { qgRodada(qg.r + 1); return; }
     if (qg.g < QG.length - 1) { tocarFaixa(faixaAtual + 1); return; }
-    qgGrade.innerHTML = ''; quizGEl.classList.add('fim'); qg.acabou = true;
-    qgTexto('Muito bem! Você já sabe identificar os quatro grupos.');
-    tocar18(sfx.funfare);
-    qgConf.textContent = 'Continuar'; qgConf.disabled = false;
+    qgNota();
   });
 }
+// card de nota no fim do 4º grupo (o mesmo card dos outros quizzes; os botões dele olham o qg.acabou)
+function qgNota() {
+  const v = Object.values(qg.notas), ac = v.filter(Boolean).length, nota = v.length ? ac / v.length * 10 : 0;
+  qgGrade.innerHTML = ''; quizGEl.classList.add('fim'); quizGEl.classList.remove('jogo'); qgTexto('');
+  qg.acabou = true;
+  $id('qfNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
+  $id('qfSub').textContent = ac + ' de ' + v.length + (v.length === 1 ? ' exemplo certo' : ' exemplos certos') + ' de primeira';
+  $id('quizFim').classList.add('show');
+  playSfx('statistics');
+  if (nota >= 6) qfFesta();   // os confetes deste ficam na frente do card
+}
 qgConf.addEventListener('click', () => {
-  vib18(20);
-  if (qg.acabou) tocarFaixa(idxFaixa('dialogo1.1E'));   // segue para o joguinho de arrastar
-  else if (!qg.trava) qgConfirmar();
+  if (qg.trava) return;
+  vib18(20); qgConfirmar();
 });
 
 // ---------- Coreografia da cena do dialogo1.1D (Sais) ----------
@@ -7982,6 +8013,7 @@ const sfx = {
   funfare: new Audio('audios/funfare.mp3'),
   lowscore: new Audio('audios/lowscore.mp3'),
   applause: new Audio('audios/applause.mp3'),
+  yes: new Audio('audios/yes.mp3'),
 };
 function playSfx(name) {
   const a = sfx[name]; if (!a) return;
@@ -9033,8 +9065,13 @@ function mostrarQuizFim() {
 }
 function fecharQuizFim() { $id('quizFim').classList.remove('show'); }
 // Refazer: reinicia o quiz na questão 1. Continuar: segue pro dialogo1.6
-$id('qfRefazer').addEventListener('click', () => { fecharQuizFim(); abrirQuiz1(); });
-$id('qfContinuar').addEventListener('click', () => { fecharQuizFim(); const i = idxFaixa('dialogo1.6'); if (i >= 0) tocarFaixa(i); });
+// (no quiz dos grupos: volta à pergunta 1 / segue para o joguinho de arrastar do 1.1E)
+$id('qfRefazer').addEventListener('click', () => {
+  if (qg.acabou) { vib18(8); tocarFaixa(idxFaixa('dialogo1.1Q1')); return; }
+  fecharQuizFim(); abrirQuiz1(); });
+$id('qfContinuar').addEventListener('click', () => {
+  if (qg.acabou) { vib18(8); tocarFaixa(idxFaixa('dialogo1.1E')); return; }
+  fecharQuizFim(); const i = idxFaixa('dialogo1.6'); if (i >= 0) tocarFaixa(i); });
 
 // =================================================================================
 // ================ Questão 4 (classificação: hidrácidos x oxiácidos) ==============
@@ -11354,7 +11391,7 @@ async function atualizarApp() {
      (narração e falas dos quizzes), não para os efeitos sonoros. Fica guardada no aparelho.
    · legendas: liga/desliga; a frase de cada fala aparece embaixo, no tempo do áudio.
    ===================================================================== */
-const EFEITOS = /\/(applause|click_sound|error|funfare|lowscore|moving_arm|right|statistics)\.(mp3|m4a)$/i;
+const EFEITOS = /\/(applause|click_sound|error|funfare|lowscore|moving_arm|right|statistics|yes)\.(mp3|m4a)$/i;
 const ehFala = a => { try { const u = decodeURIComponent(a.currentSrc || a.src || ''); return /\/audios\//i.test(u) && !EFEITOS.test(u); } catch (_) { return false; } };
 const Velocidade = {
   CHAVE: 'acidos-velocidade',
