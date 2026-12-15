@@ -1737,6 +1737,16 @@ var LEGENDAS = {
     [30.7, 36.38, "Então já sabe: se a fórmula terminar em OH, a substância deve ser uma base."],
     [36.38, 39.14, "Clica em ok pra gente ver os óxidos."]
   ],
+  "dialogo1.1C_v3": [
+    [0.0, 1.92, "Vamo pros óxidos agora."],
+    [1.92, 6.94, "Começando pela regra geral: Se a substância tiver só dois elementos,"],
+    [6.94, 10.9, "e um deles for o oxigênio escrito do lado direito da fórmula,"],
+    [10.9, 13.18, "pronto: é um óxido!"],
+    [13.5, 19.54, "Certo. Agora dá uma olhada bem de perto nesses exemplos e veja a regra geral!"],
+    [19.74, 24.62, "Não esquece: só dois elementos, com o oxigênio do lado direito da fórmula,"],
+    [24.62, 29.06, "tá bom? Quando quiser, clique em ok que a gente vai pro último grupo:"],
+    [29.06, 30.5, "os sais."]
+  ],
   "dialogo1.1_v3": [
     [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
     [4.96, 6.72, "com as suas propriedades."],
