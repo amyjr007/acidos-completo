@@ -1363,7 +1363,7 @@
   }
   /* não-ácidos (H2O, H2O2) lado a lado */
   .c11a-nao {
-    position: absolute; top: 31%; left: 0; right: 0;
+    position: absolute; top: 37%; left: 0; right: 0;
     display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 40px;
     font-family: 'Courier New', monospace; font-weight: 800;
   }
@@ -1380,16 +1380,15 @@
   }
   .c11a-h2o2 .aviso { margin-left: 10px; -webkit-text-fill-color: initial; }
   /* frascos das cenas (ácidos, bases, óxidos, ...) — subidos na altura dos quadrados de fundo */
-  .c11a-frascos, .c11b-frascos, .c11c-frascos, .c11d-frascos {
+  .c11b-frascos, .c11c-frascos, .c11d-frascos {
     position: absolute; left: 0; right: 0; bottom: calc(12% + 5.3rem);
     opacity: 0; transform: translateY(34px);
     transition: opacity .7s ease, transform .7s cubic-bezier(.2, .9, .25, 1.2);
   }
-  .c11a-frascos.show, .c11b-frascos.show, .c11c-frascos.show, .c11d-frascos.show { opacity: 1; transform: none; }
-  .c11a-frascos svg, .c11b-frascos svg, .c11c-frascos svg, .c11d-frascos svg { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; }
+  .c11b-frascos.show, .c11c-frascos.show, .c11d-frascos.show { opacity: 1; transform: none; }
+  .c11b-frascos svg, .c11c-frascos svg, .c11d-frascos svg { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; }
   /* pulsada rápida: "H" (ácidos), "OH" (bases), "O" (óxidos) — brilho + cresce/diminui */
-  .c11a-frascos .fH, .c11b-frascos .fOH, .c11c-frascos .fO { transform-box: fill-box; transform-origin: center; }
-  .c11a-frascos.pulseH .fH { animation: hPulsa .55s ease-in-out 2; }
+  .c11b-frascos .fOH, .c11c-frascos .fO { transform-box: fill-box; transform-origin: center; }
   .c11b-frascos.pulseOH .fOH { animation: ohPulsa .55s ease-in-out 2; }
   .c11c-frascos.pulseO .fO { animation: oPulsa .55s ease-in-out 2; }
   /* ---- Cena do dialogo1.6: classificação dos ácidos ---- */
@@ -2372,7 +2371,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.239.0</div>
+<div id="versao">v1.240.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2582,7 +2581,6 @@
     <div class="c11a-h2o"></div>
     <div class="c11a-h2o2"></div>
   </div>
-  <div class="c11a-frascos"></div>
 </div>
 
 <!-- Cena do dialogo1.1B: "Bases" (rosa) e frascos de bases -->
@@ -3597,9 +3595,24 @@ function montarAcidoPrat() {   // monta um frasco da fila; a textura do rótulo 
   pratAcidos.add(fr);
 }
 function prepararAcidosPrat() { if (_filaAcidos.length) { montarAcidoPrat(); setTimeout(prepararAcidosPrat, 90); } }   // aos poucos, durante o começo da fala
-function prateleiraSoAcidos(on) {
+let trocaPrat = 0;
+function prateleiraSoAcidos(on, aVista = false) {   // aVista: a câmera está olhando, então um jogo encolhe e o outro cresce
+  const meu = ++trocaPrat;
+  const escala = (objs, k) => objs.forEach(o => { const b = o.userData.esc || (o.userData.esc = o.scale.x); o.scale.setScalar(b * Math.max(k, 0.001)); });
+  const mostra = ac => { pratAcidos.visible = ac; pratComum.forEach(o => { o.visible = !ac; }); };
   if (on) while (_filaAcidos.length) montarAcidoPrat();
-  pratAcidos.visible = on; pratComum.forEach(o => { o.visible = !on; });
+  if (aVista && pratAcidos.visible !== on) {
+    const sai = on ? pratComum : pratAcidos.children, entra = on ? pratAcidos.children : pratComum, t0 = performance.now();
+    (function passo() {
+      if (meu !== trocaPrat) return;
+      const k = Math.min(2, (performance.now() - t0) / 300);
+      if (k < 1) escala(sai, 1 - k * k);
+      else { escala(sai, 1); escala(entra, 1 - (2 - k) * (2 - k)); mostra(on); }
+      if (k < 2) requestAnimationFrame(passo);
+    })();
+    return;
+  }
+  escala(pratAcidos.children, 1); escala(pratComum, 1); mostra(on);
 }
 
 // ---------- ARMÁRIO DE REAGENTES na parede nova (esquerda), organizado pelos critérios do app ----------
@@ -5754,12 +5767,14 @@ const EVENTOS = {
     { t: 15.5, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
     { t: 16.0, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
     { t: 20.0, fn: () => irParaCamera(CAM_PRAT_FIM, true, 6800, false, true) },   // "Veja que em todos eles…": passeia para a direita, mostrando os ácidos
-    { t: 27.3, fn: () => { irParaCamera(CAM_11A, true, 1700); c11aAcidos.classList.remove('prat'); } },   // "Mas fica de olho": volta para a parede da frente
-    { t: 28.6, fn: () => c11aFrascos.classList.add('show') },   // os frascos com as fórmulas entram (são os "exemplos aí" do fim)
+    { t: 27.3, fn: () => $id('veuTut').classList.add('on') },   // "Mas fica de olho": a câmera fica na prateleira e o fundo escurece 90 %
     { t: 31.7, fn: () => c11aH2O.classList.add('show') },       // "a água"
     { t: 33.7, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
-    { t: 44.3, fn: () => pulsarH() },                           // "se começar com H": pulsa de novo
     { t: 50.4, fn: () => pausarAudio(1000) },                   // "sacou?!": pausa de 1s
+    { t: 50.5, fn: () => {                                      // "Olhe de novo pros exemplos aí": as exceções saem, a tela acende e a câmera passeia de novo
+        $id('veuTut').classList.remove('on');
+        c11aH2O.classList.remove('show'); c11aH2O2.classList.remove('show');
+        vaiVemPrat(); } },
     { t: 52.3, fn: okMostrar },                                 // "clica em ok": o botão OK entra no lugar do play
   ]),
   'dialogo1.1B': () => rodarStory([
@@ -7488,7 +7503,6 @@ const cena11aEl = $id('cena11a');
 const c11aAcidos = cena11aEl.querySelector('.c11a-acidos');
 const c11aH2O = cena11aEl.querySelector('.c11a-h2o');
 const c11aH2O2 = cena11aEl.querySelector('.c11a-h2o2');
-const c11aFrascos = cena11aEl.querySelector('.c11a-frascos');
 
 // números de átomos subscritos em qualquer fórmula (usar daqui pra frente)
 function fmtFormula(f) { return f.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'); }
@@ -7538,29 +7552,23 @@ function montarFrascos(el, itens, idBase) {
     '<defs>' + gLabelDef + defs.join('') + '</defs>' + bottles + '</svg>';
 }
 
-let frascosAcidosMontados = false;
-function montarFrascosAcidos() {
-  const ACIDOS = [
-    { f: 'HCl',   n: 'Ácido Clorídrico' },
-    { f: 'H2SO4', n: 'Ácido Sulfúrico' },
-    { f: 'HNO3',  n: 'Ácido Nítrico' },
-    { f: 'H3PO4', n: 'Ácido Fosfórico' },
-    { f: 'H2CO3', n: 'Ácido Carbônico' },
-  ];
-  // "H" inicial marcado (pra pulsar) + líquido transparente (como água)
-  const itens = ACIDOS.map(a => ({
-    f: a.f, n: a.n, c: 'rgba(150,200,225,0.5)',
-    fHTML: '<tspan class="fH">H</tspan>' + subFormula(a.f.slice(1)),
-  }));
-  montarFrascos(c11aFrascos, itens, 500);
-  frascosAcidosMontados = true;
-}
-
 // câmera do 1.1A (posição do professor: theta -3.156; aqui +2π, o mesmo enquadramento, para vir da estante pelo caminho curto)
 const CAM_11A = { theta: 3.127, phi: 1.536, dist: 5, target: [0.32, 10.89, 1.77] };
 // prateleira dos ácidos: a posição do professor e o fim do passeio para a direita
 const CAM_PRAT = { theta: 0.093, phi: 1.296, dist: 5, target: [-12.79, 16.71, -13.87] };
 const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
+// passeio devagar pela prateleira: vai para a esquerda, volta, e assim até outro movimento de câmera (o OK leva ao 1.1B)
+const VAIVEM_MS = 14000;   // cada ida (ou volta)
+function vaiVemPrat() {
+  irParaCamera(CAM_PRAT_FIM, false);
+  const gen = camGen, t0 = animNow(), a = CAM_PRAT_FIM.target[0], b = CAM_PRAT.target[0];
+  (function passo() {
+    if (gen !== camGen) return;
+    target.x = a + (b - a) * (1 - Math.cos(Math.PI * (animNow() - t0) / VAIVEM_MS)) / 2;
+    updateCamera();
+    requestAnimationFrame(passo);
+  })();
+}
 // a definição, [palavra, início, fim] da fala (dialogo1.1A_v3)
 const DEF_11A = [['Nas', 8.58, 8.74], ['substâncias', 8.94, 9.38], ['inorgânicas,', 9.46, 10.50], ['a', 10.54, 10.58], ['fórmula', 10.66, 11.06], ['dos', 11.14, 11.22], ['ácidos', 11.30, 11.86], ['sempre', 11.94, 12.26], ['vai', 12.34, 12.42], ['começar', 12.50, 12.90], ['com', 12.98, 13.14], ['o', 13.18, 13.22], ['H', 13.30, 13.62], ['na', 13.70, 13.86], ['frente.', 13.90, 14.58]];
 
@@ -7637,7 +7645,6 @@ function iniciarCena11A() {
   // fórmulas com números subscritos
   c11aH2O.innerHTML = fmtFormula('H2O');
   c11aH2O2.innerHTML = fmtFormula('H2O2') + '<span class="aviso">⚠️</span>';
-  if (!frascosAcidosMontados) montarFrascosAcidos();
   prepararAcidosPrat();
 }
 // o título "Ácidos" preso na parede da frente enquanto a câmera vira: em cada quadro ele é posto onde
@@ -7677,25 +7684,17 @@ function tituloSolta() {   // volta ao CSS normal, sem animar
 }
 function resetCena11A() {
   tituloSolta();
-  prateleiraSoAcidos(false);
+  prateleiraSoAcidos(false, !!FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.1B');   // no OK a câmera ainda está na prateleira: troca animada
   okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show', 'prat');
   c11aH2O.classList.remove('show');
   c11aH2O2.classList.remove('show');
-  c11aFrascos.classList.remove('show', 'pulseH');
 }
 
 // pausa a narração por 1s e retoma (usada em pontos da cena 1.1A)
 function pausaCurta(ms) {
   player.pause();
   setTimeout(() => { const p = player.play(); if (p && p.catch) p.catch(() => {}); }, ms || 1000);
-}
-
-// pulsada rápida com brilho no "H" de cada ácido dos frascos
-function pulsarH() {
-  c11aFrascos.classList.remove('pulseH');
-  void c11aFrascos.offsetWidth;   // reinicia a animação
-  c11aFrascos.classList.add('pulseH');
 }
 
 // ---------- Coreografia da cena do dialogo1.1B (Bases) ----------
