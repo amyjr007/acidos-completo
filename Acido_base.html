@@ -179,12 +179,12 @@
   /* ---------- Botão Home ---------- */
   #homeBtn {
     position: fixed; top: 14px; right: 14px; z-index: 60;
-    display: flex; align-items: center; gap: 7px;
-    background: var(--painel); color: var(--acid);
-    border: 1px solid rgba(166, 229, 52, 0.45); border-radius: 999px;
-    padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;   /* (v1.250) só a casinha */
+    width: 44px; height: 44px; padding: 0;
+    background: var(--painel);
+    border: 1px solid rgba(166, 229, 52, 0.45); border-radius: 50%; cursor: pointer;
   }
-  #homeBtn svg { width: 17px; height: 17px; fill: var(--acid); }
+  #homeBtn svg { width: 22px; height: 22px; fill: var(--acid); }
 
   /* ---------- Botão Play ---------- */
   #playBtn {
@@ -219,11 +219,11 @@
 
   /* ---------- Navegação rápida ---------- */
   #quickNav {
-    position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+    position: fixed; left: 50%; bottom: 0;   /* (v1.250) aba grudada na borda: só a metade de cima da pílula */
     transform: translateX(-50%); z-index: 61; max-width: 74vw;
     background: var(--painel); color: var(--texto);
-    border: 1px solid rgba(166, 229, 52, 0.4); border-radius: 999px;
-    padding: 11px 22px; white-space: nowrap;
+    border: 1px solid rgba(166, 229, 52, 0.4); border-bottom: 0; border-radius: 40px 40px 0 0;
+    padding: 12px 34px calc(9px + env(safe-area-inset-bottom)); white-space: nowrap;
     text-align: center; font: 700 13.5px system-ui, sans-serif;
     cursor: pointer; user-select: none; -webkit-user-select: none;
     box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
@@ -2400,7 +2400,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.249.0</div>
+<div id="versao">v1.250.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2412,9 +2412,8 @@
 </div>
 
 <!-- ==================== PÁGINA 1 — UI ==================== -->
-<button id="homeBtn" title="Voltar à capa">
+<button id="homeBtn" title="Voltar à capa" aria-label="Voltar à capa">
   <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
-  Home
 </button>
 
 <!-- Imagem panorâmica das narrações -->
@@ -2960,7 +2959,7 @@
   <span id="playText">JOGAR</span>
 </button>
 
-<div id="quickNav"><span class="seta">&#9650;</span>Navega&ccedil;&atilde;o r&aacute;pida</div>
+<div id="quickNav"><span class="seta">&#9650;</span>Sum&aacute;rio</div>
 
 <div id="sheetOverlay" hidden></div>
 <div id="sheet">
