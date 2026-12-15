@@ -1727,6 +1727,16 @@ var LEGENDAS = {
     [47.54, 50.46, "a substância deve ser um ácido, sacou?!"],
     [50.46, 55.14, "Olhe de novo pros exemplos aí e clica em “ok” pra gente ir pro próximo."]
   ],
+  "dialogo1.1B_v3": [
+    [0.0, 5.54, "Agora, as bases… Vamo pra regra geral, também é simples:"],
+    [5.54, 11.26, "Quase todas as bases têm o grupo OH do lado direito da fórmula química."],
+    [11.58, 16.7, "Certo, dá uma olhada nesses exemplos aqui pra ver a regra na prática…"],
+    [16.75, 19.74, "Percebe que todos terminam em OH?"],
+    [19.74, 24.62, "Repare também que, antes do OH, normalmente vem um metal."],
+    [24.62, 30.7, "Uma exceção famosa é a amônia, NH₃, que é base e não tem OH."],
+    [30.7, 36.38, "Então já sabe: se a fórmula terminar em OH, a substância deve ser uma base."],
+    [36.38, 39.14, "Clica em ok pra gente ver os óxidos."]
+  ],
   "dialogo1.1_v3": [
     [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
     [4.96, 6.72, "com as suas propriedades."],
