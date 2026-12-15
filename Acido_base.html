@@ -2345,7 +2345,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.229.0</div>
+<div id="versao">v1.230.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5608,9 +5608,10 @@ const EVENTOS = {
     { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },            // "Um"
     { t: 0.6,  fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "O que são…"
     { t: 3.9,  fn: stSair },                                                // antes de "Desde que a química"
-    { t: 6.6,  fn: () => mostrarImg2('imagens/lab.png', { fit: 'cover', pos: '0% 50%', from: 'scale(1.06)', w: 'calc(min(74vw, 320px) * 1.21)', h: 'calc(min(74vw, 320px) * 1.56)' }) },   // "lá pelo fim do século 18": a imagem aparece
-    { t: 7.8,  fn: () => kenBurns(12500, { transform: 'scale(1.06)', pos: '100% 50%' }) },   // começa o pan esq→dir
-    { t: 16.1, fn: esconderImg2 },                                          // antes de "Pra facilitar"
+    { t: 7.0,  fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
+    { t: 12.5, fn: () => mostrarImg2('imagens/lab.png', { fit: 'cover', pos: '0% 50%', from: 'scale(1.06)', w: 'calc(min(74vw, 320px) * 1.21)', h: 'calc(min(74vw, 320px) * 1.56)' }) },   // "mais de cem milhões": a imagem aparece
+    { t: 13.0, fn: () => kenBurns(5500, { transform: 'scale(1.06)', pos: '100% 50%' }) },   // pan esq→dir, completo até a imagem sumir
+    { t: 18.0, fn: () => { esconderImg2(); stSair(); } },                   // fade out da imagem; o texto do topo sai junto
     { t: 19.8, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
     { t: 23.08, fn: () => mostrarSubstTitulo('Substâncias Orgânicas') },    // "De um lado, as substâncias orgânicas"
     { t: 26.4, fn: () => mostrarSubstDesc('Formadas principalmente por carbono') },   // "formadas principalmente por carbono"
