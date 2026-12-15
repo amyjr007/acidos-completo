@@ -2355,7 +2355,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.234.0</div>
+<div id="versao">v1.235.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5691,7 +5691,8 @@ const EVENTOS = {
     { t: 13.6, fn: () => grudar11(armPlacas[3]) },                    // "e os óxidos"
     { t: 17.9, fn: () => zoomAcidos11(true) },                        // "nos ácidos": aproxima dos ácidos e escurece as outras
     { t: 20.9, fn: () => zoomAcidos11(false) },                       // "por uma questão puramente didática": a câmera volta
-    { t: 29.2, fn: () => escuro11(0.74, 0.74) },                      // "Uma coisa importante antes": a estante escurece pra dar leitura aos textos
+    { t: 26.1, fn: () => { irParaCamera(CAM_ESTANTE_PERTO, true, 1500); substTitle.classList.remove('show'); } },   // "só olhando pra fórmula química": aproxima das fórmulas (o título sai: cairia em cima da placa ÁCIDOS)
+    { t: 29.2, fn: () => { $id('veuTut').classList.add('on'); substTitle.classList.add('show'); } },   // "Uma coisa importante antes": o fundo todo escurece 90 % (some ao trocar de faixa ou no Home)
     { t: 30.9, fn: () => stShow('center', '"Esse método de identificação não é oficial"', 'st-titulo2 st-branco') },   // "essa diferenciação pela fórmula é só um macete"
     { t: 34.9, fn: stSair },   // antes de "Do ponto de vista"
     { t: 36.2, fn: () => stShow('center', '"Cada grupo tem um critério químico"', 'st-titulo2 st-branco') },   // "cada grupo é definido pelo comportamento"
@@ -7334,6 +7335,7 @@ function cadeiasParar() {   // some em fade; o movimento acaba junto
 // (v1.234) a estante é o armário 3D do laboratório (a estante desenhada em SVG, montarPrateleira, não é mais usada)
 const CAM_ESTANTE = { theta: 1.563, phi: 1.536, dist: 6.3, target: [-7.07, 2.85, 9.21] };
 const CAM_ESTANTE_ACIDOS = { theta: 1.566, phi: 1.551, dist: 5, target: [-15.54, 7.13, 9.37] };
+const CAM_ESTANTE_PERTO = { theta: 1.563, phi: 1.536, dist: 5, target: [-13.3, 2.63, 9.16] };
 let cena11Id = 0;   // muda no reset: cancela as animações em andamento
 function anima11(ms, fn) {
   const id = cena11Id, t0 = animNow();
