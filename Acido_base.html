@@ -1207,7 +1207,7 @@
   #substTitle.topo.jogo { top: 3%; }   /* no minigame (1.1E) sobe mais um pouquinho */
 
   /* ---------- Cena do dialogo1.1A ---------- */
-  #cena11a { position: fixed; inset: 0; z-index: 41; pointer-events: none; }
+  #cena11a { position: fixed; inset: 0; z-index: 41; pointer-events: none; overflow: hidden; }
   /* saída dramática (some tudo de uma categoria ao entrar na próxima) */
   #cena11a.saindo, #cena11b.saindo, #cena11c.saindo, #cena11d.saindo {
     transition: transform .55s cubic-bezier(.5, 0, .75, 0), filter .55s ease, opacity .55s ease;
@@ -2372,7 +2372,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.238.0</div>
+<div id="versao">v1.239.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5747,11 +5747,12 @@ const EVENTOS = {
   ]),
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade
-    { t: 2.0,  fn: () => { c11aAcidos.classList.add('show'); irParaCamera(CAM_11A, true, 2200); } },   // "ácidos": o título com o brilho da capa, e a câmera vai para a parede da frente
-    { t: 8.5,  fn: () => { digitarFala(DEF_11A); prateleiraSoAcidos(true); } },   // voz 2: a definição é digitada junto com a fala, com som de teclado; atrás da câmera, a prateleira fica só com ácidos
+    { t: 1.6,  fn: () => { if (player.currentTime < 8) escuro11(0, 0.9, 500); } },   // "pelos ácidos": na estante, das bases para baixo escurece (ficam acesos o nome ÁCIDOS e os frascos)
+    { t: 2.0,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200); } },   // "ácidos": a câmera vira, e o título "Ácidos" já está lá na parede da frente
+    { t: 8.5,  fn: () => { digitarFala(DEF_11A); prateleiraSoAcidos(true); escuro11(0, 0); } },   // voz 2: a definição é digitada junto com a fala, com som de teclado; atrás da câmera, a prateleira fica só com ácidos
     { t: 14.9, fn: () => toqueNoMeio(15.45) },                  // silêncio depois de "na frente": espera o toque na tela
     { t: 15.5, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
-    { t: 16.0, fn: () => { irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
+    { t: 16.0, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
     { t: 20.0, fn: () => irParaCamera(CAM_PRAT_FIM, true, 6800, false, true) },   // "Veja que em todos eles…": passeia para a direita, mostrando os ácidos
     { t: 27.3, fn: () => { irParaCamera(CAM_11A, true, 1700); c11aAcidos.classList.remove('prat'); } },   // "Mas fica de olho": volta para a parede da frente
     { t: 28.6, fn: () => c11aFrascos.classList.add('show') },   // os frascos com as fórmulas entram (são os "exemplos aí" do fim)
@@ -7639,7 +7640,43 @@ function iniciarCena11A() {
   if (!frascosAcidosMontados) montarFrascosAcidos();
   prepararAcidosPrat();
 }
+// o título "Ácidos" preso na parede da frente enquanto a câmera vira: em cada quadro ele é posto onde
+// aquele ponto da parede cai na tela (fora dela, no começo). No fim coincide com a posição normal dele.
+let tituloPreso = 0;
+function tituloNaParede(dur) {
+  const meu = ++tituloPreso, el = c11aAcidos, t0 = animNow();
+  const natY = el.offsetTop + el.offsetHeight / 2, c = CAM_11A;
+  const fim = camera.clone();   // a câmera como vai estar no fim do giro
+  const alvo = new THREE.Vector3(...c.target);
+  fim.position.set(alvo.x + c.dist * Math.sin(c.phi) * Math.sin(c.theta), alvo.y + c.dist * Math.cos(c.phi), alvo.z + c.dist * Math.sin(c.phi) * Math.cos(c.theta));
+  fim.lookAt(alvo); fim.updateMatrixWorld(true);
+  const dir = new THREE.Vector3(0, 1 - 2 * natY / innerHeight, 0.5).unproject(fim).sub(fim.position).normalize();
+  const ponto = fim.position.clone().addScaledVector(dir, (SALA.z1 - fim.position.z) / dir.z);   // na parede da frente
+  const fundoFim = -ponto.clone().applyMatrix4(fim.matrixWorldInverse).z;
+  el.style.transition = 'none'; el.style.transformOrigin = '50% 50%'; el.classList.add('show');
+  const passo = () => {
+    if (meu !== tituloPreso) return;
+    if (animNow() - t0 >= dur + 60) { tituloSolta(); return; }
+    camera.updateMatrixWorld(true);
+    const z = -ponto.clone().applyMatrix4(camera.matrixWorldInverse).z;   // distância à frente da câmera
+    if (z < fundoFim / 4) el.style.visibility = 'hidden';                 // ainda atrás ou bem ao lado dela: fora da tela
+    else {
+      const q = ponto.clone().project(camera);
+      el.style.visibility = '';
+      el.style.transform = `translate(${q.x * innerWidth / 2}px, ${(1 - q.y) * innerHeight / 2 - natY}px) scale(${fundoFim / z})`;
+    }
+    requestAnimationFrame(passo);
+  };
+  passo();
+}
+function tituloSolta() {   // volta ao CSS normal, sem animar
+  tituloPreso++;
+  const st = c11aAcidos.style;
+  st.transition = 'none'; st.transform = st.transformOrigin = st.visibility = '';
+  void c11aAcidos.offsetWidth; st.transition = '';
+}
 function resetCena11A() {
+  tituloSolta();
   prateleiraSoAcidos(false);
   okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show', 'prat');
