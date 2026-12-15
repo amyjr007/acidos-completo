@@ -2355,7 +2355,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.231.0</div>
+<div id="versao">v1.232.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2986,7 +2986,7 @@ luzBancada.target.position.set(0, 0, -1.5);
 scene.add(luzBancada, luzBancada.target);
 // luz suave sobre o armário de reagentes (parede da esquerda)
 const luzArmario = new THREE.PointLight(0xffe6c4, 0.55, 26, 1.6);
-luzArmario.position.set(-21, 12, -16.5);
+luzArmario.position.set(-21, 12, 9);   // acompanha o ARM.z
 scene.add(luzArmario);
 
 // ---------- Materiais toon ----------
@@ -3540,7 +3540,8 @@ poe(pisseta(), 16.6, YT, ZB + 0.9);
 
 // ---------- ARMÁRIO DE REAGENTES na parede nova (esquerda), organizado pelos critérios do app ----------
 // Ácidos: começam com H · Bases: terminam em OH · Sais: o resto · Óxidos: só 2 elementos, O à direita
-const ARM = { x: SALA.x0 + 0.05, z: -16.5, larg: 13, prof: 3.6, base: SALA.piso, alt: 17.6 };
+// (v1.232) trocou de lugar com a tabela periódica (a tabela foi pro z -16.5)
+const ARM = { x: SALA.x0 + 0.05, z: 9, larg: 13, prof: 3.6, base: SALA.piso, alt: 17.6 };
 const armario = new THREE.Group();
 armario.position.set(ARM.x, 0, ARM.z);
 scene.add(armario);
@@ -3620,7 +3621,7 @@ scene.add(armario);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 9.2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); pl.rotation.y = Math.PI / 2; pl.position.x = 0.12; pg.add(pl);
   const vid = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 9.2), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.02, clearcoat: 1, envMapIntensity: 2 }));
   vid.rotation.y = Math.PI / 2; vid.position.x = 0.16; pg.add(vid);
-  pg.position.set(SALA.x0 + 0.14, 14.5, 9); scene.add(pg);
+  pg.position.set(SALA.x0 + 0.14, 14.5, -16.5); scene.add(pg);
   // placa verde de segurança (lava-olhos)
   const sc = _cv(512, 512), sg = sc.getContext('2d');
   sg.fillStyle = '#0f7a3d'; sg.fillRect(0, 0, 512, 512); sg.fillStyle = '#fff'; sg.fillRect(24, 24, 464, 464); sg.fillStyle = '#0f7a3d'; sg.fillRect(40, 40, 432, 432);
@@ -3631,7 +3632,7 @@ scene.add(armario);
   placa.rotation.y = Math.PI / 2; placa.position.set(SALA.x0 + 0.06, 9.5, 20); scene.add(placa);
 })();
 
-// ---------- cavalete com a foto do Arrhenius (parede nova, embaixo da tabela, lado do armário) ----------
+// ---------- cavalete com a foto do Arrhenius (parede nova, entre o armário e a tabela) ----------
 // mesmo modelo dos cavaletes do app de distribuição eletrônica; de frente para a sala (+X)
 const CAVALETE = { x: SALA.x0 + 5.2, z: -4.6, piso: SALA.piso };   // entre a tabela periódica e o armário
 (function montarCavalete() {
@@ -4932,15 +4933,24 @@ function holdClear() { clearTimeout(holdTimer); holdTimer = null; }
 
 function updateCamera() {
   phi = Math.max(0.15, Math.min(Math.PI / 2 - 0.02, phi));
+  const dx = Math.sin(phi) * Math.sin(theta), dy = Math.cos(phi), dz = Math.sin(phi) * Math.cos(theta);   // do alvo pra câmera
+  if (freeCam) {
+    // modo edição: passando do zoom mínimo, o alvo vai pra frente e a câmera segue avançando, até encostar nas paredes,
+    // no chão ou no teto. O dist nunca fica abaixo do MIN_D, então a posição copiada vale igual no irParaCamera.
+    if (dist < MIN_D) { const f = MIN_D - dist; target.x -= dx * f; target.y -= dy * f; target.z -= dz * f; dist = MIN_D; }
+    dist = Math.min(MAX_D, dist);
+    const F = 0.3, dentro = (v, a, b) => Math.max(a + F, Math.min(b - F, v)) - v;   // F: folga até a parede
+    target.x += dentro(target.x + dist * dx, SALA.x0, SALA.x1);
+    target.y += dentro(target.y + dist * dy, SALA.piso, SALA.teto);
+    target.z += dentro(target.z + dist * dz, SALA.z0, SALA.z1);
+  }
   dist = Math.max(MIN_D, Math.min(MAX_D, dist));
-  camera.position.set(
-    target.x + dist * Math.sin(phi) * Math.sin(theta),
-    target.y + dist * Math.cos(phi),
-    target.z + dist * Math.sin(phi) * Math.cos(theta)
-  );
+  camera.position.set(target.x + dist * dx, target.y + dist * dy, target.z + dist * dz);
   camera.lookAt(target);
+  // a câmera do 1.8E/F gira rente à parede da esquerda e atravessa o armário: ele some enquanto ela passa (está atrás dela, ninguém vê)
+  if (typeof armario !== 'undefined') armario.visible = !(camera.position.x < SALA.x0 + ARM.prof + 1.2 && Math.abs(camera.position.z - ARM.z) < ARM.larg / 2 + 1);
   const cv = window._cavalete;
-  if (cv) cv.visible = Math.hypot(camera.position.x - cv.position.x, camera.position.z - cv.position.z) > 7.5;
+  if (cv) cv.visible = camera.position.x > cv.position.x + 2 || Math.hypot(camera.position.x - cv.position.x, camera.position.z - cv.position.z) > 7.5;   // de frente dá pra chegar perto
 }
 updateCamera();
 
