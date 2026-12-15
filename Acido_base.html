@@ -1213,7 +1213,7 @@
     transition: transform .55s cubic-bezier(.5, 0, .75, 0), filter .55s ease, opacity .55s ease;
     transform: scale(1.4); filter: blur(9px); opacity: 0;
   }
-  #cena11d { position: fixed; inset: 0; z-index: 41; pointer-events: none; }
+  #cena11d { position: fixed; inset: 0; z-index: 41; pointer-events: none; overflow: hidden; }
   /* "Sais" azul (mesma fonte/brilho das outras categorias) */
   .c11d-titulo {
     position: absolute; top: 14%; left: 0; right: 0; text-align: center;
@@ -1223,7 +1223,8 @@
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .25, 1.35);
     animation: pulsarNeonAzul 3s ease-in-out infinite;
   }
-  .c11d-titulo.show { opacity: 1; transform: none; }
+  .c11d-titulo.show { opacity: 1; transform: none; transform-origin: 50% 0; }
+  .c11d-titulo.show.prat { transform: translateY(-4vh) scale(.6); }
   @keyframes pulsarNeonAzul {
     0%,100% { text-shadow: 0 0 12px var(--azul-glow), 0 0 30px var(--azul-glow), 0 0 55px rgba(69,166,245,.3); }
     50%     { text-shadow: 0 0 16px var(--azul-glow), 0 0 44px var(--azul-glow), 0 0 78px rgba(69,166,245,.5); }
@@ -1382,13 +1383,6 @@
   }
   .c11a-h2o2 .aviso { margin-left: 10px; -webkit-text-fill-color: initial; }
   /* frascos das cenas (ácidos, bases, óxidos, ...) — subidos na altura dos quadrados de fundo */
-  .c11d-frascos {
-    position: absolute; left: 0; right: 0; bottom: calc(12% + 5.3rem);
-    opacity: 0; transform: translateY(34px);
-    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .9, .25, 1.2);
-  }
-  .c11d-frascos.show { opacity: 1; transform: none; }
-  .c11d-frascos svg { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; }
   /* pulsada rápida: "H" (ácidos), "OH" (bases), "O" (óxidos) — brilho + cresce/diminui */
   /* ---- Cena do dialogo1.6: classificação dos ácidos ---- */
   #cena16 { position: fixed; inset: 0; z-index: 42; pointer-events: none; }
@@ -2370,7 +2364,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.244.0</div>
+<div id="versao">v1.245.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2596,7 +2590,6 @@
 <!-- Cena do dialogo1.1D: "Sais" (azul) e frascos de sais -->
 <div id="cena11d" aria-hidden="true">
   <div class="c11d-titulo">Sais</div>
-  <div class="c11d-frascos"></div>
 </div>
 
 <!-- Cena do dialogo1.6: classificação dos ácidos (quanto ao oxigênio) -->
@@ -3600,11 +3593,20 @@ const PRAT_OXIDOS = [
     ['FeO', 'óxido de ferro II', 0x1f1d1c, _po], ['P2O5', 'pentóx. de difósforo', 0xfafafa, _po], ['V2O5', 'óxido de vanádio V', 0xd98a1c, _po], ['BaO', 'óxido de bário', 0xf4f4ee, _po],
     ['WO3', 'óxido de tungstênio', 0xe8d94a, _po], ['CoO', 'óxido de cobalto II', 0x55594a, _po], ['SnO2', 'óxido de estanho IV', 0xf3f3f0, _po], ['CdO', 'óxido de cádmio', 0x8a3a1c, _po]]]
 ];
+// (v1.245) e só com SAIS, para o dialogo1.1D
+const PRAT_SAIS = [
+  [15.17, [['KCl', 'cloreto de potássio', 0xfafafa, _po], ['NaCl', 'cloreto de sódio', 0xffffff, _po], ['CuSO4', 'sulfato de cobre II', 0x2a7fd4, _po], ['CaCO3', 'carbonato de cálcio', 0xf3f1ea, _po],
+    ['KNO3', 'nitrato de potássio', 0xf3f3ef, _po], ['FeCl3', 'cloreto de ferro III', 0xc98a1f, _po], ['K2Cr2O7', 'dicromato de potássio', 0xe8641b, _po], ['NaHCO3', 'bicarbonato de sódio', 0xf7f7f5, _po],
+    ['CoCl2', 'cloreto de cobalto II', 0x4f7fd0, _po], ['KMnO4', 'permang. de potássio', 0x4a1a5e, _po], ['AgNO3', 'nitrato de prata', 0xf4f4f4, { ..._po, ambar: true }], ['Na2SO4', 'sulfato de sódio', 0xf8f8f8, _po]]],
+  [10.7, [['BaSO4', 'sulfato de bário', 0xfcfcfa, _po], ['NiSO4', 'sulfato de níquel II', 0x3fae7a, _po], ['AlCl3', 'cloreto de alumínio', 0xf3f1dc, _po], ['K2CrO4', 'cromato de potássio', 0xf0d21f, _po],
+    ['MgSO4', 'sulfato de magnésio', 0xf6f6f6, _po], ['NaF', 'fluoreto de sódio', 0xfafafa, _po], ['PbI2', 'iodeto de chumbo II', 0xf2c21a, _po], ['ZnSO4', 'sulfato de zinco', 0xf5f5f5, _po],
+    ['NH4Cl', 'cloreto de amônio', 0xf9f9f9, _po], ['FeSO4', 'sulfato de ferro II', 0xa9cfae, _po], ['Na2CO3', 'carbonato de sódio', 0xf7f7f4, _po], ['CaSO4', 'sulfato de cálcio', 0xf2f0ea, _po]]]
+];
 function _conjPrat(lista) {
   const g = new THREE.Group(); g.visible = false; scene.add(g);
   return { g, fila: lista.flatMap(([y, l]) => l.map((a, i) => [y, i, a])) };
 }
-const pratConj = { acidos: _conjPrat(PRAT_ACIDOS), bases: _conjPrat(PRAT_BASES), oxidos: _conjPrat(PRAT_OXIDOS) };
+const pratConj = { acidos: _conjPrat(PRAT_ACIDOS), bases: _conjPrat(PRAT_BASES), oxidos: _conjPrat(PRAT_OXIDOS), sais: _conjPrat(PRAT_SAIS) };
 function montarFrascoPrat(conj) {   // monta um frasco da fila; a textura do rótulo já vai para a GPU (sem engasgo quando a câmera vira)
   const [y, i, [f, n, cor, op]] = conj.fila.shift(), o = Object.assign({ liquido: true, nivel: 0.68, tampa: matMadeiraEsc }, op);
   let fr;
@@ -3616,7 +3618,7 @@ function montarFrascoPrat(conj) {   // monta um frasco da fila; a textura do ró
 }
 function prepararPrat(qual) { const c = pratConj[qual]; if (c.fila.length) { montarFrascoPrat(c); setTimeout(prepararPrat, 90, qual); } }   // aos poucos, durante o começo da fala
 let pratAtual = null, trocaPrat = 0;   // null = os frascos e vidrarias de sempre
-function prateleira(qual, aVista = false) {   // 'acidos', 'bases', 'oxidos' ou null. aVista: a câmera está olhando, então um jogo encolhe e o outro cresce
+function prateleira(qual, aVista = false) {   // 'acidos', 'bases', 'oxidos', 'sais' ou null. aVista: a câmera está olhando, então um jogo encolhe e o outro cresce
   const meu = ++trocaPrat, antes = pratAtual;
   const objs = q => q ? pratConj[q].g.children : pratComum;
   const escala = (l, k) => l.forEach(o => { const b = o.userData.esc || (o.userData.esc = o.scale.x); o.scale.setScalar(b * Math.max(k, 0.001)); });
@@ -5596,7 +5598,7 @@ const FAIXAS = [
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v3.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v3.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
-  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D.mp3',  titulo: 'Diálogo 1.1D' },
+  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v3.mp3',  titulo: 'Diálogo 1.1D' },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2.mp3',   titulo: 'Diálogo 1.2' },
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3.mp3',   titulo: 'Diálogo 1.3' },
@@ -5825,11 +5827,15 @@ const EVENTOS = {
     { t: 27.4, fn: okMostrar },                                 // "clique em ok": o botão OK entra no lugar do play
   ]),
   'dialogo1.1D': () => rodarStory([
-    { t: 0.0, fn: iniciarCena11D },                             // some tudo do 1.1C (saída dramática)
-    { t: 0.3, fn: () => c11dTitulo.classList.add('show') },     // "Sais" (azul) entra enquanto o texto anterior some
-    { t: 3.0,  fn: () => stShow('center', '"Se não tiver H na frente ou OH no final, nem for óxido, deve ser um sal"', 'st-credito st-branco st-sobe') },
-    { t: 11.0, fn: () => c11dFrascos.classList.add('show') },   // frascos dos sais (fórmula + nome)
-    { t: 22.0, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },  // legenda embaixo dos frascos
+    { t: 0.0,  fn: iniciarCena11D },                            // some tudo do 1.1C (saída dramática)
+    { t: 1.2,  fn: () => { irParaCamera(CAM_11A, true, 1800); tituloNaParede(1800, c11dTitulo); } },   // "pra fechar, os sais": a câmera vira para a parede da frente, onde está escrito "Sais"
+    { t: 3.1,  fn: () => { digitarFala(DEF_11D); prateleira('sais'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com sais
+    { t: 11.3, fn: () => toqueNoMeio(11.8) },                   // silêncio depois de "deve ser um sal!": espera o toque na tela
+    { t: 11.9, fn: stSair },                                    // "Ok": a definição sai
+    { t: 12.6, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11dTitulo.classList.add('prat'); } },   // "vamos ver alguns exemplos": a câmera vira para a prateleira dos sais
+    { t: 14.8, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
+    { t: 25.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
+    { t: 27.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o play, que leva ao joguinho
   ]),
   'dialogo1.1E': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11E },        // some tudo do 1.1D (saída dramática, some em ~2s)
@@ -6728,8 +6734,8 @@ function tocarFaixa(i) {
     const id = FAIXAS[i].id;
     if (id === 'dialogo1.1') irParaCamera(CAM_COMECO, false);          // começa na parede da frente, onde o dialogo1 termina
     else if (id === 'dialogo1.1A') irParaCamera(CAM_ESTANTE, false);   // na estante, onde o 1.1 termina
-    else if (id === 'dialogo1.1B' || id === 'dialogo1.1C') { if (target.z > -10 || Math.abs(theta - CAM_PRAT.theta) > 0.2) irParaCamera(CAM_PRAT_FIM, false); }   // na prateleira, onde a faixa anterior termina (vindo dela, continua o passeio)
-    else irParaCamera(CAM_PADRAO, id === 'dialogo1.1D', 1500);         // no 1.1D volta da prateleira girando
+    else if (['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D'].includes(id)) { if (target.z > -10 || Math.abs(theta - CAM_PRAT.theta) > 0.2) irParaCamera(CAM_PRAT_FIM, false); }   // na prateleira, onde a faixa anterior termina (vindo dela, continua o passeio)
+    else irParaCamera(CAM_PADRAO, id === 'dialogo1.1E', 1500);         // no 1.1E volta da prateleira girando
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
@@ -7541,26 +7547,9 @@ const c11aH2O2 = cena11aEl.querySelector('.c11a-h2o2');
 function fmtFormula(f) { return f.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'); }
 
 // medidas dos frascos das cenas (ácidos, bases e próximas categorias)
-const FRASCO = { w2: 57, lw: 100, lh: 58, ff: 23, fn: 11 };   // rótulo na posição original (lyoff padrão = 26)
-const FRASCO_CXS = [62, 186, 310, 434, 558], FRASCO_BY = 250;
 const gLabelDef = '<linearGradient id="gLabel" x1="0" y1="0" x2="0" y2="1">' +
   '<stop offset="0" stop-color="rgba(255,255,255,.42)"/><stop offset="0.5" stop-color="rgba(255,255,255,0)"/>' +
   '<stop offset="1" stop-color="rgba(90,70,40,.16)"/></linearGradient>';
-
-// monta a fileira de 5 frascos (fórmula + nome no rótulo da frente; sem nomes embaixo)
-function montarFrascos(el, itens, idBase) {
-  const defs = [];
-  let bottles = '', id = idBase;
-  itens.forEach((it, i) => {
-    const cfg = Object.assign({ g: 'rgba(214,232,240,0.16)', s: '#8a5a25',
-                                t: it.t || 'liq', l: it.l || 0.85,
-                                c: it.c, f: it.f, fHTML: it.fHTML, n: it.n }, FRASCO);
-    bottles += fnFrasco(FRASCO_CXS[i], FRASCO_BY, cfg, id++, defs);
-  });
-  el.innerHTML =
-    '<svg viewBox="0 0 620 256" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs>' + gLabelDef + defs.join('') + '</defs>' + bottles + '</svg>';
-}
 
 // câmera do 1.1A (posição do professor: theta -3.156; aqui +2π, o mesmo enquadramento, para vir da estante pelo caminho curto)
 const CAM_11A = { theta: 3.127, phi: 1.536, dist: 5, target: [0.32, 10.89, 1.77] };
@@ -7590,6 +7579,9 @@ const DEF_11B = [['Quase', 5.54, 5.86], ['todas', 6.02, 6.34], ['as', 6.42, 6.50
 
 // e no 1.1C (dialogo1.1C_v4)
 const DEF_11C = [['Se', 4.18, 4.34], ['a', 4.37, 4.39], ['substância', 4.42, 4.98], ['tiver', 5.02, 5.38], ['só', 5.42, 5.54], ['dois', 5.70, 5.94], ['elementos,', 6.02, 6.90], ['e', 6.94, 6.98], ['um', 7.06, 7.14], ['deles', 7.22, 7.54], ['for', 7.62, 7.78], ['o', 7.81, 7.83], ['oxigênio', 7.86, 8.50], ['escrito', 8.62, 8.98], ['do', 9.02, 9.06], ['lado', 9.14, 9.38], ['direito', 9.46, 9.86], ['da', 9.90, 9.94], ['fórmula,', 10.10, 10.82], ['pronto:', 10.90, 11.54], ['é', 11.62, 11.66], ['um', 11.70, 11.78], ['óxido!', 11.86, 12.58]];
+
+// e no 1.1D (dialogo1.1D_v3)
+const DEF_11D = [['Se', 3.14, 3.30], ['o', 3.34, 3.38], ['composto', 3.50, 3.94], ['não', 4.02, 4.18], ['começa', 4.26, 4.66], ['com', 4.74, 4.82], ['H,', 4.90, 5.54], ['não', 5.62, 5.78], ['termina', 5.94, 6.34], ['em', 6.46, 6.58], ['OH', 6.66, 7.22], ['e', 7.46, 7.54], ['não', 7.62, 7.86], ['é', 7.94, 8.02], ['um', 8.10, 8.18], ['óxido,', 8.30, 8.98], ['pronto,', 9.06, 9.70], ['deve', 9.78, 10.02], ['ser', 10.10, 10.18], ['um', 10.26, 10.34], ['sal!', 10.42, 10.98]];
 
 // O SOM DAS TECLAS (o mesmo do app da tabela periódica): o arquivo tem 1 s com sete toques; cada
 // letra nova toca um deles, sorteado, com altura e volume um pouco diferentes, para não soar em loop.
@@ -7706,7 +7698,7 @@ function tituloSolta() {   // volta ao CSS normal, sem animar
 function resetCena11A() {
   tituloSolta();
   const id = FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id;
-  if (id !== 'dialogo1.1B' && id !== 'dialogo1.1C') prateleira(null, id === 'dialogo1.1D');   // no 1.1B e no 1.1C os frascos anteriores ficam até a câmera virar; no 1.1D ela ainda olha a prateleira: troca animada
+  if (!['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D'].includes(id)) prateleira(null, id === 'dialogo1.1E');   // nesses três os frascos anteriores ficam até a câmera virar; no 1.1E ela ainda olha a prateleira: troca animada
   okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show', 'prat');
   c11aH2O.classList.remove('show');
@@ -7753,36 +7745,16 @@ function resetCena11C() {
 // ---------- Coreografia da cena do dialogo1.1D (Sais) ----------
 const cena11dEl = $id('cena11d');
 const c11dTitulo = cena11dEl.querySelector('.c11d-titulo');
-const c11dFrascos = cena11dEl.querySelector('.c11d-frascos');
-
-let frascosSaisMontados = false;
-function montarFrascosSais() {
-  const SAIS = [
-    { f: 'NaCl',  n: 'Cloreto de Sódio' },
-    { f: 'CuSO4', n: 'Sulfato de Cobre II' },
-    { f: 'CaCO3', n: 'Carbonato de Cálcio' },
-    { f: 'KNO3',  n: 'Nitrato de Potássio' },
-    { f: 'FeCl3', n: 'Cloreto de Ferro III' },
-  ];
-  // sólidos: cristais/pós coloridos (branco, azul, branco, esverdeado, amarelo)
-  const cores = ['#f1f4f6', '#3d80d6', '#eef1f3', '#c9dcae', '#e6c23c'];
-  const itens = SAIS.map((s, i) => ({
-    f: s.f, n: s.n, c: cores[i], t: 'sol', l: 0.72, fHTML: subFormula(s.f),
-  }));
-  montarFrascos(c11dFrascos, itens, 1100);
-  frascosSaisMontados = true;
-}
 
 function iniciarCena11D() {
   cena11dEl.classList.remove('saindo');    // reverte a saída dramática caso volte pra cá
   // some tudo do 1.1C com saída dramática
   substTitle.classList.remove('show');
   cena11cEl.classList.add('saindo');
-  if (!frascosSaisMontados) montarFrascosSais();
+  prepararPrat('sais');
 }
 function resetCena11D() {
-  c11dTitulo.classList.remove('show');
-  c11dFrascos.classList.remove('show');
+  c11dTitulo.classList.remove('show', 'prat');
 }
 
 // ================= Minigame de identificação (dialogo1.1E + jogo) =================
@@ -7979,6 +7951,7 @@ function comecarJogo() {
 function irParaMinigame() {
   player.pause();
   limparStory();
+  prateleira(null);
   irParaCamera(CAM_PADRAO, false);             // vista padrão (o minigame é anterior à virada)
   mostrarAcidosBancada();
   faixaAtual = idxFaixa('dialogo1.1E');
