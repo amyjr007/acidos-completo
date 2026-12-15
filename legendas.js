@@ -1786,5 +1786,76 @@ var LEGENDAS = {
     [25.96, 31.08, "são aquelas formadas principalmente por carbono, com seus átomos ligados em cadeias"],
     [31.08, 34.2, "espantosas, que podem ser enormes!"],
     [34.2, 40.32, "Do outro, as substâncias inorgânicas, que reúnem quase todo o resto da tabela."]
+  ],
+  "dicag-ac1": [
+    [0.0, 4.48, "Não, calma. Os ácidos começam com H na frente da fórmula,"],
+    [4.48, 5.64, "lembra?"]
+  ],
+  "dicag-ac2": [
+    [0.0, 3.92, "Péra, os ácidos têm o H bem no começo da fórmula."],
+    [3.92, 5.4, "Olha de novo."]
+  ],
+  "dicag-ac3": [
+    [0.0, 5.48, "Calma aí… Lembra que a fórmula dos ácidos sempre começa com H."]
+  ],
+  "dicag-agua": [
+    [0.0, 3.87, "Péra, a água começa com H, mas é uma das exceções,"],
+    [3.87, 6.6, "lembra? Ela não é um ácido."]
+  ],
+  "dicag-ba1": [
+    [0.0, 5.32, "Não, calma. As bases terminam com OH na fórmula, lembra?"]
+  ],
+  "dicag-ba2": [
+    [0.0, 4.08, "Péra, as bases têm o OH do lado direito da fórmula."],
+    [4.08, 5.56, "Olha de novo."]
+  ],
+  "dicag-ba3": [
+    [0.0, 5.64, "Calma aí… Lembra que o OH fica no final da fórmula das bases."]
+  ],
+  "dicag-falta": [
+    [0.0, 2.8, "Tá quase! Ainda falta marcar algum."],
+    [2.8, 4.36, "Olha de novo."]
+  ],
+  "dicag-ox1": [
+    [0.0, 5.84, "Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito,"],
+    [5.84, 7.0, "lembra?"]
+  ],
+  "dicag-ox2": [
+    [0.0, 4.36, "Péra, nos óxidos, um dos dois elementos é o oxigênio,"],
+    [4.36, 6.24, "do lado direito da fórmula."],
+    [6.24, 7.72, "Olha de novo."]
+  ],
+  "dicag-ox3": [
+    [0.0, 4.24, "Calma aí… Lembra que os óxidos só têm dois elementos."],
+    [4.24, 6.92, "Conta de novo os elementos da fórmula."]
+  ],
+  "dicag-sa1": [
+    [0.0, 6.64, "Não, calma. Os sais não começam com H, não terminam em OH e não são óxidos,"],
+    [6.64, 7.8, "lembra?"]
+  ],
+  "dicag-sa2": [
+    [0.0, 4.56, "Péra, pros sais, a gente usa a regra de exclusão: não é ácido,"],
+    [4.56, 6.88, "não é base e não é óxido."],
+    [6.88, 8.36, "Olha de novo."]
+  ],
+  "dicag-sa3": [
+    [0.0, 5.2, "Calma aí… Lembra que, pra achar os sais, é só eliminar os ácidos,"],
+    [5.2, 7.64, "as bases e os óxidos."]
+  ],
+  "quizg-1": [
+    [0.0, 5.0, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
+    [5.32, 8.96, "1. Qual desses frascos tem um ácido?"]
+  ],
+  "quizg-1b": [
+    [0.0, 2.92, "Quais desses frascos têm ácidos?"]
+  ],
+  "quizg-2": [
+    [0.0, 5.22, "Certo, agora… 2. Clique nas bases."]
+  ],
+  "quizg-3": [
+    [0.0, 4.98, "Boa! Agora… 3. Clique nos óxidos."]
+  ],
+  "quizg-4": [
+    [0.0, 4.5, "E, pra fechar… 4. Clique nos sais."]
   ]
 };

@@ -340,6 +340,43 @@
     transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .25, 1.4), visibility 0s .3s; }
   #okBtn.on { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%);
     transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .25, 1.4); }
+  /* (v1.247) quiz dos grupos, sobre a parede escura da frente */
+  #quizG { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; --g: var(--acid); }
+  #quizG.on { display: block; }
+  .qg-perg { position: absolute; top: 11vh; left: 0; right: 0; margin: 0 auto; max-width: 660px; padding: 0 22px; text-align: center;
+    font: 800 clamp(20px, 5.6vw, 30px)/1.28 system-ui, sans-serif; color: #f2fbe4; text-shadow: 0 2px 16px rgba(0, 0, 0, .65); }
+  .qg-perg .falta { visibility: hidden; }
+  .qg-perg .caret { position: relative; }
+  .qg-perg .caret::after { content: ''; position: absolute; left: 1px; top: .1em; width: 2px; height: 1.05em; background: var(--acid); }
+  .qg-perg.dica { color: #ffb86b; font-size: clamp(18px, 4.8vw, 26px); }
+  .qg-pontos { position: absolute; top: 24vh; left: 0; right: 0; display: flex; gap: 9px; justify-content: center; opacity: 0; transition: opacity .4s ease; }
+  .qg-pontos i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--g); transition: background .3s ease; }
+  .qg-pontos i.feito { background: var(--g); box-shadow: 0 0 8px var(--g); }
+  #quizG.jogo .qg-pontos { opacity: 1; }
+  .qg-grade { position: absolute; top: 27vh; bottom: 184px; left: 0; right: 0; margin: 0 auto; max-width: 420px; display: flex; flex-wrap: wrap;
+    align-content: center; justify-content: center; gap: 10px 12px; }
+  .qg-grade.n4 { max-width: 290px; }
+  .qg-f { height: min(22vh, 50vw); padding: 5px 6px; border: 2px solid rgba(242, 251, 228, .18); border-radius: 16px; background: rgba(255, 255, 255, .05);
+    cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; animation: qgEntra .45s cubic-bezier(.2, .9, .25, 1.3) both;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, translate .2s ease; }
+  .qg-f svg { display: block; height: 100%; width: auto; }
+  .qg-f.sel { border-color: var(--g); background: color-mix(in srgb, var(--g) 18%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--g) 55%, transparent); translate: 0 -4px; }
+  .qg-f.certo { border-color: #a6e534; background: rgba(120, 220, 60, .32); box-shadow: 0 0 24px rgba(166, 229, 52, .75); }
+  .qg-f.errado { border-color: #ff5a5a; background: rgba(230, 50, 50, .38); box-shadow: 0 0 20px rgba(255, 70, 70, .6); }
+  @keyframes qgEntra { from { opacity: 0; transform: translateY(26px) scale(.85); } }
+  .qg-conf { position: absolute; left: 50%; bottom: calc(122px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 14px 38px; border: none; border-radius: 999px;
+    font: 900 18px/1 system-ui, sans-serif; letter-spacing: .5px; color: #0a1a06; background: linear-gradient(145deg, #baf34f, var(--acid-2)); box-shadow: 0 0 22px var(--acid-glow);
+    cursor: pointer; opacity: 0; transition: opacity .3s ease, filter .3s ease; }
+  #quizG.jogo .qg-conf { opacity: 1; pointer-events: auto; }
+  #quizG .qg-conf:disabled { opacity: .45; filter: grayscale(.8); box-shadow: none; cursor: default; }
+  #quizG:not(.jogo) .qg-conf { opacity: 0; pointer-events: none; }
+  #quizG.fim .qg-perg { top: 32vh; }
+  #quizG.fim .qg-pontos { opacity: 0; }
+  @media (min-aspect-ratio: 1/1) {   /* tela deitada: uma fileira só */
+    .qg-grade, .qg-grade.n4 { max-width: 1000px; flex-wrap: nowrap; }
+    .qg-f { height: min(34vh, 24vw); }
+  }
+  @media (max-height: 480px) { .qg-perg { top: 5vh; } .qg-pontos { top: 21vh; } .qg-grade { top: 24vh; bottom: 122px; } .qg-conf { bottom: 66px; padding: 11px 32px; } }
   @keyframes toqueRespira { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   /* ---------- Camada de textos das narrações ---------- */
@@ -2364,7 +2401,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.246.0</div>
+<div id="versao">v1.247.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2875,6 +2912,13 @@
 <div id="veuTut" aria-hidden="true"></div>
 <div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela</span></div>
 <button id="okBtn" type="button">OK</button>
+<!-- Quiz dos grupos (depois do 1.1D): frascos clicáveis + Confirmar -->
+<div id="quizG">
+  <div class="qg-perg" aria-live="polite"></div>
+  <div class="qg-pontos" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="qg-grade"></div>
+  <button class="qg-conf" type="button" disabled>Confirmar</button>
+</div>
 <div id="tutorHand" aria-hidden="true"><span class="mao"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><i class="onda"></i></span></div>
 
 <!-- Seta-tutorial (1.8G): aponta pra lâmpada / eletrodos -->
@@ -5599,6 +5643,11 @@ const FAIXAS = [
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v3.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
   { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v4.mp3',  titulo: 'Diálogo 1.1D' },
+  // quiz dos grupos (v1.247): uma faixa por pergunta; as rodadas e as dicas ficam em QG
+  { id: 'dialogo1.1Q1', arquivo: 'audios/quizg-1.mp3',  titulo: 'Quiz dos grupos: ácidos', semPlay: true },
+  { id: 'dialogo1.1Q2', arquivo: 'audios/quizg-2.mp3',  titulo: 'Quiz dos grupos: bases',  semPlay: true },
+  { id: 'dialogo1.1Q3', arquivo: 'audios/quizg-3.mp3',  titulo: 'Quiz dos grupos: óxidos', semPlay: true },
+  { id: 'dialogo1.1Q4', arquivo: 'audios/quizg-4.mp3',  titulo: 'Quiz dos grupos: sais',   semPlay: true },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2.mp3',   titulo: 'Diálogo 1.2' },
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3.mp3',   titulo: 'Diálogo 1.3' },
@@ -5836,6 +5885,27 @@ const EVENTOS = {
     { t: 14.8, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
     { t: 25.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
     { t: 27.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o play, que leva ao joguinho
+  ]),
+  'dialogo1.1Q1': () => rodarStory([
+    { t: 0.0,  fn: () => qgAbrir(0) },
+    { t: 2.3,  fn: () => prateleira(null) },                    // a câmera já virou: a prateleira volta aos frascos de sempre
+    { t: 5.27, fn: () => digitarFala(QG[0].def, qgPerg) },      // a pergunta é digitada com a fala
+    { t: 8.20, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+  ]),
+  'dialogo1.1Q2': () => rodarStory([
+    { t: 0.0,  fn: () => qgAbrir(1) },
+    { t: 2.17, fn: () => digitarFala(QG[1].def, qgPerg) },      // a pergunta é digitada com a fala
+    { t: 4.46, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+  ]),
+  'dialogo1.1Q3': () => rodarStory([
+    { t: 0.0,  fn: () => qgAbrir(2) },
+    { t: 1.85, fn: () => digitarFala(QG[2].def, qgPerg) },      // a pergunta é digitada com a fala
+    { t: 4.22, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+  ]),
+  'dialogo1.1Q4': () => rodarStory([
+    { t: 0.0,  fn: () => qgAbrir(3) },
+    { t: 1.77, fn: () => digitarFala(QG[3].def, qgPerg) },      // a pergunta é digitada com a fala
+    { t: 3.82, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
   ]),
   'dialogo1.1E': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11E },        // some tudo do 1.1D (saída dramática, some em ~2s)
@@ -6735,6 +6805,8 @@ function tocarFaixa(i) {
     if (id === 'dialogo1.1') irParaCamera(CAM_COMECO, false);          // começa na parede da frente, onde o dialogo1 termina
     else if (id === 'dialogo1.1A') irParaCamera(CAM_ESTANTE, false);   // na estante, onde o 1.1 termina
     else if (['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D'].includes(id)) { if (target.z > -10 || Math.abs(theta - CAM_PRAT.theta) > 0.2) irParaCamera(CAM_PRAT_FIM, false); }   // na prateleira, onde a faixa anterior termina (vindo dela, continua o passeio)
+    else if (id === 'dialogo1.1Q1') irParaCamera(CAM_11A, true, 2000);   // quiz: volta para a parede escura da frente
+    else if (/^dialogo1\.1Q/.test(id)) irParaCamera(CAM_11A, false);
     else irParaCamera(CAM_PADRAO, id === 'dialogo1.1E', 1500);         // no 1.1E volta da prateleira girando
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
@@ -6880,6 +6952,7 @@ player.addEventListener('ended', () => {
   // faixa que termina pedindo "toque na tela": o play some e o toque leva à faixa seguinte (regra 7)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].toque) { pedirToque(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].ok) { okMostrar(); return; }
+  if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // quiz dos grupos: quem segue é o Confirmar
   // fim do 1.5C: em vez do play, abre o quiz da carga do ânion
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5C') { $id('playBtn').style.display = 'none'; mostrarQuizCarga(); return; }
   // fim do 1.9G: em vez do play, entram as 3 opções da carga do Cl (-1 / +1 / +2)
@@ -7025,6 +7098,7 @@ const SUMARIO = [
   { titulo: 'Identificando as bases',       faixa: idxFaixa('dialogo1.1B') },
   { titulo: 'Identificando óxidos',         faixa: idxFaixa('dialogo1.1C') },
   { titulo: 'Identificando sais',           faixa: idxFaixa('dialogo1.1D') },
+  { titulo: 'Quiz dos grupos',              faixa: idxFaixa('dialogo1.1Q1') },
   { titulo: 'Minigame',                     faixa: idxFaixa('dialogo1.1E'), acao: irParaMinigame },
   { titulo: 'Ácidos de Arrhenius',          faixa: idxFaixa('dialogo1.3') },
   { titulo: 'Exemplo prático de ionização', faixa: idxFaixa('dialogo1.3B') },
@@ -7146,6 +7220,7 @@ function limparStory() {
   resetCena11B();
   resetCena11C();
   resetCena11D();
+  qgFechar();
   resetCena11E();
   resetCena12();
   tutorHand.classList.remove('show', 'tap');
@@ -7620,13 +7695,13 @@ addEventListener('pointerdown', () => TECLAS.libera(), true);
 
 // digita uma frase no centro, letra a letra, dentro do tempo de cada palavra da fala (pausou o áudio, pausa a escrita).
 // O resto da frase já ocupa o lugar, invisível: as linhas não pulam enquanto se escreve.
-function digitarFala(pal) {
-  const el = stShow('center', '', 'st-credito st-branco st-sobe st-digita');
+function digitarFala(pal, el = stShow('center', '', 'st-credito st-branco st-sobe st-digita'), audio = player) {
+  const meu = el._dig = (el._dig || 0) + 1;   // uma escrita nova no mesmo lugar cancela a anterior
   const txt = pal.map(p => p[0]).join(' ');
   let antes = -1;
   const passo = () => {
-    if (!el.isConnected) return;
-    const t = player.currentTime;
+    if (!el.isConnected || el._dig !== meu) return;
+    const t = audio.currentTime;
     let n = 0;
     for (const [w, a, b] of pal) {
       if (t >= b) { n += w.length + 1; continue; }
@@ -7698,7 +7773,7 @@ function tituloSolta() {   // volta ao CSS normal, sem animar
 function resetCena11A() {
   tituloSolta();
   const id = FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id;
-  if (!['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D'].includes(id)) prateleira(null, id === 'dialogo1.1E');   // nesses três os frascos anteriores ficam até a câmera virar; no 1.1E ela ainda olha a prateleira: troca animada
+  if (!['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D', 'dialogo1.1Q1'].includes(id)) prateleira(null, id === 'dialogo1.1E');   // nesses os frascos anteriores ficam até a câmera virar; no 1.1E ela ainda olha a prateleira: troca animada
   okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show', 'prat');
   c11aH2O.classList.remove('show');
@@ -7742,6 +7817,140 @@ function iniciarCena11C() {
 function resetCena11C() {
   c11cTitulo.classList.remove('show', 'prat');
 }
+// ---------- Quiz dos grupos (dialogo1.1Q1 a Q4, depois do 1.1D) ----------
+// Cada grupo tem 3 rodadas; a cada uma entram mais frascos e mais respostas certas. Errou: treme em vermelho e vem uma dica
+// (as três se revezam). Só avança quando acerta tudo.
+const QG = [
+  { cor: 'var(--acid)', dicas: ['ac1', 'ac2', 'ac3'],
+    def: [['1.', 5.32, 5.64], ['Qual', 6.12, 6.28], ['desses', 6.40, 6.68], ['frascos', 6.76, 7.24], ['tem', 7.32, 7.40], ['um', 7.48, 7.56], ['ácido?', 7.64, 8.22]],
+    rodadas: [[['HCl'], ['NaOH', 'NaCl']], [['H2SO4', 'HNO3'], ['KOH', 'CaO']], [['HBr', 'H3PO4', 'H2S'], ['H2O', 'Mg(OH)2', 'KNO3']]] },
+  { cor: 'var(--rosa)', dicas: ['ba1', 'ba2', 'ba3'],
+    def: [['2.', 2.22, 3.02], ['Clique', 3.26, 3.50], ['nas', 3.58, 3.74], ['bases.', 3.82, 4.48]],
+    rodadas: [[['NaOH', 'KOH'], ['HCl', 'CaO']], [['Ca(OH)2', 'LiOH', 'Al(OH)3'], ['HNO3', 'NaCl']], [['Mg(OH)2', 'Ba(OH)2', 'Fe(OH)3', 'Zn(OH)2'], ['H2SO4', 'CuSO4']]] },
+  { cor: 'var(--ferrugem)', dicas: ['ox1', 'ox2', 'ox3'],
+    def: [['3.', 1.90, 2.70], ['Clique', 2.94, 3.18], ['nos', 3.26, 3.42], ['óxidos.', 3.50, 4.24]],
+    rodadas: [[['CaO', 'Fe2O3'], ['HCl', 'KOH']], [['SiO2', 'MgO', 'Al2O3'], ['CaCO3', 'NaOH']], [['CuO', 'TiO2', 'ZnO', 'Na2O'], ['H2CO3', 'KNO3']]] },
+  { cor: 'var(--azul)', dicas: ['sa1', 'sa2', 'sa3'],
+    def: [['4.', 1.82, 2.70], ['Clique', 2.74, 3.02], ['nos', 3.14, 3.26], ['sais.', 3.30, 3.84]],
+    rodadas: [[['NaCl', 'KNO3'], ['HCl', 'NaOH']], [['CaCO3', 'FeCl3', 'CuSO4'], ['H2SO4', 'MgO']], [['KCl', 'Na2SO4', 'AgNO3', 'NaHCO3'], ['Ca(OH)2', 'Fe2O3']]] },
+];
+const QG_PLURAL = [['Quais', 0.00, 0.24], ['desses', 0.32, 0.64], ['frascos', 0.72, 1.20], ['têm', 1.28, 1.44], ['ácidos?', 1.56, 2.18]];   // ácidos, da 2ª rodada em diante: mais de um certo (quizg-1b)
+const QG_DICA = {
+  ac1: 'Não, calma. Os ácidos começam com H na frente da fórmula, lembra?',
+  ac2: 'Péra, os ácidos têm o H bem no começo da fórmula. Olha de novo.',
+  ac3: 'Calma aí… Lembra que a fórmula dos ácidos sempre começa com H.',
+  agua: 'Péra, a água começa com H, mas é uma das exceções, lembra? Ela não é um ácido.',
+  ba1: 'Não, calma. As bases terminam com OH na fórmula, lembra?',
+  ba2: 'Péra, as bases têm o OH do lado direito da fórmula. Olha de novo.',
+  ba3: 'Calma aí… Lembra que o OH fica no final da fórmula das bases.',
+  ox1: 'Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito, lembra?',
+  ox2: 'Péra, nos óxidos, um dos dois elementos é o oxigênio, do lado direito da fórmula. Olha de novo.',
+  ox3: 'Calma aí… Lembra que os óxidos só têm dois elementos. Conta de novo os elementos da fórmula.',
+  sa1: 'Não, calma. Os sais não começam com H, não terminam em OH e não são óxidos, lembra?',
+  sa2: 'Péra, pros sais, a gente usa a regra de exclusão: não é ácido, não é base e não é óxido. Olha de novo.',
+  sa3: 'Calma aí… Lembra que, pra achar os sais, é só eliminar os ácidos, as bases e os óxidos.',
+  falta: 'Tá quase! Ainda falta marcar algum. Olha de novo.',
+};
+const quizGEl = $id('quizG'), qgPerg = quizGEl.querySelector('.qg-perg'), qgGrade = quizGEl.querySelector('.qg-grade'), qgConf = quizGEl.querySelector('.qg-conf');
+const qg = { vez: 0, g: 0, r: 0, dica: 0, pergunta: '', trava: true, acabou: false, voz: null };
+function qgDepois(ms, fn) { const v = qg.vez; setTimeout(() => { if (v === qg.vez) fn(); }, ms); }   // cancelado se o aluno sair do quiz
+function qgCala() { if (qg.voz) { qg.voz.pause(); qg.voz = null; } if (typeof REPETE !== 'undefined') REPETE.calaVoz(); }
+function qgFala(nome) { qgCala(); const a = qg.voz = new Audio('audios/' + nome + '.mp3'); const p = a.play(); if (p && p.catch) p.catch(() => {}); return a; }
+function qgTexto(t, dica) { qgPerg._dig = (qgPerg._dig || 0) + 1; qgPerg.textContent = t; qgPerg.classList.toggle('dica', !!dica); }
+function qgFechar() {
+  qg.vez++; qgCala(); qg.trava = true; qg.acabou = false;
+  quizGEl.classList.remove('on', 'jogo', 'fim');
+  qgGrade.innerHTML = ''; qgTexto('');
+}
+function qgAbrir(g) {
+  qgFechar();
+  qg.g = g; qg.r = 0; qg.dica = 0;
+  qg.pergunta = QG[g].def.map(p => p[0]).join(' ');
+  quizGEl.style.setProperty('--g', QG[g].cor);
+  quizGEl.classList.add('on');
+  $id('playBtn').style.display = 'none';   // aqui, porque o resetJogo do limparStory mostra o play de novo
+  setTimeout(qgPlay, 800);                 // se o navegador não deixou a fala começar sozinha
+}
+// regra 7: no quiz não há play. Só aparece se a fala da pergunta parou no meio (tela bloqueada, troca de app), para poder continuar
+function qgPlay() {
+  if (!FAIXAS[faixaAtual] || !/^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) return;
+  $id('playBtn').style.display = (player.paused && !player.ended && !faixaTerminou) ? '' : 'none';
+}
+player.addEventListener('play', qgPlay);
+player.addEventListener('pause', qgPlay);
+function qgRodada(r) {
+  const [certos, outros] = QG[qg.g].rodadas[r];
+  qg.r = r; qg.trava = false;
+  const itens = [...certos.map(f => [f, true]), ...outros.map(f => [f, false])];
+  for (let i = itens.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [itens[i], itens[j]] = [itens[j], itens[i]]; }
+  qgGrade.innerHTML = ''; qgGrade.className = 'qg-grade n' + itens.length;
+  itens.forEach(([f, ok], i) => {
+    const b = document.createElement('button'), defs = [];
+    b.type = 'button'; b.className = 'qg-f'; b.dataset.f = f; b._ok = ok; b.style.animationDelay = i * 80 + 'ms';
+    b.setAttribute('aria-label', f); b.setAttribute('aria-pressed', 'false');
+    // todos com o mesmo líquido e sem o nome: só a fórmula dá a resposta
+    const fr = fnFrasco(62, 252, { w2: 57, lw: 104, lh: 60, ff: 25, g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.85, c: 'rgba(150,200,225,0.5)', f, n: '' }, 'qg' + i, defs);
+    b.innerHTML = '<svg viewBox="0 40 124 216" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + fr + '</svg>';
+    b.addEventListener('click', () => {
+      if (qg.trava) return;
+      vib18(8);
+      b.setAttribute('aria-pressed', String(b.classList.toggle('sel')));
+      if (qgPerg.classList.contains('dica')) qgTexto(qg.pergunta);   // leu a dica e voltou a escolher: a pergunta volta
+      qgConf.disabled = !qgGrade.querySelector('.sel');
+    });
+    qgGrade.appendChild(b);
+  });
+  quizGEl.querySelectorAll('.qg-pontos i').forEach((p, i) => p.classList.toggle('feito', i < r));
+  qgConf.textContent = 'Confirmar'; qgConf.disabled = true;
+  quizGEl.classList.add('jogo');
+  if (qg.g === 0 && r === 1) {   // ácidos: agora há mais de um certo, a pergunta vai para o plural
+    qg.pergunta = '1. ' + QG_PLURAL.map(p => p[0]).join(' ');
+    qgTexto('');
+    const a = qgFala('quizg-1b'), tudo = () => { if (qg.voz === a) qgTexto(qg.pergunta); };
+    a.addEventListener('ended', tudo); a.addEventListener('error', tudo);
+    digitarFala([['1.', -1, 0], ...QG_PLURAL], qgPerg, a);
+  } else if (r > 0) qgTexto(qg.pergunta);
+}
+function qgErrou(nome, limpar) {
+  qg.trava = true; qgConf.disabled = true;
+  tremerVermelho();
+  tocar18(sfx.error); qgCala();
+  qgTexto(QG_DICA[nome], true);
+  qgDepois(500, () => qgFala('dicag-' + nome));
+  qgDepois(900, () => {
+    if (limpar) qgGrade.querySelectorAll('.qg-f').forEach(b => { b.classList.remove('sel', 'errado'); b.setAttribute('aria-pressed', 'false'); });
+    qg.trava = false; qgConf.disabled = !qgGrade.querySelector('.sel');
+  });
+}
+function qgConfirmar() {
+  const bs = [...qgGrade.querySelectorAll('.qg-f')], sel = bs.filter(b => b.classList.contains('sel')), errados = sel.filter(b => !b._ok);
+  if (errados.length) {
+    errados.forEach(b => b.classList.add('errado'));
+    const d = QG[qg.g].dicas;
+    qgErrou(qg.g === 0 && errados.every(b => b.dataset.f === 'H2O') ? 'agua' : d[qg.dica++ % d.length], true);
+    return;
+  }
+  if (sel.length < bs.filter(b => b._ok).length) { qgErrou('falta', false); return; }
+  qg.trava = true; qgConf.disabled = true; qgCala();
+  sel.forEach(b => b.classList.add('certo'));
+  qgTexto(qg.pergunta);
+  tocar18(sfx.right);
+  quizGEl.querySelectorAll('.qg-pontos i')[qg.r].classList.add('feito');
+  qgDepois(1500, () => {
+    if (qg.r < 2) { qgRodada(qg.r + 1); return; }
+    if (qg.g < QG.length - 1) { tocarFaixa(faixaAtual + 1); return; }
+    qgGrade.innerHTML = ''; quizGEl.classList.add('fim'); qg.acabou = true;
+    qgTexto('Muito bem! Você já sabe identificar os quatro grupos.');
+    tocar18(sfx.funfare);
+    qgConf.textContent = 'Continuar'; qgConf.disabled = false;
+  });
+}
+qgConf.addEventListener('click', () => {
+  vib18(20);
+  if (qg.acabou) tocarFaixa(idxFaixa('dialogo1.1E'));   // segue para o joguinho de arrastar
+  else if (!qg.trava) qgConfirmar();
+});
+
 // ---------- Coreografia da cena do dialogo1.1D (Sais) ----------
 const cena11dEl = $id('cena11d');
 const c11dTitulo = cena11dEl.querySelector('.c11d-titulo');
@@ -11553,7 +11762,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
     if (!s.tocando || s.fim) player.pause();
     // espera os eventos até ali dispararem e então salta a câmera para onde estava
     setTimeout(() => irParaCamera(s.cam, false), 300);
-    if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else if (FAIXAS[s.i].ok) okMostrar(); else $id('playBtn').style.display = ''; }
+    if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else if (FAIXAS[s.i].ok) okMostrar(); else if (!/^dialogo1\.1Q/.test(FAIXAS[s.i].id)) $id('playBtn').style.display = ''; }
   }, { once: true });
 })();
 </script>
