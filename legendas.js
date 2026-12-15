@@ -1747,7 +1747,7 @@ var LEGENDAS = {
     [25.06, 30.1, "Tá vendo? Tá, quando quiser, clique em ok que a gente vai pro último grupo:"],
     [30.1, 31.54, "os sais."]
   ],
-  "dialogo1.1D_v3": [
+  "dialogo1.1D_v4": [
     [0.0, 3.14, "Muito bem, pra fechar, os sais."],
     [3.14, 9.06, "Se o composto não começa com H, não termina em OH e não é um óxido,"],
     [9.06, 11.58, "pronto, deve ser um sal!"],
@@ -1757,9 +1757,10 @@ var LEGENDAS = {
     [21.66, 25.5, "Alguns até têm oxigênio, mas têm mais de dois elementos,"],
     [25.5, 27.5, "então não são óxidos."],
     [27.5, 30.14, "Por isso, todos aí são sais!"],
-    [30.14, 35.06, "Bem facinho, né? Basta usar a regra de exclusão que é difícil errar."],
-    [35.4, 39.18, "Mas... Que tal a gente praticar num joguinho pra ver se você entendeu tudo"],
-    [39.18, 42.66, "direitinho? Clica aí no play pra gente começar."]
+    [30.14, 31.78, "Bem facinho, né?"],
+    [32.42, 36.06, "Basta usar a regra de exclusão que é difícil errar."],
+    [36.4, 40.18, "Mas... Que tal a gente praticar num joguinho pra ver se você entendeu tudo"],
+    [40.18, 43.66, "direitinho? Clica aí no play pra gente começar."]
   ],
   "dialogo1.1_v3": [
     [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
