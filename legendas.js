@@ -1787,75 +1787,83 @@ var LEGENDAS = {
     [31.08, 34.2, "espantosas, que podem ser enormes!"],
     [34.2, 40.32, "Do outro, as substâncias inorgânicas, que reúnem quase todo o resto da tabela."]
   ],
-  "dicag-ac1": [
-    [0.0, 4.48, "Não, calma. Os ácidos começam com H na frente da fórmula,"],
-    [4.48, 5.64, "lembra?"]
+  "dialogo1.1E_v3": [
+    [0.0, 3.56, "Certo, agora vamos juntar tudo num joguinho!"],
+    [3.87, 7.6, "Esta aqui é a nossa prateleira de substâncias inorgânicas."],
+    [7.6, 11.28, "O jogo é bem simples: vou colocar uns frascos na tela."],
+    [11.28, 15.32, "Você olha a fórmula e arrasta cada frasco pra prateleira certa,"],
+    [15.32, 17.28, "de acordo com o que aprendeu, tá bom?"],
+    [17.28, 19.72, "Aperta em “Jogar” pra começar."]
   ],
-  "dicag-ac2": [
+  "dicag-ac1_v2": [
+    [0.0, 4.56, "Não, calma. Os ácidos começam com H na frente da fórmula,"],
+    [4.56, 5.72, "lembra?"]
+  ],
+  "dicag-ac2_v2": [
     [0.0, 3.92, "Péra, os ácidos têm o H bem no começo da fórmula."],
     [3.92, 5.4, "Olha de novo."]
   ],
-  "dicag-ac3": [
-    [0.0, 5.48, "Calma aí… Lembra que a fórmula dos ácidos sempre começa com H."]
+  "dicag-ac3_v2": [
+    [0.0, 5.32, "Calma aí… Lembra que a fórmula dos ácidos sempre começa com H."]
   ],
-  "dicag-agua": [
-    [0.0, 3.87, "Péra, a água começa com H, mas é uma das exceções,"],
-    [3.87, 6.6, "lembra? Ela não é um ácido."]
+  "dicag-agua_v2": [
+    [0.0, 4.03, "Péra, a água começa com H, mas é uma das exceções,"],
+    [4.03, 6.68, "lembra? Ela não é um ácido."]
   ],
-  "dicag-ba1": [
-    [0.0, 5.32, "Não, calma. As bases terminam com OH na fórmula, lembra?"]
+  "dicag-ba1_v2": [
+    [0.0, 5.4, "Não, calma. As bases terminam com OH na fórmula, lembra?"]
   ],
-  "dicag-ba2": [
-    [0.0, 4.08, "Péra, as bases têm o OH do lado direito da fórmula."],
-    [4.08, 5.56, "Olha de novo."]
+  "dicag-ba2_v2": [
+    [0.0, 4.16, "Péra, as bases têm o OH do lado direito da fórmula."],
+    [4.16, 5.64, "Olha de novo."]
   ],
-  "dicag-ba3": [
-    [0.0, 5.64, "Calma aí… Lembra que o OH fica no final da fórmula das bases."]
+  "dicag-ba3_v2": [
+    [0.0, 5.88, "Calma aí… Lembra que o OH fica no final da fórmula das bases."]
   ],
-  "dicag-falta": [
+  "dicag-falta_v2": [
     [0.0, 2.8, "Tá quase! Ainda falta marcar algum."],
     [2.8, 4.36, "Olha de novo."]
   ],
-  "dicag-ox1": [
-    [0.0, 5.84, "Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito,"],
-    [5.84, 7.0, "lembra?"]
+  "dicag-ox1_v2": [
+    [0.0, 5.52, "Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito,"],
+    [5.52, 6.68, "lembra?"]
   ],
-  "dicag-ox2": [
+  "dicag-ox2_v2": [
     [0.0, 4.36, "Péra, nos óxidos, um dos dois elementos é o oxigênio,"],
-    [4.36, 6.24, "do lado direito da fórmula."],
-    [6.24, 7.72, "Olha de novo."]
+    [4.36, 6.16, "do lado direito da fórmula."],
+    [6.16, 7.72, "Olha de novo."]
   ],
-  "dicag-ox3": [
-    [0.0, 4.24, "Calma aí… Lembra que os óxidos só têm dois elementos."],
-    [4.24, 6.92, "Conta de novo os elementos da fórmula."]
+  "dicag-ox3_v2": [
+    [0.0, 4.32, "Calma aí… Lembra que os óxidos só têm dois elementos."],
+    [4.32, 7.0, "Conta de novo os elementos da fórmula."]
   ],
-  "dicag-sa1": [
-    [0.0, 6.64, "Não, calma. Os sais não começam com H, não terminam em OH e não são óxidos,"],
-    [6.64, 7.8, "lembra?"]
+  "dicag-sa1_v2": [
+    [0.0, 6.48, "Não, calma. Os sais não começam com H, não terminam em OH e não são óxidos,"],
+    [6.48, 7.64, "lembra?"]
   ],
-  "dicag-sa2": [
-    [0.0, 4.56, "Péra, pros sais, a gente usa a regra de exclusão: não é ácido,"],
-    [4.56, 6.88, "não é base e não é óxido."],
-    [6.88, 8.36, "Olha de novo."]
+  "dicag-sa2_v2": [
+    [0.0, 4.48, "Péra, pros sais, a gente usa a regra de exclusão: não é ácido,"],
+    [4.48, 6.8, "não é base e não é óxido."],
+    [6.8, 8.28, "Olha de novo."]
   ],
-  "dicag-sa3": [
-    [0.0, 5.2, "Calma aí… Lembra que, pra achar os sais, é só eliminar os ácidos,"],
-    [5.2, 7.64, "as bases e os óxidos."]
+  "dicag-sa3_v2": [
+    [0.0, 4.8, "Calma aí… Lembra que, pra achar os sais, é só eliminar os ácidos,"],
+    [4.8, 7.32, "as bases e os óxidos."]
   ],
-  "quizg-1": [
-    [0.0, 5.0, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
-    [5.32, 8.96, "1. Qual desses frascos tem um ácido?"]
+  "quizg-1b_v2": [
+    [0.0, 3.0, "Quais desses frascos têm ácidos?"]
   ],
-  "quizg-1b": [
-    [0.0, 2.92, "Quais desses frascos têm ácidos?"]
+  "quizg-1_v2": [
+    [0.0, 5.08, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
+    [5.4, 9.04, "1. Qual desses frascos tem um ácido?"]
   ],
-  "quizg-2": [
-    [0.0, 5.22, "Certo, agora… 2. Clique nas bases."]
+  "quizg-2_v2": [
+    [0.0, 5.0, "Certo, agora… 2. Clique nas bases."]
   ],
-  "quizg-3": [
-    [0.0, 4.98, "Boa! Agora… 3. Clique nos óxidos."]
+  "quizg-3_v2": [
+    [0.0, 4.84, "Boa! Agora… 3. Clique nos óxidos."]
   ],
-  "quizg-4": [
-    [0.0, 4.5, "E, pra fechar… 4. Clique nos sais."]
+  "quizg-4_v2": [
+    [0.0, 4.36, "E, pra fechar… 4. Clique nos sais."]
   ]
 };
