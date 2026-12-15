@@ -2355,7 +2355,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.232.0</div>
+<div id="versao">v1.233.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5474,7 +5474,7 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false) {   // real: 
 const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo1',     arquivo: 'audios/dialogo1_v5.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
-  { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1.mp3',   titulo: 'Diálogo 1.1' },
+  { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1' },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A.mp3',  titulo: 'Diálogo 1.1A' },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B.mp3',  titulo: 'Diálogo 1.1B' },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C.mp3',  titulo: 'Diálogo 1.1C' },
@@ -5643,22 +5643,23 @@ const EVENTOS = {
     { t: 35.96, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
     { t: 37.2, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela') },   // "que reúnem quase todo o resto da tabela"
   ]),
+  // (v1.233) dialogo1.1_v3: regravado na voz 1 (Lendário)
   'dialogo1.1':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena11 },                                   // título "Substâncias Inorgânicas" fica na tela
     { t: 2.0,  fn: subirCena11 },                                     // título sobe encolhendo + estante sobe de baixo (até t5)
-    { t: 9.8,  fn: () => shelfEl.classList.add('grupos-on') },        // "Grupo 1..4" no MEIO de cada prateleira
-    { t: 12.8, fn: () => shelfEl.classList.add('tier0-on') },         // ÁCIDOS entra no topo; Grupo 1 some
-    { t: 14.0, fn: () => shelfEl.classList.add('tier1-on') },         // BASES;  Grupo 2 some
-    { t: 15.0, fn: () => shelfEl.classList.add('tier2-on') },         // SAIS;   Grupo 3 some
-    { t: 16.0, fn: () => shelfEl.classList.add('tier3-on') },         // ÓXIDOS; Grupo 4 some
-    { t: 21.0, fn: () => shelfEl.classList.add('zoom') },             // zoom in nos ácidos
-    { t: 28.0, fn: () => shelfEl.classList.remove('zoom') },          // zoom out -> câmera normal
-    { t: 34.0, fn: () => shelfEl.classList.remove('show') },          // estante some em fade; fica só "Substâncias Inorgânicas" no topo
-    { t: 36.0, fn: () => stShow('center', '"Esse método de identificação não é oficial"', 'st-titulo2 st-branco') },
-    { t: 40.0, fn: stSair },
-    { t: 41.7, fn: () => stShow('center', '"Cada grupo tem um critério químico"', 'st-titulo2 st-branco') },
-    { t: 47.0, fn: stSair },
-    { t: 49.0, fn: () => stShow('center', 'Vamos começar?', 'st-titulo2') },
+    { t: 9.3,  fn: () => shelfEl.classList.add('grupos-on') },        // "Grupo 1..4" no MEIO de cada prateleira · "quatro grandes grupos"
+    { t: 10.7, fn: () => shelfEl.classList.add('tier0-on') },         // ÁCIDOS entra no topo; Grupo 1 some · "os ácidos"
+    { t: 11.8, fn: () => shelfEl.classList.add('tier1-on') },         // BASES;  Grupo 2 some · "as bases"
+    { t: 12.75,fn: () => shelfEl.classList.add('tier2-on') },         // SAIS;   Grupo 3 some · "os sais"
+    { t: 13.65,fn: () => shelfEl.classList.add('tier3-on') },         // ÓXIDOS; Grupo 4 some · "e os óxidos"
+    { t: 17.7, fn: () => shelfEl.classList.add('zoom') },             // zoom in nos ácidos · "só nos ácidos"
+    { t: 24.5, fn: () => shelfEl.classList.remove('zoom') },          // zoom out -> câmera normal · "diferenciar esses grupos"
+    { t: 29.2, fn: () => shelfEl.classList.remove('show') },          // estante some em fade; fica só "Substâncias Inorgânicas" no topo · "Uma coisa importante antes"
+    { t: 30.9, fn: () => stShow('center', '"Esse método de identificação não é oficial"', 'st-titulo2 st-branco') },   // "essa diferenciação pela fórmula é só um macete"
+    { t: 34.9, fn: stSair },   // antes de "Do ponto de vista"
+    { t: 36.2, fn: () => stShow('center', '"Cada grupo tem um critério químico"', 'st-titulo2 st-branco') },   // "cada grupo é definido pelo comportamento"
+    { t: 42.0, fn: stSair },   // depois do "ok?"
+    { t: 43.4, fn: () => stShow('center', 'Vamos começar?', 'st-titulo2') },   // "Vamos começar?"
   ]),
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade

@@ -963,7 +963,7 @@ var LEGENDAS = {
     [6.64, 10.8, "No ensino médio, estudamos principalmente quatro grandes grupos:"],
     [10.8, 15.03, "os ácidos, as bases, os sais e os óxidos."],
     [15.28, 18.88, "Como eu já disse, este app vai focar só nos ácidos."],
-    [18.88, 23.88, "Maaaaasssss… por uma questão puramente didática, quero te mostrar primeiro como"],
+    [18.88, 23.88, "Mas… por uma questão puramente didática, quero te mostrar primeiro como"],
     [23.88, 27.12, "diferenciar esses grupos só olhando pra fórmula química,"],
     [27.12, 32.88, "tá bom?! Uma coisa importante antes: essa diferenciação pela fórmula é só um macete"],
     [32.88, 34.2, "pra ajudar a gente."],
@@ -1709,6 +1709,20 @@ var LEGENDAS = {
     [59.24, 64.24, "Dá pra mudar a velocidade de fala, colocar legendas e também dá pra ir direto pra"],
     [64.24, 67.52, "qualquer parte do assunto abordado, sem rodeios."],
     [67.52, 72.2, "No mais, é isso. Quando quiser, clique no play ali pra começar."]
+  ],
+  "dialogo1.1_v3": [
+    [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
+    [4.96, 6.72, "com as suas propriedades."],
+    [6.72, 11.0, "No ensino médio, estudamos principalmente quatro grandes grupos:"],
+    [11.0, 15.24, "os ácidos, as bases, os sais e os óxidos."],
+    [15.58, 19.36, "Como eu já disse, este app vai focar só nos ácidos."],
+    [19.36, 24.64, "Mas… por uma questão puramente didática, quero te mostrar primeiro como"],
+    [24.64, 27.84, "diferenciar esses grupos só olhando pra fórmula química,"],
+    [27.84, 33.84, "tá bom?! Uma coisa importante antes: essa diferenciação pela fórmula é só um macete"],
+    [33.84, 35.2, "pra ajudar a gente."],
+    [35.2, 40.16, "Do ponto de vista químico, cada grupo é definido pelo comportamento da substância,"],
+    [40.16, 42.53, "como você vai ver mais à frente, ok?"],
+    [42.53, 44.76, "Então é isso! Vamos começar?"]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
