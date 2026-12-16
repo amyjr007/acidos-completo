@@ -1419,6 +1419,8 @@
   }
   .c11a-nao .aga { display: inline-block; transform-origin: 85% 78%; transition: transform .35s cubic-bezier(.2, .9, .25, 1.35); }
   .c11a-nao.agaGrande .aga { transform: scale(1.75); }
+  .c11b-nh3 .f { display: inline-block; transform-origin: 0 70%; transition: transform .35s cubic-bezier(.2, .9, .25, 1.35); }
+  .c11b-nh3.cresce .f { transform: scale(1.6); }
   /* (v1.252) "⚠️ Exceções", logo acima das duas fórmulas */
   .c11a-exc {
     position: absolute; bottom: calc(63% + 26px); left: 0; right: 0; text-align: center; white-space: nowrap;
@@ -1427,7 +1429,7 @@
   }
   .c11a-exc.show { opacity: 1; transform: none; }
   @media (max-height: 520px) {   /* celular deitado: desce tudo, para não cair em cima do título "Ácidos" */
-    #cena11a .c11a-nao { top: 54%; }
+    #cena11a .c11a-nao, #cena11b .c11a-nao { top: 54%; }
     .c11a-exc { bottom: calc(46% + 24px); font-size: 32px; }
   }
   /* frascos das cenas (ácidos, bases, óxidos, ...) — subidos na altura dos quadrados de fundo */
@@ -2412,7 +2414,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.253.0</div>
+<div id="versao">v1.254.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2627,6 +2629,7 @@
 <!-- Cena do dialogo1.1B: "Bases" (rosa) e frascos de bases -->
 <div id="cena11b" aria-hidden="true">
   <div class="c11b-titulo">Bases</div>
+  <div class="c11a-exc"><span class="aviso">⚠️</span> Exceção</div>
   <div class="c11a-nao"><div class="c11b-nh3"></div></div>
 </div>
 
@@ -3670,6 +3673,16 @@ function montarFrascoPrat(conj) {   // monta um frasco da fila; a textura do ró
   fr.position.set(-18 + i * 2.6, y, SALA.z0 + 1.2); fr.rotation.y = -Math.PI / 2;
   fr.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); } });
   conj.g.add(fr);
+}
+let _vidroNH3 = null;
+function vidroNH3(aparece) {   // o vidro de amônia do 1.1B: fica montado e escondido até a fala citar a exceção
+  if (!_vidroNH3) {
+    _vidroNH3 = frascoComRotulo('NH3', 'amônia', 0xe3f0f6, { liquido: true, nivel: 0.68, tampa: matMadeiraEsc });
+    _vidroNH3.position.set(12.95, 15.17, SALA.z0 + 1.2); _vidroNH3.rotation.y = -Math.PI / 2;
+    _vidroNH3.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); } });
+    pratConj.bases.g.add(_vidroNH3);
+  }
+  _vidroNH3.visible = aparece;
 }
 function prepararPrat(qual) { const c = pratConj[qual]; if (c.fila.length) { montarFrascoPrat(c); setTimeout(prepararPrat, 90, qual); } }   // aos poucos, durante o começo da fala
 let pratAtual = null, trocaPrat = 0;   // null = os frascos e vidrarias de sempre
@@ -5872,10 +5885,15 @@ const EVENTOS = {
     { t: 12.8, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11bTitulo.classList.add('prat'); } },   // "nesses exemplos": a câmera vira para a prateleira das bases
     { t: 16.1, fn: () => irParaCamera(CAM_PRAT_FIM, true, 7200, false, true) },   // "Percebe que todos terminam em OH?": passeia para a direita
     { t: 23.95, fn: () => $id('veuTut').classList.add('on') },   // "Ah! Tem uma exceção importante": o fundo escurece 90 %
-    { t: 26.9, fn: () => c11bNH3.classList.add('show') },       // "amônia, NH3"
-    { t: 43.4, fn: () => {                                      // "Olha aí" (a fala cita a amônia de novo até ali): a exceção sai, a tela acende e a câmera fica indo e vindo
-        $id('veuTut').classList.remove('on'); c11bNH3.classList.remove('show'); vaiVemPrat(); } },
+    { t: 24.6, fn: () => c11bExc.classList.add('show') },       // "exceção": "⚠️ Exceção"
+    { t: 27.0, fn: () => { c11bNH3.classList.add('show'); vidroNH3(true); } },   // "amônia, NH3": o texto; no escuro, o vidro de amônia entra na ponta direita da prateleira
+    { t: 27.5, fn: () => c11bNH3.classList.add('cresce') },     // a fórmula NH3 cresce por 2 s
+    { t: 29.5, fn: () => c11bNH3.classList.remove('cresce') },
+    { t: 43.5, fn: () => {                                      // "Olha aí" (a fala cita a amônia de novo até ali): a exceção sai, a tela acende e a câmera aproxima do vidro de amônia
+        $id('veuTut').classList.remove('on'); c11bExc.classList.remove('show'); c11bNH3.classList.remove('show');
+        irParaCamera(CAM_NH3, true, 1400); } },
     { t: 44.4, fn: okMostrar },                                 // "toca no OK": o botão OK entra no lugar do play
+    { t: 45.4, fn: () => vaiVemPrat(CAM_NH3_ESQ, CAM_NH3, 15000) },   // e vem vindo para a esquerda, de perto (depois fica indo e vindo)
   ]),
   'dialogo1.1C': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11C },                            // some tudo do 1.1B (saída dramática)
@@ -7651,12 +7669,15 @@ const CAM_PRAT_PERTO_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [5, 16.5
 const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
 // passeio devagar pela prateleira: vai para a esquerda, volta, e assim até outro movimento de câmera (o OK leva ao 1.1B)
 const VAIVEM_MS = 14000;   // cada ida (ou volta)
-function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM) {
+// (v1.254) de perto no vidro de amônia, na ponta direita da prateleira de cima, e o outro extremo desse passeio
+const CAM_NH3 = { theta: 0.093, phi: 1.296, dist: 5, target: [12.8, 16.9, -19.2] };
+const CAM_NH3_ESQ = { ...CAM_NH3, target: [-13.2, 16.9, -19.2] };
+function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM, ms = VAIVEM_MS) {
   irParaCamera(dir, false);
   const gen = camGen, t0 = animNow(), a = dir.target[0], b = esq.target[0];
   (function passo() {
     if (gen !== camGen) return;
-    target.x = a + (b - a) * (1 - Math.cos(Math.PI * (animNow() - t0) / VAIVEM_MS)) / 2;
+    target.x = a + (b - a) * (1 - Math.cos(Math.PI * (animNow() - t0) / ms)) / 2;
     updateCamera();
     requestAnimationFrame(passo);
   })();
@@ -7806,19 +7827,20 @@ function pausaCurta(ms) {
 // ---------- Coreografia da cena do dialogo1.1B (Bases) ----------
 const cena11bEl = $id('cena11b');
 const c11bTitulo = cena11bEl.querySelector('.c11b-titulo');
-const c11bNH3 = cena11bEl.querySelector('.c11b-nh3');
+const c11bNH3 = cena11bEl.querySelector('.c11b-nh3'), c11bExc = cena11bEl.querySelector('.c11a-exc');
 
 function iniciarCena11B() {
   cena11bEl.classList.remove('saindo');    // reverte a saída dramática caso volte pra cá
   // some tudo do 1.1A com saída dramática (zoom + blur + fade)
   substTitle.classList.remove('show');
   cena11aEl.classList.add('saindo');
-  c11bNH3.innerHTML = fmtFormula('NH3');
+  c11bNH3.innerHTML = 'Amônia, <span class="f">' + fmtFormula('NH3') + '</span>';
+  vidroNH3(false);
   prepararPrat('bases');
 }
 function resetCena11B() {
   c11bTitulo.classList.remove('show', 'prat');
-  c11bNH3.classList.remove('show');
+  c11bNH3.classList.remove('show', 'cresce'); c11bExc.classList.remove('show');
 }
 // ---------- Coreografia da cena do dialogo1.1C (Óxidos) ----------
 const cena11cEl = $id('cena11c');
