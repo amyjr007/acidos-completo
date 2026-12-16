@@ -1830,7 +1830,7 @@ var LEGENDAS = {
     [11.92, 16.88, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
     [16.88, 20.52, "muitos micro-organismos que chegam junto com a comida."]
   ],
-  "dialogo1.3_v6": [
+  "dialogo1.3_v7": [
     [0.0, 5.32, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
     [5.32, 9.48, "liberam como único cátion o íon H⁺."],
     [9.8, 12.76, "Ok, parece complicado, mas não é não!"],
@@ -1844,9 +1844,9 @@ var LEGENDAS = {
     [39.14, 44.1, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
     [45.54, 48.08, "Tá aí… o H⁺!"],
     [48.25, 53.88, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
-    [53.88, 58.52, "Bem simples, né? Repare que até tem uns ânions de cloro ali no fundo,"],
-    [58.52, 61.4, "mas, pra ser ácido, o ânion é indiferente."],
-    [61.4, 66.08, "O importante é que apareça o H⁺, como é o caso do exemplo aqui."]
+    [53.88, 58.49, "Bem simples, né? Repare que até tem uns ânions cloreto ali no fundo,"],
+    [58.49, 61.77, "mas, pra ser ácido, o ânion é indiferente."],
+    [61.77, 66.29, "O importante é que apareça o H⁺, como é o caso do exemplo aqui."]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
