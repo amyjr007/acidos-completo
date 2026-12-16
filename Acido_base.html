@@ -2450,7 +2450,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.267.0</div>
+<div id="versao">v1.268.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5656,6 +5656,11 @@ function animate() {
     _okVec.set(AC_X[0], 3.7, PLANE_Z).project(camera);
     _okEl.style.left = ((_okVec.x * 0.5 + 0.5) * innerWidth) + 'px';
     _okEl.style.top = ((-_okVec.y * 0.5 + 0.5) * innerHeight) + 'px';
+    const lupa = document.getElementById('lupa');
+    if (lupa.classList.contains('on') && !lupa.classList.contains('sai')) {   // (v1.268) com a lupa na tela, a mãozinha fica na borda de cima dela
+      _okEl.style.left = (lupa.offsetLeft + lupa.offsetWidth * 0.34) + 'px';   // offsetLeft/Top = centro (o translate de -50% não entra)
+      _okEl.style.top = (lupa.offsetTop - lupa.offsetHeight * 0.50) + 'px';
+    }
   }
 
   // ponteiros-tutorial (1.8G) acompanham o alvo 3D enquanto a câmera anima (null-check: seguro no load)
@@ -5829,7 +5834,7 @@ const FAIXAS = [
   { id: 'dialogo1.1Q4', arquivo: 'audios/quizg-4_v2.mp3',  titulo: 'Quiz dos grupos: sais',   semPlay: true },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E_v3.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2_v3.mp3',   titulo: 'Diálogo 1.2' },
-  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v4.mp3', toque: true,   titulo: 'Diálogo 1.3' },
+  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v5.mp3', toque: true,   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R.mp3',  titulo: 'Diálogo 1.3R', auto: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/Dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A' },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
@@ -6120,22 +6125,22 @@ const EVENTOS = {
     { t: 49.2, fn: () => irParaCamera({ ...CAM_2, theta: CAM_2.theta + 2 * Math.PI }, true, 1800) },   // "Deixa eu te mostrar": câmera vai para o quadro
     { t: 50.5, fn: subirDefinicao },                                        // "definição": entra "Definição de Arrhenius"
   ]),
-  'dialogo1.3':   () => rodarStory([   // (v1.266) tempos do dialogo1.3_v4
+  'dialogo1.3':   () => rodarStory([   // (v1.268) tempos do dialogo1.3_v5
     { t: 0.0,  fn: iniciarCena13 },                                 // "Definição de Arrhenius" continua no topo
     { t: 1.4,  fn: () => digitarDefQuadro(1.4, 8.8) },             // "ácidos são… o íon H⁺": escreve a definição na lousa
     { t: 9.1,  fn: () => toqueNoMeio(9.7) },                       // silêncio depois de "o íon H⁺": espera o toque na tela
     { t: 15.0, fn: () => { esconderAcidosBancada(); irParaCamera(CAM_3, true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 16.1, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
-    { t: 24.4, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": zoom no béquer sem rótulo
-    { t: 24.3, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
-    { t: 30.1, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
-    { t: 31.3, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
-    { t: 33.4, fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13Zoom(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta até a água
-    { t: 34.7, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
-    { t: 36.6, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
-    { t: 37.2, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
-    { t: 40.8, fn: lupaIons },                                     // "Tá aí… o agá mais!": os H⁺ aparecem dentro dela
-    { t: 49.1, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro. A lupa continua na tela até o 1.3R
+    { t: 27.1, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": zoom no béquer sem rótulo
+    { t: 27.0, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
+    { t: 32.9, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
+    { t: 34.3, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
+    { t: 36.4, fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13Zoom(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta até a água
+    { t: 37.9, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
+    { t: 40.3, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
+    { t: 41.0, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
+    { t: 44.8, fn: lupaIons },                                     // "Tá aí… o agá mais!": os H⁺ aparecem dentro dela
+    { t: 53.2, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro. A lupa continua na tela até o 1.3R
   ]),
   'dialogo1.3R':  () => rodarStory([
     { t: 0.2, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },   // a lupa do 1.3 sai e a câmera enquadra o copo do ácido (provisório: o professor vai dizer em que palavra)

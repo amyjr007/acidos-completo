@@ -1799,20 +1799,21 @@ var LEGENDAS = {
     [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
     [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
   ],
-  "dialogo1.3_v4": [
+  "dialogo1.3_v5": [
     [0.0, 5.32, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
     [5.32, 9.48, "liberam como único cátion o íon H⁺."],
-    [9.8, 12.84, "Ok, parece complicado, mas não é não!"],
-    [12.84, 15.08, "Na verdade, é bem simples."],
-    [15.08, 19.84, "Vamo pro nosso experimento lúdico pra entender essa definição e a água tá bem aqui"],
-    [19.84, 24.44, "no béquer. Agora, vamos pegar uma substância como exemplo."],
-    [24.44, 28.12, "Essa aqui… Repare que ela não tem rótulo."],
-    [28.12, 32.2, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
-    [32.2, 35.8, "assim… e coloca na água, bem assim."],
-    [35.8, 40.84, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
-    [40.84, 43.48, "Tá aí… o H⁺!"],
-    [43.48, 49.16, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
-    [49.16, 50.72, "Bem simples, né?"]
+    [9.8, 12.92, "Ok, parece complicado, mas não é não!"],
+    [12.92, 15.08, "Na verdade, é bem simples."],
+    [15.08, 18.6, "Vamo pro nosso experimento lúdico pra entender essa definição."],
+    [18.6, 23.76, "Tudo que a gente precisa é de um pouco de água, como essa que tá bem aqui no béquer."],
+    [24.1, 27.16, "Agora, vamos pegar uma substância como exemplo."],
+    [27.16, 31.04, "Essa aqui… Repare que ela não tem rótulo."],
+    [31.39, 35.48, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
+    [35.48, 39.48, "assim… e coloca na água, bem assim."],
+    [39.48, 44.84, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
+    [44.84, 47.44, "Tá aí… o H⁺!"],
+    [47.56, 53.24, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
+    [53.24, 54.88, "Bem simples, né?"]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
