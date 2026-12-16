@@ -2519,7 +2519,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.272.0</div>
+<div id="versao">v1.273.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6254,12 +6254,13 @@ const EVENTOS = {
     { t: 18.1, fn: () => lupaIons('HCO<sub>3</sub><sup>−</sup>', LUPA_H2, LUPA_HCO3) },   // "eeee…": no silêncio, os H⁺ e, escuros ao fundo, os HCO₃⁻
     { t: 22.6, fn: () => { lupaEl.classList.add('longe'); irParaCamera(innerWidth < innerHeight ? { theta: 0.024, phi: 1.438, dist: 29.5, target: [0.3, 2.56, -3.54] } : cam13A(0), true, 1400); } },   // "Então essa substância": recua pra caber o copo e a lupa
     { t: 24.7, fn: () => mostrarRotuloAcido(AC_X[1]) },            // "também é um ácido"
+    { t: 27.15, fn: () => toqueNoMeio(27.6) },                     // silêncio depois de "de identificar?!": espera o toque na tela
     { t: 29.7, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[1], 'Ácido Carbônico', 4.1); } },   // "ácido carbônico"
     { t: 31.3, fn: () => mostrarEtiqueta(1) },                     // "de fórmula agá dois cê ó três"
     { t: 36.1, fn: () => { $id('veuTut').classList.add('on'); refri('on'); } },   // "refrigerantes": a tela escurece e entra o copo de refrigerante
     { t: 37.3, fn: () => refri('agua') },                          // "água com gás"
     { t: 40.0, fn: () => refri('gas') },                           // "borbulhar gás carbônico na água": o CO₂ sobe na água + a equação
-    { t: 42.8, fn: () => { $id('veuTut').classList.remove('on'); refriFora(); lupaSair(); } },   // fim: volta ao normal, a lupa some em fade
+    // fim: "Toque na tela" ainda no escuro, com os copos; ao tocar, o 1.3B tira tudo em fade (resetCena13)
   ]),
   'dialogo1.3B':  () => rodarStory([
     { t: 0.0,  fn: iniciarCena13B },                                // fade out H+ + pipeta; escurece HCl/H2CO3
@@ -8853,6 +8854,9 @@ function iniciarCena13A() {
   mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico');
   reagents[2].beaker.visible = false;   // voltando do 1.3B: o terceiro copo ainda não entrou, e os dois primeiros não estão escuros
   [0, 1].forEach(i => { reagents[i].locked = false; escurecerBeaker(reagents[i].beaker, false); });
+  const hcl = reagents[0].beaker;   // entrando direto pelo sumário, o copo do HCl (com a etiqueta) também precisa estar na bancada
+  hcl.visible = true; if (reagents[0].label) reagents[0].label.visible = true;
+  hcl.traverse(o => { if (o.material && o.material.userData._baseOp != null) o.material.opacity = o.material.userData._baseOp; });
   fade3D(pipette, 1, 400);
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;   // pipeta vazia (continua do 1.3)
 }
@@ -11687,7 +11691,7 @@ function lupaFora() { LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''
 
 function resetCena13() {
   estomagoFora(); refriFora();
-  if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) { lupaFora(); limparRotuloAcido(); }   // na passagem do 1.3 para o 1.3R a lupa e o "Ácido" continuam na tela
+  if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) { if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3B') lupaSair(); else lupaFora(); limparRotuloAcido(); }   // na passagem do 1.3 para o 1.3R a lupa e o "Ácido" continuam na tela
   if (typeRAF) { cancelAnimationFrame(typeRAF); typeRAF = null; }
   tituloDefEl.classList.remove('show', 'subiu');
   defTextoEl.classList.remove('show');
