@@ -1866,6 +1866,31 @@ var LEGENDAS = {
     [58.49, 61.77, "mas, pra ser ácido, o ânion é indiferente."],
     [61.77, 66.29, "O importante é que apareça o H⁺, como é o caso do exemplo aqui."]
   ],
+  "dialogo1.4A_v3": [
+    [0.0, 5.28, "Existem vários indicadores, mas um dos mais usados em laboratório é o papel de"],
+    [5.28, 8.47, "tornassol. Um papelzinho como este aqui."],
+    [9.08, 11.44, "Este é o papel de tornassol azul."],
+    [11.44, 13.6, "Basta encostar ele na solução."],
+    [13.6, 17.68, "Em contato com um ácido, essa versão do tornassol fica vermelha."],
+    [17.68, 19.2, "Quer ver? Testa aí!"],
+    [19.2, 22.6, "É só pegar um e soltar na solução ácida."]
+  ],
+  "dialogo1.4B_v3": [
+    [0.0, 5.24, "Pronto… O vermelho aí indica a presença de íons H⁺ na solução."],
+    [5.24, 9.6, "E, se tem H⁺, pela definição de Arrhenius, a solução é ácida,"],
+    [9.6, 10.6, "certo?"],
+    [11.04, 14.2, "Se precisar de outro papel, é só puxar do bloquinho."],
+    [14.2, 17.88, "Se não, quando quiser, aperta o play pra continuar."]
+  ],
+  "dialogo1.4_v3": [
+    [0.0, 4.88, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre os ácidos."],
+    [4.88, 9.68, "Mas deixa eu esclarecer uma coisa: é claro que não dá pra ver os íons H⁺ numa"],
+    [9.68, 14.32, "solução. Eles são pequenos demais, menores até que um átomo!"],
+    [14.32, 18.77, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
+    [18.77, 23.68, "Então, pra saber se uma solução tem H⁺, a gente usa substâncias que mudam de"],
+    [23.68, 25.6, "cor na presença desse íon."],
+    [25.6, 29.24, "São os chamados indicadores ácido-base."]
+  ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
     [4.28, 9.0, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
