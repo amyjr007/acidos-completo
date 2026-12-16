@@ -1417,7 +1417,19 @@
     color: #ff4141;
     text-shadow: 0 0 10px rgba(255, 60, 60, .85), 0 0 24px rgba(255, 30, 30, .6);
   }
-  .c11a-h2o2 .aviso { margin-left: 10px; -webkit-text-fill-color: initial; }
+  .c11a-nao .aga { display: inline-block; transform-origin: 85% 78%; transition: transform .35s cubic-bezier(.2, .9, .25, 1.35); }
+  .c11a-nao.agaGrande .aga { transform: scale(1.75); }
+  /* (v1.252) "⚠️ Exceções", logo acima das duas fórmulas */
+  .c11a-exc {
+    position: absolute; bottom: calc(63% + 26px); left: 0; right: 0; text-align: center; white-space: nowrap;
+    font: 900 clamp(28px, 8.4vw, 46px)/1.1 system-ui, sans-serif; color: #ffd24a; text-shadow: 0 0 14px rgba(255, 200, 60, .55);
+    opacity: 0; transform: translateY(14px) scale(.9); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .9, .25, 1.35);
+  }
+  .c11a-exc.show { opacity: 1; transform: none; }
+  @media (max-height: 520px) {   /* celular deitado: desce tudo, para não cair em cima do título "Ácidos" */
+    #cena11a .c11a-nao { top: 54%; }
+    .c11a-exc { bottom: calc(46% + 24px); font-size: 32px; }
+  }
   /* frascos das cenas (ácidos, bases, óxidos, ...) — subidos na altura dos quadrados de fundo */
   /* pulsada rápida: "H" (ácidos), "OH" (bases), "O" (óxidos) — brilho + cresce/diminui */
   /* ---- Cena do dialogo1.6: classificação dos ácidos ---- */
@@ -2400,7 +2412,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.251.0</div>
+<div id="versao">v1.252.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2605,6 +2617,7 @@
 <!-- Cena do dialogo1.1A: "Ácidos", não-ácidos (H2O/H2O2) e frascos de ácidos -->
 <div id="cena11a" aria-hidden="true">
   <div class="c11a-acidos">Ácidos</div>
+  <div class="c11a-exc"><span class="aviso">⚠️</span> Exceções</div>
   <div class="c11a-nao">
     <div class="c11a-h2o"></div>
     <div class="c11a-h2o2"></div>
@@ -5637,7 +5650,7 @@ const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo1',     arquivo: 'audios/dialogo1_v5.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1' },
-  { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v3.mp3',  titulo: 'Diálogo 1.1A', ok: true },
+  { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v3.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
   { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v4.mp3',  titulo: 'Diálogo 1.1D' },
@@ -5831,22 +5844,24 @@ const EVENTOS = {
   ]),
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade
-    { t: 1.6,  fn: () => { if (player.currentTime < 8) escuro11(0, 0.9, 500); } },   // "pelos ácidos": na estante, das bases para baixo escurece (ficam acesos o nome ÁCIDOS e os frascos)
-    { t: 2.0,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200); } },   // "ácidos": a câmera vira, e o título "Ácidos" já está lá na parede da frente
-    { t: 8.5,  fn: () => { digitarFala(DEF_11A); prateleira('acidos'); escuro11(0, 0); } },   // voz 2: a definição é digitada junto com a fala, com som de teclado; atrás da câmera, a prateleira fica só com ácidos
-    { t: 14.9, fn: () => toqueNoMeio(15.45) },                  // silêncio depois de "na frente": espera o toque na tela
-    { t: 15.5, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
-    { t: 16.0, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
-    { t: 20.0, fn: () => irParaCamera(CAM_PRAT_FIM, true, 6800, false, true) },   // "Veja que em todos eles…": passeia para a direita, mostrando os ácidos
-    { t: 27.3, fn: () => $id('veuTut').classList.add('on') },   // "Mas fica de olho": a câmera fica na prateleira e o fundo escurece 90 %
-    { t: 31.7, fn: () => c11aH2O.classList.add('show') },       // "a água"
-    { t: 33.7, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
-    { t: 42.2, fn: () => { if (player.currentTime < 42.7) pausarAudio(1000); } },   // silêncio entre "Facinho, né?" e "Então não esquece": mais 1s
-    { t: 50.5, fn: () => {                                      // "Olhe de novo pros exemplos aí": as exceções saem, a tela acende e a câmera passeia de novo
+    { t: 1.5,  fn: () => { if (player.currentTime < 8) escuro11(0, 0.9, 500); } },   // "pelos ácidos": na estante, das bases para baixo escurece (ficam acesos o nome ÁCIDOS e os frascos)
+    { t: 1.9,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200); } },   // "ácidos": a câmera vira, e o título "Ácidos" já está lá na parede da frente
+    { t: 9.0,  fn: () => { digitarFala(DEF_11A); prateleira('acidos'); escuro11(0, 0); } },   // voz 2: a definição é digitada junto com a fala, com som de teclado; atrás da câmera, a prateleira fica só com ácidos
+    { t: 15.45, fn: () => toqueNoMeio(16.0) },                  // silêncio depois de "na frente": espera o toque na tela
+    { t: 16.05, fn: stSair },                                    // "Tá, dá uma olhada": a definição sai
+    { t: 16.55, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11aAcidos.classList.add('prat'); } },  // "dá uma olhada nesses exemplos": a câmera vira para a prateleira dos ácidos
+    { t: 20.5, fn: () => irParaCamera(CAM_PRAT_FIM, true, 6800, false, true) },   // "Veja que em todos eles…": passeia para a direita, mostrando os ácidos
+    { t: 27.85, fn: () => $id('veuTut').classList.add('on') },   // "Mas fica de olho": a câmera fica na prateleira e o fundo escurece 90 %
+    { t: 29.6, fn: () => c11aExc.classList.add('show') },       // "exceções": entra o título "⚠️ Exceções"
+    { t: 32.3, fn: () => c11aH2O.classList.add('show') },       // "a água"
+    { t: 34.2, fn: () => c11aH2O2.classList.add('show') },      // "a água oxigenada"
+    { t: 38.5, fn: () => c11aNao.classList.add('agaGrande') },    // "Elas começam com H": o H das duas fórmulas cresce por 2 s
+    { t: 40.5, fn: () => c11aNao.classList.remove('agaGrande') },
+    { t: 49.7, fn: () => {                                      // "Olhe de novo pros exemplos aí": as exceções saem, a tela acende e a câmera passeia de novo
         $id('veuTut').classList.remove('on');
-        c11aH2O.classList.remove('show'); c11aH2O2.classList.remove('show');
+        c11aExc.classList.remove('show'); c11aH2O.classList.remove('show'); c11aH2O2.classList.remove('show');
         vaiVemPrat(); } },
-    { t: 52.3, fn: okMostrar },                                 // "clica em ok": o botão OK entra no lugar do play
+    { t: 51.5, fn: okMostrar },                                 // "clica em ok": o botão OK entra no lugar do play
   ]),
   'dialogo1.1B': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11B },                            // some tudo do 1.1A (saída dramática)
@@ -7616,6 +7631,7 @@ const cena11aEl = $id('cena11a');
 const c11aAcidos = cena11aEl.querySelector('.c11a-acidos');
 const c11aH2O = cena11aEl.querySelector('.c11a-h2o');
 const c11aH2O2 = cena11aEl.querySelector('.c11a-h2o2');
+const c11aExc = cena11aEl.querySelector('.c11a-exc'), c11aNao = cena11aEl.querySelector('.c11a-nao');
 
 // números de átomos subscritos em qualquer fórmula (usar daqui pra frente)
 function fmtFormula(f) { return f.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'); }
@@ -7645,8 +7661,8 @@ function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM) {
     requestAnimationFrame(passo);
   })();
 }
-// a definição, [palavra, início, fim] da fala (dialogo1.1A_v3)
-const DEF_11A = [['Nas', 8.58, 8.74], ['substâncias', 8.94, 9.38], ['inorgânicas,', 9.46, 10.50], ['a', 10.54, 10.58], ['fórmula', 10.66, 11.06], ['dos', 11.14, 11.22], ['ácidos', 11.30, 11.86], ['sempre', 11.94, 12.26], ['vai', 12.34, 12.42], ['começar', 12.50, 12.90], ['com', 12.98, 13.14], ['o', 13.18, 13.22], ['H', 13.30, 13.62], ['na', 13.70, 13.86], ['frente.', 13.90, 14.58]];
+// a definição, [palavra, início, fim] da fala (dialogo1.1A_v4)
+const DEF_11A = [['Nas', 9.06, 9.22], ['substâncias', 9.42, 9.86], ['inorgânicas,', 9.94, 10.98], ['a', 11.06, 11.14], ['fórmula', 11.22, 11.62], ['dos', 11.70, 11.78], ['ácidos', 11.86, 12.42], ['sempre', 12.50, 12.82], ['vai', 12.90, 12.98], ['começar', 13.06, 13.46], ['com', 13.54, 13.70], ['o', 13.74, 13.78], ['H', 13.86, 14.26], ['na', 14.34, 14.42], ['frente.', 14.50, 15.14]];
 
 // idem no 1.1B (dialogo1.1B_v3)
 const DEF_11B = [['Quase', 5.54, 5.86], ['todas', 6.02, 6.34], ['as', 6.42, 6.50], ['bases', 6.58, 6.98], ['têm', 7.06, 7.22], ['o', 7.26, 7.30], ['grupo', 7.46, 7.62], ['OH', 7.78, 8.34], ['do', 8.42, 8.50], ['lado', 8.58, 8.74], ['direito', 8.82, 9.30], ['da', 9.34, 9.38], ['fórmula', 9.54, 9.86], ['química.', 9.94, 10.66]];
@@ -7728,8 +7744,9 @@ function iniciarCena11A() {
   void substTitle.offsetWidth;
   substTitle.style.transition = '';
   // fórmulas com números subscritos
-  c11aH2O.innerHTML = fmtFormula('H2O');
-  c11aH2O2.innerHTML = fmtFormula('H2O2') + '<span class="aviso">⚠️</span>';
+  const agaSolto = f => fmtFormula(f).replace('H', '<span class="aga">H</span>');   // o H cresce sozinho em "começam com H"
+  c11aH2O.innerHTML = agaSolto('H2O');
+  c11aH2O2.innerHTML = agaSolto('H2O2');
   prepararPrat('acidos');
 }
 // o título "Ácidos" preso na parede da frente enquanto a câmera vira: em cada quadro ele é posto onde
@@ -7775,6 +7792,7 @@ function resetCena11A() {
   if (!['dialogo1.1B', 'dialogo1.1C', 'dialogo1.1D', 'dialogo1.1Q1'].includes(id)) prateleira(null, id === 'dialogo1.1E');   // nesses os frascos anteriores ficam até a câmera virar; no 1.1E ela ainda olha a prateleira: troca animada
   okEsconder(); toqueEsconder();
   c11aAcidos.classList.remove('show', 'prat');
+  c11aExc.classList.remove('show'); c11aNao.classList.remove('agaGrande');
   c11aH2O.classList.remove('show');
   c11aH2O2.classList.remove('show');
 }
