@@ -2534,7 +2534,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.282.0</div>
+<div id="versao">v1.283.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4217,12 +4217,12 @@ function desenharSlide(txt, k, caret) {
 }
 desenharSlide('', 0, false);
 
-// título grande em giz, sublinhado, no meio da faixa visível da lousa (1.5)
+// título grande em giz, sublinhado, no alto da faixa visível da lousa (1.5)
 function quadroTitulo(txt) {
   const x = _folhaLimpa(), lh = 62;
   x.fillStyle = x.strokeStyle = '#f7f9f4'; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '700 50px system-ui, Segoe UI, sans-serif';
-  const ls = _slideWrap(x, txt, 300), y0 = 280 - (ls.length - 1) * lh / 2;
+  const ls = _slideWrap(x, txt, 300), y0 = 92;
   ls.forEach((ln, i) => x.fillText(ln, 512, y0 + i * lh));
   const y = y0 + (ls.length - 1) * lh + 44;
   x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(388, y + 2); x.quadraticCurveTo(512, y - 5, 636, y + 1); x.stroke();
