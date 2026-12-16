@@ -362,6 +362,7 @@
   .qg-perg .caret { position: relative; }
   .qg-perg .caret::after { content: ''; position: absolute; left: 1px; top: .1em; width: 2px; height: 1.05em; background: var(--acid); }
   .qg-perg.dica { color: #ffb86b; font-size: clamp(18px, 4.8vw, 26px); }
+  .qg-perg.dica.longa { font-size: clamp(15px, 4vw, 23px); }   /* dica comprida: não encosta nas bolinhas */
   .qg-pontos { position: absolute; top: 24vh; left: 0; right: 0; display: flex; gap: 9px; justify-content: center; opacity: 0; transition: opacity .4s ease; }
   .qg-pontos i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--g); transition: background .3s ease; }
   .qg-pontos i.feito { background: var(--g); box-shadow: 0 0 8px var(--g); }
@@ -2433,7 +2434,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.258.0</div>
+<div id="versao">v1.259.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7165,7 +7166,7 @@ const SUMARIO = [
   { titulo: 'Identificando óxidos',         faixa: idxFaixa('dialogo1.1C') },
   { titulo: 'Identificando sais',           faixa: idxFaixa('dialogo1.1D') },
   { titulo: 'Quiz dos grupos',              faixa: idxFaixa('dialogo1.1Q1') },
-  { titulo: 'Minigame',                     faixa: idxFaixa('dialogo1.1E'), acao: irParaMinigame },
+  { titulo: 'Minigame',                     faixa: idxFaixa('dialogo1.1E') },
   { titulo: 'Ácidos de Arrhenius',          faixa: idxFaixa('dialogo1.3') },
   { titulo: 'Exemplo prático de ionização', faixa: idxFaixa('dialogo1.3B') },
   { titulo: 'Os indicadores ácido-base',    faixa: idxFaixa('dialogo1.4'), acao: irParaIndicadores },
@@ -7899,7 +7900,7 @@ const QG = [
     rodadas: [[['HCl'], ['NaOH', 'NaCl']], [['H2SO4', 'HNO3'], ['KOH', 'CaO']], [['HBr', 'H3PO4', 'H2S'], ['H2O', 'Mg(OH)2', 'KNO3']]] },
   { cor: 'var(--rosa)', dicas: ['ba1', 'ba2', 'ba3'],
     def: [['2.', 2.00, 2.72], ['Clique', 2.96, 3.28], ['nas', 3.40, 3.52], ['bases.', 3.60, 4.26]],
-    rodadas: [[['NaOH', 'KOH'], ['HCl', 'CaO']], [['Ca(OH)2', 'LiOH', 'Al(OH)3'], ['HNO3', 'NaCl']], [['Mg(OH)2', 'Ba(OH)2', 'Fe(OH)3', 'Zn(OH)2'], ['H2SO4', 'CuSO4']]] },
+    rodadas: [[['NaOH', 'KOH'], ['HCl', 'CaO']], [['Ca(OH)2', 'LiOH', 'Al(OH)3'], ['HNO3', 'NaCl']], [['Mg(OH)2', 'NH3', 'Fe(OH)3', 'Ba(OH)2'], ['H2SO4', 'CuSO4']]] },
   { cor: 'var(--ferrugem)', dicas: ['ox1', 'ox2', 'ox3'],
     def: [['3.', 1.92, 2.52], ['Clique', 2.72, 3.04], ['nos', 3.16, 3.28], ['óxidos.', 3.36, 4.10]],
     rodadas: [[['CaO', 'Fe2O3'], ['HCl', 'KOH']], [['SiO2', 'MgO', 'Al2O3'], ['CaCO3', 'NaOH']], [['CuO', 'TiO2', 'ZnO', 'Na2O'], ['H2CO3', 'KNO3']]] },
@@ -7916,6 +7917,9 @@ const QG_DICA = {
   ba1: 'Não, calma. As bases terminam com OH na fórmula, lembra?',
   ba2: 'Péra, as bases têm o OH do lado direito da fórmula. Olha de novo.',
   ba3: 'Calma aí… Lembra que o OH fica no final da fórmula das bases.',
+  nh1: 'Não, calma. As bases terminam com OH na fórmula, lembra? E a amônia, NH₃, é a exceção: ela é base, mesmo sem ter OH.',
+  nh2: 'Péra, as bases terminam com OH, mas tem uma exceção: a amônia, NH₃, que também é base. Olha de novo.',
+  nh3: 'Tá quase! Lembra da exceção: a amônia, NH₃, é uma base, mesmo sem ter OH na fórmula.',
   ox1: 'Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito, lembra?',
   ox2: 'Péra, nos óxidos, um dos dois elementos é o oxigênio, do lado direito da fórmula. Olha de novo.',
   ox3: 'Calma aí… Lembra que os óxidos só têm dois elementos. Conta de novo os elementos da fórmula.',
@@ -7929,7 +7933,7 @@ const qg = { vez: 0, g: 0, r: 0, dica: 0, pergunta: '', trava: true, acabou: fal
 function qgDepois(ms, fn) { const v = qg.vez; setTimeout(() => { if (v === qg.vez) fn(); }, ms); }   // cancelado se o aluno sair do quiz
 function qgCala() { if (qg.voz) { qg.voz.pause(); qg.voz = null; } if (typeof REPETE !== 'undefined') REPETE.calaVoz(); }
 function qgFala(nome) { qgCala(); const a = qg.voz = new Audio('audios/' + nome + '.mp3'); const p = a.play(); if (p && p.catch) p.catch(() => {}); return a; }
-function qgTexto(t, dica) { qgPerg._dig = (qgPerg._dig || 0) + 1; qgPerg.textContent = t; qgPerg.classList.toggle('dica', !!dica); }
+function qgTexto(t, dica) { qgPerg._dig = (qgPerg._dig || 0) + 1; qgPerg.textContent = t; qgPerg.classList.toggle('dica', !!dica); qgPerg.classList.toggle('longa', t.length > 88); }
 // os aplausos e o "yes" saem em fade, para não ficarem por cima da próxima pergunta
 function qgFestaSai() {
   [sfx.yes, sfx.applause].forEach(a => {
@@ -8023,11 +8027,11 @@ function qgConfirmar() {
   if (!(chave in qg.notas)) qg.notas[chave] = certo;   // a nota conta só a primeira tentativa
   if (errados.length) {
     errados.forEach(b => b.classList.add('errado'));
-    const d = QG[qg.g].dicas;
+    const d = bs.some(b => b.dataset.f === 'NH3') ? ['nh1', 'nh2'] : QG[qg.g].dicas;   // com a amônia entre os frascos, a dica fala da exceção
     qgErrou(qg.g === 0 && errados.every(b => b.dataset.f === 'H2O') ? 'agua' : d[qg.dica++ % d.length], true);
     return;
   }
-  if (!certo) { qgErrou('falta', false); return; }
+  if (!certo) { qgErrou(bs.some(b => b.dataset.f === 'NH3' && !sel.includes(b)) ? 'nh3' : 'falta', false); return; }   // esqueceu a amônia: a dica é ela
   qg.trava = true; qgConf.disabled = true; qgCala();
   sel.forEach(b => b.classList.add('certo'));
   qgTexto(qg.pergunta);
@@ -8261,28 +8265,6 @@ function comecarJogo() {
   gameHud.classList.add('on');
   atualizarHud();
   proximoFrasco();
-}
-// navegação rápida "Minigame": pula direto pro fim do tutorial (só apertar JOGAR)
-function irParaMinigame() {
-  player.pause();
-  limparStory();
-  prateleira(null);
-  irParaCamera(CAM_11A, false);                // parede escura com as fórmulas, como no 1.1E
-  mesaTransparente(true);                      // como nas faixas 1.1: a mesa do centro não aparece
-  mostrarAcidosBancada();
-  faixaAtual = idxFaixa('dialogo1.1E');
-  faixaTerminou = true;
-  marcarSumario();
-  substTitle.style.transition = 'none';
-  substTitle.innerHTML = 'Substâncias Inorgânicas';
-  substTitle.classList.add('show', 'topo', 'jogo');
-  void substTitle.offsetWidth; substTitle.style.transition = '';
-  construirEstanteJogo();
-  gmColocarFixo(0, SHELF_CFGS[0][0]);          // HCl já na prateleira (como no fim do tutorial)
-  gameEl.classList.add('show');
-  gameEl.classList.remove('play');
-  jogarPronto = true;
-  const pb = $id('playBtn'); pb.style.display = ''; pb.classList.add('jogar');
 }
 // posição de descanso do frasco ativo: logo acima da barra de navegação rápida
 function gmRestPos() {

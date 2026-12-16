@@ -1873,5 +1873,18 @@ var LEGENDAS = {
   ],
   "quizg-4_v2": [
     [0.0, 4.36, "E, pra fechar… 4. Clique nos sais."]
+  ],
+  "dicag-nh1_v2": [
+    [0.0, 4.6, "Não, calma. As bases terminam com OH na fórmula, lembra?"],
+    [4.6, 10.84, "E a amônia, NH₃, é a exceção: ela é base, mesmo sem ter OH."]
+  ],
+  "dicag-nh2_v2": [
+    [0.0, 4.6, "Péra, as bases terminam com OH, mas tem uma exceção:"],
+    [4.6, 8.56, "a amônia, NH₃, que também é base."],
+    [8.56, 10.04, "Olha de novo."]
+  ],
+  "dicag-nh3_v2": [
+    [0.0, 4.36, "Tá quase! Lembra da exceção: a amônia, NH₃,"],
+    [4.36, 8.12, "é uma base, mesmo sem ter OH na fórmula."]
   ]
 };
