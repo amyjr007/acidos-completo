@@ -1935,19 +1935,15 @@ var LEGENDAS = {
     [20.56, 24.69, "H⁺. E um ânion Cl⁻ bem aqui."],
     [24.69, 26.6, "Pronto! É isso!"]
   ],
-  "dialogo1.5_v4": [
+  "dialogo1.5_v5": [
     [0.0, 3.44, "Muito bem! Ácido na água libera íons."],
     [3.44, 4.96, "Isso a gente já sabe."],
     [4.96, 9.16, "Agora, precisamos aprender a representar isso numa equação química,"],
-    [9.16, 12.64, "a chamada equação de ionização."],
-    [12.89, 16.88, "Mas, assim… a gente vai usar a forma simplificada da equação,"],
-    [16.88, 20.52, "do jeito que Arrhenius fazia lá no fim do século 19."],
-    [20.52, 25.52, "Eu vou te mostrar a forma mais moderna, em que a água também participa da reação,"],
-    [25.52, 28.96, "mas, como o nosso foco aqui é a abordagem de Arrhenius,"],
-    [28.96, 32.04, "vamos seguir com a equação do jeito que ele escrevia."],
-    [32.04, 34.56, "Ela não está errada, só é mais simples."],
-    [34.56, 37.92, "E simplificar a química pra você também é o nosso objetivo,"],
-    [37.92, 38.92, "né?"]
+    [9.16, 12.45, "a chamada equação de ionização."],
+    [12.45, 17.01, "Mas, assim… a gente vai usar a forma simplificada da equação,"],
+    [17.01, 20.69, "do jeito que Arrhenius fazia lá no fim do século 19."],
+    [20.69, 25.49, "Eu também vou te mostrar a forma mais moderna, em que a água participa da reação,"],
+    [25.49, 29.37, "mas o nosso foco aqui é a abordagem de Arrhenius, tá bom?!"]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
