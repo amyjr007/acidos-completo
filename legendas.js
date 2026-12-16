@@ -1053,7 +1053,7 @@ var LEGENDAS = {
     [9.72, 11.76, "pronto. Olha aqui…"],
     [11.76, 15.88, "liberou H⁺! Então a substância também é um ácido."],
     [15.88, 20.48, "Num é facinho?! Só pra você saber: esse é o ácido carbônico,"],
-    [20.48, 23.28, "de fórmula H₂ cê ó três."],
+    [20.48, 23.28, "de fórmula H₂CO₃."],
     [23.28, 28.28, "Ele é um dos responsáveis pelo sabor azedinho dos refrigerantes e da água com gás."],
     [28.28, 32.16, "E ele se forma quando o gás carbônico é borbulhado na água."],
     [32.16, 33.64, "Legal, né?"]
@@ -1144,7 +1144,7 @@ var LEGENDAS = {
     [59.0, 64.2, "Ou seja, na ionização, a soma das cargas sempre dá zero!"]
   ],
   "dialogo1.5B_v2": [
-    [0.0, 5.2, "Vejamos mais um exemplo: o ácido carbônico, H₂ cê ó três."],
+    [0.0, 5.2, "Vejamos mais um exemplo: o ácido carbônico, H₂CO₃."],
     [5.2, 7.76, "Como fica a equação de ionização dele?"],
     [7.76, 10.12, "É fácil… Coloca na água…"],
     [10.12, 12.8, "e libera… hum, pera aí."],
@@ -1589,7 +1589,7 @@ var LEGENDAS = {
     [50.16, 52.38, "ou per, que é o mais usado."],
     [52.38, 57.72, "Pronto. É isso! Ah, uma exceção importante: quando o elemento forma um único"],
     [57.72, 63.36, "oxiácido, como o carbono, o boro e o silício, a terminação é sempre ico."],
-    [63.36, 67.56, "É por isso que o H₂ cê ó três se chama ácido carbônico,"],
+    [63.36, 67.56, "É por isso que o H₂CO₃ se chama ácido carbônico,"],
     [67.56, 69.58, "e não “carbonoso”."],
     [69.58, 72.72, "Agora, vamos usar a tabela aí pra dar nome pro ácido."],
     [72.72, 74.36, "É só dar o play."]
@@ -1798,6 +1798,21 @@ var LEGENDAS = {
     [42.08, 44.32, "sueco Svante Arrhenius."],
     [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
     [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
+  ],
+  "dialogo1.3A_v3": [
+    [0.0, 2.56, "Olha esta outra substância aqui…"],
+    [2.56, 4.32, "Também tá sem rótulo."],
+    [4.32, 5.76, "Será que é um ácido?"],
+    [5.76, 7.8, "Só tem um jeito de saber…"],
+    [7.8, 12.32, "Eeeencheeee… agora coloca na água eeeeee…"],
+    [12.32, 19.1, "pronto. Agora é só esperar e olhar bem de perto pela lupa mágica eeee…"],
+    [20.29, 22.56, "Olha aí… liberou H⁺!"],
+    [22.56, 25.6, "Então essa substância também é um ácido."],
+    [25.6, 27.72, "Num é bem fácil de identificar?!"],
+    [27.76, 33.68, "Só pra você saber: esse é o ácido carbônico, de fórmula H₂CO₃."],
+    [33.68, 38.64, "Ele é um dos responsáveis pelo sabor azedinho dos refrigerantes e da água com gás."],
+    [38.64, 42.4, "Para produzi-lo, basta borbulhar gás carbônico na água."],
+    [42.4, 43.96, "Simples assim."]
   ],
   "dialogo1.3R_v3": [
     [0.0, 5.72, "Só pra você saber: esse é o ácido clorídrico, de fórmula HCl."],

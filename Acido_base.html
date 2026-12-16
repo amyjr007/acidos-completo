@@ -2359,16 +2359,34 @@
     #estomago { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 5vw; }
     #estomago .es-tit { grid-column: 1 / -1; } #estomago .es-des svg { width: min(38vw, 62vh); } #estomago .es-info { width: min(40vw, 460px); gap: 18px; }
   }
+  /* (v1.272) refrigerante e água com gás do 1.3A (classes on, agua, gas) */
+  #refri { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; background: rgba(2, 8, 4, .8);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; padding-bottom: 12vh; box-sizing: border-box; font-family: system-ui, sans-serif; color: #f2fbe4; }
+  #refri.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  #refri .rf-copos { display: flex; gap: min(8vw, 60px); align-items: flex-end; }
+  #refri .rf-c { text-align: center; font-weight: 800; font-size: clamp(16px, 4.4vw, 22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .3, 1.25); }
+  #refri .rf-c svg { display: block; width: min(38vw, 26vh); height: auto; margin-bottom: 8px; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .6)); }
+  #refri:not(.on) .rf-c, #refri:not(.agua) .rf-a { opacity: 0; transform: translateY(40px) scale(.85); }
+  #refri .rf-eq { text-align: center; font-weight: 800; font-size: clamp(25px, 7.2vw, 40px); opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  #refri.gas .rf-eq { opacity: 1; transform: none; }
+  #refri .rf-eq b { color: #c6ff5a; text-shadow: 0 0 14px rgba(166, 229, 52, .7); } #refri .rf-eq small { display: block; font-size: clamp(13px, 3.6vw, 18px); font-weight: 600; opacity: .9; margin-top: 6px; }
+  #refri .rb { opacity: 0; animation: rfSobe var(--v) linear var(--d) infinite; }
+  #refri .co { opacity: 0; transform: translate(var(--x), 222px); }
+  #refri.gas .co { animation: rfCo 2.1s ease-in var(--d) infinite; }
+  #refri.parado * { animation-play-state: paused !important; }
+  @keyframes rfSobe { 0% { transform: none; opacity: 0; } 12% { opacity: 1; } 90% { opacity: .8; } 100% { transform: translateY(-172px); opacity: 0; } }
+  @keyframes rfCo { 0% { transform: translate(var(--x), 226px) scale(.5); opacity: 0; } 18% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--x), 60px) scale(1.05); opacity: 0; } }
   /* (v1.265) lupa mágica do 1.3 */
   #lupa { position: fixed; left: 50%; top: 50%; z-index: 30; pointer-events: none; display: none;
     width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; transition: scale 1.2s ease; }
   #lupa.longe { scale: .6; }
   #lupa.on { display: block; animation: lupaVem .95s cubic-bezier(.2, .9, .3, 1.25) both; }
-  #lupa.sai { animation: lupaVai .65s cubic-bezier(.6, 0, .9, .5) both; }
+  #lupa.sai { animation: lupaVai .65s ease both; }
   #lupa .boia { position: absolute; inset: 0; animation: lupaBoia 4.5s ease-in-out .95s infinite alternate; }
   #lupa canvas { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; border-radius: 50%; }
   #lupa .ions { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; border-radius: 50%; overflow: hidden; }
   #lupa .lab3d { position: absolute; font-size: calc(min(62vw, 44vh, 360px) * var(--k)); transition: color .5s ease, text-shadow .5s ease, scale .5s ease; }   /* o mesmo H⁺ das outras cenas */
+  #lupa .lab3d sub { font-size: .62em; vertical-align: -.3em; line-height: 0; }
   #lupa .lab3d.cl { color: #0b3350; text-shadow: none; }
   #lupa .brilha .ion:not(.cl) { color: #f6ffe0; scale: 1.22; text-shadow: 0 0 .18em #e6ffb0, 0 0 .45em #b8ff3c, 0 0 .9em #a6e534; }
   #lupa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5)); }
@@ -2376,7 +2394,7 @@
   #lupa .estrela:nth-of-type(2) { animation-delay: .5s; }
   #lupa .estrela:nth-of-type(3) { animation-delay: 1s; }
   @keyframes lupaVem { from { transform: translate(75vw, 45vh) rotate(50deg) scale(.6); } to { transform: none; } }
-  @keyframes lupaVai { from { transform: none; } to { transform: translate(85vw, 45vh) rotate(45deg) scale(.6); } }
+  @keyframes lupaVai { from { opacity: 1; } to { opacity: 0; } }   /* sai em fade out */
   @keyframes lupaBoia { from { transform: translate(-1.5%, 1%) rotate(-1.5deg); } to { transform: translate(1.5%, -1%) rotate(1.5deg); } }
   @keyframes lupaBrilho { 0%, 100% { transform: scale(.25) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
   #okHand {
@@ -2501,7 +2519,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.271.0</div>
+<div id="versao">v1.272.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3059,6 +3077,14 @@
     <div class="es-ph"><div class="es-pht">pH entre 1,5 e 3,5: bem ácido!</div><div class="es-bar"><i></i></div><div class="es-esc"><span>0</span><span>7</span><span>14</span></div></div>
     <div class="es-fatos"><div class="es-f f1">Ajuda na digestão</div><div class="es-f f2">Mata micro-organismos</div></div>
   </div>
+</div>
+<div id="refri" aria-hidden="true">
+  <div class="rf-copos"><div class="rf-c"><svg viewBox="0 -46 160 290"><defs><clipPath id="rfAC"><path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z"/></clipPath><linearGradient id="rfG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2631a"/></linearGradient></defs>
+      <path d="M92 190 L116 -24 L142 -38" fill="none" stroke="#ff5a4f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#rfAC)" opacity=".93"><rect x="0" y="44" width="160" height="200" fill="url(#rfG)"/><rect x="38" y="50" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(-12 55 66)"/><rect x="82" y="58" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(16 99 74)"/><rect x="58" y="88" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(8 75 104)"/><ellipse cx="80" cy="45" rx="60" ry="7" fill="#ffe2a6"/><g fill="#fff1cf"><circle cx="40" cy="43" r="6"/><circle cx="56" cy="46" r="5"/><circle cx="72" cy="42" r="7"/><circle cx="92" cy="45" r="5"/><circle cx="110" cy="43" r="6"/></g><g fill="#fff" fill-opacity=".7"><circle class="rb" cx="46" cy="222" r="2.0" style="--d:0.00s;--v:2.20s"/><circle class="rb" cx="83" cy="222" r="2.7" style="--d:0.43s;--v:2.55s"/><circle class="rb" cx="50" cy="222" r="3.4" style="--d:0.86s;--v:2.90s"/><circle class="rb" cx="87" cy="222" r="4.1" style="--d:1.29s;--v:3.25s"/><circle class="rb" cx="54" cy="222" r="2.0" style="--d:1.72s;--v:2.20s"/><circle class="rb" cx="91" cy="222" r="2.7" style="--d:2.15s;--v:2.55s"/><circle class="rb" cx="58" cy="222" r="3.4" style="--d:2.58s;--v:2.90s"/><circle class="rb" cx="95" cy="222" r="4.1" style="--d:0.41s;--v:3.25s"/><circle class="rb" cx="62" cy="222" r="2.0" style="--d:0.84s;--v:2.20s"/><circle class="rb" cx="99" cy="222" r="2.7" style="--d:1.27s;--v:2.55s"/><circle class="rb" cx="66" cy="222" r="3.4" style="--d:1.70s;--v:2.90s"/><circle class="rb" cx="103" cy="222" r="4.1" style="--d:2.13s;--v:3.25s"/><circle class="rb" cx="70" cy="222" r="2.0" style="--d:2.56s;--v:2.20s"/></g></g>
+      <path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z" fill="#fff" fill-opacity=".07" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="4"/><path d="M36 22 L46 200" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><span>refrigerante</span></div><div class="rf-c rf-a"><svg viewBox="0 -46 160 290"><defs><clipPath id="rfBC"><path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z"/></clipPath><linearGradient id="rfH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9e4fb"/><stop offset="1" stop-color="#4fa9d6"/></linearGradient></defs>
+      <g clip-path="url(#rfBC)"><rect x="0" y="44" width="160" height="200" fill="url(#rfH)"/><ellipse cx="80" cy="45" rx="60" ry="6" fill="#d9f5ff"/><g class="co" style="--d:0s;--x:60px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:0.4s;--x:98px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:0.85s;--x:78px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:1.3s;--x:54px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:1.7s;--x:104px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g fill="#fff" fill-opacity=".7"><circle class="rb" cx="46" cy="222" r="2.0" style="--d:0.00s;--v:2.20s"/><circle class="rb" cx="83" cy="222" r="2.7" style="--d:0.43s;--v:2.55s"/><circle class="rb" cx="50" cy="222" r="3.4" style="--d:0.86s;--v:2.90s"/><circle class="rb" cx="87" cy="222" r="4.1" style="--d:1.29s;--v:3.25s"/><circle class="rb" cx="54" cy="222" r="2.0" style="--d:1.72s;--v:2.20s"/><circle class="rb" cx="91" cy="222" r="2.7" style="--d:2.15s;--v:2.55s"/><circle class="rb" cx="58" cy="222" r="3.4" style="--d:2.58s;--v:2.90s"/><circle class="rb" cx="95" cy="222" r="4.1" style="--d:0.41s;--v:3.25s"/><circle class="rb" cx="62" cy="222" r="2.0" style="--d:0.84s;--v:2.20s"/><circle class="rb" cx="99" cy="222" r="2.7" style="--d:1.27s;--v:2.55s"/><circle class="rb" cx="66" cy="222" r="3.4" style="--d:1.70s;--v:2.90s"/><circle class="rb" cx="103" cy="222" r="4.1" style="--d:2.13s;--v:3.25s"/><circle class="rb" cx="70" cy="222" r="2.0" style="--d:2.56s;--v:2.20s"/><circle class="rb" cx="107" cy="222" r="2.7" style="--d:0.39s;--v:2.55s"/><circle class="rb" cx="74" cy="222" r="3.4" style="--d:0.82s;--v:2.90s"/><circle class="rb" cx="111" cy="222" r="4.1" style="--d:1.25s;--v:3.25s"/></g></g>
+      <path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z" fill="#fff" fill-opacity=".07" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="4"/><path d="M36 22 L46 200" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><span>água com gás</span></div></div>
+  <div class="rf-eq"><div>CO₂ + H₂O ⇌ <b>H₂CO₃</b></div><small>gás carbônico + água ⇌ ácido carbônico</small></div>
 </div>
 <div id="lupa" aria-hidden="true"><div class="boia"><canvas></canvas><div class="ions"></div>
 <svg viewBox="-110 -110 220 220">
@@ -4377,7 +4403,7 @@ scene.add(waterBeaker);
 // ---------- 3 béqueres com etiquetas ----------
 const reagents = [
   { name: 'HCl', nome: 'ác. clorídrico', parts: [{ t: 'HCl' }], pos: [AC_X[0], 0.3, 1.5] },
-  { name: 'NaOH', parts: [{ t: 'não é ácido' }], pos: [AC_X[1], 0.3, 1.5] },
+  { name: 'H₂CO₃', nome: 'ác. carbônico', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'CO' }, { t: '3', sub: true }], pos: [AC_X[1], 0.3, 1.5] },
   { name: 'H₃PO₄', nome: 'ác. fosfórico', parts: [{ t: 'H' }, { t: '3', sub: true }, { t: 'PO' }, { t: '4', sub: true }], pos: [AC_X[2], 0.3, 1.5] },
 ];
 
@@ -5045,7 +5071,6 @@ function _spawnIon(html, cx) {
   hmaisSprites.push({ el, pos, sclH: sc * 0.81, op: 0, userData: { phase: Math.random() * 6.28, base: pos.y, amp: 0.06 + Math.random() * 0.08 } });
 }
 function mostrarHmais(n = 7, cx = pipAguaX) { for (let i = 0; i < n; i++) _spawnIon('H<sup>+</sup>', cx); }
-function mostrarNaOH(nNa = 4, nOH = 4, cx = pipAguaX) { for (let i = 0; i < nNa; i++) _spawnIon('Na<sup>+</sup>', cx); for (let i = 0; i < nOH; i++) _spawnIon('OH<sup>−</sup>', cx); }
 // íons genéricos: pares = [['H','+'], ['Cl','−'], ...]; n de cada.
 function mostrarIonsMix(pares, cx = pipAguaX, n = 4) { pares.forEach(([base, carga]) => { for (let i = 0; i < n; i++) _spawnIon(base + '<sup>' + carga + '</sup>', cx); }); }
 function limparHmais() { hmaisSprites.forEach(s => s.el.remove()); hmaisSprites.length = 0; }
@@ -5894,7 +5919,7 @@ const FAIXAS = [
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2_v3.mp3',   titulo: 'Diálogo 1.2' },
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v6.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R_v3.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
-  { id: 'dialogo1.3A',  arquivo: 'audios/Dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A' },
+  { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v3.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
   { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2.mp3', titulo: 'Diálogo 1.3B2' },
@@ -6216,18 +6241,25 @@ const EVENTOS = {
     { t: 14.0, fn: () => estomago('dig') },                                  // "ajuda na digestão": os alimentos caem e se desmancham
     { t: 16.4, fn: () => estomago('germe') },                                // "mata muitos micro-organismos"
   ]),
-  'dialogo1.3A':  () => rodarStory([
-    { t: 0.0,  fn: iniciarCena13A },                               // some só os H+ (o "Ácido" fica) + câmera pra pos6
-    { t: 1.0,  fn: mostrarH2CO3 },                                 // copo (sem etiqueta) aparece em fade in
-    { t: 4.0,  fn: pipetaVaiMergulhaH2CO3 },                       // pipeta vai e mergulha no ácido
-    { t: 5.0,  fn: pipetaEncheSemMover },                          // enche a pipeta (~5s -> 6s)
-    { t: 6.2,  fn: pipetaVaiPraAgua },                             // sobe e vai pra cima da água
-    { t: 8.0,  fn: pipetaExpele },                                 // expele (até ~10s)
-    { t: 11.0, fn: () => mostrarNaOH(4, 4) },                      // Na+ e OH- na água (base — não é ácido)
-    { t: 12.5, fn: () => irParaCamera(CAM_7, true, 1500) },        // aproxima (pos7 — nova posição)
-    { t: 18.5, fn: () => irParaCamera(CAM_6, true, 1500) },        // volta pra pos6
-    { t: 21.0, fn: () => mostrarEtiqueta(1) },                     // etiqueta no vidro ("não é ácido") em fade in — sem nome flutuante
-    { t: 25.0, fn: () => irParaCamera(CAM_7, true, 1500) },        // volta pro zoom na água (pos7)
+  'dialogo1.3A':  () => rodarStory([   // (v1.272) tempos do dialogo1.3A_v3: o ácido carbônico
+    { t: 0.0,  fn: iniciarCena13A },
+    { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(cam13A(3.65), true, 1500); } },   // "Olha esta outra substância": copo sem etiqueta + câmera nele
+    { t: 5.8,  fn: pipetaVaiMergulhaH2CO3 },                       // "Só tem um jeito de saber": a pipeta vai e mergulha
+    { t: 7.8,  fn: pipetaEncheSemMover },                          // "Eeeencheeee…"
+    { t: 9.3,  fn: pipetaVaiPraAgua },                             // "agora coloca na água"
+    { t: 9.9,  fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13A(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta
+    { t: 11.2, fn: pipetaExpele },                                 // "eeeeee…": pinga na água
+    { t: 14.2, fn: () => irParaCamera(CAM_4, true, 1500) },        // "esperar e olhar bem de perto": aproxima da água
+    { t: 15.6, fn: lupaEntrar },                                   // "pela lupa mágica"
+    { t: 18.1, fn: () => lupaIons('HCO<sub>3</sub><sup>−</sup>', LUPA_H2, LUPA_HCO3) },   // "eeee…": no silêncio, os H⁺ e, escuros ao fundo, os HCO₃⁻
+    { t: 22.6, fn: () => { lupaEl.classList.add('longe'); irParaCamera(innerWidth < innerHeight ? { theta: 0.024, phi: 1.438, dist: 29.5, target: [0.3, 2.56, -3.54] } : cam13A(0), true, 1400); } },   // "Então essa substância": recua pra caber o copo e a lupa
+    { t: 24.7, fn: () => mostrarRotuloAcido(AC_X[1]) },            // "também é um ácido"
+    { t: 29.7, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[1], 'Ácido Carbônico', 4.1); } },   // "ácido carbônico"
+    { t: 31.3, fn: () => mostrarEtiqueta(1) },                     // "de fórmula agá dois cê ó três"
+    { t: 36.1, fn: () => { $id('veuTut').classList.add('on'); refri('on'); } },   // "refrigerantes": a tela escurece e entra o copo de refrigerante
+    { t: 37.3, fn: () => refri('agua') },                          // "água com gás"
+    { t: 40.0, fn: () => refri('gas') },                           // "borbulhar gás carbônico na água": o CO₂ sobe na água + a equação
+    { t: 42.8, fn: () => { $id('veuTut').classList.remove('on'); refriFora(); lupaSair(); } },   // fim: volta ao normal, a lupa some em fade
   ]),
   'dialogo1.3B':  () => rodarStory([
     { t: 0.0,  fn: iniciarCena13B },                                // fade out H+ + pipeta; escurece HCl/H2CO3
@@ -7060,6 +7092,8 @@ const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93,
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 // 1.3, "Essa aqui…": posição do professor (mostra os dois béqueres). Com a tela em pé só cabe um: o mesmo zoom, centrado em x
+// 1.3A: em pé, perto de um copo só (x); deitada, a bancada inteira
+const cam13A = x => innerWidth < innerHeight ? cam13Zoom(x) : { theta: 0.024, phi: 1.438, dist: 21, target: [0.4, 2.56, -3.54] };
 const cam13Zoom = x => ({ theta: 0.051, phi: 1.363, dist: 16.33, target: [innerWidth < innerHeight ? x : -1.22, 2.8, -3.58] });
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
 const CAM_5 = { theta: 0.013,  phi: 1.534, dist: 19.36, target: [-0.41, 5.18, 0.84] };   // posição 5
@@ -8813,10 +8847,14 @@ function esconderMaoOk() {
 }
 // início da 2ª demonstração (dialogo1.3A): some H+ e "Ácido"; câmera vai pra pos6
 function iniciarCena13A() {
-  limparHmais();                              // só os H+ somem; os rótulos "Ácido" ficam
+  limparHmais();
   $id('okHand').classList.remove('show');
+  for (let i = nomesAcido.length - 1; i >= 0; i--) if (nomesAcido[i].px === AC_X[1]) { nomesAcido[i].el.remove(); nomesAcido.splice(i, 1); }   // ao repetir, o nome do segundo copo só volta na hora dele
+  mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico');
+  reagents[2].beaker.visible = false;   // voltando do 1.3B: o terceiro copo ainda não entrou, e os dois primeiros não estão escuros
+  [0, 1].forEach(i => { reagents[i].locked = false; escurecerBeaker(reagents[i].beaker, false); });
+  fade3D(pipette, 1, 400);
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;   // pipeta vazia (continua do 1.3)
-  irParaCamera(CAM_6, true, 1500);
 }
 // início da 3ª demonstração (dialogo1.3B) — interativa
 function iniciarCena13B() {
@@ -8833,7 +8871,7 @@ function iniciarCena13B() {
     reagents[i].locked = true; escurecerBeakerFade(reagents[i].beaker, true);   // escurece em fade (mantém a ação, sem corte seco)
   });
   mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico');   // idempotente (não duplica no fluxo normal)
-  // posição 1 agora é NaOH (base): sem nome flutuante — só a etiqueta do vidro (revelada no 1.3A)
+  mostrarNomeAcido(AC_X[1], 'Ácido Carbônico', 4.1);
   reagents[2].locked = false;
   demoInterativo = { ativo: false, encheu: false, derramou: false, expelindo: false };
   $id('ajudaBtn').classList.remove('ativo');
@@ -11420,7 +11458,7 @@ function montarCena14() {
   pipette.visible = false;
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
   mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico');
-  mostrarNomeAcido(AC_X[1], 'Ácido Carbônico');
+  mostrarNomeAcido(AC_X[1], 'Ácido Carbônico', 4.1);
   mostrarNomeAcido(AC_X[2], 'Ácido Fosfórico');
   mostrarHmais();                        // H+ na água (como no fim do 1.3B2)
   irParaCamera(CAM_8, false);            // vista da bancada
@@ -11577,11 +11615,13 @@ function digitarDef(texto, t0, t1) {
   tick();
 }
 // ---------- O ESTÔMAGO (1.3R, v1.269) ----------
-const estomagoEl = $id('estomago');
+const estomagoEl = $id('estomago'), refriEl = $id('refri');   // refri: o refrigerante e a água com gás do 1.3A
+function refri(parte) { refriEl.classList.remove('parado'); refriEl.classList.add('on', parte); }
+function refriFora() { refriEl.classList.remove('on', 'agua', 'gas', 'parado'); }
 function estomago(parte) { estomagoEl.classList.remove('parado'); estomagoEl.classList.add('on', parte); }
 function estomagoFora() { estomagoEl.classList.remove('on', 'comp', 'ph', 'dig', 'germe', 'parado'); }
-player.addEventListener('pause', () => { if (!player.ended) estomagoEl.classList.add('parado'); });   // pausou a fala, pausa o desenho
-player.addEventListener('play', () => estomagoEl.classList.remove('parado'));
+player.addEventListener('pause', () => { if (!player.ended) [estomagoEl, refriEl].forEach(e => e.classList.add('parado')); });   // pausou a fala, pausa o desenho
+player.addEventListener('play', () => [estomagoEl, refriEl].forEach(e => e.classList.remove('parado')));
 
 // ---------- A LUPA MÁGICA (1.3, v1.265) ----------
 // Um vidro redondo em cima do béquer, com a solução ampliada: bolhinhas e, quando a fala diz, os H⁺ e os Cl⁻ flutuando.
@@ -11625,7 +11665,9 @@ const lupaIonsEl = lupaEl.querySelector('.ions');
 // seis H⁺ e, escurecidos no fundo, seis Cl⁻ (o HCl libera um de cada): [x, y, tamanho]
 const LUPA_CL = [[0.64, -0.5, .08], [0.76, -0.12, .08], [-0.72, -0.06, .08], [-0.06, -0.12, .075], [0.36, 0.72, .085], [-0.36, 0.74, .075]];
 const LUPA_H = [[-0.48, -0.42, .15], [0.3, -0.5, .17], [0.42, 0.02, .14], [-0.4, 0.2, .17], [0.08, 0.36, .16], [0.62, 0.42, .135]];
-function lupaIons() {
+const LUPA_H2 = [[-0.44, -0.36, .17], [0.36, -0.42, .16], [-0.34, 0.38, .16], [0.42, 0.3, .17]];
+const LUPA_HCO3 = [[0.1, -0.7, .075], [0.02, -0.06, .08], [-0.62, 0.02, .07], [0.06, 0.7, .075]];
+function lupaIons(anion = 'Cl<sup>−</sup>', hs = LUPA_H, ans = LUPA_CL) {
   if (!LUPA.on) lupaEntrar();
   const t = animNow();
   lupaIonsEl.innerHTML = '';
@@ -11633,7 +11675,7 @@ function lupaIons() {
     const el = document.createElement('div'); el.className = 'lab3d ion ' + cls; el.innerHTML = html; el.style.setProperty('--k', k); lupaIonsEl.appendChild(el);
     return { el, x, y, op, f: i * 1.9 + op, nasce: t + i * 220 };
   });
-  LUPA.ions = [...por(LUPA_CL, 'Cl<sup>−</sup>', 'cl', 0.62), ...por(LUPA_H, 'H<sup>+</sup>', '', 1)];
+  LUPA.ions = [...por(ans, anion, 'cl', 0.62), ...por(hs, 'H<sup>+</sup>', '', 1)];
 }
 function lupaBrilho(sim) { lupaIonsEl.classList.toggle('brilha', sim); }
 function lupaSair() {
@@ -11644,7 +11686,7 @@ function lupaSair() {
 function lupaFora() { LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe'); }
 
 function resetCena13() {
-  estomagoFora();
+  estomagoFora(); refriFora();
   if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) { lupaFora(); limparRotuloAcido(); }   // na passagem do 1.3 para o 1.3R a lupa e o "Ácido" continuam na tela
   if (typeRAF) { cancelAnimationFrame(typeRAF); typeRAF = null; }
   tituloDefEl.classList.remove('show', 'subiu');
