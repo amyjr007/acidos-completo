@@ -2534,7 +2534,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.285.0</div>
+<div id="versao">v1.286.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4310,7 +4310,7 @@ function lousaEqHCl() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, N = GIZ.nota;
   lousaEqAbrir('Equação de ionização', [
     { y: 240, px: 19, pecas: [['rot1', 'Como Arrhenius fazia', N]] },
-    { y: 298, px: 33, pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
+    { y: 298, px: 33, pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
     { y: 275, px: 19, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
     { y: 354, px: 19, pecas: [['rot2', 'Como a gente escreve hoje', N]] },
     { y: 430, px: 26, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
@@ -6431,9 +6431,10 @@ const EVENTOS = {
   ]),
   'dialogo1.5A':  () => rodarStory([   // (v1.285) tempos do dialogo1.5A_v4: a câmera fica no quadro e tudo se escreve em giz
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); irParaCamera(CAM_2, true, 900); } },
+    { t: 9.2,  fn: () => lousaEscreve('a-hcl') },                                 // "Vamos começar pelo agá cê éli": a fórmula já no quadro
     { t: 12.2, fn: () => lousaEscreve('rot1') },                                  // "do jeito que Arrhenius fazia"
-    { t: 14.9, fn: () => lousaEscreve('a-h') },                                   // "Agá…"
-    { t: 15.8, fn: () => lousaEscreve('a-cl') },                                  // "cê éli…"
+    { t: 14.9, fn: () => lousaTamanho('a-hcl', 1.35) },                           // "Agá… cê éli…": cresce por 1 s
+    { t: 15.9, fn: () => lousaTamanho('a-hcl', 1) },
     { t: 17.4, fn: () => lousaEscreve('a-seta') },                                // "Dissolve"
     { t: 18.1, fn: () => lousaEscreve('a-agua') },                                // "na água": H₂O em cima da seta
     { t: 21.2, fn: () => { lousaEscreve('a-hm'); lousaTamanho('a-hm', 1.35); } }, // "agá mais. Aqui."
