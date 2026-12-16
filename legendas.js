@@ -1924,7 +1924,7 @@ var LEGENDAS = {
     [42.87, 48.24, "Ou seja, a soma das cargas positivas e negativas sempre vai ser zero!"],
     [48.24, 51.48, "Lembre-se disso, vai ser importante mais à frente."]
   ],
-  "dialogo1.5A_v5": [
+  "dialogo1.5A_v6": [
     [0.0, 3.44, "Certo, deixa eu te mostrar como se monta essa equação."],
     [3.44, 5.36, "É bem fácil, você vai ver."],
     [5.36, 8.28, "Vamos usar os mesmos ácidos de antes."],

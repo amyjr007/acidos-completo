@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.293.0</div>
+<div id="versao">v1.294.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4273,7 +4273,7 @@ function lousaTamanho(id, para) {
 function lousaPronto(...ids) { ids.forEach(id => { const p = _lousaPeca(id); p.t0 = -1e9; p.dur = 1; p.pronta = true; }); _lousaEqAnda(); }   // já escrita, sem animação
 function lousaSome(...ids) { if (!lousaEqOn) return; ids.forEach(id => { _lousaPeca(id).someT = animNow(); }); _lousaEqAnda(); }   // fade out
 function lousaApaga(grupo) { if (!lousaEqOn) return; lousaEq.apagaT = animNow(); lousaEq.apagaG = grupo; lousaEq.apagou = false; _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: grupo (menos as peças de "fica")
-function lousaFesta() { if (!lousaEqOn) return; lousaEq.festaT = animNow(); _lousaEqAnda(); }   // a linha com festa: true brilha, peça por peça
+function lousaFesta() { if (!lousaEqOn) return; lousaEq.festaT = animNow(); _lousaEqAnda(); }   // as linhas com festa brilham, peça por peça (festa = a vez da primeira peça da linha)
 // a peça "id" nasce no lugar das peças "de" (que somem) e desliza até o lugar dela
 function lousaDesliza(id, de) {
   if (!lousaEqOn) return;
@@ -4348,7 +4348,7 @@ function _lousaEqPasso() {
       };
       x.save(); x.globalAlpha = op; pinta();
       if (l.festa && lousaEq.festaT != null) {   // o brilho corre a equação duas vezes, da esquerda pra direita
-        const d = ag - lousaEq.festaT - i * 130; if (d < 2400) mexe = true;
+        const d = ag - lousaEq.festaT - (i + l.festa - 1) * 130; if (d < 2400) mexe = true;
         const b = d > 0 && d < 2400 ? Math.pow(Math.sin(d / 2400 * Math.PI * 2), 2) : 0;
         if (b > 0.02) { x.globalAlpha = b; x.shadowColor = '#ffe96b'; x.shadowBlur = 40 * b; pinta(); pinta(); }
       }
@@ -4384,10 +4384,10 @@ function lousaEqHCl() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, N = GIZ.nota;
   lousaEqAbrir('Equação de ionização', [
     { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['rot1', 'Como Arrhenius fazia', N]] },
-    { y: 298, px: 33, apaga: 'arr', fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
-    { y: 275, px: 19, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 298, px: 33, festa: 1, apaga: 'arr', fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
+    { y: 275, px: 19, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
     { y: 244, px: 19, apaga: 'mod', fica: [], pecas: [['rot2', 'Como a gente escreve hoje', N]] },
-    { y: 318, px: 26, apaga: 'mod', fica: ['m-hcl'], festa: true, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
+    { y: 318, px: 26, apaga: 'mod', fica: ['m-hcl'], festa: 1, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
     { y: 250, px: 28, sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
   ]);
 }
@@ -6122,7 +6122,7 @@ const FAIXAS = [
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A_v3.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v4.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v5.mp3',   titulo: 'Diálogo 1.5' },
-  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v5.mp3',  titulo: 'Diálogo 1.5A', toque: true },
+  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v6.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B' },
@@ -6504,7 +6504,7 @@ const EVENTOS = {
     { t: 8.2, fn: lupaSair },                                      // some em fade 1 s antes de a câmera virar
     { t: 9.2, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de ionização": a câmera vira pro quadro
   ]),
-  'dialogo1.5A':  () => rodarStory([   // (v1.287) tempos do dialogo1.5A_v5: a câmera fica no quadro e tudo se escreve em giz
+  'dialogo1.5A':  () => rodarStory([   // (v1.287) tempos do dialogo1.5A_v6: a câmera fica no quadro e tudo se escreve em giz
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); irParaCamera(CAM_2, true, 900); } },
     { t: 9.6,  fn: () => lousaEscreve('a-h', 'a-cl') },                           // "Vamos começar pelo agá cê éli": a fórmula já no quadro
     { t: 12.6, fn: () => lousaEscreve('rot1') },                                  // "do jeito que Arrhenius fazia"
@@ -6518,6 +6518,7 @@ const EVENTOS = {
     { t: 22.2, fn: () => lousaEscreve('a-mais') },                                // "E um ânion"
     { t: 22.9, fn: () => { lousaEscreve('a-clm'); lousaTamanho('a-clm', 1.35); } },   // "cê éli menos bem aqui"
     { t: 24.5, fn: () => lousaTamanho('a-clm', 1) },
+    { t: 25.7, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // "Pronto! É isso!": brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
   ]),
   'dialogo1.5A1': () => rodarStory([   // (v1.290) a forma moderna e a volta à de Arrhenius; tempos do dialogo1.5A1_v3 (os da animação das ligações estão em _ligDesenha)
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
