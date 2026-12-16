@@ -1728,15 +1728,19 @@ var LEGENDAS = {
     [47.28, 49.72, "a substância deve ser um ácido."],
     [49.72, 54.4, "Olhe de novo pros exemplos aí e clica em “ok” pra gente ir pro próximo."]
   ],
-  "dialogo1.1B_v3": [
-    [0.0, 5.54, "Agora, as bases… Vamo pra regra geral, também é simples:"],
-    [5.54, 11.26, "Quase todas as bases têm o grupo OH do lado direito da fórmula química."],
-    [11.58, 16.7, "Certo, dá uma olhada nesses exemplos aqui pra ver a regra na prática…"],
-    [16.75, 19.74, "Percebe que todos terminam em OH?"],
-    [19.74, 24.62, "Repare também que, antes do OH, normalmente vem um metal."],
-    [24.62, 30.7, "Uma exceção famosa é a amônia, NH₃, que é base e não tem OH."],
-    [30.7, 36.38, "Então já sabe: se a fórmula terminar em OH, a substância deve ser uma base."],
-    [36.38, 39.14, "Clica em ok pra gente ver os óxidos."]
+  "dialogo1.1B_v4": [
+    [0.0, 2.64, "Certo, vamo pras bases…"],
+    [2.64, 8.58, "Primeiro, a regra geral, que também é simples: Quase todas as bases terminam com o"],
+    [8.58, 11.74, "grupo OH na fórmula química."],
+    [12.06, 15.86, "Dá uma olhada nesses exemplos pra ver a regra na prática…"],
+    [16.11, 19.02, "Percebe que todos terminam em OH?"],
+    [19.02, 23.98, "Repare também que, antes do OH, quase sempre vem um metal."],
+    [23.98, 27.9, "Ah! Tem uma exceção importante à regra geral: a amônia,"],
+    [27.9, 33.86, "NH₃. Ela não tem OH na fórmula, mas é uma base pelo critério químico,"],
+    [33.86, 36.27, "que a gente vai ver em outro app, tá bom?"],
+    [36.27, 40.9, "Então já sabe: se a fórmula terminar em OH, ou se for a amônia,"],
+    [40.9, 43.5, "a substância deve ser uma base."],
+    [43.5, 47.46, "Olha aí e depois toca no OK pra gente ver os óxidos."]
   ],
   "dialogo1.1C_v4": [
     [0.0, 1.92, "Vamo pros óxidos agora."],

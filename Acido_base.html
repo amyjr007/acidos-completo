@@ -2412,7 +2412,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.252.0</div>
+<div id="versao">v1.253.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5651,7 +5651,7 @@ const FAIXAS = [
   { id: 'dialogo1',     arquivo: 'audios/dialogo1_v5.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1' },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
-  { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v3.mp3',  titulo: 'Diálogo 1.1B', ok: true },
+  { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v4.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
   { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v4.mp3',  titulo: 'Diálogo 1.1D' },
   // quiz dos grupos (v1.247): uma faixa por pergunta; as rodadas e as dicas ficam em QG
@@ -5865,17 +5865,17 @@ const EVENTOS = {
   ]),
   'dialogo1.1B': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11B },                            // some tudo do 1.1A (saída dramática)
-    { t: 0.8,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200, c11bTitulo); } },   // "as bases": a câmera vira para a parede da frente, onde está escrito "Bases"
-    { t: 5.4,  fn: () => { digitarFala(DEF_11B); prateleira('bases'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com bases
-    { t: 11.0, fn: () => toqueNoMeio(11.5) },                   // silêncio depois de "química": espera o toque na tela
-    { t: 11.6, fn: stSair },                                    // "Certo": a definição sai
-    { t: 13.1, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11bTitulo.classList.add('prat'); } },   // "nesses exemplos": a câmera vira para a prateleira das bases
-    { t: 16.7, fn: () => irParaCamera(CAM_PRAT_FIM, true, 7200, false, true) },   // "Percebe que todos terminam em OH?": passeia para a direita
-    { t: 24.6, fn: () => $id('veuTut').classList.add('on') },   // "Uma exceção famosa": o fundo escurece 90 %
-    { t: 26.2, fn: () => c11bNH3.classList.add('show') },       // "amônia, NH3"
-    { t: 30.7, fn: () => {                                      // "Então já sabe": a exceção sai, a tela acende e a câmera fica indo e vindo
+    { t: 1.1,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200, c11bTitulo); } },   // "pras bases": a câmera vira para a parede da frente, onde está escrito "Bases"
+    { t: 6.2,  fn: () => { digitarFala(DEF_11B); prateleira('bases'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com bases
+    { t: 11.45, fn: () => toqueNoMeio(12.0) },                   // silêncio depois de "química": espera o toque na tela
+    { t: 12.05, fn: stSair },                                    // "Dá uma olhada": a definição sai
+    { t: 12.8, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11bTitulo.classList.add('prat'); } },   // "nesses exemplos": a câmera vira para a prateleira das bases
+    { t: 16.1, fn: () => irParaCamera(CAM_PRAT_FIM, true, 7200, false, true) },   // "Percebe que todos terminam em OH?": passeia para a direita
+    { t: 23.95, fn: () => $id('veuTut').classList.add('on') },   // "Ah! Tem uma exceção importante": o fundo escurece 90 %
+    { t: 26.9, fn: () => c11bNH3.classList.add('show') },       // "amônia, NH3"
+    { t: 43.4, fn: () => {                                      // "Olha aí" (a fala cita a amônia de novo até ali): a exceção sai, a tela acende e a câmera fica indo e vindo
         $id('veuTut').classList.remove('on'); c11bNH3.classList.remove('show'); vaiVemPrat(); } },
-    { t: 36.4, fn: okMostrar },                                 // "Clica em ok": o botão OK entra no lugar do play
+    { t: 44.4, fn: okMostrar },                                 // "toca no OK": o botão OK entra no lugar do play
   ]),
   'dialogo1.1C': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11C },                            // some tudo do 1.1B (saída dramática)
@@ -7664,8 +7664,8 @@ function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM) {
 // a definição, [palavra, início, fim] da fala (dialogo1.1A_v4)
 const DEF_11A = [['Nas', 9.06, 9.22], ['substâncias', 9.42, 9.86], ['inorgânicas,', 9.94, 10.98], ['a', 11.06, 11.14], ['fórmula', 11.22, 11.62], ['dos', 11.70, 11.78], ['ácidos', 11.86, 12.42], ['sempre', 12.50, 12.82], ['vai', 12.90, 12.98], ['começar', 13.06, 13.46], ['com', 13.54, 13.70], ['o', 13.74, 13.78], ['H', 13.86, 14.26], ['na', 14.34, 14.42], ['frente.', 14.50, 15.14]];
 
-// idem no 1.1B (dialogo1.1B_v3)
-const DEF_11B = [['Quase', 5.54, 5.86], ['todas', 6.02, 6.34], ['as', 6.42, 6.50], ['bases', 6.58, 6.98], ['têm', 7.06, 7.22], ['o', 7.26, 7.30], ['grupo', 7.46, 7.62], ['OH', 7.78, 8.34], ['do', 8.42, 8.50], ['lado', 8.58, 8.74], ['direito', 8.82, 9.30], ['da', 9.34, 9.38], ['fórmula', 9.54, 9.86], ['química.', 9.94, 10.66]];
+// idem no 1.1B (dialogo1.1B_v4)
+const DEF_11B = [['Quase', 6.34, 6.66], ['todas', 6.82, 7.06], ['as', 7.14, 7.30], ['bases', 7.38, 7.78], ['terminam', 7.86, 8.26], ['com', 8.34, 8.42], ['o', 8.50, 8.54], ['grupo', 8.58, 8.98], ['OH', 9.14, 9.70], ['na', 9.86, 9.94], ['fórmula', 10.02, 10.34], ['química.', 10.42, 11.14]];
 
 // e no 1.1C (dialogo1.1C_v4)
 const DEF_11C = [['Se', 4.18, 4.34], ['a', 4.37, 4.39], ['substância', 4.42, 4.98], ['tiver', 5.02, 5.38], ['só', 5.42, 5.54], ['dois', 5.70, 5.94], ['elementos,', 6.02, 6.90], ['e', 6.94, 6.98], ['um', 7.06, 7.14], ['deles', 7.22, 7.54], ['for', 7.62, 7.78], ['o', 7.81, 7.83], ['oxigênio', 7.86, 8.50], ['escrito', 8.62, 8.98], ['do', 9.02, 9.06], ['lado', 9.14, 9.38], ['direito', 9.46, 9.86], ['da', 9.90, 9.94], ['fórmula,', 10.10, 10.82], ['pronto:', 10.90, 11.54], ['é', 11.62, 11.66], ['um', 11.70, 11.78], ['óxido!', 11.86, 12.58]];
