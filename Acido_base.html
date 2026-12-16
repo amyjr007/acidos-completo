@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.289.0</div>
+<div id="versao">v1.290.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4272,7 +4272,7 @@ function lousaTamanho(id, para) {
 }
 function lousaPronto(...ids) { ids.forEach(id => { const p = _lousaPeca(id); p.t0 = -1e9; p.dur = 1; p.pronta = true; }); _lousaEqAnda(); }   // já escrita, sem animação
 function lousaSome(...ids) { if (!lousaEqOn) return; ids.forEach(id => { _lousaPeca(id).someT = animNow(); }); _lousaEqAnda(); }   // fade out
-function lousaApaga() { if (!lousaEqOn) return; lousaEq.apagaT = animNow(); _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: true (menos as peças de "fica")
+function lousaApaga(grupo) { if (!lousaEqOn) return; lousaEq.apagaT = animNow(); lousaEq.apagaG = grupo; lousaEq.apagou = false; _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: grupo (menos as peças de "fica")
 function lousaFesta() { if (!lousaEqOn) return; lousaEq.festaT = animNow(); _lousaEqAnda(); }   // a linha com festa: true brilha, peça por peça
 // a peça "id" nasce no lugar das peças "de" (que somem) e desliza até o lugar dela
 function lousaDesliza(id, de) {
@@ -4282,9 +4282,20 @@ function lousaDesliza(id, de) {
   p.vem = { cx: (a + b) / 2, y: o[0].y, px: o[0].px, t: animNow() };
   de.forEach(d => { _lousaPeca(d).t0 = null; }); lousaPronto(id);
 }
-const APAGA_MS = 2300, APAGA_CAM = [[352, 240], [688, 240], [692, 282], [462, 284], [462, 314], [692, 314]];   // o caminho do apagador, em px da lousa
+// o contrário: a peça "id" some e as peças "para" nascem no lugar dela e deslizam até o delas
+function lousaDeslizaVolta(id, para) {
+  if (!lousaEqOn) return;
+  const o = lousaEq.onde[id], r = o.px / lousaEq.onde[para[0]].px; let q = o.cx - o.w / 2;
+  para.forEach(d => { const w = lousaEq.onde[d].w * r; lousaPronto(d); _lousaPeca(d).vem = { cx: q + w / 2, y: o.y, px: o.px, t: animNow() }; q += w; });
+  _lousaPeca(id).t0 = null;
+}
+// o caminho do apagador em cada grupo de linhas, em px da lousa
+const APAGA_MS = 2300, APAGA_CAM = {
+  arr: [[352, 240], [688, 240], [692, 282], [462, 284], [462, 314], [692, 314]],
+  mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]]
+};
 function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi varrido; devolve onde está o apagador
-  const k = (ag - lousaEq.apagaT) / APAGA_MS, P = APAGA_CAM, d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
+  const k = (ag - lousaEq.apagaT) / APAGA_MS, P = APAGA_CAM[lousaEq.apagaG], d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
   let r = d.reduce((a, b) => a + b, 0) * Math.min(1, k), pos = P[0]; const cam = [P[0]];
   for (let i = 0; i < d.length && r > 0; i++) { const u = Math.min(1, r / d[i]); pos = [P[i][0] + (P[i + 1][0] - P[i][0]) * u, P[i][1] + (P[i + 1][1] - P[i][1]) * u]; cam.push(pos); r -= d[i]; }
   const risca = () => { x.beginPath(); cam.forEach((c, i) => i ? x.lineTo(c[0], c[1]) : x.moveTo(c[0], c[1])); x.stroke(); };
@@ -4344,15 +4355,17 @@ function _lousaEqPasso() {
       x.restore();
     });
   };
+  const some = lousaEq.apagaT != null && ag - lousaEq.apagaT < APAGA_MS ? lousaEq.apagaG : null;   // o grupo que está sendo apagado
   if (lousaEq.apagaT != null) {
-    const d = ag - lousaEq.apagaT;
-    for (const l of lousaEq.linhas) if (l.apaga) linha(l, p => d < APAGA_MS && !l.fica.includes(p.id));
+    const d = ag - lousaEq.apagaT, doG = lousaEq.linhas.filter(l => l.apaga === lousaEq.apagaG);
+    if (!some && !lousaEq.apagou) { lousaEq.apagou = true; doG.forEach(l => l.pecas.forEach(p => { if (!l.fica.includes(p.id)) p.t0 = null; })); }
+    if (some) doG.forEach(l => linha(l, p => !l.fica.includes(p.id)));
     if (d < APAGA_MS * 2.2) { mexe = true; apagador = _lousaApagador(x, ag); }
-    for (const l of lousaEq.linhas) if (l.apaga) linha(l, p => l.fica.includes(p.id));
+    if (some) doG.forEach(l => linha(l, p => l.fica.includes(p.id)));
   }
   if (lousaEq.brilhoT != null) { const d = ag - lousaEq.brilhoT; if (d < 2000) { mexe = true; br = Math.min(1, d / 250, (2000 - d) / 350); } }
   _tituloGiz(x, lousaEq.titulo, br);
-  for (const l of lousaEq.linhas) if (!l.apaga || lousaEq.apagaT == null) linha(l, () => true);
+  for (const l of lousaEq.linhas) if (!some || l.apaga !== some) linha(l, () => true);
   _folhaGiz();
   if (apagador) {   // o apagador: feltro escuro e cabo de madeira
     const [ax, ay] = apagador; x.setTransform(FESC, 0, 0, FESC, -FX * FESC, -FY * FESC);
@@ -4371,11 +4384,11 @@ const MOD_IDS = ['m-hcl', 'm-m1', 'm-agua', 'm-seta', 'm-hid', 'm-m2', 'm-clm'];
 function lousaEqHCl() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, N = GIZ.nota;
   lousaEqAbrir('Equação de ionização', [
-    { y: 240, px: 19, apaga: true, fica: [], pecas: [['rot1', 'Como Arrhenius fazia', N]] },
-    { y: 298, px: 33, apaga: true, fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
-    { y: 275, px: 19, apaga: true, fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
-    { y: 244, px: 19, pecas: [['rot2', 'Como a gente escreve hoje', N]] },
-    { y: 318, px: 26, festa: true, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
+    { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['rot1', 'Como Arrhenius fazia', N]] },
+    { y: 298, px: 33, apaga: 'arr', fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
+    { y: 275, px: 19, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 244, px: 19, apaga: 'mod', fica: [], pecas: [['rot2', 'Como a gente escreve hoje', N]] },
+    { y: 318, px: 26, apaga: 'mod', fica: ['m-hcl'], festa: true, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
     { y: 270, px: 28, sobre: 'm-m2', dx: -12, pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
   ]);
 }
@@ -6111,7 +6124,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v4.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v3.mp3',   titulo: 'Diálogo 1.5' },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v5.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
+  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2.mp3',    titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B' },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
@@ -6507,21 +6520,24 @@ const EVENTOS = {
     { t: 22.9, fn: () => { lousaEscreve('a-clm'); lousaTamanho('a-clm', 1.35); } },   // "cê éli menos bem aqui"
     { t: 24.5, fn: () => lousaTamanho('a-clm', 1) },
   ]),
-  'dialogo1.5A1': () => rodarStory([   // (v1.288) a forma moderna; tempos do dialogo1.5A1_v2 (os da animação das ligações estão em _ligDesenha)
+  'dialogo1.5A1': () => rodarStory([   // (v1.290) a forma moderna e a volta à de Arrhenius; tempos do dialogo1.5A1_v3 (os da animação das ligações estão em _ligDesenha)
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
     { t: 6.4,  fn: () => { $id('veuTut').classList.add('on'); ligEntrar(6.4); } },     // "Arrhenius dizia que o ácido": a tela escurece e entram as moléculas
-    { t: 21.4, fn: () => { ligSair(); $id('veuTut').classList.remove('on'); } },       // "Então": a tela volta ao normal
-    { t: 22.2, fn: lousaApaga },                                                  // "reescrevendo a equação": o apagador passa e só fica o HCl
-    { t: 24.7, fn: () => { lousaDesliza('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot2'); } },   // "fica assim": o HCl vai pro lugar dele na equação nova
-    { t: 26.3, fn: () => lousaTamanho('m-hcl', 1.35) },                           // "agá cê éli…"
-    { t: 27.9, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
-    { t: 28.8, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.4); } },   // "agá dois ó…"
-    { t: 30.2, fn: () => { lousaEscreve('m-seta'); lousaTamanho('m-agua', 1); } },     // "forma…": a seta, e a água diminui
-    { t: 31.1, fn: () => { lousaEscreve('m-hid'); lousaTamanho('m-hid', 1.4); } },     // "agá três ó mais…"
-    { t: 33.4, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
-    { t: 34.3, fn: () => { lousaEscreve('m-clm'); lousaTamanho('m-clm', 1.4); } },     // "cê éli menos": aumenta por 1 s
-    { t: 35.5, fn: () => lousaTamanho('m-clm', 1) },
-    { t: 39.9, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
+    { t: 21.3, fn: () => { ligSair(); $id('veuTut').classList.remove('on'); } },       // "Então": a tela volta ao normal
+    { t: 21.9, fn: () => lousaApaga('arr') },                                     // "reescrevendo a equação": o apagador passa e só fica o HCl
+    { t: 24.2, fn: () => { lousaDesliza('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot2'); } },   // "fica assim": o HCl vai pro lugar dele na equação nova
+    { t: 25.3, fn: () => lousaTamanho('m-hcl', 1.35) },                           // "agá cê éli…"
+    { t: 26.9, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
+    { t: 27.8, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.4); } },   // "agá dois ó…"
+    { t: 29.2, fn: () => { lousaEscreve('m-seta'); lousaTamanho('m-agua', 1); } },     // "forma…": a seta, e a água diminui
+    { t: 30.1, fn: () => { lousaEscreve('m-hid'); lousaTamanho('m-hid', 1.4); } },     // "agá três ó mais…"
+    { t: 32.4, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
+    { t: 33.3, fn: () => { lousaEscreve('m-clm'); lousaTamanho('m-clm', 1.4); } },     // "cê éli menos": aumenta por 1 s
+    { t: 34.4, fn: () => lousaTamanho('m-clm', 1) },
+    { t: 38.5, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // "escrever a ionização": brilho, confetes e fanfarra, no silêncio de 2 s antes de "Mas, como"
+    { t: 45.2, fn: () => lousaApaga('mod') },                                     // "vamos seguir com a equação": apaga a forma nova (o HCl fica)
+    { t: 47.5, fn: () => { lousaDeslizaVolta('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot1'); } },   // "do jeito que ele escrevia": o HCl volta pra posição original
+    { t: 48.1, fn: () => lousaEscreve('a-seta', 'a-agua', 'a-hm', 'a-mais', 'a-clm') },   // e a equação de Arrhenius se reescreve
   ]),
   'dialogo1.5A2': () => rodarStory([   // (v1.287) os dois detalhes
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); lousaPronto('rot2', ...MOD_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A1 deixou
@@ -11850,7 +11866,7 @@ function digitarDef(texto, t0, t1) {
 }
 // ---------- O ESTÔMAGO (1.3R, v1.269) ----------
 // ---------- As ligações, na tela escura do 1.5A1 ----------
-// O desenho é função do tempo da fala (T, em segundos do dialogo1.5A1_v2): a ligação H–Cl se rompe e o par de elétrons fica
+// O desenho é função do tempo da fala (T, em segundos do dialogo1.5A1; os dois primeiros parágrafos são iguais na v2 e na v3): a ligação H–Cl se rompe e o par de elétrons fica
 // com o Cl; o H⁺, sem elétrons, é capturado por um par livre do oxigênio da água, e nasce o hidrônio.
 // Anda pelo animNow(): pausou a fala, as moléculas param. Caixa do desenho: 400 × 560.
 const ligCv = $id('ligCv'), lig = { on: false, t0: 0, T0: 0 };
