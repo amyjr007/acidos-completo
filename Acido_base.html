@@ -2361,7 +2361,8 @@
   }
   /* (v1.265) lupa mágica do 1.3 */
   #lupa { position: fixed; left: 50%; top: 50%; z-index: 30; pointer-events: none; display: none;
-    width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; }
+    width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; transition: scale 1.2s ease; }
+  #lupa.longe { scale: .6; }
   #lupa.on { display: block; animation: lupaVem .95s cubic-bezier(.2, .9, .3, 1.25) both; }
   #lupa.sai { animation: lupaVai .65s cubic-bezier(.6, 0, .9, .5) both; }
   #lupa .boia { position: absolute; inset: 0; animation: lupaBoia 4.5s ease-in-out .95s infinite alternate; }
@@ -2500,7 +2501,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.270.0</div>
+<div id="versao">v1.271.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6188,7 +6189,8 @@ const EVENTOS = {
     { t: 9.1,  fn: () => toqueNoMeio(9.7) },                       // silêncio depois de "o íon H⁺": espera o toque na tela
     { t: 14.9, fn: () => { esconderAcidosBancada(); irParaCamera(CAM_3, true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 15.9, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
-    { t: 27.1, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": zoom no béquer sem rótulo
+    { t: 22.1, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima já aqui (em pé, centrada na água)
+    { t: 27.1, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": em pé, desliza para o béquer sem rótulo
     { t: 27.0, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
     { t: 32.8, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
     { t: 34.1, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
@@ -6197,15 +6199,16 @@ const EVENTOS = {
     { t: 39.9, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
     { t: 40.6, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
     { t: 43.6, fn: lupaIons },                                     // silêncio entre "nessa solução…" e "Tá aí…": os H⁺ (e os Cl⁻, escuros, ao fundo) aparecem dentro dela
-    { t: 53.9, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro
-    { t: 55.1, fn: esconderMaoOk },                                // "Repare…": a mãozinha sai de cima da lupa
+    { t: 51.2, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.add('longe'); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1200); } } },   // "a substância": em pé, a câmera recua pra caber o béquer sem rótulo
+    { t: 52.5, fn: () => { limparRotuloAcido(); mostrarRotuloAcido(AC_X[0]); } },   // "é um ácido de Arrhenius": "Ácido" em cima do béquer sem rótulo
+    { t: 53.9, fn: () => playSfx('funfare') },                     // "Bem simples, né?": efeito sonoro
+    { t: 55.1, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.remove('longe'); irParaCamera(CAM_4, true, 1200); } } },   // "Repare…": volta pra perto da lupa
     { t: 62.4, fn: () => lupaBrilho(true) },                       // "que apareça o agá mais": os H⁺ brilham
     { t: 65.0, fn: () => lupaBrilho(false) },                      // "exemplo aqui": o brilho volta ao normal. A lupa continua até o 1.3R
   ]),
   'dialogo1.3R':  () => rodarStory([   // (v1.269) tempos do dialogo1.3R_v3; entra sozinho 1 s depois do 1.3
-    { t: 0.0, fn: esconderMaoOk },                                          // mãozinha some em fade out
     { t: 0.3, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },   // "Só pra você saber": a lupa sai e a câmera enquadra o copo do ácido
-    { t: 2.1, fn: () => mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico') },     // "ácido clorídrico": nome acima do frasco (persistente)
+    { t: 2.1, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico'); } },     // "ácido clorídrico": o "Ácido" dá lugar ao nome completo (persistente)
     { t: 3.6, fn: () => mostrarEtiqueta(0) },                                // "de fórmula agá cê éli": etiqueta no copo de HCl
     { t: 7.3, fn: () => { $id('veuTut').classList.add('on'); estomago('on'); } },   // "está no nosso estômago": a tela escurece e entra o estômago
     { t: 9.2, fn: () => estomago('comp') },                                  // "um dos componentes do suco gástrico": os quatro componentes
@@ -11638,11 +11641,11 @@ function lupaSair() {
   lupaEl.classList.add('sai');
   setTimeout(() => { if (lupaEl.classList.contains('sai')) lupaFora(); }, 700);
 }
-function lupaFora() { LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai'); }
+function lupaFora() { LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe'); }
 
 function resetCena13() {
   estomagoFora();
-  if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) lupaFora();   // na passagem do 1.3 para o 1.3R ela continua na tela
+  if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) { lupaFora(); limparRotuloAcido(); }   // na passagem do 1.3 para o 1.3R a lupa e o "Ácido" continuam na tela
   if (typeRAF) { cancelAnimationFrame(typeRAF); typeRAF = null; }
   tituloDefEl.classList.remove('show', 'subiu');
   defTextoEl.classList.remove('show');
