@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.295.0</div>
+<div id="versao">v1.296.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4292,8 +4292,7 @@ function lousaDeslizaVolta(id, para) {
 // o caminho do apagador em cada grupo de linhas, em px da lousa
 const APAGA_MS = 2300, APAGA_CAM = {
   arr: [[352, 240], [688, 240], [692, 282], [462, 284], [462, 314], [692, 314]],
-  mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]],
-  hcl: [[352, 250], [688, 250], [692, 284], [352, 286], [352, 318], [692, 318]]
+  mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]]
 };
 function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi varrido; devolve onde está o apagador
   const k = (ag - lousaEq.apagaT) / APAGA_MS, P = APAGA_CAM[lousaEq.apagaG], d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
@@ -4384,16 +4383,17 @@ function _lousaEqPasso() {
   slideTex.needsUpdate = true;
   if (mexe) requestAnimationFrame(_lousaEqPasso); else lousaEq.rodando = false;
 }
-// a equação do H₂CO₃ (1.5B). Começa com a do HCl no quadro, como o 1.5A2 deixou, pra ser apagada
+// a equação do H₂CO₃ (1.5B), embaixo da do HCl, que continua no quadro como o 1.5A2 deixou: no fim as três são comparadas.
+// Uma equação a cada 92 px da lousa: HCl em 298, H₂CO₃ em 390 e a do H₃PO₄ vai em 482
 function lousaEqCarb() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, E = GIZ.erro;
   lousaEqAbrir('Equação de ionização', [
-    { y: 298, px: 33, apaga: 'hcl', fica: [], pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
-    { y: 275, px: 19, apaga: 'hcl', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
-    { y: 250, px: 28, apaga: 'hcl', fica: [], sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
-    { y: 298, px: 27, festa: 1, pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
-    { y: 276, px: 18, festa: 3, sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
-    { y: 362, px: 31, sobre: 'c-hm', pecas: [['e-h', 'H_2^+', E], ['e-risco', '⟋', E, -50, 52]] },   // o jeito errado
+    { y: 298, px: 33, pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
+    { y: 275, px: 19, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 250, px: 28, sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
+    { y: 390, px: 27, festa: 1, pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
+    { y: 368, px: 18, festa: 3, sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
+    { y: 448, px: 31, sobre: 'c-hm', pecas: [['e-h', 'H_2^+', E], ['e-risco', '⟋', E, -50, 52]] },   // o jeito errado
   ]);
   lousaPronto('a-hcl', 'a-seta', 'a-hm', 'a-mais', 'a-clm', 'a-agua', 's-c', 's-a', 's-i', 's-0');
 }
@@ -6580,8 +6580,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5B':  () => rodarStory([   // (v1.295) o H₂CO₃ no quadro; tempos do dialogo1.5B_v3
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCarb(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
-    { t: 0.7,  fn: () => lousaApaga('hcl') },                                     // "o próximo exemplo": o apagador limpa a equação do HCl
-    { t: 3.3,  fn: () => lousaEscreve('c-h', 'c-co') },                           // "agá dois cê ó três"
+    { t: 3.3,  fn: () => lousaEscreve('c-h', 'c-co') },                           // "agá dois cê ó três": embaixo da equação do HCl
     { t: 9.5,  fn: () => lousaTamanho(['c-h', 'c-co'], 1.25) },                   // "Agá dois cê ó três…"
     { t: 11.6, fn: () => { lousaTamanho(['c-h', 'c-co'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
     { t: 12.3, fn: () => lousaEscreve('c-agua') },                                // "na água": H₂O em cima da seta
