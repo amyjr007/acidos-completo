@@ -2313,6 +2313,52 @@
   @keyframes setaTutBob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
 
   /* ---------- Mãozinha de OK (dialogo1.3) ---------- */
+  /* (v1.269) o estômago do 1.3R: entra por partes (classes on, comp, ph, dig, germe) */
+  #estomago { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s;
+    display: grid; grid-template-rows: auto auto auto; justify-items: center; align-content: start; gap: 1.2vh; padding: 5.5vh 18px 0; font-family: system-ui, sans-serif; background: rgba(2, 8, 4, .8); }
+  #estomago.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  #estomago .es-tit { font-weight: 900; font-size: clamp(24px, 6.6vw, 40px); color: var(--acid); text-shadow: 0 0 16px var(--acid-glow); }
+  #estomago .es-des svg { display: block; width: min(76vw, 38vh); height: auto; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .6)); animation: esResp 3.4s ease-in-out infinite alternate; }
+  #estomago.on .es-des { animation: esVem .7s cubic-bezier(.2, .9, .3, 1.25) both; }
+  #estomago .es-info { width: min(92vw, 460px); display: grid; gap: 1.3vh; }
+  #estomago .es-comp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #estomago .es-c { padding: 8px 10px; border-radius: 12px; background: rgba(242, 251, 228, .09); border: 1.5px solid rgba(242, 251, 228, .25); color: #f2fbe4; text-align: center;
+    opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+  #estomago .es-c b { display: block; font-size: 17px; } #estomago .es-c span { font-size: 13px; line-height: 1.25; display: block; opacity: .9; }
+  #estomago .es-c.hcl { background: rgba(166, 229, 52, .2); border-color: var(--acid); box-shadow: 0 0 18px rgba(166, 229, 52, .35); } #estomago .es-c.hcl b { color: #c6ff5a; }
+  #estomago.comp .es-c { opacity: 1; transform: none; }
+  #estomago.comp .es-c:nth-child(2) { transition-delay: .25s; } #estomago.comp .es-c:nth-child(3) { transition-delay: .5s; } #estomago.comp .es-c:nth-child(4) { transition-delay: .75s; }
+  #estomago .es-ph, #estomago .es-f { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+  #estomago.ph .es-ph, #estomago.dig .f1, #estomago.germe .f2 { opacity: 1; transform: none; }
+  #estomago .es-pht { color: #ffd9a8; font-weight: 800; font-size: 16px; text-align: center; margin-bottom: 6px; }
+  #estomago .es-bar { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #d8352a, #f08a2c 20%, #f3d33b 38%, #5fbf4a 50%, #2f8fc4 72%, #5a3fa8); }
+  #estomago .es-bar i { position: absolute; left: 10.7%; width: 14.3%; top: -5px; bottom: -5px; border: 3px solid #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(255, 255, 255, .7); }
+  #estomago .es-esc { display: flex; justify-content: space-between; color: #d9e6cf; font-size: 12px; margin-top: 4px; }
+  #estomago .es-fatos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #estomago .es-f { color: #f2fbe4; font-weight: 700; font-size: 14px; text-align: center; padding: 7px 6px; border-radius: 10px; background: rgba(20, 60, 30, .85); }
+  #estomago .onda { animation: esOnda 3s linear infinite; }
+  #estomago .bolha { animation: esBolha 2.8s ease-in infinite; animation-delay: var(--d); opacity: 0; }
+  #estomago .cm { opacity: 0; transform: translate(var(--x), -30px); }
+  #estomago.dig .cm { animation: esCai 3.2s ease-in both; animation-delay: var(--d); }
+  #estomago .gi { opacity: 0; transform: scale(0); }
+  #estomago.germe .gi { animation: esGerme 2.4s ease both; animation-delay: var(--d); }
+  #estomago.parado * { animation-play-state: paused !important; }
+  @keyframes esVem { from { transform: scale(.5) translateY(60px); } to { transform: none; } }
+  @keyframes esResp { from { transform: scale(1) rotate(-.6deg); } to { transform: scale(1.025, .985) rotate(.6deg); } }
+  @keyframes esOnda { to { transform: translateX(120px); } }
+  @keyframes esBolha { 0% { transform: none; opacity: 0; } 15% { opacity: .8; } 85% { opacity: .7; } 100% { transform: translateY(-105px); opacity: 0; } }
+  @keyframes esCai { 0% { opacity: 1; transform: translate(var(--x), -30px) scale(1); } 35% { opacity: 1; transform: translate(calc(var(--x) + 12px), 165px) rotate(90deg) scale(1); }
+    60% { opacity: 1; transform: translate(calc(var(--x) - 6px), 205px) rotate(160deg) scale(.85); } 100% { opacity: 0; transform: translate(calc(var(--x) - 20px), 225px) rotate(240deg) scale(.1); } }
+  @keyframes esGerme { 0% { opacity: 0; transform: scale(0); } 18% { opacity: 1; transform: scale(1.1); } 30%, 62% { opacity: 1; transform: scale(1) rotate(8deg); } 46% { transform: scale(1) rotate(-8deg); } 78% { opacity: 1; transform: scale(1.45); } 100% { opacity: 0; transform: scale(0) rotate(90deg); } }
+  @media (max-height: 760px) and (max-aspect-ratio: 1/1) {   /* celular baixo: tudo um pouco menor, pro "Toque na tela" caber embaixo */
+    #estomago { padding-top: 3vh; gap: .8vh; } #estomago .es-des svg { width: min(70vw, 31vh); } #estomago .es-info { gap: 1vh; }
+    #estomago .es-c { padding: 5px 8px; } #estomago .es-c b { font-size: 15px; } #estomago .es-c span { font-size: 12px; } #estomago .es-f { font-size: 12.5px; padding: 5px 4px; }
+  }
+  body:has(#estomago.on) #toqueTela span { bottom: calc(34px + env(safe-area-inset-bottom)); }
+  @media (min-aspect-ratio: 1/1) {
+    #estomago { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 5vw; }
+    #estomago .es-tit { grid-column: 1 / -1; } #estomago .es-des svg { width: min(38vw, 62vh); } #estomago .es-info { width: min(40vw, 460px); gap: 18px; }
+  }
   /* (v1.265) lupa mágica do 1.3 */
   #lupa { position: fixed; left: 50%; top: 50%; z-index: 30; pointer-events: none; display: none;
     width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; }
@@ -2450,7 +2496,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.268.0</div>
+<div id="versao">v1.269.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2976,6 +3022,39 @@
 <div id="setaTut"><svg viewBox="0 0 100 44" width="88" height="39" aria-hidden="true"><path d="M2 22 H70 M52 6 L74 22 L52 38" fill="none" stroke="#ffd21e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <!-- Mãozinha de OK (dialogo1.3, fim da demonstração) -->
+<div id="estomago" aria-hidden="true">
+  <div class="es-tit">Suco gástrico</div>
+  <div class="es-des"><svg viewBox="0 -8 310 300">
+    <defs>
+      <clipPath id="esClip"><path d="M150 -8 L150 62 C150 112 152 150 128 178 C110 199 88 206 58 204 L30 200 L22 248 L56 253 C112 286 196 284 244 226 C290 168 300 74 252 46 C226 31 198 38 184 64 L183 -8 Z"/></clipPath>
+      <linearGradient id="esPar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a9a0"/><stop offset=".55" stop-color="#e07a78"/><stop offset="1" stop-color="#b44f58"/></linearGradient>
+      <linearGradient id="esSuc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f27a"/><stop offset="1" stop-color="#9cbf2c"/></linearGradient>
+    </defs>
+    <g clip-path="url(#esClip)">
+      <rect x="0" y="-10" width="310" height="310" fill="#6d1f2f"/>
+      <g fill="none" stroke="#8f3344" stroke-width="7" stroke-linecap="round"><path d="M196 62 C236 92 246 150 214 206"/><path d="M222 60 C264 96 268 160 232 214"/><path d="M176 84 C200 124 198 176 168 222"/><path d="M60 232 C100 244 130 240 160 222"/></g>
+      <g class="es-comida"><g class="cm" style="--x:168px;--d:0s"><circle r="13" fill="#d8452f"/><path d="M-2 -12 Q2 -19 8 -18" stroke="#4f8f2a" stroke-width="3" fill="none"/></g>
+        <g class="cm" style="--x:164px;--d:.45s"><rect x="-14" y="-9" width="28" height="18" rx="7" fill="#e2b06a"/><path d="M-7 -5 L-3 3 M0 -5 L4 3 M7 -5 L10 2" stroke="#a8743a" stroke-width="2"/></g>
+        <g class="cm" style="--x:168px;--d:.9s"><path d="M-13 0 A13 13 0 0 1 13 0 L9 9 L-9 9Z" fill="#8a4b2b"/><circle cx="-4" cy="-3" r="2" fill="#b87a55"/><circle cx="4" cy="1" r="2" fill="#b87a55"/></g></g>
+      <g class="es-liq"><path class="onda" d="M-120 150 Q-90 140 -60 150 T0 150 T60 150 T120 150 T180 150 T240 150 T300 150 T360 150 T420 150 V310 H-120Z" fill="url(#esSuc)" opacity=".88"/></g>
+      <g fill="#fbffd8" opacity=".75"><circle class="bolha" cx="90" cy="262" r="4" style="--d:0s"/><circle class="bolha" cx="120" cy="262" r="6" style="--d:0.9s"/><circle class="bolha" cx="150" cy="262" r="3.5" style="--d:1.7s"/><circle class="bolha" cx="176" cy="262" r="5" style="--d:0.4s"/><circle class="bolha" cx="202" cy="262" r="4" style="--d:1.3s"/><circle class="bolha" cx="226" cy="262" r="5.5" style="--d:2.1s"/><circle class="bolha" cx="140" cy="262" r="4.5" style="--d:2.5s"/><circle class="bolha" cx="246" cy="262" r="3.5" style="--d:0.7s"/></g>
+      <g class="es-germes"><g class="germe" style="--d:0s" transform="translate(112 216)"><g class="gi"><g stroke="#7fd6c8" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g><circle r="10" fill="#7fd6c8"/><circle cx="-3.5" cy="-2" r="2" fill="#10220a"/><circle cx="3.5" cy="-2" r="2" fill="#10220a"/><path d="M-4 4.5 Q0 1.5 4 4.5" stroke="#10220a" stroke-width="1.6" fill="none"/></g></g><g class="germe" style="--d:0.35s" transform="translate(160 196)"><g class="gi"><g stroke="#c79bf0" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g><circle r="10" fill="#c79bf0"/><circle cx="-3.5" cy="-2" r="2" fill="#10220a"/><circle cx="3.5" cy="-2" r="2" fill="#10220a"/><path d="M-4 4.5 Q0 1.5 4 4.5" stroke="#10220a" stroke-width="1.6" fill="none"/></g></g><g class="germe" style="--d:0.7s" transform="translate(212 182)"><g class="gi"><g stroke="#7fd6c8" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g><circle r="10" fill="#7fd6c8"/><circle cx="-3.5" cy="-2" r="2" fill="#10220a"/><circle cx="3.5" cy="-2" r="2" fill="#10220a"/><path d="M-4 4.5 Q0 1.5 4 4.5" stroke="#10220a" stroke-width="1.6" fill="none"/></g></g><g class="germe" style="--d:1.05s" transform="translate(176 240)"><g class="gi"><g stroke="#f2a65a" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g><circle r="10" fill="#f2a65a"/><circle cx="-3.5" cy="-2" r="2" fill="#10220a"/><circle cx="3.5" cy="-2" r="2" fill="#10220a"/><path d="M-4 4.5 Q0 1.5 4 4.5" stroke="#10220a" stroke-width="1.6" fill="none"/></g></g><g class="germe" style="--d:1.4s" transform="translate(238 140)"><g class="gi"><g stroke="#c79bf0" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g><circle r="10" fill="#c79bf0"/><circle cx="-3.5" cy="-2" r="2" fill="#10220a"/><circle cx="3.5" cy="-2" r="2" fill="#10220a"/><path d="M-4 4.5 Q0 1.5 4 4.5" stroke="#10220a" stroke-width="1.6" fill="none"/></g></g></g>
+      <path d="M150 -8 L150 62 C150 112 152 150 128 178 C110 199 88 206 58 204 L30 200 L22 248 L56 253 C112 286 196 284 244 226 C290 168 300 74 252 46 C226 31 198 38 184 64 L183 -8 Z" fill="none" stroke="url(#esPar)" stroke-width="24"/>
+    </g>
+    <path d="M150 -8 L150 62 C150 112 152 150 128 178 C110 199 88 206 58 204 L30 200 L22 248 L56 253 C112 286 196 284 244 226 C290 168 300 74 252 46 C226 31 198 38 184 64 L183 -8 Z" fill="none" stroke="#7c2f3a" stroke-width="3"/>
+    <path d="M262 74 C276 104 272 150 252 188" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+  </svg></div>
+  <div class="es-info">
+    <div class="es-comp">
+      <div class="es-c"><b>Água</b><span>a maior parte do suco</span></div>
+      <div class="es-c hcl"><b>HCl</b><span>ácido clorídrico</span></div>
+      <div class="es-c"><b>Pepsina</b><span>enzima que quebra as proteínas</span></div>
+      <div class="es-c"><b>Muco</b><span>protege a parede do estômago</span></div>
+    </div>
+    <div class="es-ph"><div class="es-pht">pH entre 1,5 e 3,5: bem ácido!</div><div class="es-bar"><i></i></div><div class="es-esc"><span>0</span><span>7</span><span>14</span></div></div>
+    <div class="es-fatos"><div class="es-f f1">Ajuda na digestão</div><div class="es-f f2">Mata micro-organismos</div></div>
+  </div>
+</div>
 <div id="lupa" aria-hidden="true"><div class="boia"><canvas></canvas>
 <svg viewBox="-110 -110 220 220">
   <defs>
@@ -4232,53 +4311,29 @@ function makeFlask(bulbR) {
 }
 
 // ---------- Etiquetas com subscrito ----------
-function labelTexture(parts) {
-  const cv = document.createElement('canvas');
-  cv.width = 256; cv.height = 150;
-  const ctx = cv.getContext('2d');
-
-  // etiqueta branca com borda
-  ctx.fillStyle = '#fdfbf4';
-  roundRect(ctx, 8, 8, 240, 134, 14);
-  ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = '#3a4258';
-  roundRect(ctx, 8, 8, 240, 134, 14);
-  ctx.stroke();
-  // linha decorativa
-  ctx.strokeStyle = '#c9503e';
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(28, 118); ctx.lineTo(228, 118); ctx.stroke();
-
-  const main = 58, sub = 36;
-  ctx.fillStyle = '#232936';
-  ctx.textBaseline = 'alphabetic';
-
-  let total = 0;
-  parts.forEach(p => {
-    ctx.font = (p.sub ? sub : main) + 'px Verdana, sans-serif';
-    total += ctx.measureText(p.t).width;
-  });
-
-  // auto-reduz a fonte quando o texto é largo demais (ex.: "não é ácido"); fórmulas curtas ficam iguais
-  const maxW = 216;
-  const scale = total > maxW ? maxW / total : 1;
-  const mainS = main * scale, subS = sub * scale;
-
-  total = 0;
-  parts.forEach(p => {
-    ctx.font = (p.sub ? subS : mainS) + 'px Verdana, sans-serif';
-    total += ctx.measureText(p.t).width;
-  });
-
-  let x = (256 - total) / 2;
-  const baseY = 88;
-  parts.forEach(p => {
-    ctx.font = (p.sub ? subS : mainS) + 'px Verdana, sans-serif';
-    ctx.fillText(p.t, x, p.sub ? baseY + 14 * scale : baseY);
-    x += ctx.measureText(p.t).width;
-  });
-
+// etiqueta de laboratório: papel creme com filete duplo; com 'nome', a faixa verde dos frascos da prateleira embaixo
+function labelTexture(parts, nome) {
+  const W = 512, H = 300, cv = _cv(W, H), g = cv.getContext('2d');
+  roundRect(g, 4, 4, W - 8, H - 8, 22); g.save(); g.clip();
+  const pap = g.createLinearGradient(0, 0, 0, H); pap.addColorStop(0, '#fffaf0'); pap.addColorStop(1, '#eadfc6');
+  g.fillStyle = pap; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(110,80,45,${Math.random() * 0.07})`; g.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 5, 1); }   // fibras do papel
+  if (nome) {
+    g.fillStyle = '#1f4a2e'; g.fillRect(0, 214, W, H - 214);
+    g.fillStyle = '#a6e534'; g.fillRect(0, 208, W, 6);
+    g.fillStyle = '#f3f8ec'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '600 39px "Segoe UI", system-ui, sans-serif'; g.fillText(nome, W / 2, 250);
+  }
+  g.restore();
+  g.strokeStyle = '#1f4a2e'; g.lineWidth = 7; roundRect(g, 5, 5, W - 10, H - 10, 21); g.stroke();
+  if (!nome) { g.strokeStyle = 'rgba(31,74,46,.5)'; g.lineWidth = 3; roundRect(g, 20, 20, W - 40, H - 40, 12); g.stroke(); }
+  // fórmula, reduzida se for larga demais (ex.: "não é ácido")
+  const fonte = (t, k) => `800 ${(t.sub ? 76 : 122) * k}px "Segoe UI", system-ui, sans-serif`;
+  const larg = k => parts.reduce((t, q) => { g.font = fonte(q, k); return t + g.measureText(q.t).width; }, 0);
+  const k = Math.min(1, 420 / larg(1)), meio = nome ? 108 : H / 2;
+  g.fillStyle = '#16301f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  let x = (W - larg(k)) / 2;
+  parts.forEach(q => { g.font = fonte(q, k); g.fillText(q.t, x, meio + 43 * k + (q.sub ? 20 * k : 0)); x += g.measureText(q.t).width; });
   const tex = texCrisp(new THREE.CanvasTexture(cv));
   tex.anisotropy = 8;
   return tex;
@@ -4294,13 +4349,11 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function addLabel(group, parts, radius, height) {
-  const tex = labelTexture(parts);
-  const w = radius * 1.7, h = w * 0.6;
-  const plane = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: tex, transparent: true })
-  );
+function addLabel(group, parts, radius, height, nome) {
+  const tex = labelTexture(parts, nome);
+  const w = radius * 1.7, h = w * 0.6, R = radius + 0.03, L = w / R;
+  const geo = new THREE.CylinderGeometry(R, R, h, 24, 1, true, -L / 2, L); geo.translate(0, 0, -R);   // colada em volta do vidro, não reta
+  const plane = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
   plane.position.set(0, height * 0.5, radius + 0.03);
   group.add(plane);
   return plane;
@@ -4318,14 +4371,14 @@ scene.add(waterBeaker);
 
 // ---------- 3 béqueres com etiquetas ----------
 const reagents = [
-  { name: 'HCl', parts: [{ t: 'HCl' }], pos: [AC_X[0], 0.3, 1.5] },
+  { name: 'HCl', nome: 'ác. clorídrico', parts: [{ t: 'HCl' }], pos: [AC_X[0], 0.3, 1.5] },
   { name: 'NaOH', parts: [{ t: 'não é ácido' }], pos: [AC_X[1], 0.3, 1.5] },
-  { name: 'H₃PO₄', parts: [{ t: 'H' }, { t: '3', sub: true }, { t: 'PO' }, { t: '4', sub: true }], pos: [AC_X[2], 0.3, 1.5] },
+  { name: 'H₃PO₄', nome: 'ác. fosfórico', parts: [{ t: 'H' }, { t: '3', sub: true }, { t: 'PO' }, { t: '4', sub: true }], pos: [AC_X[2], 0.3, 1.5] },
 ];
 
 reagents.forEach(r => {
   const b = makeBeaker(1.1, 2.6, 0xe6f2fa, 0.5, 0.14);
-  r.label = addLabel(b, r.parts, 1.1, 2.6);   // etiqueta da fórmula (pode ser escondida/revelada)
+  r.label = addLabel(b, r.parts, 1.1, 2.6, r.nome);   // etiqueta da fórmula (pode ser escondida/revelada)
   b.position.set(...r.pos);
   b.traverse(o => { if (o.isMesh) o.castShadow = true; });
   scene.add(b);
@@ -5834,8 +5887,8 @@ const FAIXAS = [
   { id: 'dialogo1.1Q4', arquivo: 'audios/quizg-4_v2.mp3',  titulo: 'Quiz dos grupos: sais',   semPlay: true },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E_v3.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2_v3.mp3',   titulo: 'Diálogo 1.2' },
-  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v5.mp3', toque: true,   titulo: 'Diálogo 1.3' },
-  { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R.mp3',  titulo: 'Diálogo 1.3R', auto: true },
+  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v5.mp3',   titulo: 'Diálogo 1.3' },
+  { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R_v3.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/Dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A' },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
@@ -6142,11 +6195,16 @@ const EVENTOS = {
     { t: 44.8, fn: lupaIons },                                     // "Tá aí… o agá mais!": os H⁺ aparecem dentro dela
     { t: 53.2, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro. A lupa continua na tela até o 1.3R
   ]),
-  'dialogo1.3R':  () => rodarStory([
-    { t: 0.2, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },   // a lupa do 1.3 sai e a câmera enquadra o copo do ácido (provisório: o professor vai dizer em que palavra)
+  'dialogo1.3R':  () => rodarStory([   // (v1.269) tempos do dialogo1.3R_v3; entra sozinho 1 s depois do 1.3
     { t: 0.0, fn: esconderMaoOk },                                          // mãozinha some em fade out
-    { t: 2.0, fn: () => mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico') },     // nome acima do frasco (persistente)
-    { t: 4.7, fn: () => mostrarEtiqueta(0) },                                // etiqueta com a fórmula no copo de HCl
+    { t: 0.3, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },   // "Só pra você saber": a lupa sai e a câmera enquadra o copo do ácido
+    { t: 2.1, fn: () => mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico') },     // "ácido clorídrico": nome acima do frasco (persistente)
+    { t: 3.6, fn: () => mostrarEtiqueta(0) },                                // "de fórmula agá cê éli": etiqueta no copo de HCl
+    { t: 7.3, fn: () => { $id('veuTut').classList.add('on'); estomago('on'); } },   // "está no nosso estômago": a tela escurece e entra o estômago
+    { t: 9.2, fn: () => estomago('comp') },                                  // "um dos componentes do suco gástrico": os quatro componentes
+    { t: 12.9, fn: () => estomago('ph') },                                   // "bem ácido": a escala de pH
+    { t: 14.0, fn: () => estomago('dig') },                                  // "ajuda na digestão": os alimentos caem e se desmancham
+    { t: 16.4, fn: () => estomago('germe') },                                // "mata muitos micro-organismos"
   ]),
   'dialogo1.3A':  () => rodarStory([
     { t: 0.0,  fn: iniciarCena13A },                               // some só os H+ (o "Ácido" fica) + câmera pra pos6
@@ -11508,6 +11566,13 @@ function digitarDef(texto, t0, t1) {
   };
   tick();
 }
+// ---------- O ESTÔMAGO (1.3R, v1.269) ----------
+const estomagoEl = $id('estomago');
+function estomago(parte) { estomagoEl.classList.remove('parado'); estomagoEl.classList.add('on', parte); }
+function estomagoFora() { estomagoEl.classList.remove('on', 'comp', 'ph', 'dig', 'germe', 'parado'); }
+player.addEventListener('pause', () => { if (!player.ended) estomagoEl.classList.add('parado'); });   // pausou a fala, pausa o desenho
+player.addEventListener('play', () => estomagoEl.classList.remove('parado'));
+
 // ---------- A LUPA MÁGICA (1.3, v1.265) ----------
 // Um vidro redondo em cima do béquer, com a solução ampliada: bolhinhas e, quando a fala diz, os H⁺ batendo de um lado pro outro.
 const lupaEl = $id('lupa'), lupaCv = lupaEl.querySelector('canvas');
@@ -11582,6 +11647,7 @@ function lupaSair() {
 function lupaFora() { LUPA.on = false; lupaEl.classList.remove('on', 'sai'); }
 
 function resetCena13() {
+  estomagoFora();
   if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) lupaFora();   // na passagem do 1.3 para o 1.3R ela continua na tela
   if (typeRAF) { cancelAnimationFrame(typeRAF); typeRAF = null; }
   tituloDefEl.classList.remove('show', 'subiu');

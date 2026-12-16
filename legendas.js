@@ -1082,7 +1082,7 @@ var LEGENDAS = {
     [30.48, 33.24, "dessas bebidas. Bacana, né?!"]
   ],
   "dialogo1.3R_v2": [
-    [0.0, 5.84, "Só pra você saber: esse é o ácido clorídrico, de fórmula H cê éli."],
+    [0.0, 5.84, "Só pra você saber: esse é o ácido clorídrico, de fórmula HCl."],
     [5.84, 10.76, "E, por curiosidade, ele está no nosso estômago: é um dos componentes do suco"],
     [10.76, 11.96, "gástrico."],
     [12.38, 17.68, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
@@ -1125,14 +1125,14 @@ var LEGENDAS = {
     [0.14, 3.4, "Certo, deixa eu te mostrar como se monta essa equação."],
     [3.4, 5.04, "É bem fácil, quer ver?!"],
     [5.04, 7.72, "Vamos usar os mesmos ácidos de antes."],
-    [7.73, 9.76, "Vamos começar pelo H cê éli aqui!"],
+    [7.73, 9.76, "Vamos começar pelo HCl aqui!"],
     [9.76, 13.1, "Vamos lá! H… cê éli…"],
     [13.1, 15.36, "Dissolve na áágua…"],
     [15.36, 16.72, "E o resultado é um…"],
     [16.72, 20.32, "H⁺! Aqui! E um ânion cê éli menos!"],
     [20.32, 23.44, "Aqui. Pronto! Simples assim!"],
     [23.44, 26.32, "Antes de continuar, dois detalhes importantes."],
-    [26.32, 29.92, "O primeiro: o H cê éli é uma molécula, certo?!"],
+    [26.32, 29.92, "O primeiro: o HCl é uma molécula, certo?!"],
     [29.92, 33.8, "Mas, quando foi pra água, a molécula se transformou em íons:"],
     [33.8, 35.56, "um cátion e um ânion!"],
     [35.56, 39.32, "A gente chama esse tipo de transformação de ionização."],
@@ -1218,7 +1218,7 @@ var LEGENDAS = {
     [7.2, 10.52, "os chamados hidrogênios ionizáveis."],
     [10.64, 13.18, "Vejamos estes quatro exemplos aqui."],
     [13.36, 16.92, "Agora, vamos montar a equação de ionização deles…"],
-    [16.92, 22.12, "Pronto! Repare que o H cê éli tem só um hidrogênio ionizável."],
+    [16.92, 22.12, "Pronto! Repare que o HCl tem só um hidrogênio ionizável."],
     [22.12, 24.84, "A gente chama ele de monoácido!"],
     [24.88, 29.04, "Já o H₂ éssi aqui tem dois hidrogênios ionizáveis."],
     [29.04, 31.32, "Chamamos de diácido!"],
@@ -1340,7 +1340,7 @@ var LEGENDAS = {
     [3.44, 8.4, "Repare que, puro, ele é um gás, ou seja, não dá pra usar a pipeta."],
     [8.4, 13.04, "Vamos precisar de um aparelho mais sofisticado, tipo este aqui."],
     [13.44, 18.8, "Pronto, basta apertar aquele botão ali pra abrir a tubulação e borbulhar exatamente"],
-    [18.8, 21.36, "cem moléculas de H cê éli na água."],
+    [18.8, 21.36, "cem moléculas de HCl na água."],
     [21.36, 23.8, "Vamos ver quantas se ionizam."]
   ],
   "dialogo1.8D_v2": [
@@ -1407,7 +1407,7 @@ var LEGENDAS = {
     [0.0, 4.4, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
     [4.4, 6.76, "Vamos começar pelos hidrácidos."],
     [7.28, 8.72, "Os fortes primeiro."],
-    [8.72, 13.76, "São três: ácido clorídrico, H cê éli; ácido bromídrico,"],
+    [8.72, 13.76, "São três: ácido clorídrico, HCl; ácido bromídrico,"],
     [13.76, 17.6, "H bê érri; e ácido iodídrico, H í."],
     [17.6, 20.84, "Pronto! Esses são os hidrácidos fortes."],
     [21.2, 23.32, "Agora, os moderados…"],
@@ -1501,7 +1501,7 @@ var LEGENDAS = {
     [12.28, 14.55, "Vamos começar pelos hidrácidos!"],
     [14.55, 20.48, "Pra esses ácidos, a regra é esta: ácido, mais o nome do elemento ligado ao H,"],
     [20.48, 22.44, "mais ídrico. Pronto!"],
-    [22.44, 26.53, "Só isso! Vamos fazer um exemplo: o H cê éli aqui."],
+    [22.44, 26.53, "Só isso! Vamos fazer um exemplo: o HCl aqui."],
     [26.53, 28.8, "Pela regra, fica: ácido…"],
     [28.8, 30.88, "cloro… mais ídrico…"],
     [30.88, 33.32, "Ácido clorídrico! Tá aí!"]
@@ -1548,7 +1548,7 @@ var LEGENDAS = {
     [18.8, 23.01, "E, como o assunto aqui não é nox, não vamos aprofundar o conceito."],
     [23.01, 27.31, "Vamos usar um jeito de calcular bem objetivo, só pra aprender a dar nome mesmo,"],
     [27.31, 29.57, "tá bom?! Tá, vamos lá!"],
-    [29.57, 33.96, "Vamos começar por este exemplo aqui: o H cê éli ó."]
+    [29.57, 33.96, "Vamos começar por este exemplo aqui: o HCl ó."]
   ],
   "dialogo1.9G_v2": [
     [0.0, 3.64, "Pra calcular o nox do elemento central, que aqui é o cloro,"],
@@ -1798,6 +1798,13 @@ var LEGENDAS = {
     [42.08, 44.32, "sueco Svante Arrhenius."],
     [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
     [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
+  ],
+  "dialogo1.3R_v3": [
+    [0.0, 5.72, "Só pra você saber: esse é o ácido clorídrico, de fórmula HCl."],
+    [5.72, 10.28, "E, por curiosidade, ele está no nosso estômago: é um dos componentes do suco"],
+    [10.28, 11.48, "gástrico."],
+    [11.92, 16.88, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
+    [16.88, 20.52, "muitos micro-organismos que chegam junto com a comida."]
   ],
   "dialogo1.3_v5": [
     [0.0, 5.32, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
