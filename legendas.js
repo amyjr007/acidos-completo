@@ -1910,18 +1910,19 @@ var LEGENDAS = {
     [50.15, 53.67, "E simplificar a química pra você também é o nosso objetivo,"],
     [53.67, 54.59, "né?"]
   ],
-  "dialogo1.5A2": [
-    [0.0, 3.2, "Antes de continuar, dois detalhes importantes."],
-    [3.2, 6.92, "O primeiro: o HCl é uma molécula, certo?!"],
-    [6.92, 12.52, "Mas, ao reagir com água, ele se transforma em íons: um cátion e um ânion."],
-    [12.52, 15.64, "A gente chama essa transformação de ionização."],
-    [15.64, 21.48, "Vem daí o nome \"equação de ionização\", nesse caso, a equação de ionização do ácido"],
-    [21.48, 27.52, "clorídrico. O segundo detalhe: numa solução, a quantidade de cargas positivas é"],
-    [27.52, 30.24, "sempre igual à de cargas negativas, tá bom?!"],
-    [30.24, 34.84, "Como tem uma carga positiva aqui, no hidrônio, tem que ter uma negativa aqui,"],
-    [34.84, 39.4, "no cloreto. A gente diz que a solução é eletricamente neutra."],
-    [39.4, 43.44, "Ou seja, a soma das cargas sempre vai ser zero!"],
-    [43.44, 46.76, "Lembre-se disso, vai ser importante mais à frente."]
+  "dialogo1.5A2_v2": [
+    [0.0, 3.28, "Antes de continuar, dois detalhes importantes."],
+    [3.28, 6.96, "O primeiro: o HCl é uma molécula, certo?!"],
+    [6.96, 12.8, "Mas, ao reagir com água, ele se transforma em íons: um cátion e um ânion."],
+    [12.8, 16.16, "A gente chama essa transformação de ionização."],
+    [16.16, 22.08, "Vem daí o nome \"equação de ionização\", nesse caso, a equação de ionização do ácido"],
+    [22.08, 23.32, "clorídrico."],
+    [23.67, 27.52, "O segundo detalhe: quando ocorre uma ionização de um ácido,"],
+    [27.52, 32.03, "a quantidade de cargas positivas é sempre igual à de cargas negativas,"],
+    [32.03, 36.56, "tá bom?! Como tem uma carga positiva aqui, tem que ter uma negativa aqui,"],
+    [36.56, 42.68, "no cloreto. A gente diz que a ionização forma uma solução eletricamente neutra."],
+    [42.87, 48.24, "Ou seja, a soma das cargas positivas e negativas sempre vai ser zero!"],
+    [48.24, 51.48, "Lembre-se disso, vai ser importante mais à frente."]
   ],
   "dialogo1.5A_v5": [
     [0.0, 3.44, "Certo, deixa eu te mostrar como se monta essa equação."],

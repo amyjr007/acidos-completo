@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.290.0</div>
+<div id="versao">v1.291.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4261,14 +4261,14 @@ function lousaEscreve(...ids) {   // uma peça depois da outra
   ids.forEach(id => { const p = _lousaPeca(id); p.t0 = t; p.dur = p.txt === '→' ? 420 : Math.max(120, p.txt.replace(/[_^]/g, '').length * 80); t += p.dur + 60; });
   _lousaEqAnda();
 }
-// aumenta uma peça e, com ^ no fim do id ('m-hid^'), só a carga dela.
+// aumenta uma peça (ou várias juntas, numa lista: o H e o Cl da molécula) e, com ^ no fim do id ('m-hid^'), só a carga dela.
 // Só um texto aumentado por vez: ao aumentar este, o que estava aumentado volta ao normal.
 function lousaTamanho(id, para) {
   if (!lousaEqOn) return;
-  const alvo = id.endsWith('^') ? _lousaPeca(id.slice(0, -1)).carga : _lousaPeca(id);
+  const alvos = [].concat(id).map(i => i.endsWith('^') ? _lousaPeca(i.slice(0, -1)).carga : _lousaPeca(i));
   const muda = (p, v) => { p.e0 = _lousaEscala(p); p.e1 = v; p.eT = animNow(); };
-  if (para > 1) for (const l of lousaEq.linhas) for (const q of l.pecas) for (const r of [q, q.carga]) if (r !== alvo && r.e1 > 1) muda(r, 1);
-  muda(alvo, para); _lousaEqAnda();
+  if (para > 1) for (const l of lousaEq.linhas) for (const q of l.pecas) for (const r of [q, q.carga]) if (!alvos.includes(r) && r.e1 > 1) muda(r, 1);
+  alvos.forEach(r => muda(r, para)); _lousaEqAnda();
 }
 function lousaPronto(...ids) { ids.forEach(id => { const p = _lousaPeca(id); p.t0 = -1e9; p.dur = 1; p.pronta = true; }); _lousaEqAnda(); }   // já escrita, sem animação
 function lousaSome(...ids) { if (!lousaEqOn) return; ids.forEach(id => { _lousaPeca(id).someT = animNow(); }); _lousaEqAnda(); }   // fade out
@@ -4327,7 +4327,7 @@ function _lousaEqPasso() {
   const linha = (l, quais) => {
     const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; return { e, w: (p.txt === '→' ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e }; });
     const tot = l.pecas.reduce((a, p, i) => a + p.gap + med[i].w, 0);
-    let q = (l.sobre ? onde[l.sobre].cx + (l.dx || 0) : 512) - tot / 2;
+    let q = (l.sobre ? onde[l.sobre].cx : 512) - tot / 2;
     l.pecas.forEach((p, i) => {
       q += p.gap; let cx = q + med[i].w / 2, y = l.y, px = l.px; q += med[i].w; onde[p.id] = { cx, y, px, w: med[i].w };
       if (!quais(p)) return;
@@ -4378,9 +4378,8 @@ function _lousaEqPasso() {
   slideTex.needsUpdate = true;
   if (mexe) requestAnimationFrame(_lousaEqPasso); else lousaEq.rodando = false;
 }
-// a equação do HCl, do jeito de Arrhenius (1.5A) e na forma moderna (1.5A1 e 1.5A2)
+// a equação do HCl, do jeito de Arrhenius (1.5A, fim do 1.5A1 e 1.5A2) e na forma moderna (1.5A1)
 const ARRH_IDS = ['rot1', 'a-h', 'a-cl', 'a-seta', 'a-agua', 'a-hm', 'a-mais', 'a-clm'];
-const MOD_IDS = ['m-hcl', 'm-m1', 'm-agua', 'm-seta', 'm-hid', 'm-m2', 'm-clm'];
 function lousaEqHCl() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, N = GIZ.nota;
   lousaEqAbrir('Equação de ionização', [
@@ -4389,7 +4388,7 @@ function lousaEqHCl() {
     { y: 275, px: 19, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
     { y: 244, px: 19, apaga: 'mod', fica: [], pecas: [['rot2', 'Como a gente escreve hoje', N]] },
     { y: 318, px: 26, apaga: 'mod', fica: ['m-hcl'], festa: true, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
-    { y: 270, px: 28, sobre: 'm-m2', dx: -12, pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
+    { y: 250, px: 28, sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
   ]);
 }
 
@@ -6125,7 +6124,7 @@ const FAIXAS = [
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v3.mp3',   titulo: 'Diálogo 1.5' },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v5.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
-  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2.mp3',    titulo: 'Diálogo 1.5A2' },
+  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B' },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy.mp3', titulo: 'Diálogo 1.5C (acerto)' },
@@ -6539,24 +6538,25 @@ const EVENTOS = {
     { t: 47.5, fn: () => { lousaDeslizaVolta('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot1'); } },   // "do jeito que ele escrevia": o HCl volta pra posição original
     { t: 48.1, fn: () => lousaEscreve('a-seta', 'a-agua', 'a-hm', 'a-mais', 'a-clm') },   // e a equação de Arrhenius se reescreve
   ]),
-  'dialogo1.5A2': () => rodarStory([   // (v1.287) os dois detalhes
-    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); lousaPronto('rot2', ...MOD_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A1 deixou
-    { t: 1.4,  fn: () => lousaSome('rot2') },                                     // "dois detalhes": o texto de cima some em fade
-    { t: 4.3,  fn: () => lousaTamanho('m-hcl', 1.35) },                           // "o agá cê éli é uma molécula"
-    { t: 6.8,  fn: () => lousaTamanho('m-hcl', 1) },
-    { t: 10.8, fn: () => lousaTamanho('m-hid', 1.35) },                           // "um cátion"
-    { t: 11.7, fn: () => lousaTamanho('m-clm', 1.35) },                           // "e um ânion": por 1 s
-    { t: 12.8, fn: () => lousaTamanho('m-clm', 1) },
-    { t: 16.6, fn: lousaTituloBrilha },                                           // "equação de ionização": o título brilha 2 s
-    { t: 26.0, fn: () => lousaTamanho('m-hid', 1.35) },                           // "cargas positivas"
-    { t: 28.5, fn: () => lousaTamanho('m-clm', 1.35) },                           // "cargas negativas": por 1 s
-    { t: 29.6, fn: () => lousaTamanho('m-clm', 1) },
-    { t: 31.2, fn: () => lousaTamanho('m-hid^', 2) },                             // "uma carga positiva aqui": só o + do H₃O⁺
-    { t: 33.9, fn: () => lousaTamanho('m-clm^', 2) },                             // "uma negativa aqui": só o − do Cl⁻, por 1 s
-    { t: 35.0, fn: () => lousaTamanho('m-clm^', 1) },
-    { t: 40.5, fn: () => lousaEscreve('s-c', 's-a', 's-i') },                     // "a soma das cargas"
-    { t: 42.6, fn: () => { lousaEscreve('s-0'); lousaTamanho('s-0', 1.4); } },    // "zero!"
-    { t: 44.0, fn: () => lousaTamanho('s-0', 1) },
+  'dialogo1.5A2': () => rodarStory([   // (v1.291) os dois detalhes, na equação de Arrhenius; tempos do dialogo1.5A2_v2
+    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A1 deixou
+    { t: 1.4,  fn: () => lousaSome('rot1') },                                     // "dois detalhes": o texto de cima some em fade (a soma das cargas vai entrar ali)
+    { t: 4.4,  fn: () => lousaTamanho(['a-h', 'a-cl'], 1.35) },                   // "o agá cê éli é uma molécula"
+    { t: 6.9,  fn: () => lousaTamanho(['a-h', 'a-cl'], 1) },
+    { t: 11.0, fn: () => lousaTamanho('a-hm', 1.35) },                            // "um cátion"
+    { t: 11.9, fn: () => lousaTamanho('a-clm', 1.35) },                           // "e um ânion": por 1 s
+    { t: 12.9, fn: () => lousaTamanho('a-clm', 1) },
+    { t: 17.2, fn: lousaTituloBrilha },                                           // "equação de ionização": o título brilha 2 s
+    { t: 28.5, fn: () => lousaTamanho('a-hm', 1.35) },                            // "cargas positivas"
+    { t: 31.0, fn: () => lousaTamanho('a-clm', 1.35) },                           // "cargas negativas": por 1 s
+    { t: 32.0, fn: () => lousaTamanho('a-clm', 1) },
+    { t: 33.7, fn: () => lousaTamanho('a-hm^', 2) },                              // "uma carga positiva aqui": só o + do H⁺
+    { t: 35.7, fn: () => lousaTamanho('a-clm^', 2) },                             // "uma negativa aqui": só o − do Cl⁻, por 1 s
+    { t: 36.7, fn: () => lousaTamanho('a-clm^', 1) },
+    { t: 43.8, fn: () => lousaEscreve('s-c') },                                   // "a soma das cargas positivas"
+    { t: 45.4, fn: () => lousaEscreve('s-a', 's-i') },                            // "e negativas"
+    { t: 47.3, fn: () => { lousaEscreve('s-0'); lousaTamanho('s-0', 1.4); } },    // "zero!"
+    { t: 48.6, fn: () => lousaTamanho('s-0', 1) },
   ]),
   'dialogo1.5B':  () => rodarStory([
     { t: 0.0,  fn: () => {   // o 1.5A2 acaba no quadro: volta pra bancada com a linha do HCl já pronta e prepara a 2ª
