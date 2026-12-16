@@ -2364,6 +2364,9 @@
     #estomago { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 5vw; }
     #estomago .es-tit { grid-column: 1 / -1; } #estomago .es-des svg { width: min(38vw, 62vh); } #estomago .es-info { width: min(40vw, 460px); gap: 18px; }
   }
+  /* (v1.288) as ligações do HCl com a água, na tela escura do 1.5A1 */
+  #ligCv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .6s ease; background: rgba(2, 8, 4, .86); }
+  #ligCv.on { opacity: 1; }
   /* (v1.272) refrigerante e água com gás do 1.3A (classes on, agua, gas) */
   #refri { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; background: rgba(2, 8, 4, .8);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; padding-bottom: 12vh; box-sizing: border-box; font-family: system-ui, sans-serif; color: #f2fbe4; }
@@ -2534,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.287.0</div>
+<div id="versao">v1.288.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3094,6 +3097,7 @@
     <div class="es-fatos"><div class="es-f f1">Ajuda na digestão</div><div class="es-f f2">Mata micro-organismos</div></div>
   </div>
 </div>
+<canvas id="ligCv" aria-hidden="true"></canvas>
 <div id="refri" aria-hidden="true">
   <div class="rf-copos"><div class="rf-c"><svg viewBox="0 -46 160 290"><defs><clipPath id="rfAC"><path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z"/></clipPath><linearGradient id="rfG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2631a"/></linearGradient></defs>
       <path d="M92 190 L116 -24 L142 -38" fill="none" stroke="#ff5a4f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#rfAC)" opacity=".93"><rect x="0" y="44" width="160" height="200" fill="url(#rfG)"/><rect x="38" y="50" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(-12 55 66)"/><rect x="82" y="58" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(16 99 74)"/><rect x="58" y="88" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(8 75 104)"/><ellipse cx="80" cy="45" rx="60" ry="7" fill="#ffe2a6"/><g fill="#fff1cf"><circle cx="40" cy="43" r="6"/><circle cx="56" cy="46" r="5"/><circle cx="72" cy="42" r="7"/><circle cx="92" cy="45" r="5"/><circle cx="110" cy="43" r="6"/></g><g fill="#fff" fill-opacity=".7"><circle class="rb" cx="46" cy="222" r="2.0" style="--d:0.00s;--v:2.20s"/><circle class="rb" cx="83" cy="222" r="2.7" style="--d:0.43s;--v:2.55s"/><circle class="rb" cx="50" cy="222" r="3.4" style="--d:0.86s;--v:2.90s"/><circle class="rb" cx="87" cy="222" r="4.1" style="--d:1.29s;--v:3.25s"/><circle class="rb" cx="54" cy="222" r="2.0" style="--d:1.72s;--v:2.20s"/><circle class="rb" cx="91" cy="222" r="2.7" style="--d:2.15s;--v:2.55s"/><circle class="rb" cx="58" cy="222" r="3.4" style="--d:2.58s;--v:2.90s"/><circle class="rb" cx="95" cy="222" r="4.1" style="--d:0.41s;--v:3.25s"/><circle class="rb" cx="62" cy="222" r="2.0" style="--d:0.84s;--v:2.20s"/><circle class="rb" cx="99" cy="222" r="2.7" style="--d:1.27s;--v:2.55s"/><circle class="rb" cx="66" cy="222" r="3.4" style="--d:1.70s;--v:2.90s"/><circle class="rb" cx="103" cy="222" r="4.1" style="--d:2.13s;--v:3.25s"/><circle class="rb" cx="70" cy="222" r="2.0" style="--d:2.56s;--v:2.20s"/></g></g>
@@ -6107,7 +6111,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v4.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v3.mp3',   titulo: 'Diálogo 1.5' },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v5.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1.mp3',    titulo: 'Diálogo 1.5A1', toque: true },
+  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2.mp3',    titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B' },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
@@ -6503,19 +6507,21 @@ const EVENTOS = {
     { t: 22.9, fn: () => { lousaEscreve('a-clm'); lousaTamanho('a-clm', 1.35); } },   // "cê éli menos bem aqui"
     { t: 24.5, fn: () => lousaTamanho('a-clm', 1) },
   ]),
-  'dialogo1.5A1': () => rodarStory([   // (v1.287) a forma moderna
-    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
-    { t: 4.7,  fn: lousaApaga },                                                  // "Vamo lá:": o apagador passa e só fica o HCl
-    { t: 19.6, fn: () => { lousaDesliza('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot2'); } },   // "Reescrevendo, então": o HCl vai pro lugar dele na equação nova
-    { t: 21.8, fn: () => lousaTamanho('m-hcl', 1.35) },                           // "agá cê éli…"
-    { t: 23.3, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
-    { t: 24.3, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.4); } },   // "agá dois ó…"
-    { t: 25.7, fn: () => { lousaEscreve('m-seta'); lousaTamanho('m-agua', 1); } },     // "formando…": a seta, e a água diminui
-    { t: 26.9, fn: () => { lousaEscreve('m-hid'); lousaTamanho('m-hid', 1.4); } },     // "agá três ó mais…"
-    { t: 28.8, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
-    { t: 29.7, fn: () => { lousaEscreve('m-clm'); lousaTamanho('m-clm', 1.4); } },     // "cê éli menos": aumenta por 1 s
-    { t: 30.9, fn: () => lousaTamanho('m-clm', 1) },
-    { t: 34.9, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
+  'dialogo1.5A1': () => rodarStory([   // (v1.288) a forma moderna; tempos do dialogo1.5A1_v2 (os da animação das ligações estão em _ligDesenha)
+    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
+    { t: 6.4,  fn: () => { $id('veuTut').classList.add('on'); ligEntrar(6.4); } },     // "Arrhenius dizia que o ácido": a tela escurece e entram as moléculas
+    { t: 21.4, fn: () => { ligSair(); $id('veuTut').classList.remove('on'); } },       // "Então": a tela volta ao normal
+    { t: 22.2, fn: lousaApaga },                                                  // "reescrevendo a equação": o apagador passa e só fica o HCl
+    { t: 24.7, fn: () => { lousaDesliza('m-hcl', ['a-h', 'a-cl']); lousaEscreve('rot2'); } },   // "fica assim": o HCl vai pro lugar dele na equação nova
+    { t: 26.3, fn: () => lousaTamanho('m-hcl', 1.35) },                           // "agá cê éli…"
+    { t: 27.9, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
+    { t: 28.8, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.4); } },   // "agá dois ó…"
+    { t: 30.2, fn: () => { lousaEscreve('m-seta'); lousaTamanho('m-agua', 1); } },     // "forma…": a seta, e a água diminui
+    { t: 31.1, fn: () => { lousaEscreve('m-hid'); lousaTamanho('m-hid', 1.4); } },     // "agá três ó mais…"
+    { t: 33.4, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
+    { t: 34.3, fn: () => { lousaEscreve('m-clm'); lousaTamanho('m-clm', 1.4); } },     // "cê éli menos": aumenta por 1 s
+    { t: 35.5, fn: () => lousaTamanho('m-clm', 1) },
+    { t: 39.9, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
   ]),
   'dialogo1.5A2': () => rodarStory([   // (v1.287) os dois detalhes
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); lousaPronto('rot2', ...MOD_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A1 deixou
@@ -11843,6 +11849,94 @@ function digitarDef(texto, t0, t1) {
   tick();
 }
 // ---------- O ESTÔMAGO (1.3R, v1.269) ----------
+// ---------- As ligações, na tela escura do 1.5A1 ----------
+// O desenho é função do tempo da fala (T, em segundos do dialogo1.5A1_v2): a ligação H–Cl se rompe e o par de elétrons fica
+// com o Cl; o H⁺, sem elétrons, é capturado por um par livre do oxigênio da água, e nasce o hidrônio.
+// Anda pelo animNow(): pausou a fala, as moléculas param. Caixa do desenho: 400 × 560.
+const ligCv = $id('ligCv'), lig = { on: false, t0: 0, T0: 0 };
+function ligEntrar(T0) { lig.on = true; lig.T0 = T0; lig.t0 = animNow(); ligCv.classList.add('on'); requestAnimationFrame(_ligQuadro); }
+function ligSair() { ligCv.classList.remove('on'); setTimeout(() => { if (!ligCv.classList.contains('on')) lig.on = false; }, 650); }
+function _ligQuadro() {
+  if (!lig.on) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  if (ligCv.width !== Math.round(W * dpr) || ligCv.height !== Math.round(H * dpr)) { ligCv.width = Math.round(W * dpr); ligCv.height = Math.round(H * dpr); }
+  const x = ligCv.getContext('2d'), T = lig.T0 + (animNow() - lig.t0) / 1000, e = Math.min(W / 400, H * 0.8 / 560);
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  x.translate(W / 2 - 200 * e, H * 0.45 - 280 * e); x.scale(e, e);
+  _ligDesenha(x, T, 200 - W / 2 / e, 200 + W / 2 / e, 280 + H * 0.55 / e);
+  requestAnimationFrame(_ligQuadro);
+}
+function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da tela, na medida do desenho
+  const k = (a, b) => { const u = Math.max(0, Math.min(1, (T - a) / (b - a))); return u * u * (3 - 2 * u); };   // 0 -> 1 entre a e b, macio
+  const mix = (a, b, u) => a + (b - a) * u, pt = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)];
+  const polar = (c, g, r) => [c[0] + Math.cos(g * Math.PI / 180) * r, c[1] + Math.sin(g * Math.PI / 180) * r];
+  const treme = (f, a = 2.2) => [Math.sin(T * 2.1 + f) * a, Math.cos(T * 1.7 + f * 2) * a], soma = (p, q) => [p[0] + q[0], p[1] + q[1]];
+  const com = (op, fn) => { if (op <= 0) return; x.save(); x.globalAlpha *= op; fn(); x.restore(); };
+  const bola = (p, r, c1, c2, letra, cor, esc = 1) => {
+    r *= esc; const g = x.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.4, r * 0.1, p[0], p[1], r); g.addColorStop(0, '#fff'); g.addColorStop(0.28, c1); g.addColorStop(1, c2);
+    x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill();
+    x.fillStyle = cor; x.font = '800 ' + r * 0.95 + 'px system-ui, Segoe UI, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(letra, p[0], p[1] + r * 0.05);
+  };
+  const eletrons = (p, g, cor, sep = 7) => { for (const l of [-1, 1]) { const q = polar(p, g, l * sep); x.fillStyle = cor; x.shadowColor = cor; x.shadowBlur = 9; x.beginPath(); x.arc(q[0], q[1], 4, 0, 7); x.fill(); } x.shadowBlur = 0; };
+  const traco = (a, b, u = 1) => { const q = pt(a, b, u); x.strokeStyle = 'rgba(240,246,240,.8)'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(q[0], q[1]); x.stroke(); };
+  const carga = (p, sinal, cor) => { x.fillStyle = cor; x.shadowColor = cor; x.shadowBlur = 14; x.beginPath(); x.arc(p[0], p[1], 12, 0, 7); x.fill(); x.shadowBlur = 0; x.strokeStyle = '#0b1a10'; x.lineWidth = 3; x.lineCap = 'round'; x.beginPath(); x.moveTo(p[0] - 6, p[1]); x.lineTo(p[0] + 6, p[1]); if (sinal === '+') { x.moveTo(p[0], p[1] - 6); x.lineTo(p[0], p[1] + 6); } x.stroke(); };
+  // texto com índice (_) e carga (^)
+  const formula = (txt, cx, y, px, cor) => {
+    const ls = []; let m = ''; for (const ch of txt) { if (ch === '_' || ch === '^') { m = ch; continue; } ls.push([ch, m]); m = ''; }
+    const fonte = n => { x.font = '800 ' + (n ? px * 0.66 : px) + 'px system-ui, Segoe UI, sans-serif'; }; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = cor;
+    const w = ls.map(([c, n]) => { fonte(n); return x.measureText(c).width; }); let q = cx - w.reduce((a, b) => a + b, 0) / 2;
+    ls.forEach(([c, n], i) => { fonte(n); x.fillText(c, q, y + (n === '_' ? px * 0.27 : n === '^' ? -px * 0.34 : 0)); q += w[i]; });
+  };
+  const AM = '#ffe96b', AZ = '#8fd0ff', VD = '#b9f04a', LIVRE = '#dfe9e2', H1 = '#f2f5f7', H2 = '#9fb0bd';
+  // a água em volta: "na água"
+  com(k(7.8, 8.5), () => {
+    const top = mix(fundo, 62, k(7.8, 8.9)), onda = () => { for (let q = esq; q <= dir + 12; q += 12) x[q === esq ? 'moveTo' : 'lineTo'](q, top + Math.sin(q * 0.058 + T * 2) * 4); };
+    x.beginPath(); onda(); x.lineTo(dir + 12, fundo); x.lineTo(esq, fundo); x.closePath(); x.fillStyle = 'rgba(80,170,255,.15)'; x.fill();
+    x.strokeStyle = 'rgba(150,210,255,.55)'; x.lineWidth = 2.5; x.beginPath(); onda(); x.stroke();
+  });
+  // posições
+  const rompe = k(8.7, 9.9), cap = k(14.7, 16.2), forma = k(17.0, 18.0);
+  const Cl = soma(pt([252, 175], [300, 165], rompe), treme(1));
+  const O = soma(pt(pt([-70, 420], [140, 385], k(12.9, 14.5)), [172, 388], forma), treme(4));
+  const hLivre = soma(pt([150, 175], [110, 185], rompe), treme(2, mix(2.2, 5, rompe * (1 - cap)))), hPreso = polar(O, -90, 80);
+  const Hp = pt(hLivre, hPreso, cap), giro = 7.75 * forma, ha = polar(O, 37.75 - giro, 80), hb = polar(O, 142.25 + giro, 80);
+  // ácido
+  com(k(6.9, 7.5), () => {
+    if (rompe < 1) com(1 - k(8.7, 9.1), () => traco(Hp, Cl));
+    [[-90, 0], [0, 90], [90, 0]].forEach(([g]) => eletrons(polar(Cl, g, 49), g + 90, LIVRE));
+    const meio = [mix(Hp[0] + 24, Cl[0] - 40, 0.5), mix(Hp[1], Cl[1], 0.5)], par = pt(meio, polar(Cl, 180, 49), k(8.7, 9.3));
+    bola(Cl, 40, '#8fe07a', '#2f8a3a', 'Cl', '#06250d');
+    eletrons(par, mix(0, 90, k(8.7, 9.3)), AM);   // o par da ligação: fica com o Cl
+    com(1 - k(8.6, 8.9), () => formula('HCl', 205, 252, 30, '#fff'));
+    com(k(9.3, 9.8), () => { carga([Cl[0] + 34, Cl[1] - 38], '−', AZ); formula('Cl^−', Cl[0], 245, 30, AZ); });
+  });
+  // água que captura
+  com(k(12.9, 13.5), () => {
+    traco(O, ha); traco(O, hb);
+    const apr = k(14.4, 15.4), lv = polar(O, mix(-125, -90, apr), mix(45, 49, k(15.6, 16.2)));
+    com(k(15.7, 16.3), () => traco(O, Hp));
+    eletrons(polar(O, mix(-55, -27, apr), 45), mix(35, 63, apr), LIVRE);
+    bola(O, 36, '#ff8a7a', '#b3241c', 'O', '#3a0503');
+    for (const h of [ha, hb]) { bola(h, 23, H1, H2, 'H', '#22303a'); const c = polar(O, h === ha ? 37.75 - giro : 142.25 + giro, 47); eletrons(c, h === ha ? 37.75 - giro : 142.25 + giro, LIVRE, 5.5); }
+    eletrons(lv, mix(-35, mix(0, 90, k(15.8, 16.3)), apr), AZ, mix(7, 5.5, k(15.8, 16.3)));   // o par livre do O: vira a ligação nova
+    com(k(13.3, 13.8) * (1 - k(14.9, 15.4)), () => formula('H_2O', O[0], O[1] + 92, 30, '#fff'));
+  });
+  // o H que se solta (por cima de tudo)
+  com(k(6.9, 7.5), () => {
+    const pulsa = k(11.9, 12.2) * (1 - k(13.9, 14.3)), esc = 1 + pulsa * 0.14 * (1 + Math.sin(T * 6));
+    if (rompe > 0.5 && forma < 1) { x.save(); x.shadowColor = VD; x.shadowBlur = 26 * Math.min(1, rompe * 2 - 1) * (1 - forma); x.fillStyle = VD; x.globalAlpha *= Math.min(1, rompe * 2 - 1) * (1 - forma); x.beginPath(); x.arc(Hp[0], Hp[1], 24 * esc, 0, 7); x.fill(); x.restore(); }
+    bola(Hp, 23, H1, H2, 'H', '#22303a', esc);
+    com(k(9.3, 9.8), () => { const c = pt([Hp[0] + 24, Hp[1] - 24], [O[0] + 128, O[1] - 96], forma); carga(c, '+', VD); });   // a carga: do H passa a ser do íon todo
+    com(k(9.3, 9.8) * (1 - k(14.6, 15)), () => formula('H^+', Hp[0], 245, 30, VD));
+  });
+  // o hidrônio
+  com(forma, () => {
+    x.strokeStyle = VD; x.lineWidth = 4; x.lineJoin = 'round';
+    for (const l of [-1, 1]) { const a = O[0] + l * 112, b = a - l * 14; x.beginPath(); x.moveTo(b, O[1] - 112); x.lineTo(a, O[1] - 112); x.lineTo(a, O[1] + 74); x.lineTo(b, O[1] + 74); x.stroke(); }
+    formula('H_3O^+', 172, 494, 38, VD);
+  });
+  com(k(19.2, 19.7), () => { x.fillStyle = '#fff'; x.font = '700 25px system-ui, Segoe UI, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('íon hidrônio', 172, 532); });
+}
 const estomagoEl = $id('estomago'), refriEl = $id('refri');   // refri: o refrigerante e a água com gás do 1.3A
 function refri(parte) { refriEl.classList.remove('parado'); if (parte === 'on') refriEl.classList.remove('cola');   // 'cola' não sai no refriFora, pra não trocar de copo durante o fade
   refriEl.classList.add('on', parte); }
@@ -11917,7 +12011,7 @@ function lupaFora() { LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''
 
 function resetCena13() {
   avisoTornassol(false);
-  estomagoFora(); refriFora();
+  estomagoFora(); refriFora(); ligSair();
   if (!(FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3R')) { if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.3B') lupaSair(); else lupaFora(); limparRotuloAcido(); }   // na passagem do 1.3 para o 1.3R a lupa e o "Ácido" continuam na tela
   if (typeRAF) { cancelAnimationFrame(typeRAF); typeRAF = null; }
   tituloDefEl.classList.remove('show', 'subiu');

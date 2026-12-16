@@ -1892,17 +1892,19 @@ var LEGENDAS = {
     [23.68, 25.6, "cor na presença desse íon."],
     [25.6, 29.24, "São os chamados indicadores ácido-base."]
   ],
-  "dialogo1.5A1": [
-    [0.0, 4.08, "Hoje, a gente escreve essa equação de um jeito um pouco diferente."],
-    [4.08, 5.32, "Vamo lá:"],
-    [5.84, 12.0, "Arrhenius sabia que o H⁺ saía da ligação, por isso a definição citar H⁺."],
-    [12.0, 16.64, "O que ele não sabia é que esse cátion era capturado pela molécula de água,"],
-    [16.64, 19.68, "formando o H₃O⁺."],
-    [19.68, 23.36, "Reescrevendo, então, fica: HCl…"],
-    [23.36, 26.92, "mais… H₂O… formando…"],
-    [26.92, 29.68, "H₃O⁺… mais…"],
-    [29.68, 32.2, "Cl⁻. Pronto."],
-    [32.2, 35.8, "Esse é o jeito moderno de se escrever a ionização."]
+  "dialogo1.5A1_v2": [
+    [0.0, 4.04, "Hoje, a gente escreve essa equação de um jeito um pouco diferente."],
+    [4.04, 5.32, "Vamo lá!"],
+    [5.84, 10.48, "Arrhenius dizia que o ácido, na água, libera H⁺."],
+    [10.48, 14.4, "Mas hoje a gente sabe que esse H⁺ não fica sozinho:"],
+    [14.4, 19.24, "ele é capturado por uma molécula de água e forma o H₃O⁺,"],
+    [19.24, 21.0, "o íon hidrônio."],
+    [21.52, 25.16, "Então, reescrevendo a equação considerando esses eventos,"],
+    [25.16, 27.96, "fica assim: HCl…"],
+    [27.96, 31.16, "mais… H₂O… forma…"],
+    [31.16, 34.32, "H₃O⁺… mais…"],
+    [34.32, 36.12, "Cl⁻."],
+    [36.47, 40.76, "Pronto! Esse é o jeito moderno de escrever a ionização."]
   ],
   "dialogo1.5A2": [
     [0.0, 3.2, "Antes de continuar, dois detalhes importantes."],
