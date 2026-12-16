@@ -2449,7 +2449,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.265.0</div>
+<div id="versao">v1.266.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5823,7 +5823,7 @@ const FAIXAS = [
   { id: 'dialogo1.1Q4', arquivo: 'audios/quizg-4_v2.mp3',  titulo: 'Quiz dos grupos: sais',   semPlay: true },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E_v3.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2_v3.mp3',   titulo: 'Diálogo 1.2' },
-  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v3.mp3',   titulo: 'Diálogo 1.3' },
+  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v4.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R.mp3',  titulo: 'Diálogo 1.3R', auto: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/Dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A' },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
@@ -6114,22 +6114,24 @@ const EVENTOS = {
     { t: 49.2, fn: () => irParaCamera({ ...CAM_2, theta: CAM_2.theta + 2 * Math.PI }, true, 1800) },   // "Deixa eu te mostrar": câmera vai para o quadro
     { t: 50.5, fn: subirDefinicao },                                        // "definição": entra "Definição de Arrhenius"
   ]),
-  'dialogo1.3':   () => rodarStory([   // (v1.265) tempos do dialogo1.3_v3
+  'dialogo1.3':   () => rodarStory([   // (v1.266) tempos do dialogo1.3_v4
     { t: 0.0,  fn: iniciarCena13 },                                 // "Definição de Arrhenius" continua no topo
-    { t: 1.4,  fn: () => digitarDefQuadro(1.4, 8.4) },             // "ácidos são… o íon H⁺": escreve a definição na lousa
-    { t: 9.9,  fn: () => toqueNoMeio(10.5) },                      // silêncio depois de "o agá mais": espera o toque na tela
-    { t: 15.9, fn: () => { esconderAcidosBancada(); irParaCamera(CAM_3, true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
-    { t: 17.0, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
-    { t: 19.5, fn: () => fade3D(rotuloAgua, 1, 600) },             // "a água tá bem aqui": rótulo H₂O no béquer
-    { t: 25.2, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
-    { t: 31.0, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
-    { t: 32.2, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
-    { t: 35.6, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
-    { t: 37.5, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
-    { t: 38.1, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
-    { t: 41.7, fn: lupaIons },                                     // "Tá aí… o agá mais!": os H⁺ aparecem dentro dela
-    { t: 47.2, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },  // "a substância é um ácido": a lupa sai e a câmera enquadra o copo (pro nome/etiqueta no 1.3R)
-    { t: 50.0, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro
+    { t: 1.4,  fn: () => digitarDefQuadro(1.4, 8.8) },             // "ácidos são… o íon H⁺": escreve a definição na lousa
+    { t: 9.1,  fn: () => toqueNoMeio(9.7) },                       // silêncio depois de "o íon H⁺": espera o toque na tela
+    { t: 15.0, fn: () => { esconderAcidosBancada(); irParaCamera(CAM_3, true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
+    { t: 16.1, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
+    { t: 18.6, fn: () => fade3D(rotuloAgua, 1, 600) },             // "a água tá bem aqui": rótulo H₂O no béquer
+    { t: 24.4, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": zoom no béquer sem rótulo
+    { t: 24.3, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
+    { t: 30.1, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
+    { t: 31.3, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
+    { t: 33.4, fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13Zoom(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta até a água
+    { t: 34.7, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
+    { t: 36.6, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
+    { t: 37.2, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
+    { t: 40.8, fn: lupaIons },                                     // "Tá aí… o agá mais!": os H⁺ aparecem dentro dela
+    { t: 46.3, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },  // "a substância é um ácido": a lupa sai e a câmera enquadra o copo (pro nome/etiqueta no 1.3R)
+    { t: 49.1, fn: () => { maoOk(); playSfx('funfare'); } },       // "Bem simples, né?": mãozinha de OK + efeito sonoro
   ]),
   'dialogo1.3R':  () => rodarStory([
     { t: 0.0, fn: esconderMaoOk },                                          // mãozinha some em fade out
@@ -6979,6 +6981,8 @@ const CAM_CAPA = { theta: 0.435, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0
 const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // parede da frente: botão Começar / início do dialogo1
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
+// 1.3, "Essa aqui…": posição do professor (mostra os dois béqueres). Com a tela em pé só cabe um: o mesmo zoom, centrado em x
+const cam13Zoom = x => ({ theta: 0.051, phi: 1.363, dist: 16.33, target: [innerWidth < innerHeight ? x : -1.22, 2.8, -3.58] });
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
 const CAM_5 = { theta: 0.013,  phi: 1.534, dist: 19.36, target: [-0.41, 5.18, 0.84] };   // posição 5
 const CAM_6 = { theta: -0.006, phi: 1.545, dist: 22.71, target: [0.43, 6.91, 0.72] };    // posição 6
