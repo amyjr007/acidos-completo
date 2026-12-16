@@ -1,6 +1,6 @@
 // Service Worker — Audiobook Ácidos
 // Bump CACHE a cada nova versão para forçar atualização no celular.
-const CACHE = 'acidos-v1.260.0';
+const CACHE = 'acidos-v1.261.0';
 
 // Arquivos essenciais (app shell) — pré-carregados na instalação.
 const CORE = [

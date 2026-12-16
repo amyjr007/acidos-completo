@@ -1025,7 +1025,7 @@ var LEGENDAS = {
     [21.25, 26.24, "Porém… você sabe que não dá pra sair provando produtos químicos por aí pra saber se"],
     [26.24, 31.36, "são azedos, né? Ainda mais porque alguns ácidos são extremamente corrosivos e"],
     [31.36, 37.12, "perigosos! Por isso, os químicos precisavam de uma definição que não dependesse do"],
-    [37.12, 42.48, "paladar. Uma das mais importantes foi criada no fim do século dezenove pelo químico"],
+    [37.12, 42.48, "paladar. Uma das mais importantes foi criada no fim do século 19 pelo químico"],
     [42.48, 44.64, "sueco Svante Arrhenius."],
     [44.64, 49.16, "Ela explica o que é um ácido pelo que acontece quando ele vai pra água."],
     [49.36, 51.88, "Deixa eu te mostrar logo essa definição."]
@@ -1116,7 +1116,7 @@ var LEGENDAS = {
     [3.6, 5.12, "Isso a gente já sabe."],
     [5.12, 9.56, "Agora, precisamos aprender a representar isso numa equação química."],
     [9.68, 14.04, "Mas, assim… a gente vai usar a forma simplificada da equação,"],
-    [14.04, 17.76, "do jeito que Arrhenius fazia lá no fim do século dezenove."],
+    [14.04, 17.76, "do jeito que Arrhenius fazia lá no fim do século 19."],
     [17.76, 22.08, "Existe uma forma mais moderna, em que a água também participa da reação,"],
     [22.08, 25.08, "mas ela não cabe aqui, já que estamos falando de Arrhenius,"],
     [25.08, 26.2, "tá bom?!"]
@@ -1783,6 +1783,21 @@ var LEGENDAS = {
     [35.2, 40.16, "Do ponto de vista químico, cada grupo é definido pelo comportamento da substância,"],
     [40.16, 42.53, "como você vai ver mais à frente, ok?"],
     [42.53, 44.76, "Então é isso! Vamos começar?"]
+  ],
+  "dialogo1.2_v3": [
+    [0.0, 5.16, "Pronto! Agora que você já sabe diferenciar as principais substâncias inorgânicas,"],
+    [5.16, 9.08, "vamos voltar pro foco do aplicativo: os ácidos."],
+    [9.51, 14.32, "A palavra ácido vem do latim acidus, que quer dizer “azedo”."],
+    [14.32, 18.52, "Por isso, no dia a dia, coisas azedas, como o limão e o vinagre,"],
+    [18.52, 19.96, "costumam ter ácidos."],
+    [19.96, 20.84, "Sacou?"],
+    [21.25, 26.24, "Porém… você sabe que não dá pra sair provando produtos químicos por aí pra saber se"],
+    [26.24, 31.28, "são azedos, né? Ainda mais porque alguns ácidos são extremamente corrosivos e"],
+    [31.28, 36.8, "perigosos! Por isso, os químicos precisavam de uma definição que não dependesse do"],
+    [36.8, 42.08, "paladar. Uma das mais importantes foi criada no fim do século 19 pelo químico"],
+    [42.08, 44.32, "sueco Svante Arrhenius."],
+    [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
+    [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
