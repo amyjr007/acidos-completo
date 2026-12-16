@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.294.0</div>
+<div id="versao">v1.295.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4245,10 +4245,10 @@ function _tituloGiz(x, txt, brilho) {   // brilho de 0 a 1
 // Cada linha é uma fila de peças centrada na lousa. A peça se escreve letra a letra, aumenta e volta ao normal; as
 // vizinhas abrem espaço para ela. No texto da peça, _ = índice (H_2O) e ^ = carga (H^+). O tempo é o animNow():
 // pausou o áudio, a escrita para. Só redesenha enquanto há algo se mexendo.
-const GIZ = { branco: '#f7f9f4', cation: '#b9f04a', anion: '#8fd0ff', nota: '#c9d3c6' };
+const GIZ = { branco: '#f7f9f4', cation: '#b9f04a', anion: '#8fd0ff', nota: '#c9d3c6', erro: '#ff7b6b' };
 const lousaEq = { titulo: '', linhas: [], brilhoT: null, festaT: null, apagaT: null, onde: {}, rodando: false };
 function lousaEqAbrir(titulo, linhas) {
-  // linhas: [{ y, px, pecas: [[id, texto, cor, espaço antes]] }]; texto '→' com 5º item = comprimento da seta
+  // linhas: [{ y, px, pecas: [[id, texto, cor, espaço antes]] }]; texto '→' (seta) ou '⟋' (risco por cima da peça de trás) com 5º item = comprimento
   lousaEq.titulo = titulo; lousaEq.brilhoT = lousaEq.festaT = lousaEq.apagaT = null; lousaEq.onde = {};
   lousaEq.linhas = linhas.map(l => ({ ...l, pecas: l.pecas.map(([id, txt, cor, gap = 0, larg]) =>
     ({ id, txt, cor, gap, larg, t0: null, dur: 0, e0: 1, e1: 1, eT: 0, carga: { e0: 1, e1: 1, eT: 0 }, someT: null, vem: null, teclas: contaTeclas() })) }));
@@ -4258,7 +4258,7 @@ const _lousaPeca = id => { for (const l of lousaEq.linhas) for (const p of l.pec
 function lousaEscreve(...ids) {   // uma peça depois da outra
   if (!lousaEqOn) return;
   let t = animNow();
-  ids.forEach(id => { const p = _lousaPeca(id); p.t0 = t; p.dur = p.txt === '→' ? 420 : Math.max(120, p.txt.replace(/[_^]/g, '').length * 80); t += p.dur + 60; });
+  ids.forEach(id => { const p = _lousaPeca(id); p.t0 = t; p.dur = p.larg ? 420 : Math.max(120, p.txt.replace(/[_^]/g, '').length * 80); t += p.dur + 60; });
   _lousaEqAnda();
 }
 // aumenta uma peça (ou várias juntas, numa lista: o H e o Cl da molécula) e, com ^ no fim do id ('m-hid^'), só a carga dela.
@@ -4292,7 +4292,8 @@ function lousaDeslizaVolta(id, para) {
 // o caminho do apagador em cada grupo de linhas, em px da lousa
 const APAGA_MS = 2300, APAGA_CAM = {
   arr: [[352, 240], [688, 240], [692, 282], [462, 284], [462, 314], [692, 314]],
-  mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]]
+  mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]],
+  hcl: [[352, 250], [688, 250], [692, 284], [352, 286], [352, 318], [692, 318]]
 };
 function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi varrido; devolve onde está o apagador
   const k = (ag - lousaEq.apagaT) / APAGA_MS, P = APAGA_CAM[lousaEq.apagaG], d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
@@ -4325,7 +4326,7 @@ function _lousaEqPasso() {
   const ag = animNow(), x = _folhaLimpa(true), onde = lousaEq.onde;
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
-    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; return { e, w: (p.txt === '→' ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e }; });
+    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; return { e, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e }; });
     const tot = l.pecas.reduce((a, p, i) => a + p.gap + med[i].w, 0);
     let q = (l.sobre ? onde[l.sobre].cx : 512) - tot / 2;
     l.pecas.forEach((p, i) => {
@@ -4340,6 +4341,11 @@ function _lousaEqPasso() {
           const a = cx - med[i].w / 2, b = a + med[i].w * k, h = px * 0.2;
           x.strokeStyle = p.cor; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
           x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.moveTo(b - h * 1.2, y - h); x.lineTo(b, y); x.lineTo(b - h * 1.2, y + h); x.stroke();
+          return;
+        }
+        if (p.txt === '⟋') {
+          const a = cx - med[i].w / 2, h = px * 0.5;
+          x.strokeStyle = p.cor; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y + h); x.lineTo(a + med[i].w * k, y + h - 2 * h * k); x.stroke();
           return;
         }
         const n = Math.max(1, Math.ceil(p.txt.replace(/[_^]/g, '').length * k));
@@ -4377,6 +4383,19 @@ function _lousaEqPasso() {
   }
   slideTex.needsUpdate = true;
   if (mexe) requestAnimationFrame(_lousaEqPasso); else lousaEq.rodando = false;
+}
+// a equação do H₂CO₃ (1.5B). Começa com a do HCl no quadro, como o 1.5A2 deixou, pra ser apagada
+function lousaEqCarb() {
+  const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, E = GIZ.erro;
+  lousaEqAbrir('Equação de ionização', [
+    { y: 298, px: 33, apaga: 'hcl', fica: [], pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
+    { y: 275, px: 19, apaga: 'hcl', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 250, px: 28, apaga: 'hcl', fica: [], sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
+    { y: 298, px: 27, festa: 1, pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
+    { y: 276, px: 18, festa: 3, sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
+    { y: 362, px: 31, sobre: 'c-hm', pecas: [['e-h', 'H_2^+', E], ['e-risco', '⟋', E, -50, 52]] },   // o jeito errado
+  ]);
+  lousaPronto('a-hcl', 'a-seta', 'a-hm', 'a-mais', 'a-clm', 'a-agua', 's-c', 's-a', 's-i', 's-0');
 }
 // a equação do HCl, do jeito de Arrhenius (1.5A, fim do 1.5A1 e 1.5A2) e na forma moderna (1.5A1)
 const ARRH_IDS = ['rot1', 'a-h', 'a-cl', 'a-seta', 'a-agua', 'a-hm', 'a-mais', 'a-clm'];
@@ -6125,7 +6144,7 @@ const FAIXAS = [
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v6.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
-  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B' },
+  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (erro)' },
@@ -6559,30 +6578,41 @@ const EVENTOS = {
     { t: 47.3, fn: () => { lousaEscreve('s-0'); lousaTamanho('s-0', 1.4); } },    // "zero!"
     { t: 48.6, fn: () => lousaTamanho('s-0', 1) },
   ]),
-  'dialogo1.5B':  () => rodarStory([
-    { t: 0.0,  fn: () => {   // o 1.5A2 acaba no quadro: volta pra bancada com a linha do HCl já pronta e prepara a 2ª
-      mostrarAcidosSoEtiqueta(); mostrarEqTitulo(); abrirEquacao();
-      ['h', 'c', 'l', 'seta', 'hmais', 'mais', 'cl'].forEach(eqShow); abrirEquacao2();
-      irParaCamera({ theta: -0.022, phi: 1.548, dist: 28.46, target: [1.77, 8.86, 0.63] }, true, 1300);
-    } },
-    { t: 1.8,  fn: () => pulsarEtiqueta(1) },                                      // destaca a etiqueta 3D do H₂CO₃
-    { t: 4.0,  fn: () => { eqShow('ac-h2'); eqShow('ac-co3'); } },                 // escreve H₂CO₃
-    { t: 7.0,  fn: () => eqShow('seta2') },                                        // seta + H₂O
-    { t: 12.0, fn: () => eqMaior('ac-h2') },                                       // aumenta o H₂ do ácido
-    { t: 17.4, fn: () => { eqNormal('ac-h2'); eqShow('p-2h'); } },                 // H₂ normal + aparece 2H⁺
-    // 20.3s: pausa de ~1s no áudio (sem evento visual)
-    { t: 23.0, fn: () => eqHide('p-2h') },                                         // tira o 2H⁺
-    { t: 23.8, fn: () => erradoShow('p-wrong') },                                  // H₂⁺ ERRADO (vermelho) + ⚠
-    { t: 27.0, fn: () => erradoHide('p-wrong') },                                  // some o H₂⁺ errado + ⚠ (fade)
-    { t: 32.4, fn: () => eqPulso('ac-h2', 2) },                                    // enfatiza o H₂ do ácido
-    { t: 34.5, fn: () => eqShow('p-2h') },                                         // 2H⁺ de volta
-    { t: 39.8, fn: () => eqMaior('ac-co3') },                                      // aumenta o CO₃ do ácido
-    { t: 42.0, fn: () => { eqNormal('ac-co3'); eqShow('p-plus'); eqShow('p-co3'); } },  // CO₃ normal + aparece "+ CO₃" no produto
-    { t: 50.0, fn: () => eqMaior('p-2h') },                                        // aumenta o 2H⁺
-    { t: 53.0, fn: () => { eqNormal('p-2h'); cargaShow('carga-co3'); } },          // 2H⁺ normal + "−2" em cima do CO₃ -> CO₃²⁻
+  'dialogo1.5B':  () => rodarStory([   // (v1.295) o H₂CO₃ no quadro; tempos do dialogo1.5B_v3
+    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCarb(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
+    { t: 0.7,  fn: () => lousaApaga('hcl') },                                     // "o próximo exemplo": o apagador limpa a equação do HCl
+    { t: 3.3,  fn: () => lousaEscreve('c-h', 'c-co') },                           // "agá dois cê ó três"
+    { t: 9.5,  fn: () => lousaTamanho(['c-h', 'c-co'], 1.25) },                   // "Agá dois cê ó três…"
+    { t: 11.6, fn: () => { lousaTamanho(['c-h', 'c-co'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
+    { t: 12.3, fn: () => lousaEscreve('c-agua') },                                // "na água": H₂O em cima da seta
+    { t: 20.9, fn: () => lousaTamanho('c-h', 1.4) },                              // "dois hidrogênios na molécula"
+    { t: 24.3, fn: () => { lousaEscreve('c-2', 'c-hm'); lousaTamanho(['c-2', 'c-hm'], 1.35); } },   // "dois agá mais liberados": o H₂ volta ao normal
+    { t: 26.7, fn: () => lousaTamanho(['c-2', 'c-hm'], 1) },
+    { t: 30.4, fn: () => lousaEscreve('e-h') },                                   // "não escrever agá dois mais": o jeito errado, em vermelho
+    { t: 31.7, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
+    { t: 35.2, fn: () => lousaSome('e-h', 'e-risco') },
+    { t: 37.8, fn: () => lousaTamanho('c-hm', 1.35) },                            // "como um agá mais"
+    { t: 39.0, fn: () => lousaTamanho('c-hm', 1) },
+    { t: 39.8, fn: () => lousaTamanho('c-h', 1.4) },                              // "dois hidrogênios aqui"
+    { t: 41.4, fn: () => lousaTamanho(['c-2', 'c-hm'], 1.35) },                   // "dois agá mais aqui"
+    { t: 43.3, fn: () => lousaTamanho(['c-2', 'c-hm'], 1) },
+    { t: 47.2, fn: () => lousaTamanho('c-co', 1.35) },                            // "todo o resto da fórmula"
+    { t: 49.0, fn: () => { lousaEscreve('c-mais', 'c-co3'); lousaTamanho('c-co3', 1.35); } },   // "Assim!": o CO₃ no produto, e o do ácido volta ao normal
+    { t: 50.4, fn: () => lousaTamanho('c-co3', 1) },
+    { t: 56.2, fn: () => lousaTamanho(['c-2', 'c-hm'], 1.35) },                   // "Se tem dois agá mais"
+    { t: 57.6, fn: () => lousaTamanho(['c-2', 'c-hm'], 1) },
+    { t: 59.1, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois menos": a carga
+    { t: 60.7, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 62.7, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
   ]),
   'dialogo1.5C':  () => rodarStory([
-    { t: 0.0,  fn: abrirEquacao3 },                                                // prepara a 3ª linha (H₃PO₄)
+    { t: 0.0,  fn: () => {   // o 1.5B acaba no quadro: volta pra bancada com as linhas do HCl e do H₂CO₃ já prontas e prepara a 3ª (H₃PO₄)
+      mostrarAcidosSoEtiqueta(); mostrarEqTitulo(); abrirEquacao();
+      ['h', 'c', 'l', 'seta', 'hmais', 'mais', 'cl'].forEach(eqShow);
+      abrirEquacao2(); ['ac-h2', 'ac-co3', 'seta2', 'p-2h', 'p-plus', 'p-co3'].forEach(eqShow); cargaShow('carga-co3');
+      abrirEquacao3();
+      irParaCamera({ theta: -0.022, phi: 1.548, dist: 28.46, target: [1.77, 8.86, 0.63] }, true, 1100);
+    } },
     { t: 1.2,  fn: () => pulsarEtiqueta(2) },                                      // ênfase na etiqueta do H₃PO₄
     { t: 4.6,  fn: () => eqShow('ac-h3') },                                        // H₃
     { t: 6.0,  fn: () => eqShow('ac-po') },                                        // PO
