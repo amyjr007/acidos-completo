@@ -2434,7 +2434,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.261.0</div>
+<div id="versao">v1.262.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7996,7 +7996,7 @@ function qgRodada(r) {
       vib18(8);
       const sel = b.classList.toggle('sel');
       b.setAttribute('aria-pressed', String(sel));
-      if (sel) tocar18(sfx.right);   // som de marcar (toca em qualquer frasco, não diz se está certo)
+      tocar18(sel ? sfx.right : sfx.salto);   // som de marcar e de desmarcar (toca em qualquer frasco, não diz se está certo)
       if (qgPerg.classList.contains('dica')) qgTexto(qg.pergunta);   // leu a dica e voltou a escolher: a pergunta volta
       qgConf.disabled = !qgGrade.querySelector('.sel');
     });
@@ -8095,6 +8095,7 @@ const sfx = {
   lowscore: new Audio('audios/lowscore.mp3'),
   applause: new Audio('audios/applause.mp3'),
   yes: new Audio('audios/yes.mp3'),
+  salto: new Audio('audios/electron_jumping.mp3'),   // frasco sobe no minigame / desmarca no quiz
 };
 function playSfx(name) {
   const a = sfx[name]; if (!a) return;
@@ -8281,6 +8282,7 @@ function gmEntrarDeBaixo(cat, cfg) {
   const ini = gmToSvg(innerWidth / 2, innerHeight + 300);
   gmNovoAtivo(cat, cfg, ini.x, ini.y);
   gmTweenTo(rest.x, rest.y, 600);
+  playSfx('salto');
 }
 function proximoFrasco() {
   if (gmState.fila.length === 0) { finalizarJogo(); return; }
