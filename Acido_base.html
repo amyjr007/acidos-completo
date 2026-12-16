@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.296.0</div>
+<div id="versao">v1.297.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6580,6 +6580,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5B':  () => rodarStory([   // (v1.295) o H₂CO₃ no quadro; tempos do dialogo1.5B_v3
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCarb(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
+    { t: 0.3,  fn: () => lousaSome('s-c', 's-a', 's-i', 's-0') },                 // começou o áudio: a conta "+1 − 1 = 0" some em fade
     { t: 3.3,  fn: () => lousaEscreve('c-h', 'c-co') },                           // "agá dois cê ó três": embaixo da equação do HCl
     { t: 9.5,  fn: () => lousaTamanho(['c-h', 'c-co'], 1.25) },                   // "Agá dois cê ó três…"
     { t: 11.6, fn: () => { lousaTamanho(['c-h', 'c-co'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
