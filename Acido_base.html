@@ -2519,7 +2519,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.273.0</div>
+<div id="versao">v1.274.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5920,7 +5920,7 @@ const FAIXAS = [
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v6.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R_v3.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v3.mp3',  titulo: 'Diálogo 1.3A', toque: true },
-  { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
+  { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B_v3.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
   { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2.mp3', titulo: 'Diálogo 1.3B2' },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4.mp3',   titulo: 'Diálogo 1.4' },
@@ -6262,10 +6262,10 @@ const EVENTOS = {
     { t: 40.0, fn: () => refri('gas') },                           // "borbulhar gás carbônico na água": o CO₂ sobe na água + a equação
     // fim: "Toque na tela" ainda no escuro, com os copos; ao tocar, o 1.3B tira tudo em fade (resetCena13)
   ]),
-  'dialogo1.3B':  () => rodarStory([
-    { t: 0.0,  fn: iniciarCena13B },                                // fade out H+ + pipeta; escurece HCl/H2CO3
-    { t: 0.0,  fn: () => { reagents[2].label.visible = false; fade3D(reagents[2].beaker, 1, 800); irParaCamera(CAM_8, true, 1500); } },  // H3PO4 aparece (sem etiqueta) + câmera pos8
-    { t: 5.7,  fn: pipetaProntaH3PO4 },                             // pipeta reaparece (acima da água) pronta pra ser movida (libera a interação)
+  'dialogo1.3B':  () => rodarStory([   // (v1.274) tempos do dialogo1.3B_v3
+    { t: 0.0,  fn: () => { iniciarCena13B(); reagents[2].beaker.visible = false; irParaCamera(CAM_8, true, 1500); } },   // fade out da pipeta; escurece HCl/H2CO3 + câmera pos8
+    { t: 3.0,  fn: () => { reagents[2].label.visible = false; fade3D(reagents[2].beaker, 1, 800); } },   // "Olha esta outra substância sem rótulo": H3PO4 aparece (sem etiqueta)
+    { t: 10.4, fn: pipetaProntaH3PO4 },                             // "testando na água": a pipeta reaparece (acima da água) e libera a interação
   ]),
   'dialogo1.3B1': () => { /* toca ao encher a pipeta; sem coreografia */ },
   'dialogo1.3B2': () => rodarStory([

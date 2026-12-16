@@ -1814,6 +1814,15 @@ var LEGENDAS = {
     [38.64, 42.4, "Para produzi-lo, basta borbulhar gás carbônico na água."],
     [42.4, 43.96, "Simples assim."]
   ],
+  "dialogo1.3B_v3": [
+    [0.0, 3.04, "Tá, vamo pra só mais um exemplo."],
+    [3.04, 6.78, "Olha esta outra substância sem rótulo aqui…"],
+    [6.78, 8.64, "Será que é um ácido?"],
+    [8.64, 12.04, "Só tem um jeito de saber: testando na água."],
+    [12.04, 15.91, "Mas, agora, quem vai fazer o teste é você, tá bom?!"],
+    [15.91, 21.63, "Vamos lá! Primeiro, arraste a pipeta até a substância desconhecida e aperte a ponta"],
+    [21.63, 24.2, "dela pra sugar um pouco do líquido."]
+  ],
   "dialogo1.3R_v3": [
     [0.0, 5.72, "Só pra você saber: esse é o ácido clorídrico, de fórmula HCl."],
     [5.72, 10.28, "E, por curiosidade, ele está no nosso estômago: é um dos componentes do suco"],
