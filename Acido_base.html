@@ -2427,7 +2427,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.255.0</div>
+<div id="versao">v1.256.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5679,7 +5679,7 @@ const FAIXAS = [
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v4.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
-  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v4.mp3',  titulo: 'Diálogo 1.1D' },
+  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v5.mp3',  titulo: 'Diálogo 1.1D' },
   // quiz dos grupos (v1.247): uma faixa por pergunta; as rodadas e as dicas ficam em QG
   { id: 'dialogo1.1Q1', arquivo: 'audios/quizg-1_v2.mp3',  titulo: 'Quiz dos grupos: ácidos', semPlay: true },
   { id: 'dialogo1.1Q2', arquivo: 'audios/quizg-2_v2.mp3',  titulo: 'Quiz dos grupos: bases',  semPlay: true },
@@ -5922,13 +5922,14 @@ const EVENTOS = {
   'dialogo1.1D': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11D },                            // some tudo do 1.1C (saída dramática)
     { t: 1.2,  fn: () => { irParaCamera(CAM_11A, true, 1800); tituloNaParede(1800, c11dTitulo); } },   // "pra fechar, os sais": a câmera vira para a parede da frente, onde está escrito "Sais"
-    { t: 3.1,  fn: () => { digitarFala(DEF_11D); prateleira('sais'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com sais
-    { t: 11.3, fn: () => toqueNoMeio(11.8) },                   // silêncio depois de "deve ser um sal!": espera o toque na tela
-    { t: 11.9, fn: stSair },                                    // "Ok": a definição sai
-    { t: 12.6, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11dTitulo.classList.add('prat'); } },   // "vamos ver alguns exemplos": a câmera vira para a prateleira dos sais
-    { t: 14.8, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
-    { t: 25.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
-    { t: 27.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o play, que leva ao joguinho
+    { t: 5.1,  fn: () => { digitarFala(DEF_11D); prateleira('sais'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com sais
+    { t: 17.05, fn: () => toqueNoMeio(17.6) },                   // silêncio depois de "deve ser um sal!": espera o toque na tela
+    { t: 17.65, fn: stSair },                                    // "Ok": a definição sai
+    { t: 18.4, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11dTitulo.classList.add('prat'); } },   // "vamos ver alguns exemplos": a câmera vira para a prateleira dos sais
+    { t: 21.9, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
+    { t: 32.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
+    { t: 34.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o botão QUIZ
+    { t: 52.8, fn: () => playVira('QUIZ') },                    // "Clica no botão de quiz ali": o play vira QUIZ e leva à pergunta 1
   ]),
   'dialogo1.1Q1': () => rodarStory([
     { t: 0.0,  fn: () => qgAbrir(0) },
@@ -6819,6 +6820,14 @@ player.preload = 'auto';
 let faixaAtual = -1;
 let faixaTerminou = false;  // true quando a faixa acaba: próximo play toca a próxima
 let jogarPronto = false;    // true quando o 1.1E acaba: o play vira "JOGAR"
+let quizPronto = false;     // true no fim do 1.1D: o play vira "QUIZ"
+function playVira(txt) {    // o play com outra cara: 'QUIZ' (fim do 1.1D) ou null (volta a ser o play; o "JOGAR" do 1.1E usa a classe jogar direto)
+  const pb = $id('playBtn');
+  quizPronto = !!txt;
+  $id('playText').textContent = txt || 'JOGAR';
+  pb.classList.toggle('jogar', !!txt);
+  pb.setAttribute('aria-label', txt ? 'Começar o quiz' : 'Reproduzir / pausar narração');
+}
 
 const $id = s => document.getElementById(s);
 
@@ -6840,8 +6849,8 @@ function tocarFaixa(i) {
   if (i < 0 || i >= FAIXAS.length) return;
   faixaAtual = i;
   faixaTerminou = false;
-  jogarPronto = false;
-  const pb = $id('playBtn'); pb.classList.remove('jogar'); pb.style.display = '';
+  jogarPronto = false; playVira(null);
+  const pb = $id('playBtn'); pb.style.display = '';
   if (typeof resetJogo === 'function') resetJogo();
   // volta pra vista padrão (e restaura os ácidos) se for um diálogo ANTERIOR à virada de câmera (1.2)
   if (i < idxFaixa('dialogo1.2')) {
@@ -6909,6 +6918,7 @@ function preloadProxima(i) {
 //  - se a faixa terminou, toca a PRÓXIMA
 //  - caso contrário, alterna play/pause da faixa atual
 $id('playBtn').addEventListener('click', () => {
+  if (quizPronto) { vib18(20); tocarFaixa(idxFaixa('dialogo1.1Q1')); return; }
   if (jogarPronto) { comecarJogo(); return; }
   if (faixaAtual < 0) { tocarFaixa(0); return; }
   if (faixaTerminou) {
@@ -7704,8 +7714,8 @@ const DEF_11B = [['Quase', 6.34, 6.66], ['todas', 6.82, 7.06], ['as', 7.14, 7.30
 // e no 1.1C (dialogo1.1C_v4)
 const DEF_11C = [['Se', 4.18, 4.34], ['a', 4.37, 4.39], ['substância', 4.42, 4.98], ['tiver', 5.02, 5.38], ['só', 5.42, 5.54], ['dois', 5.70, 5.94], ['elementos,', 6.02, 6.90], ['e', 6.94, 6.98], ['um', 7.06, 7.14], ['deles', 7.22, 7.54], ['for', 7.62, 7.78], ['o', 7.81, 7.83], ['oxigênio', 7.86, 8.50], ['escrito', 8.62, 8.98], ['do', 9.02, 9.06], ['lado', 9.14, 9.38], ['direito', 9.46, 9.86], ['da', 9.90, 9.94], ['fórmula,', 10.10, 10.82], ['pronto:', 10.90, 11.54], ['é', 11.62, 11.66], ['um', 11.70, 11.78], ['óxido!', 11.86, 12.58]];
 
-// e no 1.1D (dialogo1.1D_v4)
-const DEF_11D = [['Se', 3.14, 3.30], ['o', 3.34, 3.38], ['composto', 3.50, 3.94], ['não', 4.02, 4.18], ['começa', 4.26, 4.66], ['com', 4.74, 4.82], ['H,', 4.90, 5.54], ['não', 5.62, 5.78], ['termina', 5.94, 6.34], ['em', 6.46, 6.58], ['OH', 6.66, 7.22], ['e', 7.46, 7.54], ['não', 7.62, 7.86], ['é', 7.94, 8.02], ['um', 8.10, 8.18], ['óxido,', 8.30, 8.98], ['pronto,', 9.06, 9.70], ['deve', 9.78, 10.02], ['ser', 10.10, 10.18], ['um', 10.26, 10.34], ['sal!', 10.42, 10.98]];
+// e no 1.1D (dialogo1.1D_v5)
+const DEF_11D = [['Se', 5.22, 5.38], ['o', 5.41, 5.43], ['composto', 5.46, 5.94], ['não', 6.02, 6.10], ['começa', 6.18, 6.66], ['com', 6.74, 6.82], ['H,', 6.98, 7.54], ['não', 7.62, 7.78], ['termina', 7.86, 8.30], ['em', 8.34, 8.50], ['OH', 8.58, 8.98], ['nem', 9.30, 9.54], ['é', 9.58, 9.62], ['binário', 9.74, 10.02], ['com', 10.10, 10.18], ['oxigênio,', 10.30, 11.14], ['ou', 11.18, 11.22], ['seja,', 11.30, 11.94], ['se', 12.02, 12.10], ['não', 12.15, 12.26], ['é', 12.34, 12.42], ['ácido,', 12.58, 13.14], ['base,', 13.38, 13.78], ['nem', 13.82, 14.02], ['óxido,', 14.10, 14.82], ['pronto,', 14.90, 15.46], ['deve', 15.54, 15.78], ['ser', 15.86, 15.94], ['um', 16.02, 16.10], ['sal!', 16.18, 16.74]];
 
 // O SOM DAS TECLAS (o mesmo do app da tabela periódica): o arquivo tem 1 s com sete toques; cada
 // letra nova toca um deles, sorteado, com altura e volume um pouco diferentes, para não soar em loop.
@@ -8371,7 +8381,7 @@ function resetJogo() {
   gameEl.classList.remove('show', 'play', 'grabbing');
   gameCard.classList.remove('show');
   gameHud.classList.remove('on'); gameHud.innerHTML = '';
-  const pb = $id('playBtn'); pb.style.display = ''; pb.classList.remove('jogar');
+  playVira(null); $id('playBtn').style.display = '';
 }
 
 // arraste (só ativo em #game.play)

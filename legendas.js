@@ -1752,20 +1752,23 @@ var LEGENDAS = {
     [25.06, 30.1, "Tá vendo? Tá, quando quiser, clique em ok que a gente vai pro último grupo:"],
     [30.1, 31.54, "os sais."]
   ],
-  "dialogo1.1D_v4": [
-    [0.0, 3.14, "Muito bem, pra fechar, os sais."],
-    [3.14, 9.06, "Se o composto não começa com H, não termina em OH e não é um óxido,"],
-    [9.06, 11.58, "pronto, deve ser um sal!"],
-    [11.9, 14.58, "Ok, vamos ver alguns exemplos."],
-    [14.83, 17.66, "Observe bem as fórmulas desses compostos."],
-    [17.66, 21.66, "Nenhum deles começa com H nem termina em OH."],
-    [21.66, 25.5, "Alguns até têm oxigênio, mas têm mais de dois elementos,"],
-    [25.5, 27.5, "então não são óxidos."],
-    [27.5, 30.14, "Por isso, todos aí são sais!"],
-    [30.14, 31.78, "Bem facinho, né?"],
-    [32.42, 36.06, "Basta usar a regra de exclusão que é difícil errar."],
-    [36.4, 40.18, "Mas... Que tal a gente praticar num joguinho pra ver se você entendeu tudo"],
-    [40.18, 43.66, "direitinho? Clica aí no play pra gente começar."]
+  "dialogo1.1D_v5": [
+    [0.0, 2.88, "Muito bem, pra fechar, os sais."],
+    [2.88, 7.62, "Aqui a gente vai por exclusão: Se o composto não começa com H,"],
+    [7.62, 12.02, "não termina em OH nem é binário com oxigênio, ou seja,"],
+    [12.02, 17.34, "se não é ácido, base, nem óxido, pronto, deve ser um sal!"],
+    [17.66, 21.62, "Ok, vamos ver alguns exemplos aqui na nossa prateleira."],
+    [21.87, 24.62, "Observe bem as fórmulas desses compostos."],
+    [24.62, 28.78, "Nenhum deles começa com H nem termina em OH."],
+    [28.78, 32.54, "Alguns até têm oxigênio, mas têm mais de dois elementos,"],
+    [32.54, 34.46, "então não são óxidos."],
+    [34.46, 37.02, "Por isso, todos aí são sais!"],
+    [37.02, 38.45, "Bem facinho, né?"],
+    [38.92, 42.68, "Basta usar a regra de exclusão que é difícil errar."],
+    [42.68, 46.3, "Sobre a identificação das substâncias inorgânicas pela fórmula,"],
+    [46.3, 49.14, "é isso! Deu pra pegar tudo direitinho?"],
+    [49.3, 52.9, "Então bora fazer um quiz rapidinho pra ver o que você aprendeu."],
+    [52.9, 55.06, "Clica no botão de quiz ali."]
   ],
   "dialogo1.1_v3": [
     [0.0, 4.96, "Dentro do universo inorgânico, as substâncias são organizadas em grupos de acordo"],
