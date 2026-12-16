@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.291.0</div>
+<div id="versao">v1.292.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6121,7 +6121,7 @@ const FAIXAS = [
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v3.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A_v3.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v4.mp3',  titulo: 'Diálogo 1.4B' },
-  { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v3.mp3',   titulo: 'Diálogo 1.5' },
+  { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v4.mp3',   titulo: 'Diálogo 1.5' },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v5.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
@@ -6496,13 +6496,13 @@ const EVENTOS = {
     { t: 19.1, fn: () => { if (!litmusVermelhoUsado) { esconderIndicador(); avisoTornassol(true); } } },   // "É só pegar um e soltar…": o aviso fica até o papel avermelhar
   ]),
   'dialogo1.4B':  () => { /* toca quando o papel fica vermelho; sem coreografia; play no fim */ },
-  'dialogo1.5':   () => rodarStory([   // (v1.281) tempos do dialogo1.5_v3
+  'dialogo1.5':   () => rodarStory([   // (v1.292) tempos do dialogo1.5_v4
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); quadroTitulo('Equação de ionização'); } },   // o título já fica escrito no quadro, antes de a câmera virar
     { t: 0.4, fn: () => irParaCamera(CAM_7, true, 1200) },         // aproxima da solução (na cena só a água)
     { t: 1.0, fn: lupaEntrar },                                    // "Ácido na água": a lupa
-    { t: 2.4, fn: () => lupaIons(H2PO4_HTML, LUPA_H2, LUPA_HCO3) },   // "libera agá mais": os íons dentro dela
-    { t: 8.7, fn: lupaSair },                                      // some em fade 1 s antes de a câmera virar
-    { t: 9.7, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de ionização": a câmera vira pro quadro
+    { t: 2.5, fn: () => lupaIons(H2PO4_HTML, LUPA_H2, LUPA_HCO3) },   // "libera íons": os íons dentro dela
+    { t: 8.2, fn: lupaSair },                                      // some em fade 1 s antes de a câmera virar
+    { t: 9.2, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de ionização": a câmera vira pro quadro
   ]),
   'dialogo1.5A':  () => rodarStory([   // (v1.287) tempos do dialogo1.5A_v5: a câmera fica no quadro e tudo se escreve em giz
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); irParaCamera(CAM_2, true, 900); } },
