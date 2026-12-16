@@ -1806,21 +1806,23 @@ var LEGENDAS = {
     [11.92, 16.88, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
     [16.88, 20.52, "muitos micro-organismos que chegam junto com a comida."]
   ],
-  "dialogo1.3_v5": [
+  "dialogo1.3_v6": [
     [0.0, 5.32, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
     [5.32, 9.48, "liberam como único cátion o íon H⁺."],
-    [9.8, 12.92, "Ok, parece complicado, mas não é não!"],
-    [12.92, 15.08, "Na verdade, é bem simples."],
-    [15.08, 18.6, "Vamo pro nosso experimento lúdico pra entender essa definição."],
-    [18.6, 23.76, "Tudo que a gente precisa é de um pouco de água, como essa que tá bem aqui no béquer."],
+    [9.8, 12.76, "Ok, parece complicado, mas não é não!"],
+    [12.76, 14.92, "Na verdade, é bem simples."],
+    [14.92, 18.52, "Vamo pro nosso experimento lúdico pra entender essa definição."],
+    [18.52, 23.68, "Tudo que a gente precisa é de um pouco de água, como essa que tá bem aqui no béquer."],
     [24.1, 27.16, "Agora, vamos pegar uma substância como exemplo."],
     [27.16, 31.04, "Essa aqui… Repare que ela não tem rótulo."],
-    [31.39, 35.48, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
-    [35.48, 39.48, "assim… e coloca na água, bem assim."],
-    [39.48, 44.84, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
-    [44.84, 47.44, "Tá aí… o H⁺!"],
-    [47.56, 53.24, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
-    [53.24, 54.88, "Bem simples, né?"]
+    [31.23, 35.28, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
+    [35.28, 38.72, "assim… e coloca na água, bem assim."],
+    [39.14, 44.1, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
+    [45.54, 48.08, "Tá aí… o H⁺!"],
+    [48.25, 53.88, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
+    [53.88, 58.52, "Bem simples, né? Repare que até tem uns ânions de cloro ali no fundo,"],
+    [58.52, 61.4, "mas, pra ser ácido, o ânion é indiferente."],
+    [61.4, 66.08, "O importante é que apareça o H⁺, como é o caso do exemplo aqui."]
   ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
