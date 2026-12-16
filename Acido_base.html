@@ -337,7 +337,8 @@
     -webkit-tap-highlight-color: transparent; }
   #toqueTela.on { display: block; }
   #toqueTela span { position: absolute; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-    font: 700 15px/1 system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; white-space: nowrap;
+    font: 700 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+    padding: 11px 18px; border-radius: 999px; background: rgba(6, 13, 6, .78);   /* (v1.257) para ler também sobre a prateleira e os azulejos */
     color: var(--acid); text-shadow: 0 0 10px var(--acid-glow); opacity: 0; }
   #toqueTela.on span { animation: toqueRespira 2.2s ease-in-out .3s infinite; }
   /* (v1.237) botão OK: fim do 1.1A, no lugar do play */
@@ -2427,7 +2428,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.256.0</div>
+<div id="versao">v1.257.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2937,7 +2938,7 @@
 
 <!-- Mãozinha do tutorial (dialogo0) -->
 <div id="veuTut" aria-hidden="true"></div>
-<div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela</span></div>
+<div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela para continuar</span></div>
 <button id="okBtn" type="button">OK</button>
 <!-- Quiz dos grupos (depois do 1.1D): frascos clicáveis + Confirmar -->
 <div id="quizG">
@@ -5929,6 +5930,7 @@ const EVENTOS = {
     { t: 21.9, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
     { t: 32.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
     { t: 34.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o botão QUIZ
+    { t: 42.1, fn: () => toqueNoMeio(42.6, true) },             // silêncio depois de "é difícil errar": espera o toque na tela (a câmera continua passeando)
     { t: 52.8, fn: () => playVira('QUIZ') },                    // "Clica no botão de quiz ali": o play vira QUIZ e leva à pergunta 1
   ]),
   'dialogo1.1Q1': () => rodarStory([
@@ -6949,7 +6951,7 @@ $id('ajudaBtn').addEventListener('click', () => {
 });
 
 player.addEventListener('play',  () => { setIconePlay(true);  animRetomar(); });
-player.addEventListener('pause', () => { setIconePlay(false); animPausar(); });
+player.addEventListener('pause', () => { setIconePlay(false); if (!cenaSegue) animPausar(); });
 
 // pausa curta e automática no meio da faixa (ex.: 1.5A t25) — congela áudio + animações e retoma sozinho
 let _pausaTimer = null;
@@ -6978,11 +6980,14 @@ function pedirToque() {
 // toque no MEIO da faixa (ex.: 1.1A): a fala para, espera o dedo e continua de onde estava.
 // 'ate' = onde a fala recomeça: quem já passou dali (recarregou a página mais adiante) não para.
 let toqueMeio = false;
-function toqueNoMeio(ate) {
+// 'cenaAnda' = true: só a fala espera; a câmera e as animações continuam.
+let cenaSegue = false;
+function toqueNoMeio(ate, cenaAnda = false) {
   if (player.currentTime > ate) return;
+  cenaSegue = cenaAnda;
   player.pause(); toqueMeio = true; pedirToque();
 }
-function toqueEsconder() { toqueMeio = false; $id('toqueTela').classList.remove('on'); }
+function toqueEsconder() { toqueMeio = cenaSegue = false; $id('toqueTela').classList.remove('on'); }
 // botão OK no fim da faixa (FAIXAS com ok: true): entra no lugar do play e leva à próxima (regra 7)
 function okMostrar() { $id('playBtn').style.display = 'none'; $id('okBtn').classList.add('on'); }
 function okEsconder() { $id('okBtn').classList.remove('on'); }
