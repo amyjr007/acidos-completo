@@ -1799,6 +1799,21 @@ var LEGENDAS = {
     [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
     [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
   ],
+  "dialogo1.3_v3": [
+    [0.0, 5.04, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
+    [5.04, 10.36, "liberam como único cátion o íon H⁺, o H⁺."],
+    [10.68, 13.72, "Ok, parece complicado, mas não é não!"],
+    [13.72, 15.96, "Na verdade, é bem simples."],
+    [15.96, 20.72, "Vamo pro nosso experimento lúdico pra entender essa definição e a água tá bem aqui"],
+    [20.72, 25.32, "no béquer. Agora, vamos pegar uma substância como exemplo."],
+    [25.32, 29.0, "Essa aqui… Repare que ela não tem rótulo."],
+    [29.0, 33.08, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
+    [33.08, 36.68, "assim… e coloca na água, bem assim."],
+    [36.68, 41.72, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
+    [41.72, 44.36, "Tá aí… o H⁺!"],
+    [44.36, 50.04, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
+    [50.04, 51.6, "Bem simples, né?"]
+  ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
     [4.28, 9.0, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
