@@ -593,13 +593,13 @@
   }
   /* quiz da carga (fim do 1.5C) */
   #quizCarga {
-    position: fixed; left: 0; right: 0; top: 58%; z-index: 45; text-align: center; padding: 0 12px;
+    position: fixed; left: 0; right: 0; top: 74.5%; z-index: 45; text-align: center; padding: 0 12px;   /* embaixo das três equações do quadro */
     opacity: 0; pointer-events: none; transition: opacity .45s ease;
   }
   #quizCarga.show { opacity: 1; pointer-events: auto; }
   #quizCarga .quizTit {
     font-family: system-ui, sans-serif; font-weight: 800; color: #f2fbe4;
-    font-size: clamp(16px, 4.6vw, 26px); margin-bottom: .7em; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+    font-size: clamp(16px, 4.6vw, 26px); margin-bottom: .5em; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
   }
   #quizCarga .quizOpts { display: flex; justify-content: center; gap: 14px; }
   #quizCarga .opt {
@@ -2537,7 +2537,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.297.0</div>
+<div id="versao">v1.298.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4383,19 +4383,33 @@ function _lousaEqPasso() {
   slideTex.needsUpdate = true;
   if (mexe) requestAnimationFrame(_lousaEqPasso); else lousaEq.rodando = false;
 }
-// a equação do H₂CO₃ (1.5B), embaixo da do HCl, que continua no quadro como o 1.5A2 deixou: no fim as três são comparadas.
-// Uma equação a cada 92 px da lousa: HCl em 298, H₂CO₃ em 390 e a do H₃PO₄ vai em 482
-function lousaEqCarb() {
-  const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, E = GIZ.erro;
-  lousaEqAbrir('Equação de ionização', [
+// As três equações, uma embaixo da outra (1.5B e 1.5C): ficam no quadro pra serem comparadas no fim.
+// Uma a cada 92 px da lousa: HCl em 298, H₂CO₃ em 390 e H₃PO₄ em 482. "nova" = a que está sendo montada (é ela que brilha no fim)
+function _linhasTres(nova) {
+  const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, de = (q, n) => nova === q ? n : 0;
+  return [
     { y: 298, px: 33, pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
     { y: 275, px: 19, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 390, px: 27, festa: de('c', 1), pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
+    { y: 368, px: 18, festa: de('c', 3), sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
+    { y: 482, px: 27, festa: de('f', 1), pecas: [['f-h', 'H_3', B], ['f-po', 'PO_4', B], ['f-seta', '→', B, 8, 42], ['f-3', '3', C, 8], ['f-hm', 'H^+', C, 1], ['f-mais', '+', B, 8], ['f-po4', 'PO_4', A, 8], ['f-carga', '^3^−', A, 1]] },
+    { y: 460, px: 18, festa: de('f', 3), sobre: 'f-seta', pecas: [['f-agua', 'H_2O', B]] },
+  ];
+}
+const HCL_IDS = ['a-hcl', 'a-seta', 'a-hm', 'a-mais', 'a-clm', 'a-agua'];
+const CARB_IDS = ['c-h', 'c-co', 'c-seta', 'c-agua', 'c-2', 'c-hm', 'c-mais', 'c-co3', 'c-carga'];
+const FOSF_IDS = ['f-h', 'f-po', 'f-seta', 'f-agua', 'f-3', 'f-hm', 'f-mais', 'f-po4'];   // sem a carga, que é a resposta do quiz
+function lousaEqCarb() {   // 1.5B: começa com a do HCl e a conta, como o 1.5A2 deixou
+  const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, E = GIZ.erro;
+  lousaEqAbrir('Equação de ionização', [..._linhasTres('c'),
     { y: 250, px: 28, sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
-    { y: 390, px: 27, festa: 1, pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
-    { y: 368, px: 18, festa: 3, sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
     { y: 448, px: 31, sobre: 'c-hm', pecas: [['e-h', 'H_2^+', E], ['e-risco', '⟋', E, -50, 52]] },   // o jeito errado
   ]);
-  lousaPronto('a-hcl', 'a-seta', 'a-hm', 'a-mais', 'a-clm', 'a-agua', 's-c', 's-a', 's-i', 's-0');
+  lousaPronto(...HCL_IDS, 's-c', 's-a', 's-i', 's-0');
+}
+function lousaEqFosf(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras prontas; ids = o que já está escrito da terceira
+  lousaEqAbrir('Equação de ionização', [..._linhasTres('f'), { y: 482, px: 27, sobre: 'f-carga', pecas: [['f-q', '^?', GIZ.anion]] }]);   // o "?" no lugar da carga
+  lousaPronto(...HCL_IDS, ...CARB_IDS, ...ids);
 }
 // a equação do HCl, do jeito de Arrhenius (1.5A, fim do 1.5A1 e 1.5A2) e na forma moderna (1.5A1)
 const ARRH_IDS = ['rot1', 'a-h', 'a-cl', 'a-seta', 'a-agua', 'a-hm', 'a-mais', 'a-clm'];
@@ -6145,9 +6159,9 @@ const FAIXAS = [
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
-  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
-  { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy.mp3', titulo: 'Diálogo 1.5C (acerto)' },
-  { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (erro)' },
+  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v3.mp3',  titulo: 'Diálogo 1.5C' },
+  { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
+  { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn_v3.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
   { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6' },
   { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
@@ -6605,29 +6619,30 @@ const EVENTOS = {
     { t: 60.7, fn: () => lousaTamanho('c-carga', 1) },
     { t: 62.7, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
   ]),
-  'dialogo1.5C':  () => rodarStory([
-    { t: 0.0,  fn: () => {   // o 1.5B acaba no quadro: volta pra bancada com as linhas do HCl e do H₂CO₃ já prontas e prepara a 3ª (H₃PO₄)
-      mostrarAcidosSoEtiqueta(); mostrarEqTitulo(); abrirEquacao();
-      ['h', 'c', 'l', 'seta', 'hmais', 'mais', 'cl'].forEach(eqShow);
-      abrirEquacao2(); ['ac-h2', 'ac-co3', 'seta2', 'p-2h', 'p-plus', 'p-co3'].forEach(eqShow); cargaShow('carga-co3');
-      abrirEquacao3();
-      irParaCamera({ theta: -0.022, phi: 1.548, dist: 28.46, target: [1.77, 8.86, 0.63] }, true, 1100);
-    } },
-    { t: 1.2,  fn: () => pulsarEtiqueta(2) },                                      // ênfase na etiqueta do H₃PO₄
-    { t: 4.6,  fn: () => eqShow('ac-h3') },                                        // H₃
-    { t: 6.0,  fn: () => eqShow('ac-po') },                                        // PO
-    { t: 7.0,  fn: () => eqShow('ac-4') },                                         // ₄  -> H₃PO₄
-    { t: 9.0,  fn: () => eqShow('seta3') },                                        // seta + H₂O
-    { t: 12.0, fn: () => eqMaior('ac-h3') },                                       // aumenta o H₃ do ácido
-    { t: 15.4, fn: () => { eqNormal('ac-h3'); eqShow('p3-3h'); } },                // H₃ normal + aparece 3H⁺ do outro lado
-    { t: 16.6, fn: () => eqPulso('p3-3h', 1) },                                    // pulsa o 3H⁺
-    { t: 18.0, fn: () => { eqMaior('ac-po'); eqMaior('ac-4'); } },                 // aumenta o PO₄ do ácido
-    { t: 22.0, fn: () => { eqNormal('ac-po'); eqNormal('ac-4'); eqShow('p3-plus'); eqShow('p3-P'); } },  // normal + "+" e "P" no produto
-    { t: 23.5, fn: () => eqShow('p3-O') },                                         // O
-    { t: 24.7, fn: () => eqShow('p3-4') },                                         // ₄  -> PO₄ (a carga entra no fim, via quiz)
+  'dialogo1.5C':  () => rodarStory([   // (v1.298) o H₃PO₄ no quadro, embaixo das outras duas; tempos do dialogo1.5C_v3
+    { t: 0.0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqFosf(); irParaCamera(CAM_2, true, 900); } },
+    { t: 1.4,  fn: () => lousaEscreve('f-h', 'f-po') },                           // "o ácido fosfórico"
+    { t: 5.3,  fn: () => lousaTamanho(['f-h', 'f-po'], 1.25) },                   // "Agá três pê ó quatro"
+    { t: 7.0,  fn: () => { lousaTamanho(['f-h', 'f-po'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
+    { t: 7.5,  fn: () => lousaEscreve('f-agua') },                                // "na água"
+    { t: 9.2,  fn: () => lousaTamanho('f-h', 1.4) },                              // "três hidrogênios no ácido"
+    { t: 12.6, fn: () => { lousaEscreve('f-3', 'f-hm'); lousaTamanho(['f-3', 'f-hm'], 1.35); } },   // "três agá mais, assim!"
+    { t: 14.6, fn: () => lousaTamanho(['f-3', 'f-hm'], 1) },
+    { t: 16.0, fn: () => lousaTamanho('f-po', 1.35) },                            // "o resto da molécula"
+    { t: 19.5, fn: () => { lousaEscreve('f-mais', 'f-po4'); lousaTamanho('f-po4', 1.35); } },   // "pê ó quatro!"
+    { t: 21.2, fn: () => lousaTamanho('f-po4', 1) },
+    { t: 21.6, fn: () => { lousaEscreve('f-q'); lousaTamanho('f-q', 1.6); } },    // "falta a carga…": um "?" no lugar dela. No fim entra o quiz
   ]),
-  'dialogo1.5Cy': () => rodarStory([]),   // narração do acerto (charge/efeitos já entram no responderCarga)
-  'dialogo1.5Cn': () => rodarStory([]),   // narração do erro
+  'dialogo1.5Cy': () => rodarStory([   // acerto: a carga entra no lugar do "?" (os confetes e a fanfarra já saíram no responderCarga)
+    { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqFosf(FOSF_IDS); irParaCamera(CAM_2, true, 900); lousaEscreve('f-carga'); lousaTamanho('f-carga', 1.7); } },
+    { t: 0.9, fn: () => { lousaTamanho('f-carga', 1); lousaFesta(); } },
+  ]),
+  'dialogo1.5Cn': () => rodarStory([   // erro: uma ajuda, sem dar a resposta; as opções continuam na tela pra tentar de novo
+    { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqFosf([...FOSF_IDS, 'f-q']); irParaCamera(CAM_2, true, 900); quizCargaSemPlay(); } },
+    { t: 2.8, fn: () => lousaTamanho(['f-3', 'f-hm'], 1.35) },                    // "cada agá mais tem uma carga positiva, e aqui são três"
+    { t: 6.9, fn: () => lousaTamanho(['f-3', 'f-hm'], 1) },
+    { t: 10.8, fn: () => lousaTamanho('f-q', 1.8) },                              // "quantas cargas negativas"
+  ]),
   'dialogo1.5D':  () => rodarStory([
     { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // limpa a equação e vira pro quadro (posição 2)
   ]),
@@ -7549,6 +7564,7 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // quiz dos grupos: quem segue é o Confirmar
   // fim do 1.5C: em vez do play, abre o quiz da carga do ânion
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5C') { $id('playBtn').style.display = 'none'; mostrarQuizCarga(); return; }
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cn') { quizCargaSemPlay(); return; }   // depois da ajuda, o quiz continua esperando
   // fim do 1.9G: em vez do play, entram as 3 opções da carga do Cl (-1 / +1 / +2)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.9G') { $id('playBtn').style.display = 'none'; c19gOpcoesMostrar(); return; }
   // fim do 1.9GR/1.9GW (acerto/erro): o play volta e leva ao 1.9H (o acerto pula o 1.9GW — ver click do playBtn)
@@ -9228,31 +9244,29 @@ function fadeAnotacoesEquacao() {
 }
 
 // ---- Quiz da carga do ânion (fim do dialogo1.5C) ----
+const _cargaErradas = new Set();   // opções já erradas: continuam marcadas até o 1.5C recomeçar
 function mostrarQuizCarga() {
   const q = $id('quizCarga');
   q.classList.remove('resp');
-  q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
+  q.querySelectorAll('.opt').forEach(b => { const e = _cargaErradas.has(b.dataset.v); b.disabled = e; b.classList.remove('certo'); b.classList.toggle('errado', e); });
   q.classList.add('show');
 }
 function esconderQuizCarga() { $id('quizCarga').classList.remove('show'); }
+function quizCargaSemPlay() { if (!$id('quizCarga').classList.contains('show')) mostrarQuizCarga(); $id('playBtn').style.display = 'none'; }   // regra 7
+let _quizCargaTimer = null;
 function responderCarga(val, btn) {
-  cortarAudiosQuiz();
   const q = $id('quizCarga');
-  if (q.classList.contains('resp')) return;   // já respondeu
-  q.classList.add('resp');
-  const certo = (val === -3);                 // PO₄³⁻ -> carga -3
-  q.querySelectorAll('.opt').forEach(b => b.disabled = true);
-  btn.classList.add(certo ? 'certo' : 'errado');
-  q.querySelector('.opt[data-v="-3"]').classList.add('certo');   // sempre destaca a correta
-  cargaShow('carga-po4');                      // coloca a carga certa (−3) no ânion, acertando ou errando
+  if (q.classList.contains('resp')) return;   // já acertou
+  cortarAudiosQuiz(); clearTimeout(_quizCargaTimer);
+  const certo = (val === -3), faixa = certo ? 'dialogo1.5Cy' : 'dialogo1.5Cn';   // PO₄³⁻ -> carga -3
+  btn.disabled = true; btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
+    vib18(20); q.classList.add('resp'); q.querySelectorAll('.opt').forEach(b => b.disabled = true);
     playSfx('right'); playSfx('funfare'); festaConfete();
-    const i = idxFaixa('dialogo1.5Cy'); if (i >= 0) setTimeout(() => tocarFaixa(i), 500);
-  } else {
-    playSfx('error'); playSfx('lowscore');
-    const i = idxFaixa('dialogo1.5Cn'); if (i >= 0) setTimeout(() => tocarFaixa(i), 500);
-  }
-  setTimeout(esconderQuizCarga, 1800);
+    setTimeout(esconderQuizCarga, 1200);
+  } else { _cargaErradas.add(btn.dataset.v); vib18(10); playSfx('error'); }   // errou: só esta opção sai; ouve a ajuda e tenta de novo
+  $id('playBtn').style.display = 'none';
+  _quizCargaTimer = setTimeout(() => { if (q.classList.contains('show')) tocarFaixa(idxFaixa(faixa)); }, 500);
 }
 // rajada de confete comemorativa (vários focos perto do topo)
 function festaConfete() {

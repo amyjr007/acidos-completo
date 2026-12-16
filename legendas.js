@@ -1163,11 +1163,11 @@ var LEGENDAS = {
   "dialogo1.5C_v2": [
     [0.0, 3.12, "Só mais um exemplo: o ácido fosfórico aqui."],
     [3.12, 4.56, "Vamos direto ao ponto!"],
-    [4.56, 6.48, "H três pê ó quatro!"],
+    [4.56, 6.48, "H₃PO₄!"],
     [6.48, 9.92, "Coloca na água… Agora são três hidrogênios."],
     [9.92, 14.24, "Se os três saírem, teremos três H⁺, assim!"],
     [14.24, 17.08, "Já o resto da molécula forma o ânion, certo?"],
-    [17.08, 19.04, "Então fica pê ó quatro!"],
+    [17.08, 19.04, "Então fica PO₄!"],
     [19.04, 20.6, "Agora falta a carga…"],
     [20.6, 22.72, "A gente já sabe que é negativa."],
     [22.72, 24.36, "Mas de quanto?"]
@@ -1222,7 +1222,7 @@ var LEGENDAS = {
     [22.12, 24.84, "A gente chama ele de monoácido!"],
     [24.88, 29.04, "Já o H₂ éssi aqui tem dois hidrogênios ionizáveis."],
     [29.04, 31.32, "Chamamos de diácido!"],
-    [31.35, 35.84, "O H três pê ó quatro, agora: tem três hidrogênios ionizáveis."],
+    [31.35, 35.84, "O H₃PO₄, agora: tem três hidrogênios ionizáveis."],
     [35.84, 41.16, "É um triácido! Por último, o H quatro ésse i ó quatro aqui:"],
     [41.16, 43.16, "quatro hidrogênios ionizáveis."],
     [43.16, 46.28, "É um tetrácido! Facinho, né?!"]
@@ -1953,6 +1953,27 @@ var LEGENDAS = {
     [55.76, 60.08, "Se tem dois H⁺, a carga do ânion tem que ser dois menos,"],
     [60.08, 62.04, "certo? Pronto, tá aí!"],
     [62.04, 63.48, "Deu pra pegar?!"]
+  ],
+  "dialogo1.5Cn_v3": [
+    [0.0, 5.48, "Quase! Vamos pensar juntos: cada H⁺ tem uma carga positiva,"],
+    [5.48, 10.04, "e aqui são três. Lembra que a soma das cargas tem que dar zero?"],
+    [10.04, 13.8, "Então, quantas cargas negativas o ânion precisa ter?"],
+    [13.8, 15.32, "Tenta de novo!"]
+  ],
+  "dialogo1.5C_v3": [
+    [0.0, 3.04, "Só mais um exemplo: o ácido fosfórico aqui."],
+    [3.04, 5.28, "Vamos direto ao ponto!"],
+    [5.33, 7.04, "H₃PO₄."],
+    [7.04, 10.96, "Coloca na água… Agora são três hidrogênios no ácido."],
+    [10.96, 15.0, "Se os três saírem, teremos três H⁺, assim!"],
+    [15.52, 18.84, "Já o resto da molécula forma o ânion, certo?"],
+    [18.84, 21.12, "Então fica PO₄!"],
+    [21.12, 23.0, "Agora falta a carga…"],
+    [23.0, 25.12, "A gente já sabe que é negativa."],
+    [25.12, 26.84, "Mas de quanto?"]
+  ],
+  "dialogo1.5Cy_v3": [
+    [0.08, 3.72, "Perfeito! Parabéns, você entendeu!"]
   ],
   "dialogo1.5_v5": [
     [0.0, 3.44, "Muito bem! Ácido na água libera íons."],
