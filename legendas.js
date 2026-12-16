@@ -1892,6 +1892,15 @@ var LEGENDAS = {
     [23.68, 25.6, "cor na presença desse íon."],
     [25.6, 29.24, "São os chamados indicadores ácido-base."]
   ],
+  "dialogo1.5_v3": [
+    [0.0, 3.76, "Muito bem! Ácido na água libera H⁺."],
+    [3.76, 5.36, "Isso a gente já sabe."],
+    [5.36, 9.68, "Agora, precisamos aprender a representar isso numa equação química,"],
+    [9.68, 13.03, "a chamada equação de ionização."],
+    [13.03, 17.36, "E a gente vai usar a forma moderna dessa equação, que é um pouco diferente do jeito"],
+    [17.36, 20.72, "que Arrhenius escrevia lá no fim do século 19."],
+    [20.72, 25.48, "Nela, a água também entra na equação, como você vai ver a seguir."]
+  ],
   "dialogo1_v5": [
     [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
     [4.28, 9.0, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
