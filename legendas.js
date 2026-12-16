@@ -1875,12 +1875,13 @@ var LEGENDAS = {
     [17.68, 19.2, "Quer ver? Testa aí!"],
     [19.2, 22.6, "É só pegar um e soltar na solução ácida."]
   ],
-  "dialogo1.4B_v3": [
-    [0.0, 5.24, "Pronto… O vermelho aí indica a presença de íons H⁺ na solução."],
-    [5.24, 9.6, "E, se tem H⁺, pela definição de Arrhenius, a solução é ácida,"],
-    [9.6, 10.6, "certo?"],
-    [11.04, 14.2, "Se precisar de outro papel, é só puxar do bloquinho."],
-    [14.2, 17.88, "Se não, quando quiser, aperta o play pra continuar."]
+  "dialogo1.4B_v4": [
+    [0.0, 2.52, "Pronto, olha como ficou vermelho…"],
+    [2.86, 7.04, "O vermelho aí indica a presença de íons H⁺ na solução."],
+    [7.04, 11.52, "E, se tem H⁺, pela definição de Arrhenius, a solução é ácida,"],
+    [11.52, 12.36, "certo?"],
+    [12.72, 15.8, "Se precisar de outro papel, é só puxar do bloquinho."],
+    [15.8, 19.4, "Se não, quando quiser, aperta o play pra continuar."]
   ],
   "dialogo1.4_v3": [
     [0.0, 4.88, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre os ácidos."],
