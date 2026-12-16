@@ -54,6 +54,15 @@
   button { font-family: system-ui, sans-serif; }
 
   /* ---------- Capa ---------- */
+  /* (v1.255) o app não funciona no celular deitado: este aviso cobre tudo (a mesma condição está no DEITADO, no script).
+     Computador e tablet não entram: a tela deitada deles é alta ou usa mouse */
+  #vireCel { display: none; }
+  @media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+    #vireCel { position: fixed; inset: 0; z-index: 200000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #060d06; color: #f2fbe4; font: 800 22px/1.3 system-ui, sans-serif; text-align: center; padding: 20px; touch-action: none; }
+    #vireCel svg { width: 74px; height: 74px; animation: vireCel 2.4s ease-in-out infinite; }
+  }
+  @keyframes vireCel { 0%, 20% { transform: rotate(90deg); } 55%, 90% { transform: rotate(0); } 100% { transform: rotate(90deg); } }
   #cover {
     position: fixed; inset: 0; z-index: 100;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -2362,6 +2371,10 @@
 <div id="pullRefresh"><span class="pr-spin">&#10227;</span></div>
 
 <!-- ==================== CAPA ==================== -->
+<div id="vireCel" role="alert">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#a6e534" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.2"/><path d="M11 19h2"/></svg>
+  <span>Vire o celular em pé para usar o app</span>
+</div>
 <div id="cover">
 
   <!-- fundo: equações químicas animadas -->
@@ -2414,7 +2427,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.254.0</div>
+<div id="versao">v1.255.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11521,13 +11534,33 @@ const LEGENDA = {
     this._quadro = requestAnimationFrame(passo);
   }
 };
+// celular deitado: o aviso #vireCel cobre a tela, as falas param e, ao virar de volta, continuam do mesmo ponto
+const DEITADO = {
+  mq: matchMedia('(orientation: landscape) and (max-height: 520px) and (pointer: coarse)'),
+  on: false,
+  espera: new Set(),   // o que estava tocando (ou tentou começar enquanto o celular estava deitado)
+  muda() {
+    if (this.mq.matches === this.on) return;
+    this.on = this.mq.matches;
+    if (this.on) {
+      [player, ...LEGENDA.falas].forEach(a => { if (!a.paused) { this.espera.add(a); a.pause(); } });
+    } else {
+      const l = [...this.espera]; this.espera.clear();
+      l.forEach(a => { const p = a.play(); if (p && p.catch) p.catch(() => {}); });
+    }
+  }
+};
+if (DEITADO.mq.addEventListener) DEITADO.mq.addEventListener('change', () => DEITADO.muda()); else DEITADO.mq.addListener(() => DEITADO.muda());
+addEventListener('resize', () => DEITADO.muda());   // garantia, se o navegador não avisar a troca
 { // toda fala passa pelo play: é ali que a velocidade e a legenda ficam sabendo dela
   const toca = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
+    if (DEITADO.on && ehFala(this)) { DEITADO.espera.add(this); return Promise.resolve(); }
     if (ehFala(this)) { Velocidade.aplicar(this); LEGENDA.ve(this); if (typeof REPETE !== 'undefined' && this !== REPETE.voz) REPETE.ultima = this; }
     return toca.apply(this, arguments);
   };
 }
+DEITADO.muda();   // abriu já deitado
 $id('navVel').addEventListener('click', e => { e.stopPropagation(); Velocidade.trocar(); });
 
 /* ↺ OUVIR DE NOVO A ÚLTIMA FALA (como no app da tabela periódica)
