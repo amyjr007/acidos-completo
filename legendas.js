@@ -1814,6 +1814,24 @@ var LEGENDAS = {
     [38.64, 42.4, "Para produzi-lo, basta borbulhar gás carbônico na água."],
     [42.4, 43.96, "Simples assim."]
   ],
+  "dialogo1.3B1_v3": [
+    [0.0, 6.08, "Pronto… Agora, arraste a pipeta até a água e aperte de novo a ponta pra soltar o"],
+    [6.08, 7.8, "líquido no béquer."]
+  ],
+  "dialogo1.3B2_v3": [
+    [0.0, 2.6, "Isso! Agora, olha aqui…"],
+    [2.96, 5.92, "Olha só. Também liberou H⁺."],
+    [5.92, 9.92, "Ou seja, essa substância também é um ácido de Arrhenius."],
+    [9.92, 13.36, "Vou colocar a etiqueta aqui pra você saber que ácido é esse."],
+    [13.36, 14.36, "Olha aí:"],
+    [14.79, 16.96, "é o ácido fosfórico!"],
+    [17.32, 19.58, "Ficou mais claro pra você?"],
+    [19.58, 25.04, "Um detalhe legal sobre esse ácido: todo refrigerante com gás tem ácido carbônico,"],
+    [25.04, 29.28, "mas os refrigerantes de cola também levam ácido fosfórico."],
+    [29.28, 34.2, "É ele que dá aquele sabor azedinho mais marcante, que equilibra a quantidade enorme"],
+    [34.2, 36.0, "de açúcar dessas bebidas."],
+    [36.0, 37.64, "Bacana, né?!"]
+  ],
   "dialogo1.3B_v3": [
     [0.0, 3.04, "Tá, vamo pra só mais um exemplo."],
     [3.04, 6.78, "Olha esta outra substância sem rótulo aqui…"],

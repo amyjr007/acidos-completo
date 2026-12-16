@@ -2373,6 +2373,15 @@
   #refri .rb { opacity: 0; animation: rfSobe var(--v) linear var(--d) infinite; }
   #refri .co { opacity: 0; transform: translate(var(--x), 222px); }
   #refri.gas .co { animation: rfCo 2.1s ease-in var(--d) infinite; }
+  #refri .rf-cola { display: none; } #refri.cola .rf-cola { display: flex; flex-direction: column; align-items: center; gap: 3.5vh; }
+  #refri.cola .rf-copos, #refri.cola .rf-eq { display: none; }
+  #refri .rf-cola svg { width: min(48vw, 34vh); }
+  #refri .rf-ac { display: flex; gap: 14px; } #refri .rf-ac div { padding: 9px 14px; border-radius: 13px; text-align: center; font-size: clamp(13px, 3.6vw, 17px); font-weight: 600; background: rgba(242, 251, 228, .09); border: 1.5px solid rgba(242, 251, 228, .25); }
+  #refri .rf-ac b { display: block; font-size: clamp(20px, 5.6vw, 28px); }
+  #refri .rf-fos { opacity: 0; transform: translateY(12px) scale(.9); transition: opacity .5s ease, transform .5s cubic-bezier(.2, .9, .3, 1.25); }
+  #refri .rf-ac .rf-fos { background: rgba(166, 229, 52, .2); border-color: var(--acid); box-shadow: 0 0 18px rgba(166, 229, 52, .35); } #refri .rf-fos b { color: #c6ff5a; }
+  @media (max-height: 760px) and (max-aspect-ratio: 1/1) { #refri .rf-cola svg { width: min(40vw, 25vh); } #refri.cola .rf-cola { gap: 2vh; } #refri.cola { padding-bottom: 20vh; } }
+  #refri.fos .rf-fos { opacity: 1; transform: none; }
   #refri.parado * { animation-play-state: paused !important; }
   @keyframes rfSobe { 0% { transform: none; opacity: 0; } 12% { opacity: 1; } 90% { opacity: .8; } 100% { transform: translateY(-172px); opacity: 0; } }
   @keyframes rfCo { 0% { transform: translate(var(--x), 226px) scale(.5); opacity: 0; } 18% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--x), 60px) scale(1.05); opacity: 0; } }
@@ -2520,7 +2529,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.276.0</div>
+<div id="versao">v1.277.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3085,6 +3094,10 @@
       <path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z" fill="#fff" fill-opacity=".07" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="4"/><path d="M36 22 L46 200" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><span>refrigerante</span></div><div class="rf-c rf-a"><svg viewBox="0 -46 160 290"><defs><clipPath id="rfBC"><path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z"/></clipPath><linearGradient id="rfH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9e4fb"/><stop offset="1" stop-color="#4fa9d6"/></linearGradient></defs>
       <g clip-path="url(#rfBC)"><rect x="0" y="44" width="160" height="200" fill="url(#rfH)"/><ellipse cx="80" cy="45" rx="60" ry="6" fill="#d9f5ff"/><g class="co" style="--d:0s;--x:60px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:0.4s;--x:98px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:0.85s;--x:78px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:1.3s;--x:54px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g class="co" style="--d:1.7s;--x:104px"><circle r="15" fill="#eafaff" fill-opacity=".35" stroke="#fff" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#06324a">CO₂</text></g><g fill="#fff" fill-opacity=".7"><circle class="rb" cx="46" cy="222" r="2.0" style="--d:0.00s;--v:2.20s"/><circle class="rb" cx="83" cy="222" r="2.7" style="--d:0.43s;--v:2.55s"/><circle class="rb" cx="50" cy="222" r="3.4" style="--d:0.86s;--v:2.90s"/><circle class="rb" cx="87" cy="222" r="4.1" style="--d:1.29s;--v:3.25s"/><circle class="rb" cx="54" cy="222" r="2.0" style="--d:1.72s;--v:2.20s"/><circle class="rb" cx="91" cy="222" r="2.7" style="--d:2.15s;--v:2.55s"/><circle class="rb" cx="58" cy="222" r="3.4" style="--d:2.58s;--v:2.90s"/><circle class="rb" cx="95" cy="222" r="4.1" style="--d:0.41s;--v:3.25s"/><circle class="rb" cx="62" cy="222" r="2.0" style="--d:0.84s;--v:2.20s"/><circle class="rb" cx="99" cy="222" r="2.7" style="--d:1.27s;--v:2.55s"/><circle class="rb" cx="66" cy="222" r="3.4" style="--d:1.70s;--v:2.90s"/><circle class="rb" cx="103" cy="222" r="4.1" style="--d:2.13s;--v:3.25s"/><circle class="rb" cx="70" cy="222" r="2.0" style="--d:2.56s;--v:2.20s"/><circle class="rb" cx="107" cy="222" r="2.7" style="--d:0.39s;--v:2.55s"/><circle class="rb" cx="74" cy="222" r="3.4" style="--d:0.82s;--v:2.90s"/><circle class="rb" cx="111" cy="222" r="4.1" style="--d:1.25s;--v:3.25s"/></g></g>
       <path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z" fill="#fff" fill-opacity=".07" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="4"/><path d="M36 22 L46 200" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><span>água com gás</span></div></div>
+  <div class="rf-cola"><div class="rf-c"><svg viewBox="0 -46 160 290"><defs><clipPath id="rfKC"><path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z"/></clipPath><linearGradient id="rfJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a1c"/><stop offset="1" stop-color="#1f0d07"/></linearGradient></defs>
+      <path d="M92 190 L116 -24 L142 -38" fill="none" stroke="#f2f2f2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#rfKC)" opacity=".93"><rect x="0" y="44" width="160" height="200" fill="url(#rfJ)"/><rect x="38" y="50" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(-12 55 66)"/><rect x="82" y="58" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(16 99 74)"/><rect x="58" y="88" width="34" height="32" rx="7" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="rotate(8 75 104)"/><ellipse cx="80" cy="45" rx="60" ry="7" fill="#c99c6c"/><g fill="#ecd3ae"><circle cx="40" cy="43" r="6"/><circle cx="56" cy="46" r="5"/><circle cx="72" cy="42" r="7"/><circle cx="92" cy="45" r="5"/><circle cx="110" cy="43" r="6"/></g><g fill="#fff" fill-opacity=".7"><circle class="rb" cx="46" cy="222" r="2.0" style="--d:0.00s;--v:2.20s"/><circle class="rb" cx="83" cy="222" r="2.7" style="--d:0.43s;--v:2.55s"/><circle class="rb" cx="50" cy="222" r="3.4" style="--d:0.86s;--v:2.90s"/><circle class="rb" cx="87" cy="222" r="4.1" style="--d:1.29s;--v:3.25s"/><circle class="rb" cx="54" cy="222" r="2.0" style="--d:1.72s;--v:2.20s"/><circle class="rb" cx="91" cy="222" r="2.7" style="--d:2.15s;--v:2.55s"/><circle class="rb" cx="58" cy="222" r="3.4" style="--d:2.58s;--v:2.90s"/><circle class="rb" cx="95" cy="222" r="4.1" style="--d:0.41s;--v:3.25s"/><circle class="rb" cx="62" cy="222" r="2.0" style="--d:0.84s;--v:2.20s"/><circle class="rb" cx="99" cy="222" r="2.7" style="--d:1.27s;--v:2.55s"/><circle class="rb" cx="66" cy="222" r="3.4" style="--d:1.70s;--v:2.90s"/><circle class="rb" cx="103" cy="222" r="4.1" style="--d:2.13s;--v:3.25s"/><circle class="rb" cx="70" cy="222" r="2.0" style="--d:2.56s;--v:2.20s"/></g></g>
+      <path d="M22 8 L34 222 Q36 234 48 234 L112 234 Q124 234 126 222 L138 8 Z" fill="#fff" fill-opacity=".07" stroke="#e8f6ff" stroke-opacity=".75" stroke-width="4"/><path d="M36 22 L46 200" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></svg><span>refrigerante de cola</span></div>
+    <div class="rf-ac"><div><b>H₂CO₃</b>ácido carbônico</div><div class="rf-fos"><b>H₃PO₄</b>ácido fosfórico</div></div></div>
   <div class="rf-eq"><div>CO₂ + H₂O ⇌ <b>H₂CO₃</b></div><small>gás carbônico + água ⇌ ácido carbônico</small></div>
 </div>
 <div id="lupa" aria-hidden="true"><div class="boia"><canvas></canvas><div class="ions"></div>
@@ -5922,8 +5935,8 @@ const FAIXAS = [
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R_v3.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v3.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B_v3.mp3',  titulo: 'Diálogo 1.3B' },
-  { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
-  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2.mp3', titulo: 'Diálogo 1.3B2' },
+  { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1_v3.mp3', titulo: 'Diálogo 1.3B1' },
+  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2_v3.mp3', titulo: 'Diálogo 1.3B2', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4.mp3',   titulo: 'Diálogo 1.4' },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
@@ -6213,7 +6226,7 @@ const EVENTOS = {
     { t: 0.0,  fn: iniciarCena13 },                                 // "Definição de Arrhenius" continua no topo
     { t: 1.4,  fn: () => digitarDefQuadro(1.4, 8.8) },             // "ácidos são… o íon H⁺": escreve a definição na lousa
     { t: 9.1,  fn: () => toqueNoMeio(9.7) },                       // silêncio depois de "o íon H⁺": espera o toque na tela
-    { t: 14.9, fn: () => { esconderAcidosBancada(); irParaCamera(CAM_3, true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
+    { t: 14.9, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 15.9, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
     { t: 22.1, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima já aqui (em pé, centrada na água)
     { t: 27.1, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": em pé, desliza para o béquer sem rótulo
@@ -6233,7 +6246,7 @@ const EVENTOS = {
     { t: 65.1, fn: () => lupaBrilho(false) },                      // "exemplo aqui": o brilho volta ao normal. A lupa continua até o 1.3R
   ]),
   'dialogo1.3R':  () => rodarStory([   // (v1.269) tempos do dialogo1.3R_v3; entra sozinho 1 s depois do 1.3
-    { t: 0.3, fn: () => { lupaSair(); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1500); } },   // "Só pra você saber": a lupa sai e a câmera enquadra o copo do ácido
+    { t: 0.3, fn: () => { lupaSair(); irParaCamera(camExp({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }), true, 1500); } },   // "Só pra você saber": a lupa sai e a câmera enquadra o copo do ácido
     { t: 2.1, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[0], 'Ácido Clorídrico'); } },     // "ácido clorídrico": o "Ácido" dá lugar ao nome completo (persistente)
     { t: 3.6, fn: () => mostrarEtiqueta(0) },                                // "de fórmula agá cê éli": etiqueta no copo de HCl
     { t: 7.3, fn: () => { $id('veuTut').classList.add('on'); estomago('on'); } },   // "está no nosso estômago": a tela escurece e entra o estômago
@@ -6264,21 +6277,24 @@ const EVENTOS = {
     // fim: "Toque na tela" ainda no escuro, com os copos; ao tocar, o 1.3B tira tudo em fade (resetCena13)
   ]),
   'dialogo1.3B':  () => rodarStory([   // (v1.274) tempos do dialogo1.3B_v3
-    { t: 0.0,  fn: () => { iniciarCena13B(); reagents[2].beaker.visible = false; irParaCamera(CAM_8, true, 1500); } },   // fade out da pipeta; escurece HCl/H2CO3 + câmera pos8
+    { t: 0.0,  fn: () => { iniciarCena13B(); reagents[2].beaker.visible = false; irParaCamera(camExp(CAM_8), true, 1500); } },   // fade out da pipeta; escurece HCl/H2CO3 + câmera pos8
     { t: 3.0,  fn: () => { reagents[2].label.visible = false; fade3D(reagents[2].beaker, 1, 800); } },   // "Olha esta outra substância sem rótulo": H3PO4 aparece (sem etiqueta)
     { t: 10.4, fn: pipetaProntaH3PO4 },                             // "testando na água": a pipeta reaparece (acima da água) e libera a interação
-    { t: 15.9, fn: () => { if (innerWidth >= innerHeight) irParaCamera({ theta: -0.006, phi: 1.545, dist: 14.81, target: [2.62, 5.26, 0.7] }, true, 1500); } },   // "Vamos lá! Primeiro…": no PC, a posição da interação (fica até o 1.3B2)
+    { t: 15.9, fn: () => { if (innerWidth >= innerHeight) irParaCamera(CAM_INTER, true, 1500); } },   // "Vamos lá! Primeiro…": no PC, a posição da interação (fica até o 1.3B2)
   ]),
   'dialogo1.3B1': () => { /* toca ao encher a pipeta; sem coreografia */ },
-  'dialogo1.3B2': () => rodarStory([
-    { t: 0.1,  fn: () => { reagents[2].label.visible = false; irParaCamera(CAM_7, true, 1000); } },         // "Isso!": aproxima da água
-    { t: 0.7,  fn: lupaEntrar },                                    // "Agora olha aqui": a lupa
-    { t: 1.8,  fn: () => lupaIons(H2PO4_HTML, LUPA_H2, LUPA_HCO3) },   // no silêncio antes de "também libera H⁺": os H⁺ e, escuros ao fundo, os H₂PO₄⁻
-    { t: 5.0,  fn: () => { lupaEl.classList.add('mini'); irParaCamera(CAM_8, true, 1500); } },   // "ou seja, essa substância": volta pra bancada inteira
-    { t: 6.9,  fn: () => mostrarRotuloAcido(AC_X[2]) },             // "também é um ácido"
-    { t: 9.7,  fn: lupaSair },                                      // "Vou colocar a etiqueta": a lupa some em fade
-    { t: 13.9, fn: () => mostrarEtiqueta(2) },                      // "Olha aí!": etiqueta H3PO4
-    { t: 15.7, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Ácido Fosfórico'); } },   // "ácido fosfórico": nome (persistente)
+  'dialogo1.3B2': () => rodarStory([   // (v1.277) tempos do dialogo1.3B2_v3
+    { t: 0.1,  fn: () => { reagents[2].label.visible = false; irParaCamera(CAM_7, true, 1000); } },   // "Isso!": aproxima da água
+    { t: 0.6,  fn: lupaEntrar },                                    // "Agora, olha aqui…": a lupa
+    { t: 1.9,  fn: () => lupaIons(H2PO4_HTML, LUPA_H2, LUPA_HCO3) },   // no silêncio: os H⁺ e, escuros ao fundo, os H₂PO₄⁻
+    { t: 6.0,  fn: () => { const pc = innerWidth >= innerHeight; lupaEl.classList.add(pc ? 'longe' : 'mini'); irParaCamera(camExp(CAM_8), true, 1500); } },   // "Ou seja, essa substância": volta pra bancada
+    { t: 8.6,  fn: () => mostrarRotuloAcido(AC_X[2]) },             // "também é um ácido"
+    { t: 10.0, fn: lupaSair },                                      // "Vou colocar a etiqueta": a lupa some em fade
+    { t: 13.4, fn: () => mostrarEtiqueta(2) },                      // "Olha aí:": etiqueta H3PO4
+    { t: 15.1, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Ácido Fosfórico'); } },   // "é o ácido fosfórico!": nome (persistente)
+    { t: 18.7, fn: () => toqueNoMeio(19.4) },                       // silêncio depois de "Ficou mais claro pra você?": espera o toque
+    { t: 25.4, fn: () => { $id('veuTut').classList.add('on'); refri('cola'); } },   // "os refrigerantes de cola": escurece e entra o copo de cola
+    { t: 27.8, fn: () => refri('fos') },                            // "também levam ácido fosfórico". O copo fica até o toque do fim
   ]),
   'dialogo1.4':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena14 },                                          // ácidos escuros voltam ao normal (fade) + pipeta some
@@ -7102,12 +7118,16 @@ const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 // 1.3, "Essa aqui…": posição do professor (mostra os dois béqueres). Com a tela em pé só cabe um: o mesmo zoom, centrado em x
 // 1.3A: em pé, perto de um copo só (x); deitada, a bancada inteira
-const cam13A = x => innerWidth < innerHeight ? cam13Zoom(x) : { theta: 0.024, phi: 1.438, dist: 21, target: [0.4, 2.56, -3.54] };
+const cam13A = x => innerWidth < innerHeight ? cam13Zoom(x) : CAM_EXP;
 const cam13Zoom = x => ({ theta: 0.051, phi: 1.363, dist: 16.33, target: [innerWidth < innerHeight ? x : -1.22, 2.8, -3.58] });
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
 const CAM_5 = { theta: 0.013,  phi: 1.534, dist: 19.36, target: [-0.41, 5.18, 0.84] };   // posição 5
 const CAM_6 = { theta: -0.006, phi: 1.545, dist: 22.71, target: [0.43, 6.91, 0.72] };    // posição 6
 const CAM_7 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 7 (=posição 9)
+// experimento sem zoom (1.3 a 1.3B2): no PC, sempre esta posição; em pé, a de cada cena
+const CAM_EXP = { theta: -0.012, phi: 1.534, dist: 18.5, target: [3.17, 5.99, 0.77] };
+const camExp = emPe => innerWidth < innerHeight ? emPe : CAM_EXP;
+const CAM_INTER = { theta: -0.006, phi: 1.545, dist: 14.81, target: [2.62, 5.26, 0.7] };   // interação do 1.3B no PC
 const CAM_8 = { theta: -0.012, phi: 1.534, dist: 30.61, target: [1.64, 7.74, 0.69] };    // posição 8
 const CAM_QA = { theta: -0.029, phi: 1.551, dist: 21.96, target: [-7.03, 3.81, 0.69] };  // Questão 2 do quiz (4 béqueres à esquerda)
 const CAM_PADRAO = CAM_1;
@@ -11627,8 +11647,9 @@ function digitarDef(texto, t0, t1) {
 }
 // ---------- O ESTÔMAGO (1.3R, v1.269) ----------
 const estomagoEl = $id('estomago'), refriEl = $id('refri');   // refri: o refrigerante e a água com gás do 1.3A
-function refri(parte) { refriEl.classList.remove('parado'); refriEl.classList.add('on', parte); }
-function refriFora() { refriEl.classList.remove('on', 'agua', 'gas', 'parado'); }
+function refri(parte) { refriEl.classList.remove('parado'); if (parte === 'on') refriEl.classList.remove('cola');   // 'cola' não sai no refriFora, pra não trocar de copo durante o fade
+  refriEl.classList.add('on', parte); }
+function refriFora() { refriEl.classList.remove('on', 'agua', 'gas', 'fos', 'parado'); }
 function estomago(parte) { estomagoEl.classList.remove('parado'); estomagoEl.classList.add('on', parte); }
 function estomagoFora() { estomagoEl.classList.remove('on', 'comp', 'ph', 'dig', 'germe', 'parado'); }
 player.addEventListener('pause', () => { if (!player.ended) [estomagoEl, refriEl].forEach(e => e.classList.add('parado')); });   // pausou a fala, pausa o desenho
