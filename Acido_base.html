@@ -2520,7 +2520,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.275.0</div>
+<div id="versao">v1.276.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6267,6 +6267,7 @@ const EVENTOS = {
     { t: 0.0,  fn: () => { iniciarCena13B(); reagents[2].beaker.visible = false; irParaCamera(CAM_8, true, 1500); } },   // fade out da pipeta; escurece HCl/H2CO3 + câmera pos8
     { t: 3.0,  fn: () => { reagents[2].label.visible = false; fade3D(reagents[2].beaker, 1, 800); } },   // "Olha esta outra substância sem rótulo": H3PO4 aparece (sem etiqueta)
     { t: 10.4, fn: pipetaProntaH3PO4 },                             // "testando na água": a pipeta reaparece (acima da água) e libera a interação
+    { t: 15.9, fn: () => { if (innerWidth >= innerHeight) irParaCamera({ theta: -0.006, phi: 1.545, dist: 14.81, target: [2.62, 5.26, 0.7] }, true, 1500); } },   // "Vamos lá! Primeiro…": no PC, a posição da interação (fica até o 1.3B2)
   ]),
   'dialogo1.3B1': () => { /* toca ao encher a pipeta; sem coreografia */ },
   'dialogo1.3B2': () => rodarStory([
