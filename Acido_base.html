@@ -2563,7 +2563,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.312.0</div>
+<div id="versao">v1.314.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5508,6 +5508,31 @@ function tornarVermelho(g, surf) {
   pintarContato(g, surf); g._vermelho = true;
   if (!litmusVermelhoUsado) { litmusVermelhoUsado = true; if (typeof onPapelVermelho === 'function') onPapelVermelho(); }
 }
+// (v1.314) questão do tornassol: a tira não atravessa o vidro. Só entra no béquer por cima (pela boca) e, lá dentro, só sai por cima.
+// O béquer no plano da tira é um retângulo: x em cx ± R, de base até base + H (raio 1,1 e altura 2,6, os de makeBeaker dos reagents).
+function coposVidro() {
+  if (!quiz2Litmus) return [];
+  return reagents.filter(r => r.beaker && r.beaker.visible).map(r => ({ obj: r.beaker, cx: r.beaker.position.x, base: r.beaker.position.y, R: 1.1, H: 2.6 }));
+}
+function tiraDentroDe(g) {   // em qual béquer a tira está agora (ponta abaixo da boca e entre as paredes)
+  const c = coposVidro().find(c => g.position.y - LITMUS_HH < c.base + c.H && Math.abs(g.position.x - c.cx) < c.R);
+  return c ? c.obj : null;
+}
+function tiraVidro(g, nx, ny) {   // corrige o ponto (nx, ny) pedido pra tira g, a partir de onde ela está
+  const m = LITMUS_W / 2 + 0.05;
+  for (const c of coposVidro()) {
+    const topo = c.base + c.H, dentro = [c.cx - (c.R - m), c.cx + (c.R - m)];
+    const prende = () => { nx = Math.min(dentro[1], Math.max(dentro[0], nx)); ny = Math.max(ny, c.base + 0.08 + LITMUS_HH); };
+    if (g._copo === c.obj) {                                      // está dentro: só sai subindo acima da boca
+      if (ny - LITMUS_HH < topo) prende(); else g._copo = null;
+      continue;
+    }
+    if (ny - LITMUS_HH >= topo || Math.abs(nx - c.cx) >= c.R + m) continue;   // acima da boca ou longe do béquer
+    if (g.position.y - LITMUS_HH >= topo - 0.05 && Math.abs(nx - c.cx) <= c.R) { g._copo = c.obj; prende(); }   // desceu pela boca: entra
+    else nx = g.position.x < c.cx ? c.cx - (c.R + m) : c.cx + (c.R + m);   // veio de lado: para no vidro
+  }
+  return [nx, ny];
+}
 // solta a tira: continua sendo a ativa (pode pegar de novo). Na água fica onde está (não afunda/dissolve); no ar cai.
 function soltarPapel(g) {
   const surf = coposMergulho(g.position.x, g.position.y);
@@ -5683,6 +5708,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
     const iniciaArraste = () => {
       if (quiz2Litmus) interagiuQuiz($id('quiz2'), quiz2Audio);   // (v1.307) regra 9: pegou o tornassol na questão 3 -> corta o enunciado
       const qi = quedaTiras.indexOf(papel); if (qi >= 0) quedaTiras.splice(qi, 1);   // se estava caindo/afundando, para
+      papel._copo = tiraDentroDe(papel);   // (v1.314) pra não atravessar o vidro
       raycaster.ray.intersectPlane(dragPlane, planePoint);
       litmusDrag = { id: e.pointerId, offX: planePoint.x - papel.position.x, offY: planePoint.y - papel.position.y, sx: e.clientX, sy: e.clientY, moved: false };
     };
@@ -5735,8 +5761,8 @@ renderer.domElement.addEventListener('pointermove', e => {
     ndc.y = -(e.clientY / innerHeight) * 2 + 1;
     raycaster.setFromCamera(ndc, camera);
     if (papel && raycaster.ray.intersectPlane(dragPlane, planePoint)) {
-      papel.position.x = planePoint.x - litmusDrag.offX;
-      papel.position.y = Math.max(0.6, planePoint.y - litmusDrag.offY);
+      const [vx, vy] = tiraVidro(papel, planePoint.x - litmusDrag.offX, Math.max(0.6, planePoint.y - litmusDrag.offY));   // (v1.314) não atravessa o vidro
+      papel.position.x = vx; papel.position.y = vy;
       papel.position.z = PLANE_Z;
       const surf = coposMergulho(papel.position.x, papel.position.y);
       if (surf != null) tornarVermelho(papel, surf);   // mergulhou -> parte de contato fica vermelha (pode tirar pra ver)
@@ -5922,7 +5948,10 @@ function animate() {
       continue;
     }
     g._vy = (g._vy || 0) - 12 * dt;
-    g.position.y += g._vy * dt;           // cai reto (sem girar, pra não travar na boca)
+    const yq = g.position.y + g._vy * dt;           // cai reto (sem girar, pra não travar na boca)
+    const [xq, yv] = tiraVidro(g, g.position.x, yq);   // (v1.314) caindo na borda do vidro: escorrega pro lado; dentro de um béquer vazio, para no fundo
+    g.position.x = xq; g.position.y = yv;
+    if (yv > yq + 1e-6) { quedaTiras.splice(i, 1); continue; }
     if (g.position.y <= LITMUS_Y) { g.position.y = LITMUS_Y; quedaTiras.splice(i, 1); }   // pousou na mesa
   }
 
@@ -9655,6 +9684,9 @@ function montarCenaQuiz2() {
   irParaCamera(CAM_Q2, true, 1200);
   mostrarLabelsABC();
   quiz2Litmus = true;
+  // (v1.313) o fundo escurece também aqui. Vindo da questão da pipeta (já escuro) continua escuro; senão, escurece quando a câmera chega
+  if (focoK > 0) focoExperimento(true, 300);
+  else setTimeout(() => { if (quiz2Litmus) focoExperimento(true, 900); }, 1200);
   mostrarBlocoTornassol(-1.0, 1.3);         // bloco de tiras azuis à ESQUERDA de A (ponto neutro); reusa a interação do 1.4A
 }
 let quiz2Resp = false;
@@ -9677,6 +9709,7 @@ function abrirQuiz2() {
 function fecharQuiz2() {
   limparTransicao();   // cancela transição pendente (ex.: navegou antes)
   $id('quiz2').classList.remove('show');
+  if (quiz2Litmus && !quizAcidoAtivo) focoExperimento(false, 800);   // (v1.313) o fundo volta
   quiz2Litmus = false;
   limparLabelsABC();
   // na família 1.4 (indicadores) o bloco de tornassol precisa continuar disponível pra mais testes — não limpa aqui
