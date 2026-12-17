@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.325.0</div>
+<div id="versao">v1.325.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -8001,7 +8001,7 @@ function fnFrasco(cx, by, cfg, id, defs) {
   if (cfg.adesivo && !cfg.semRotulo) return '<g>' + content +
     '<path d="' + sil + '" fill="' + cfg.g + '"/>' + gloss +
     '<path d="' + sil + '" fill="none" stroke="' + stroke + '" stroke-width="2.6" stroke-linejoin="round"/>' +
-    stopper + etiquetaSVG(partesFormula(cfg.f), cfg.n || '', cx, by - (bodyTop < by ? (by - bodyTop) * 0.42 : 60), cfg.adesivo) + '</g>';
+    stopper + etiquetaAdesivaSVG(partesFormula(cfg.f), cfg.n || '', cx, by - (bodyTop < by ? (by - bodyTop) * 0.42 : 60), cfg.adesivo) + '</g>';
   const label = cfg.semRotulo ? '' : '<g>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#efe4c6" stroke="#c9b587" stroke-width="1.5"/>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="url(#gLabel)"/>' +
@@ -11333,7 +11333,7 @@ function etiquetaColada(c, src, cx, y, w, h) {
   c.restore();
 }
 // (v1.325) a etiqueta colada como <image> de SVG: centro (cx, cy) e largura lw, em unidades do SVG
-function etiquetaSVG(parts, nome, cx, cy, lw) {
+function etiquetaAdesivaSVG(parts, nome, cx, cy, lw) {   // (nome próprio: etiquetaSVG já existe, é a placa da estante do minigame)
   const k = 4, lh = lw * 300 / 512, arco = lh * 0.07;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil(lw * k + 4); cv.height = Math.ceil((lh + arco) * k + 4);
