@@ -2,6 +2,12 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz2_extra_v4": [
+    [0, 1.73, "Questão 2:"],
+    [1.73, 7.12, "use a pipeta aí pra tirar um pouco de cada substância e misture na água à esquerda."],
+    [7.12, 10.08, "Veja na lupa mágica os íons que elas produzem"],
+    [10.08, 13.36, "e marque a alternativa que contém uma substância ácida."]
+  ],
   "dicaQ5e": [
     [0.0, 6.48, "Faça o caminho de volta: quatro H⁺ e um SiO₄⁴⁻ formam um ácido só."],
     [6.48, 9.12, "Quantos hidrogênios ele precisa ter na fórmula?"]
@@ -215,9 +221,6 @@ var LEGENDAS = {
   "quiz2_v3": [
     [0, 2.92, "Usando papel de tornassol azul aí embaixo,"],
     [2.92, 6.4, "diga qual substância contém um ácido de Arrhenius."]
-  ],
-  "quiz2_extra_v3": [
-    [0, 5.36, "Agora você vai usar a pipeta aí para descobrir qual béquer contém a substância ácida."]
   ],
   "Ex. essaémaisdificil": [
     [0.0, 2.22, "Essa é um pouco mais difícil."]
