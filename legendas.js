@@ -2,6 +2,9 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dicaQ5b_v2": [
+    [0.0, 7.68, "O H₂S tem dois hidrogênios, e cada um sai como H⁺. Então, quantos H⁺ se formam?"]
+  ],
   "quiz2_extra_v4": [
     [0, 1.73, "Questão 2:"],
     [1.73, 7.12, "use a pipeta aí pra tirar um pouco de cada substância e misture na água à esquerda."],
@@ -19,9 +22,6 @@ var LEGENDAS = {
   "dicaQ5c": [
     [0.0, 3.76, "Os dois H⁺ levaram duas cargas positivas."],
     [3.76, 8.96, "Então, o que sobra, o SO₄, fica com duas cargas negativas."]
-  ],
-  "dicaQ5b": [
-    [0.0, 7.84, "O H₂S tem dois hidrogênios, e cada um sai como H⁺. Então, quantos H⁺ se formam?"]
   ],
   "dicaQ5a": [
     [0.0, 4.52, "O hidrogênio sai do ácido sempre como um cátion de carga +1."],
