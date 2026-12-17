@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.320.0</div>
+<div id="versao">v1.322.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6714,8 +6714,8 @@ const EVENTOS = {
   ]),
   'dialogo1.6':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena16 },                                   // prepara a cena (sem texto ainda)
-    { t: 2.0,  fn: () => { limparTelaCena16(); irParaCamera(CAM_2, true, 2000); } },  // limpa a cena (fade) + câmera pra posição 2 (chega ~4s)
-    { t: 4.05, fn: () => cena16El.querySelector('.c16-titulo').classList.add('show') },   // (v1.320) a câmera já está no quadro: "Classificação dos ácidos" se escreve
+    { t: 2.0,  fn: () => { limparTelaCena16(); irParaCamera(q16Cam(null), true, 2000); } },  // limpa a cena (fade) + a câmera enquadra o quadro (chega ~4s)
+    { t: 4.05, fn: cena16Titulo },                                   // (v1.321) a câmera já está no quadro: "Classificação dos ácidos" se escreve NO QUADRO, em giz
     { t: 14.4, fn: mostrarCena16Sub },                               // "a presença ou não de oxigênio": subtítulo "a) Quanto à presença de oxigênio"
     { t: 19.6, fn: mostrarCena16Estantes },                         // "vamos analisar essas duas colunas": duas colunas de frascos (hidrácidos | oxiácidos)
     { t: 23.36, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // "olhe só pra essa coluna": ilumina a esquerda + zoom enquadrando a coluna esquerda
@@ -11251,7 +11251,8 @@ function montarEstante16(el, itens, idBase, grande) {
 // ---- (v1.319) 1.6: os frascos ficam no QUADRO (3D), em dois grupos; a câmera de verdade dá o zoom em cada grupo ----
 // Cada grupo é uma folha no quadro: em cima o nome em giz (escrito letra a letra), embaixo a estante desenhada (o mesmo SVG de antes).
 // Medidas em unidades da cena, no plano do quadro (x para a direita, y para cima, a partir do centro do quadro).
-const Q16_W = 6.4, Q16_CAB = 1.6, Q16_H = Q16_W * 520 / 300 + Q16_CAB, Q16_LX = 4.0, Q16_LY = -1.3, Q16_PX = 160;
+const Q16_W = 6.4, Q16_CAB = 1.6, Q16_H = Q16_W * 520 / 300 + Q16_CAB, Q16_LX = 4.0, Q16_LY = -1.5, Q16_PX = 160;
+const Q16_CW = 16, Q16_CH = 3.0, Q16_CY = 6.75, Q16_CPX = 120;   // (v1.321) faixa do título no alto do quadro
 const Q16 = { g: null, grupos: {}, rodando: false };
 (function montarQuadro16() {
   const g = new THREE.Group(); g.position.set(LOUSA.x, LOUSA.y, LOUSA.z); g.rotation.y = -Math.PI / 2; g.visible = false; scene.add(g);
@@ -11265,7 +11266,32 @@ const Q16 = { g: null, grupos: {}, rodando: false };
     Q16.grupos[lado] = { cv, tex, mat, img: null, nome: lado === 'esq' ? 'Hidrácidos' : 'Oxiácidos',
                          nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 };
   });
+  // (v1.321) o título e o subtítulo também ficam no quadro, em giz, acima dos grupos
+  const cv = _cv(Math.round(Q16_CW * Q16_CPX), Math.round(Q16_CH * Q16_CPX));
+  const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_CW, Q16_CH), mat);
+  m.position.set(0, Q16_CY, 0.06); m.renderOrder = 2; g.add(m);
+  Q16.cab = { cv, tex, mat, titulo: 'Classificação dos ácidos', sub: 'a) Quanto à presença de oxigênio', tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 };
 })();
+function q16DesenhaCab() {
+  const C = Q16.cab, c = C.cv.getContext('2d'), W = C.cv.width, H = C.cv.height, P = Q16_CPX;
+  c.clearRect(0, 0, W, H);
+  c.textBaseline = 'middle'; c.textAlign = 'left';
+  const linha = (txt, k, peso, alt, cor, y) => {
+    if (!k) return;
+    let px = alt * P; c.font = peso + ' ' + px + 'px system-ui, Segoe UI, sans-serif';
+    const w = c.measureText(txt).width; if (w > W * 0.96) { px *= W * 0.96 / w; c.font = peso + ' ' + px + 'px system-ui, Segoe UI, sans-serif'; }
+    c.fillStyle = cor; c.fillText(txt.slice(0, k), (W - c.measureText(txt).width) / 2, y * P);
+  };
+  linha(C.titulo, C.kt, '800', 1.25, '#b9f04a', 0.95);
+  linha(C.sub, C.ks, '700', 0.62, '#f7f9f4', 2.35);
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, H);   // o grão do giz
+  c.globalCompositeOperation = 'source-over';
+  C.tex.needsUpdate = true;
+}
+function cena16Titulo() { Q16.cab.tT = animNow(); Q16.g.visible = true; q16Anda(); }      // "Classificação dos ácidos" se escreve no quadro
+function mostrarCena16Sub() { Q16.cab.sT = animNow(); Q16.g.visible = true; q16Anda(); }  // "a) Quanto à presença de oxigênio" se escreve
 (function mascaraGiz() {   // (v1.319) a máscara com o grão do giz, usada no título e nos subtítulos (CSS --giz)
   const cv = _cv(150, 150), g = cv.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, 150, 150); g.globalCompositeOperation = 'destination-out';
@@ -11311,24 +11337,35 @@ function q16Passo() {
     }
     G.mat.opacity = G.vis; G.mat.color.setScalar(G.luz);
   });
-  Q16.g.visible = Q16.grupos.esq.vis > 0.002 || Q16.grupos.dir.vis > 0.002;
+  const C = Q16.cab; let sujaC = false;
+  for (const [tk, kk, txt] of [['tT', 'kt', C.titulo], ['sT', 'ks', C.sub]]) {
+    if (C[tk] == null) continue;
+    const k = Math.max(0, Math.min(txt.length, Math.floor((ag - C[tk]) / 60) + 1));
+    if (k !== C[kk]) { C[kk] = k; sujaC = true; } if (k < txt.length) mexe = true;
+  }
+  if (sujaC) q16DesenhaCab();
+  { const d = C.visAlvo - C.vis; if (Math.abs(d) > 0.004) { C.vis += d * 0.1; mexe = true; } else C.vis = C.visAlvo; C.mat.opacity = C.vis; }
+  Q16.g.visible = Q16.grupos.esq.vis > 0.002 || Q16.grupos.dir.vis > 0.002 || (C.vis > 0.002 && (C.kt > 0 || C.ks > 0));
   if (mexe) requestAnimationFrame(q16Passo); else Q16.rodando = false;
 }
-function q16Some() { ['esq', 'dir'].forEach(l => { Q16.grupos[l].visAlvo = 0; }); q16Anda(); }
+function q16Some() { ['esq', 'dir'].forEach(l => { Q16.grupos[l].visAlvo = 0; }); Q16.cab.visAlvo = 0; q16Anda(); }
 function q16Zera() {   // some na hora e apaga os nomes
   ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
+  Object.assign(Q16.cab, { tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 }); Q16.cab.mat.opacity = 1; q16DesenhaCab();
   Q16.g.visible = false;
 }
 // câmera que enquadra um retângulo do quadro (centro lx, ly; largura w; altura h), deixando a faixa de cima da tela (topo) pro título
-function camQuadro16(lx, ly, w, h, topo = 0.22) {
+function camQuadro16(lx, ly, w, h, topo = 0.22, emCima = false) {   // emCima: sobrando altura, o retângulo encosta no alto da tela (o que sobra fica embaixo)
   const t = Math.tan(25 * Math.PI / 180), asp = innerWidth / innerHeight, hT = h / (1 - topo);
   const d = Math.max(hT / 2 / t, w / 2 / (t * asp)) * 1.05, V = 2 * d * t;
-  const ty = LOUSA.y + ly + (topo + (1 - topo) / 2 - 0.5) * V;   // o retângulo fica no meio da parte de baixo da tela
+  const ty = emCima ? LOUSA.y + ly + h / 2 + V * 0.03 - V / 2
+                    : LOUSA.y + ly + (topo + (1 - topo) / 2 - 0.5) * V;   // o retângulo fica no meio da parte de baixo da tela
   return { theta: -Math.PI / 2, phi: 1.55, dist: d, target: [LOUSA.x - 0.1, ty, LOUSA.z + lx] };
 }
-const q16Cam = qual => qual === 'esq' ? camQuadro16(-Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H)
-                     : qual === 'dir' ? camQuadro16(Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H)
-                     : camQuadro16(0, Q16_LY, 2 * Q16_LX + Q16_W + 0.8, Q16_H);
+const Q16_TOPO = Q16_CY + Q16_CH / 2, Q16_BASE = Q16_LY - Q16_H / 2;   // (v1.321) o título faz parte do quadro: enquadra do título até a base dos grupos
+const q16Cam = qual => qual === 'esq' ? camQuadro16(-Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H, 0.02, true)
+                     : qual === 'dir' ? camQuadro16(Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H, 0.02, true)
+                     : camQuadro16(0, (Q16_TOPO + Q16_BASE) / 2, Q16_CW, Q16_TOPO - Q16_BASE, 0.02);
 function cena16FormulaGrande(on) {   // remonta as duas estantes (fórmula grande sem nome, ou normal)
   q16Monta('esq', on); q16Monta('dir', on);
   montarEstante16($id('c16fEsq'), C16_HIDRA, 1600, on);
@@ -11380,7 +11417,6 @@ function limparTelaCena16() {
   esconderEquacao(); esconderEqTitulo();
   pipette.visible = false;
 }
-function mostrarCena16Sub() { cena16El.querySelector('.c16-sub').classList.add('show'); }
 function mostrarCena16Estantes() {   // (v1.319) os dois grupos aparecem no quadro e a câmera enquadra os dois
   ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; G.visAlvo = 1; G.luzAlvo = 1; });
   q16Anda(); irParaCamera(q16Cam(null), true, 1500);
