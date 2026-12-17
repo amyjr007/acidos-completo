@@ -2422,6 +2422,7 @@
     width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; transition: scale 1.2s ease; }
   #lupa.longe { scale: .6; }
   #lupa.mini { scale: .46; }
+  #lupa.espelho svg { transform: scaleX(-1); }   /* (v1.311) cabo pro outro lado (questão 2 do quiz); os íons não espelham */
   #lupa.on { display: block; animation: lupaVem .95s cubic-bezier(.2, .9, .3, 1.25) both; }
   #lupa.sai { animation: lupaVai .65s ease both; }
   #lupa .boia { position: absolute; inset: 0; animation: lupaBoia 4.5s ease-in-out .95s infinite alternate; }
@@ -2562,7 +2563,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.310.0</div>
+<div id="versao">v1.311.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9596,8 +9597,8 @@ function fecharQuizAcido() {
 // (v1.309) a lupa mágica acima do béquer de água da questão 2: o cátion na frente (H⁺ verde, Na⁺ branco) e o ânion escuro ao fundo
 function qaLupa(ions) {
   const [cat, an] = ions.map(([b, q]) => b + '<sup>' + q + '</sup>');
-  LUPA.ancora = [QA_X.agua + 0.9, 6.5, 1.5];   // um pouco à direita da água: no celular não encosta na borda
-  if (!LUPA.on) { lupaEntrar(); lupaEl.classList.add('mini'); }
+  LUPA.ancora = [-10.71, 0.85, 1.5];   // (v1.311) posição escolhida pelo professor no modo G: na frente da água
+  if (!LUPA.on) { lupaEntrar(); lupaEl.classList.add('mini', 'espelho'); }
   lupaIons(an, LUPA_H, LUPA_CL, cat, ions[0][0] === 'H' ? '' : 'na');
 }
 function responderQuizAcido(letra, btn) {
@@ -12249,7 +12250,7 @@ function lupaSair() {
   lupaEl.classList.add('sai');
   setTimeout(() => { if (lupaEl.classList.contains('sai')) lupaFora(); }, 700);
 }
-function lupaFora() { LUPA.ancora = null; LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe', 'mini'); }
+function lupaFora() { LUPA.ancora = null; LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe', 'mini', 'espelho'); }
 
 function resetCena13() {
   avisoTornassol(false);
