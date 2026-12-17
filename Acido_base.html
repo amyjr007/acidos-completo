@@ -2563,7 +2563,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.311.0</div>
+<div id="versao">v1.312.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5579,6 +5579,11 @@ function endBulbPress(drag) {
       pipLiquid.material.opacity = 0.9;
       squeezeTime = clock.getElapsedTime();
       tweenPipFill(1, 900);                // enche até o topo (não precisa segurar)
+      if (quizAcidoAtivo) {                // (v1.312) a substância é a do béquer TOCADO (antes era decidida no meio do enchimento: arrastando logo, pegava o béquer vizinho)
+        qaFonte = c.name === 'água' ? null : qaSubstanciaEmX(pipette.position.x);
+        esconderHmaisFade();               // a cada nova coleta, os íons da água somem em fade out
+        if (LUPA.on) { LUPA.ions = []; lupaIonsEl.innerHTML = ''; }   // e os da lupa também
+      }
       // na Q2 do quiz não revela se é ácido (isso é o que o aluno deve descobrir)
       showMsg(quizAcidoAtivo ? (c.name === 'água' ? 'Pipeta cheia de água!' : 'Pipeta cheia da substância ' + (c.letra || '') + '!') : 'Pipeta cheia de ' + (c.name === 'água' ? 'água' : 'ácido') + '!');
     } else {
@@ -5974,14 +5979,7 @@ function animate() {
   }
   // Questão 2 do quiz (interativa): encher numa substância, derramar na água -> aparecem os íons dela
   if (quizAcidoAtivo) {
-    if (!qaEncheu && pipFill > 0.55) {          // encheu: guarda a substância + reseta os íons da água
-      qaEncheu = true;
-      qaFonte = qaSubstanciaEmX(pipette.position.x);
-      esconderHmaisFade();                      // a cada nova coleta, os íons da água somem em fade out
-      if (LUPA.on) { LUPA.ions = []; lupaIonsEl.innerHTML = ''; }   // (v1.309) e os da lupa também
-    } else if (qaEncheu && pipFill < 0.1) {
-      qaEncheu = false;                         // pipeta esvaziou -> pode reencher
-    }
+    // (v1.312) a substância (qaFonte) é guardada no toque que enche, em endBulbPress
     if (demoInterativo.expelindo && pipFill < 0.05) {   // derramou
       demoInterativo.expelindo = false;
       if (qaFonte && Math.abs(pipette.position.x - pipAguaX) < 1.6) {
