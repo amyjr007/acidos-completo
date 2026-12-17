@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.325.1</div>
+<div id="versao">v1.325.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6467,22 +6467,22 @@ const EVENTOS = {
     { t: 0.0,  fn: () => { qgAbrir(0); tituloNaParede(2000, quizGEl.querySelector('.qg-tit')); } },   // "Quiz" já está escrito na parede enquanto a câmera vira para ela
     { t: 2.3,  fn: () => prateleira(null) },                    // a câmera já virou: a prateleira volta aos frascos de sempre
     { t: 5.17, fn: () => digitarFala(QG[0].def, qgPerg) },      // a pergunta é digitada com a fala ("Questão um.")
-    { t: 9.04, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+    { t: 8.8,  fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
   ]),
   'dialogo1.1Q2': () => rodarStory([
     { t: 0.0,  fn: () => qgAbrir(1) },
     { t: 2.38, fn: () => digitarFala(QG[1].def, qgPerg) },      // a pergunta é digitada com a fala ("Questão dois.")
-    { t: 4.88, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+    { t: 4.64, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
   ]),
   'dialogo1.1Q3': () => rodarStory([
     { t: 0.0,  fn: () => qgAbrir(2) },
     { t: 2.39, fn: () => digitarFala(QG[2].def, qgPerg) },      // a pergunta é digitada com a fala ("Questão três.")
-    { t: 5.28, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+    { t: 5.04, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
   ]),
   'dialogo1.1Q4': () => rodarStory([
     { t: 0.0,  fn: () => qgAbrir(3) },
     { t: 1.92, fn: () => digitarFala(QG[3].def, qgPerg) },      // a pergunta é digitada com a fala ("Questão quatro.")
-    { t: 4.56, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
+    { t: 4.32, fn: () => qgRodada(0) },                         // entram os frascos e o Confirmar
   ]),
   'dialogo1.1E': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11E },        // some tudo do 1.1D (saída dramática, some em ~2s)
@@ -7634,7 +7634,7 @@ player.addEventListener('ended', () => {
   // faixa que termina pedindo "toque na tela": o play some e o toque leva à faixa seguinte (regra 7)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].toque) { pedirToque(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].ok) { okMostrar(); return; }
-  if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // quiz dos grupos: quem segue é o Confirmar
+  if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; if (!qgGrade.children.length && quizGEl.classList.contains('on')) qgRodada(0); return; }   // quiz dos grupos: quem segue é o Confirmar (v1.325.2: se a fala acabou antes do cue, os frascos entram aqui)
   // fim do 1.5C: em vez do play, abre o quiz da carga do ânion
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5C') { $id('playBtn').style.display = 'none'; mostrarQuizCarga(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cn') { quizCargaSemPlay(); return; }   // depois da ajuda, o quiz continua esperando
