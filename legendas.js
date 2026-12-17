@@ -2,6 +2,79 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.7B_v4": [
+    [0, 2.24, "Muito bem, vamos ver se você entendeu."],
+    [2.88, 6.16, "Questão 1: esse ácido aqui é…"]
+  ],
+  "dialogo1.6A_v4": [
+    [0, 1.36, "Vamos ver se você entendeu."],
+    [2.27, 5.28, "Questão 1: esse ácido aqui é…"]
+  ],
+  "quizg-4_v4": [
+    [0, 1.2, "E, pra fechar…"],
+    [1.97, 4.56, "Questão 4. Clique nos sais."]
+  ],
+  "quizg-3_v4": [
+    [0, 1.52, "Boa! Agora…"],
+    [2.44, 5.28, "Questão 3. Clique nos óxidos."]
+  ],
+  "quizg-2_v4": [
+    [0, 1.6, "Certo, agora…"],
+    [2.43, 4.88, "Questão 2. Clique nas bases."]
+  ],
+  "quizg-1_v4": [
+    [0, 4.16, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
+    [5.22, 9.04, "Questão 1. Qual desses frascos tem um ácido?"]
+  ],
+  "quiz5-5_v4": [
+    [0, 4.32, "Questão 3: vamos trabalhar com os oxiácidos agora."],
+    [4.4, 8.08, "Qual o NOX do elemento central dos oxiácidos a seguir?"]
+  ],
+  "quiz5-2_v4": [
+    [0, 5.04, "Questão 2: agora vou te dar o nome e você marca a fórmula do hidrácido."],
+    [5.99, 8.48, "O primeiro é ácido iodídrico."]
+  ],
+  "quiz5-1_v4": [
+    [0, 3.68, "Questão 1: qual o nome dos hidrácidos a seguir?"]
+  ],
+  "quiz4-5_v4": [
+    [0, 4.8, "Questão 5: o professor Amauri Júnior testou a condutibilidade elétrica"],
+    [4.88, 10.08, "de três ácidos diferentes, na mesma concentração, e montou a imagem a seguir."],
+    [10.72, 16.24, "Considerando seu conhecimento sobre força dos ácidos, qual deles é o ácido fraco?"]
+  ],
+  "quiz4-4_v4": [
+    [0, 3.52, "Questão 4: analisando os béqueres a seguir,"],
+    [3.6, 6.96, "com três ácidos diferentes na mesma concentração,"],
+    [7.0, 11.12, "você vai tocar neles, organizando em ordem crescente de força."]
+  ],
+  "quiz4-3_v4": [
+    [0, 4.88, "Questão 3: considerando o que você aprendeu sobre a força dos ácidos,"],
+    [5.0, 7.44, "essa grandeza está relacionada a…"]
+  ],
+  "quiz4-2_v4": [
+    [0, 3.44, "Questão 2: agora você vai organizar os ácidos"],
+    [3.52, 6.4, "quanto ao número de hidrogênios ionizáveis."],
+    [6.48, 7.92, "As categorias são essas."],
+    [8.94, 10.24, "Agora é sua vez."],
+    [10.36, 13.12, "Arraste um por um para o quadro corretamente."]
+  ],
+  "quiz4-1_v4": [
+    [0, 2.24, "Muito bem! Questão 1:"],
+    [2.32, 6.72, "olhe atentamente para todos os ácidos abaixo e me ajude a organizá-los"],
+    [6.76, 8.64, "de acordo com o que você aprendeu."]
+  ],
+  "quiz3_v4": [
+    [0, 5.44, "Questão 4: observando a molécula do ácido bromídrico, HBr,"],
+    [5.56, 9.76, "qual alternativa contém os íons que essa molécula produz em solução?"]
+  ],
+  "quiz2_v4": [
+    [0, 4.24, "Questão 3: usando papel de tornassol azul aí embaixo,"],
+    [4.28, 7.68, "diga qual substância contém um ácido de Arrhenius."]
+  ],
+  "quiz1_v4": [
+    [0, 3.04, "Questão 1: observe os frascos a seguir"],
+    [3.28, 6.4, "e marque aquele que contém um ácido de Arrhenius."]
+  ],
   "dicaQ5b_v2": [
     [0.0, 7.68, "O H₂S tem dois hidrogênios, e cada um sai como H⁺. Então, quantos H⁺ se formam?"]
   ],
@@ -31,24 +104,8 @@ var LEGENDAS = {
     [0.0, 3.88, "Pegue cada substância com a pipeta e pingue na água."],
     [3.88, 9.76, "Observe os íons que aparecem: o ácido de Arrhenius é o que libera cátions H⁺ na água."]
   ],
-  "quizg-4_v3": [
-    [0, 2.0, "E, pra fechar…"],
-    [2.0, 4.16, "4. Clique nos sais."]
-  ],
-  "quizg-3_v3": [
-    [0, 2.32, "Boa! Agora…"],
-    [2.32, 4.64, "3. Clique nos óxidos."]
-  ],
-  "quizg-2_v3": [
-    [0, 2.4, "Certo, agora…"],
-    [2.4, 4.72, "2. Clique nas bases."]
-  ],
   "quizg-1b_v3": [
     [0, 2.24, "Quais desses frascos têm ácidos?"]
-  ],
-  "quizg-1_v3": [
-    [0, 5.36, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
-    [5.36, 8.48, "1. Qual desses frascos tem um ácido?"]
   ],
   "dicag-falta_v3": [
     [0.0, 3.68, "Tá quase! Ainda falta marcar algum. Olha de novo."]
@@ -123,19 +180,8 @@ var LEGENDAS = {
     [0, 5.48, "Calma, vamos lembrar que de +5 em diante, o NOX é considerado alto."],
     [5.48, 8.8, "E se o NOX for alto, a terminação é ICO, não é?"]
   ],
-  "quiz5-5_v3": [
-    [0, 2.88, "Vamos trabalhar com os oxiácidos agora."],
-    [2.88, 6.48, "Qual o NOX do elemento central dos oxiácidos a seguir?"]
-  ],
   "quiz5-4_v3": [
     [0, 2.64, "Mais um: ácido cianídrico."]
-  ],
-  "quiz5-2_v3": [
-    [0, 4.62, "Agora vou te dar o nome e você marca a fórmula do hidrácido."],
-    [4.62, 7.04, "O primeiro é ácido iodídrico."]
-  ],
-  "quiz5-1_v3": [
-    [0, 3.84, "Primeira questão: qual o nome dos hidrácidos a seguir?"]
   ],
   "dialogo1.7WH3PO2.H3BO3_v3": [
     [0, 2.08, "Caramba, você errou!"],
@@ -170,57 +216,17 @@ var LEGENDAS = {
   "dialogo1.6W_v3": [
     [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
   ],
-  "dialogo1.7B_v3": [
-    [0, 2.8, "Muito bem, vamos ver se você entendeu."],
-    [2.8, 4.72, "Esse ácido aqui é…"]
-  ],
-  "dialogo1.6A_v3": [
-    [0, 2.2, "Vamos ver se você entendeu."],
-    [2.2, 4.08, "Esse ácido aqui é…"]
-  ],
-  "quiz4-5_v3": [
-    [0, 5.36, "O professor Amauri Júnior testou a condutibilidade elétrica de três ácidos diferentes,"],
-    [5.36, 9.24, "na mesma concentração, e montou a imagem a seguir."],
-    [9.24, 14.32, "Considerando seu conhecimento sobre força dos ácidos, qual deles é o ácido fraco?"]
-  ],
-  "quiz4-4_v3": [
-    [0, 5.36, "Analisando os béqueres a seguir, com três ácidos diferentes na mesma concentração,"],
-    [5.36, 9.36, "você vai tocar neles, organizando em ordem crescente de força."]
-  ],
-  "quiz4-3_v3": [
-    [0, 3.72, "Considerando o que você aprendeu sobre a força dos ácidos,"],
-    [3.72, 6.24, "essa grandeza está relacionada a…"]
-  ],
-  "quiz4-2_v3": [
-    [0, 5.04, "Agora você vai organizar os ácidos quanto ao número de hidrogênios ionizáveis."],
-    [5.04, 7.6, "As categorias são essas."],
-    [7.6, 8.96, "Agora é sua vez."],
-    [8.96, 11.76, "Arraste um por um para o quadro corretamente."]
-  ],
   "quiz4-1A_v3": [
     [0, 2.92, "Certo, e a primeira organização é essa."],
     [2.92, 8.64, "Arraste um a um os frascos com os hidrácidos e oxiácidos nas prateleiras corretamente."]
-  ],
-  "quiz4-1_v3": [
-    [0, 2.96, "Muito bem, vamos para a primeira questão."],
-    [2.96, 7.48, "Olhe atentamente para todos os ácidos abaixo e me ajude a organizá-los"],
-    [7.48, 9.28, "de acordo com o que você aprendeu."]
   ],
   "dica3_v3": [
     [0, 3.84, "O íon liberado pelos ácidos é sempre o H⁺."],
     [3.84, 9.2, "Já o ânion será formado com o que sobra da molécula, ou seja, Br⁻."]
   ],
-  "quiz3_v3": [
-    [0, 4.12, "Observando a molécula do ácido bromídrico, HBr,"],
-    [4.12, 8.32, "qual alternativa contém os íons que essa molécula produz em solução?"]
-  ],
   "dica2_v3": [
     [0, 6.08, "Para saber qual frasco contém o ácido, basta mergulhar o tornassol azul em cada solução."],
     [6.08, 8.64, "Na presença de ácido, ele fica vermelho."]
-  ],
-  "quiz2_v3": [
-    [0, 2.92, "Usando papel de tornassol azul aí embaixo,"],
-    [2.92, 6.4, "diga qual substância contém um ácido de Arrhenius."]
   ],
   "Ex. essaémaisdificil": [
     [0.0, 2.22, "Essa é um pouco mais difícil."]
@@ -1817,9 +1823,6 @@ var LEGENDAS = {
   "dica1_v3": [
     [0.0, 5.18, "Para saber qual frasco contém o ácido, basta olhar para os íons em solução."],
     [5.18, 8.16, "Procure o frasco que contém cátions H⁺."]
-  ],
-  "quiz1_v3": [
-    [0.0, 4.96, "Observe os frascos a seguir e marque aquele que contém um ácido de Arrhenius."]
   ],
   "dialogo0_v3": [
     [0.0, 5.16, "Olá… Seja bem-vindo a mais uma aula audiovisual interativa desenvolvida pelo"],
