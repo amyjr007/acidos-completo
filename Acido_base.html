@@ -1500,6 +1500,12 @@
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .25, 1.3);
   }
   #cena16 .c16-sub.show { opacity: 1; transform: none; }
+  /* (v1.319) textura de giz (a máscara --giz é gerada no script) e entrada como se estivesse sendo escrito */
+  #cena16 .c16-titulo, #cena16 .c16-sub, #cena17 .c17-sub, #cena18 .c18-sub {
+    -webkit-mask-image: var(--giz); mask-image: var(--giz); -webkit-mask-size: 150px; mask-size: 150px; }
+  #cena16 .c16-titulo.show, #cena16 .c16-sub.show { animation: gizEscreve 1.5s steps(26, end) both; }
+  #cena16 .c16-sub.show { animation-duration: 1.7s; animation-timing-function: steps(32, end); }
+  @keyframes gizEscreve { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -2% -30% 0); } }
   /* ---- Cena do dialogo1.9: nomenclatura dos ácidos (na parede, câmera na posição 2) ---- */
   #cena19 { position: fixed; inset: 0; z-index: 42; pointer-events: none; }
   #cena19 .c19-titulo {   /* mesmo estilo dramático de "Classificação dos ácidos" */
@@ -1764,9 +1770,6 @@
     transition: transform .8s cubic-bezier(.3, .8, .35, 1), translate .9s ease;
   }
   /* (v1.318) esperando o toque: a câmera chega mais perto da coluna e passeia da fileira de cima até a de baixo */
-  #cena16.zoom-esq.passeia .c16-estantes { transform: scale(2.8) translateX(21%); }
-  #cena16.passeia.anda .c16-estantes { animation: c16Passeia 9s ease-in-out infinite; }
-  @keyframes c16Passeia { 0%, 100% { translate: 0 0; } 25% { translate: 0 var(--c16Cima, 0px); } 75% { translate: 0 var(--c16Baixo, 0px); } }
   #cena16.passeia .c16-titulo.show, #cena16.passeia .c16-sub.show { opacity: 0; }   /* enquanto passeia, o título sai (os frascos passam por ali) */
   #cena16.zoom-esq .c16-estantes { transform: scale(2) translateX(21%); }    /* enquadra a coluna esquerda */
   #cena16.zoom-dir .c16-estantes { transform: scale(2) translateX(-21%); }   /* enquadra a coluna direita */
@@ -2570,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.318.0</div>
+<div id="versao">v1.319.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11240,36 +11243,120 @@ function montarEstante16(el, itens, idBase, grande) {
     bottles += fnFrasco(cx, by, cfg, id++, defs);
   });
   C16_BY.forEach(by => { shelves += '<rect x="6" y="' + (by + 3) + '" width="288" height="8" rx="3" fill="#7a5a30" stroke="#3a2916" stroke-width="1.6"/>'; });
-  el.innerHTML = '<svg viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + shelves + bottles + '</svg>';
+  const svg = '<svg viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + shelves + bottles + '</svg>';
+  if (el) el.innerHTML = svg;
+  return svg;
 }
+// ---- (v1.319) 1.6: os frascos ficam no QUADRO (3D), em dois grupos; a câmera de verdade dá o zoom em cada grupo ----
+// Cada grupo é uma folha no quadro: em cima o nome em giz (escrito letra a letra), embaixo a estante desenhada (o mesmo SVG de antes).
+// Medidas em unidades da cena, no plano do quadro (x para a direita, y para cima, a partir do centro do quadro).
+const Q16_W = 6.4, Q16_CAB = 1.6, Q16_H = Q16_W * 520 / 300 + Q16_CAB, Q16_LX = 4.0, Q16_LY = -1.3, Q16_PX = 160;
+const Q16 = { g: null, grupos: {}, rodando: false };
+(function montarQuadro16() {
+  const g = new THREE.Group(); g.position.set(LOUSA.x, LOUSA.y, LOUSA.z); g.rotation.y = -Math.PI / 2; g.visible = false; scene.add(g);
+  Q16.g = g;
+  ['esq', 'dir'].forEach(lado => {
+    const cv = _cv(Math.round(Q16_W * Q16_PX), Math.round(Q16_H * Q16_PX));
+    const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, opacity: 0 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_W, Q16_H), mat);
+    m.position.set(lado === 'esq' ? -Q16_LX : Q16_LX, Q16_LY, 0.06); m.renderOrder = 2; g.add(m);
+    Q16.grupos[lado] = { cv, tex, mat, img: null, nome: lado === 'esq' ? 'Hidrácidos' : 'Oxiácidos',
+                         nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 };
+  });
+})();
+(function mascaraGiz() {   // (v1.319) a máscara com o grão do giz, usada no título e nos subtítulos (CSS --giz)
+  const cv = _cv(150, 150), g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 150, 150); g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${0.3 + Math.random() * 0.6})`; g.fillRect(Math.random() * 150, Math.random() * 150, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6); }
+  document.documentElement.style.setProperty('--giz', `url(${cv.toDataURL()})`);
+})();
+function q16Desenha(lado) {
+  const G = Q16.grupos[lado], c = G.cv.getContext('2d'), W = G.cv.width, hc = Q16_CAB * Q16_PX;
+  c.clearRect(0, 0, W, G.cv.height);
+  if (G.img) c.drawImage(G.img, 0, hc, W, W * 520 / 300);
+  if (G.k > 0) {   // o nome, em giz verde
+    c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
+    c.font = '800 ' + Math.round(hc * 0.6) + 'px system-ui, Segoe UI, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left';
+    const x0 = (W - c.measureText(G.nome).width) / 2, y = hc * 0.56, parte = G.nome.slice(0, G.k);
+    c.fillStyle = '#b9f04a'; c.fillText(parte, x0, y);
+    if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#d4ff6a'; c.shadowBlur = 60 * G.br; c.fillStyle = '#eaffb0'; c.fillText(parte, x0, y); c.fillText(parte, x0, y); }
+    c.globalAlpha = 1; c.shadowBlur = 0;
+    c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, hc);   // o grão do giz
+    c.restore();
+  }
+  G.tex.needsUpdate = true;
+}
+function q16Monta(lado, grande) {   // (re)desenha a estante do grupo (fórmula grande sem nome, ou normal)
+  const G = Q16.grupos[lado];
+  const svg = montarEstante16(null, lado === 'esq' ? C16_HIDRA : C16_OXI, lado === 'esq' ? 1600 : 1620, grande).replace('<svg ', '<svg width="900" height="1560" ');
+  const img = new Image(); img.onload = () => { G.img = img; q16Desenha(lado); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function q16Anda() { if (!Q16.rodando) { Q16.rodando = true; requestAnimationFrame(q16Passo); } }
+function q16Passo() {
+  const ag = animNow(); let mexe = false;
+  ['esq', 'dir'].forEach(l => {
+    const G = Q16.grupos[l]; let suja = false;
+    if (G.nomeT != null) { const k = Math.max(0, Math.min(G.nome.length, Math.floor((ag - G.nomeT) / 85) + 1)); if (k !== G.k) { G.k = k; suja = true; } if (k < G.nome.length) mexe = true; }
+    if (G.pulsaT != null) {   // brilha e apaga em 1,3 s
+      const t = (ag - G.pulsaT) / 1300;
+      if (t < 1) { G.br = Math.sin(Math.PI * t); mexe = true; } else { G.pulsaT = null; G.br = 0; }
+      suja = true;
+    }
+    if (suja) q16Desenha(l);
+    for (const [v, a] of [['luz', 'luzAlvo'], ['vis', 'visAlvo']]) {
+      const d = G[a] - G[v]; if (Math.abs(d) > 0.004) { G[v] += d * 0.1; mexe = true; } else G[v] = G[a];
+    }
+    G.mat.opacity = G.vis; G.mat.color.setScalar(G.luz);
+  });
+  Q16.g.visible = Q16.grupos.esq.vis > 0.002 || Q16.grupos.dir.vis > 0.002;
+  if (mexe) requestAnimationFrame(q16Passo); else Q16.rodando = false;
+}
+function q16Some() { ['esq', 'dir'].forEach(l => { Q16.grupos[l].visAlvo = 0; }); q16Anda(); }
+function q16Zera() {   // some na hora e apaga os nomes
+  ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
+  Q16.g.visible = false;
+}
+// câmera que enquadra um retângulo do quadro (centro lx, ly; largura w; altura h), deixando a faixa de cima da tela (topo) pro título
+function camQuadro16(lx, ly, w, h, topo = 0.22) {
+  const t = Math.tan(25 * Math.PI / 180), asp = innerWidth / innerHeight, hT = h / (1 - topo);
+  const d = Math.max(hT / 2 / t, w / 2 / (t * asp)) * 1.05, V = 2 * d * t;
+  const ty = LOUSA.y + ly + (topo + (1 - topo) / 2 - 0.5) * V;   // o retângulo fica no meio da parte de baixo da tela
+  return { theta: -Math.PI / 2, phi: 1.55, dist: d, target: [LOUSA.x - 0.1, ty, LOUSA.z + lx] };
+}
+const q16Cam = qual => qual === 'esq' ? camQuadro16(-Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H)
+                     : qual === 'dir' ? camQuadro16(Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H)
+                     : camQuadro16(0, Q16_LY, 2 * Q16_LX + Q16_W + 0.8, Q16_H);
 function cena16FormulaGrande(on) {   // remonta as duas estantes (fórmula grande sem nome, ou normal)
+  q16Monta('esq', on); q16Monta('dir', on);
   montarEstante16($id('c16fEsq'), C16_HIDRA, 1600, on);
   montarEstante16($id('c16fDir'), C16_OXI, 1620, on);
 }
-// (v1.318) no toque na tela do 1.6: a "câmera" sobe e desce devagar pela coluna enquadrada. Ao parar, volta suave pro meio.
+// (v1.319) no toque na tela do 1.6: a câmera chega perto da coluna dos hidrácidos e passeia de cima a baixo (o título sai).
+// O próximo movimento de câmera (camGen) encerra o passeio.
 function cena16Passeia(on) {
-  const est = cena16El.querySelector('.c16-estantes');
-  clearTimeout(cena16Passeia._t);
-  if (on) {
-    est.style.translate = '';
-    cena16El.classList.add('passeia');                     // aproxima (transição de .8 s)…
-    cena16Passeia._t = setTimeout(() => {                  // …e, já perto, mede até onde ir: o topo da coluna e a última fileira (acima do "Toque na tela")
-      if (!cena16El.classList.contains('passeia')) return;
-      const col = $id('c16Esq').getBoundingClientRect();
-      est.style.setProperty('--c16Cima', Math.max(0, innerHeight * 0.06 - col.top) + 'px');
-      est.style.setProperty('--c16Baixo', Math.min(0, innerHeight - 185 - col.bottom) + 'px');
-      cena16El.classList.add('anda');
-    }, 900);
-    return;
-  }
-  if (!cena16El.classList.contains('passeia')) return;
-  est.style.translate = getComputedStyle(est).translate;   // congela onde está…
-  cena16El.classList.remove('passeia', 'anda'); void est.offsetWidth;
-  est.style.translate = '0px 0px';                         // …e volta ao meio com a transição
+  cena16El.classList.toggle('passeia', on);
+  if (!on) return;
+  const t = Math.tan(25 * Math.PI / 180), asp = innerWidth / innerHeight;
+  const V = Math.max(Q16_W * 0.72 / asp, Q16_H * 0.55), d = V / 2 / t;   // altura que a tela mostra: os frascos cabem de lado a lado e ainda sobra o que percorrer
+  const topo = Q16_LY + Q16_H / 2, base = Q16_LY - Q16_H / 2;
+  const yCima = LOUSA.y + topo - V / 2 + 0.2, yBaixo = LOUSA.y + base + V * 0.33;   // embaixo sobra espaço pro "Toque na tela"
+  const cam = y => ({ theta: -Math.PI / 2, phi: 1.55, dist: d, target: [LOUSA.x - 0.1, y, LOUSA.z - Q16_LX] });
+  irParaCamera(cam(yCima), true, 1100);
+  const gen = camGen;
+  setTimeout(() => {
+    if (gen !== camGen) return;
+    const t0 = animNow();
+    (function passo() {
+      if (gen !== camGen) return;
+      target.y = yCima + (yBaixo - yCima) * (1 - Math.cos(Math.PI * (animNow() - t0) / 4500)) / 2;
+      updateCamera(); requestAnimationFrame(passo);
+    })();
+  }, 1150);
 }
-function cena16Zoom(qual) {   // enquadra (zoom) a coluna esquerda ou direita; null = sem zoom
-  cena16El.classList.toggle('zoom-esq', qual === 'esq');
-  cena16El.classList.toggle('zoom-dir', qual === 'dir');
+function cena16Zoom(qual) {   // (v1.319) a câmera enquadra o grupo da esquerda, o da direita ou os dois (null)
+  irParaCamera(q16Cam(qual), true, 1400);
 }
 function iniciarCena16() {
   cena16El.setAttribute('aria-hidden', 'false');
@@ -11277,6 +11364,7 @@ function iniciarCena16() {
   cena16El.querySelectorAll('.c16-col').forEach(c => c.classList.remove('apagada'));
   cena16El.querySelectorAll('.c16-nome').forEach(n => n.classList.remove('show', 'pulsa'));
   cena16El.querySelector('.c16-sub').classList.remove('show');
+  q16Zera();
   cena16FormulaGrande(false);   // (re)monta no tamanho normal, com nomes
   cena16El.querySelector('.c16-titulo').classList.add('show');   // título no topo (t0)
 }
@@ -11292,18 +11380,18 @@ function limparTelaCena16() {
   pipette.visible = false;
 }
 function mostrarCena16Sub() { cena16El.querySelector('.c16-sub').classList.add('show'); }
-function mostrarCena16Estantes() { cena16El.classList.add('montada'); }
-function cena16Ilumina(qual) {   // acende uma coluna e apaga a outra (fade)
-  $id('c16Esq').classList.toggle('apagada', qual !== 'esq');
-  $id('c16Dir').classList.toggle('apagada', qual !== 'dir');
+function mostrarCena16Estantes() {   // (v1.319) os dois grupos aparecem no quadro e a câmera enquadra os dois
+  ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; G.visAlvo = 1; G.luzAlvo = 1; });
+  q16Anda(); irParaCamera(q16Cam(null), true, 1500);
 }
-function cena16IluminaAmbas() { $id('c16Esq').classList.remove('apagada'); $id('c16Dir').classList.remove('apagada'); }   // as duas acesas (fade)
-function cena16Nome(qual) { (qual === 'esq' ? $id('c16Esq') : $id('c16Dir')).querySelector('.c16-nome').classList.add('show'); }
-function cena16Pulsa(qual) {
-  const el = (qual === 'esq' ? $id('c16Esq') : $id('c16Dir')).querySelector('.c16-nome');
-  el.classList.remove('pulsa'); void el.offsetWidth; el.classList.add('pulsa');
+function cena16Ilumina(qual) {   // acende um grupo e apaga o outro (fade)
+  Q16.grupos.esq.luzAlvo = qual === 'esq' ? 1 : 0.28; Q16.grupos.dir.luzAlvo = qual === 'dir' ? 1 : 0.28; q16Anda();
 }
+function cena16IluminaAmbas() { Q16.grupos.esq.luzAlvo = Q16.grupos.dir.luzAlvo = 1; q16Anda(); }   // os dois acesos (fade)
+function cena16Nome(qual) { const G = Q16.grupos[qual]; if (G.nomeT == null) { G.nomeT = animNow(); q16Anda(); } }   // o nome se escreve em giz
+function cena16Pulsa(qual) { Q16.grupos[qual].pulsaT = animNow(); q16Anda(); }
 function esconderCena16() {
+  q16Some();
   cena16El.setAttribute('aria-hidden', 'true');
   cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir', 'passeia', 'anda'); cena16El.querySelector('.c16-estantes').style.translate = '';
   cena16El.querySelector('.c16-titulo').classList.remove('show');
@@ -11730,6 +11818,7 @@ function qmRenderFrasco(f) {
   $id('qmFrasco').innerHTML = '<svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
 }
 function iniciarQuizMini() {
+  if (Q16.g.visible) { q16Some(); irParaCamera(CAM_2, true, 1200); }   // (v1.319) os frascos do quadro saem e a câmera volta pro quadro inteiro
   cena16El.setAttribute('aria-hidden', 'false');
   cena16El.querySelector('.c16-titulo').classList.add('show');
   const subA = cena16El.querySelector('.c16-sub'); subA.classList.add('show'); subA.style.cssText = '';
