@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.322.0</div>
+<div id="versao">v1.323.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6720,8 +6720,8 @@ const EVENTOS = {
     { t: 19.6, fn: mostrarCena16Estantes },                         // "vamos analisar essas duas colunas": duas colunas de frascos (hidrácidos | oxiácidos)
     { t: 23.36, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // "olhe só pra essa coluna": ilumina a esquerda + zoom enquadrando a coluna esquerda
     { t: 31.12, fn: () => cena16Nome('esq') },                      // "hidrácidos!": "Hidrácidos" no topo da estante esquerda
-    { t: 36.0, fn: () => { cena16Passeia(true); toqueNoMeio(36.5, true); } },   // silêncio depois de "mais comuns na química!": a câmera sobe e desce pelos frascos e espera o toque na tela
-    { t: 37.6, fn: () => { cena16Passeia(false); cena16Ilumina('dir'); cena16FormulaGrande(true); cena16Zoom('dir'); } },  // "essa outra coluna": ilumina a direita + fórmulas grandes (sem nome) + zoom na coluna direita
+    { t: 36.0, fn: () => { irParaCamera({ theta: -1.571, phi: 1.55, dist: 13.07, target: [27.4, 9.29, 1.54] }, true, 1400); toqueNoMeio(36.5, true); } },   // (v1.323) zoom in fixo (posição do professor) e espera o toque   // silêncio depois de "mais comuns na química!": a câmera sobe e desce pelos frascos e espera o toque na tela
+    { t: 37.6, fn: () => { cena16Ilumina('dir'); cena16FormulaGrande(true); cena16Zoom('dir'); } },  // "essa outra coluna": ilumina a direita + fórmulas grandes (sem nome) + zoom na coluna direita
     { t: 43.68, fn: () => cena16Nome('dir') },                      // "oxiácidos!": "Oxiácidos" no topo da estante direita
     { t: 46.24, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },  // "Sem oxigênio": tira o zoom (mostra as duas prateleiras) + clareia a esquerda
     { t: 47.44, fn: () => cena16Pulsa('esq') },                     // "hidrácidos": pulsa "Hidrácidos"
