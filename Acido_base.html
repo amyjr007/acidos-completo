@@ -314,6 +314,8 @@
     box-shadow: 0 6px 16px rgba(0, 0, 0, .4); transition: transform .15s ease, opacity .3s ease;
   }
   #repete[hidden] { display: none; }
+  /* (v1.317) nos quizzes não tem o ↺ ("voltar a última fala") */
+  body:has(:is(#quiz1, #quizAcido, #quiz2, #quiz3, #quiz4, #quiz5, #quizF, #quizMini, #quizMini2, #quizFim, #qmFim, #qm2Fim).show, #quizG.on) #repete { display: none !important; }
   #repete svg { width: 20px; height: 20px; }
   #repete:active { transform: scale(.9); }
 
@@ -2563,7 +2565,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.316.0</div>
+<div id="versao">v1.317.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
