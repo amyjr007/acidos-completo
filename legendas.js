@@ -1182,10 +1182,10 @@ var LEGENDAS = {
     [4.56, 7.36, "A carga do ânion só pode ser menos três, né?!"],
     [7.36, 10.76, "Perfeito! Parabéns, você entendeu!"]
   ],
-  "dialogo1.5D_v2": [
-    [0.0, 4.32, "Olha, sobre equações de ionização, é basicamente isso."],
-    [4.32, 8.08, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
-    [8.08, 10.04, "Toca ali pra gente começar!"]
+  "dialogo1.5D_v3": [
+    [0.0, 4.16, "Olha, sobre equações de ionização, é basicamente isso."],
+    [4.16, 8.0, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
+    [8.0, 9.36, "Toca ali pra gente começar!"]
   ],
   "dialogo1.6_v2": [
     [0.0, 2.88, "Muito bem, vamos dar continuidade ao assunto!"],
@@ -1651,8 +1651,8 @@ var LEGENDAS = {
     [4.24, 8.32, "Já o ânion é formado com o que sobra da molécula, ou seja,"],
     [8.32, 10.28, "bê érri menos."]
   ],
-  "quiz1_v2": [
-    [0.0, 3.56, "Qual dos frascos contém um ácido de Arrhenius?"]
+  "quiz1_v3": [
+    [0.0, 4.96, "Observe os frascos a seguir e marque aquele que contém um ácido de Arrhenius."]
   ],
   "quiz2_v2": [
     [0.0, 5.36, "Usando o papel de tornassol azul aí embaixo, descubra qual frasco contém um ácido de"],
