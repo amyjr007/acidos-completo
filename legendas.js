@@ -2,6 +2,25 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dica3_v3": [
+    [0, 3.84, "O íon liberado pelos ácidos é sempre o H⁺."],
+    [3.84, 9.2, "Já o ânion será formado com o que sobra da molécula, ou seja, Br⁻."]
+  ],
+  "quiz3_v3": [
+    [0, 4.12, "Observando a molécula do ácido bromídrico, HBr,"],
+    [4.12, 8.32, "qual alternativa contém os íons que essa molécula produz em solução?"]
+  ],
+  "dica2_v3": [
+    [0, 6.08, "Para saber qual frasco contém o ácido, basta mergulhar o tornassol azul em cada solução."],
+    [6.08, 8.64, "Na presença de ácido, ele fica vermelho."]
+  ],
+  "quiz2_v3": [
+    [0, 2.92, "Usando papel de tornassol azul aí embaixo,"],
+    [2.92, 6.4, "diga qual substância contém um ácido de Arrhenius."]
+  ],
+  "quiz2_extra_v3": [
+    [0, 5.36, "Agora você vai usar a pipeta aí para descobrir qual béquer contém a substância ácida."]
+  ],
   "Ex. essaémaisdificil": [
     [0.0, 2.22, "Essa é um pouco mais difícil."]
   ],
@@ -1638,36 +1657,12 @@ var LEGENDAS = {
     [36.64, 40.68, "inorgânicas, como o gás carbônico e o ácido carbônico,"],
     [40.68, 43.0, "que você vai conhecer daqui a pouco."]
   ],
-  "dica1_v2": [
-    [0.0, 3.52, "Pra descobrir, olhe os íons em cada solução."],
-    [3.52, 7.72, "Procure o frasco em que o único cátion é o H⁺."]
-  ],
-  "dica2_v2": [
-    [0.0, 3.84, "Mergulhe o papel de tornassol azul em cada solução."],
-    [3.84, 7.16, "Na presença de ácido, ele fica vermelho."]
-  ],
-  "dica3_v2": [
-    [0.0, 4.24, "O cátion liberado pelos ácidos é sempre o H⁺!"],
-    [4.24, 8.32, "Já o ânion é formado com o que sobra da molécula, ou seja,"],
-    [8.32, 10.28, "bê érri menos."]
-  ],
   "dica1_v3": [
     [0.0, 5.18, "Para saber qual frasco contém o ácido, basta olhar para os íons em solução."],
     [5.18, 8.16, "Procure o frasco que contém cátions H⁺."]
   ],
   "quiz1_v3": [
     [0.0, 4.96, "Observe os frascos a seguir e marque aquele que contém um ácido de Arrhenius."]
-  ],
-  "quiz2_v2": [
-    [0.0, 5.36, "Usando o papel de tornassol azul aí embaixo, descubra qual frasco contém um ácido de"],
-    [5.36, 6.76, "Arrhenius."]
-  ],
-  "quiz2_extra_v2": [
-    [0.0, 6.12, "Agora você vai usar a pipeta aí pra descobrir qual béquer contém a substância ácida."]
-  ],
-  "quiz3_v2": [
-    [0.0, 4.28, "Observando a molécula do ácido bromídrico, H bê érri,"],
-    [4.28, 8.28, "qual alternativa mostra os íons que ela produz na água?"]
   ],
   "quiz4-1_v2": [
     [0.0, 6.04, "Muito bem, vamos pra primeira questão: olhe com atenção pra todos os ácidos abaixo e"],
