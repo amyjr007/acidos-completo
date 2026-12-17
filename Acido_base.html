@@ -2561,7 +2561,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.303.0</div>
+<div id="versao">v1.304.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6246,15 +6246,15 @@ const FAIXAS = [
   { id: 'dialogo3',      arquivo: 'audios/dialogo3.mp3',      titulo: 'Diálogo 3 — Ex.03 HIO4 (atalho)' },
   { id: 'dialogo3A',     arquivo: 'audios/dialogo3A.mp3',     titulo: 'Diálogo 3A — HIO4 na tabela' },
   { id: 'dialogo3AR',    arquivo: 'audios/dialogo3AR.mp3',    titulo: 'Diálogo 3A (acerto)' },
-  { id: 'dialogo3AW',    arquivo: 'audios/dialogo3AW.mp3',    titulo: 'Diálogo 3A (erro)' },
+  { id: 'dialogo3AW',    arquivo: 'audios/dialogo3AW_v3.mp3',    titulo: 'Diálogo 3A (erro)' },
   { id: 'dialogo3B',     arquivo: 'audios/dialogo3B.mp3',     titulo: 'Diálogo 3B' },
   { id: 'dialogo3BR',    arquivo: 'audios/dialogo3BR.mp3',    titulo: 'Diálogo 3B (acerto) — Ácido Hiperiódico' },
-  { id: 'dialogo3BW',    arquivo: 'audios/dialogo3BW.mp3',    titulo: 'Diálogo 3B (erro)' },
+  { id: 'dialogo3BW',    arquivo: 'audios/dialogo3BW_v3.mp3',    titulo: 'Diálogo 3B (erro)' },
   { id: 'dialogo4',      arquivo: 'audios/dialogo4.mp3',      titulo: 'Diálogo 4 — Encerramento' },
-  { id: 'quiz5-1',       arquivo: 'audios/quiz5-1.mp3',       titulo: 'Quiz 5 — Questão 01 (nome dos hidrácidos)' },
-  { id: 'quiz5-2',       arquivo: 'audios/quiz5-2.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
-  { id: 'quiz5-4',       arquivo: 'audios/quiz5-4.mp3',       titulo: 'Quiz 5 — Q02 item c (Ácido Cianídrico)' },
-  { id: 'quiz5-5',       arquivo: 'audios/quiz5-5.mp3',       titulo: 'Quiz 5 — Questão 03 (nox central)' },
+  { id: 'quiz5-1',       arquivo: 'audios/quiz5-1_v3.mp3',       titulo: 'Quiz 5 — Questão 01 (nome dos hidrácidos)' },
+  { id: 'quiz5-2',       arquivo: 'audios/quiz5-2_v3.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
+  { id: 'quiz5-4',       arquivo: 'audios/quiz5-4_v3.mp3',       titulo: 'Quiz 5 — Q02 item c (Ácido Cianídrico)' },
+  { id: 'quiz5-5',       arquivo: 'audios/quiz5-5_v3.mp3',       titulo: 'Quiz 5 — Questão 03 (nox central)' },
 ];
 
 // EVENTOS: cada função roda quando a faixa correspondente COMEÇA a tocar.
@@ -7149,19 +7149,20 @@ const EVENTOS = {
     { t: 36.0, fn: () => { $id('c3cNome2').classList.add('show'); c19Digitar('c3c2Nome', 'Ácido Periódico', 36.0, 37.5); } },   // 2ª linha: "Ácido Periódico"
   ]),
   'dialogo3BW': () => rodarStory([       // erro: re-explica e monta "Ácido Hiperiódico" (mesmas palavras/posições do 3BR)
+    // (v1.304) dialogo3BW_v3: o erro com a voz 2 (0–7,84 s) e a explicação com a voz 1 (de 8,84 s)
     { t: 0.0,  fn: c3brInicio },                                    // mesma preparação do 3BR (nomes limpos; "ico" segue visível)
-    { t: 3.0,  fn: () => c2cgBig('c3i7', true) },                   // aumenta o +7 (acima do Iodo)
-    { t: 8.0,  fn: () => c3PrefShow('hiper') },                     // "hiper" (carmim) à esquerda do "ico", na mesma linha (mesma posição do 3BR)
-    { t: 15.9, fn: () => $id('c3PrefT').classList.add('big') },     // aumenta "hiper"
-    { t: 18.0, fn: () => $id('c3IcoT').classList.add('big') },      // aumenta "ico"
-    { t: 20.7, fn: () => { $id('c3cNome').classList.add('show'); c19Digitar('c3cAcido', 'Ácido', 20.7, 21.6); } },   // digita "Ácido"
-    { t: 22.0, fn: () => c19Digitar('c3cHiper', 'hiper', 22.0, 22.9) },   // "hiper"
-    { t: 23.0, fn: () => c19Digitar('c3cIodo', 'iodo', 23.0, 23.9) },     // "iodo"
-    { t: 24.0, fn: () => c19Digitar('c3cIco', 'ico', 24.0, 24.6) },       // "ico"
-    { t: 27.0, fn: () => { c19Limpar('c3cHiper'); c19Limpar('c3cIco'); c19Digitar('c3cIodo', 'Hiperiódico', 27.0, 28.0); } },   // apaga hiper/iodo/ico e escreve "Hiperiódico"
-    { t: 31.0, fn: () => { pausaCurta(1000); playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // pausa de 1s + comemoração
-    { t: 37.4, fn: () => c3PrefTrocar('per') },                     // "hiper" sai e "per" entra no lugar (esquema)
-    { t: 39.9, fn: () => { $id('c3cNome2').classList.add('show'); c19Digitar('c3c2Nome', 'Ácido Periódico', 39.9, 41.4); } },   // 2ª linha: "Ácido Periódico"
+    { t: 2.68, fn: () => c2cgBig('c3i7', true) },                   // "mais sete": aumenta o +7 (acima do Iodo)
+    { t: 6.64, fn: () => c3PrefShow('hiper') },                     // "prefixo hiper": "hiper" (carmim) à esquerda do "ico"
+    { t: 13.88, fn: () => { c2cgBig('c3i7', false); $id('c3PrefT').classList.add('big'); } },   // "(tem) prefixo hiper": aumenta "hiper" (o +7 volta ao normal)
+    { t: 15.08, fn: () => { $id('c3PrefT').classList.remove('big'); $id('c3IcoT').classList.add('big'); } },   // "terminação é ico": aumenta "ico" (o "hiper" volta ao normal)
+    { t: 18.36, fn: () => { $id('c3cNome').classList.add('show'); c19Digitar('c3cAcido', 'Ácido', 18.36, 19.2); } },   // digita "Ácido"
+    { t: 19.48, fn: () => c19Digitar('c3cHiper', 'hiper', 19.48, 20.3) },   // "hiper"
+    { t: 20.6, fn: () => c19Digitar('c3cIodo', 'iodo', 20.6, 21.4) },     // "iodo"
+    { t: 21.72, fn: () => c19Digitar('c3cIco', 'ico', 21.72, 22.2) },     // "ico"
+    { t: 23.48, fn: () => { c19Limpar('c3cHiper'); c19Limpar('c3cIco'); c19Digitar('c3cIodo', 'Hiperiódico', 23.48, 24.72); } },   // "Ácido hiperiódico": apaga hiper/iodo/ico e escreve "Hiperiódico"
+    { t: 26.76, fn: () => { pausaCurta(1000); playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // fim de "tá aí!": pausa de 1s + comemoração
+    { t: 32.12, fn: () => c3PrefTrocar('per') },                    // "o termo per": "hiper" sai e "per" entra no lugar (esquema)
+    { t: 35.32, fn: () => { $id('c3cNome2').classList.add('show'); c19Digitar('c3c2Nome', 'Ácido Periódico', 35.32, 36.84); } },   // "ácido periódico": 2ª linha
   ]),
   'dialogo4': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
     { t: 0.0, fn: () => {
@@ -10979,19 +10980,19 @@ function c3PrefTrocar(txt) {   // fade out do atual, troca o texto e fade in
 }
 // ================= Quiz 5: identificar nome pela fórmula (e vice-versa), frasco a frasco =================
 const QUIZ5 = [
-  { faixa: 'quiz5-1', titulo: 'Questão 01: Qual o nome dos hidrácidos a seguir?', modo: 'frasco', revelarEm: 3.0,
+  { faixa: 'quiz5-1', titulo: 'Questão 01: Qual o nome dos hidrácidos a seguir?', modo: 'frasco', revelarEm: 3.12,   // (v1.304) "a seguir"
     itens: [
       { disp: 'HCl', alts: ['ácido clórico', 'ácido cloroso', 'ácido clorídrico'],      correta: 2 },
       { disp: 'HF',  alts: ['ácido ferrídrico', 'ácido fluorídrico', 'ácido férrico'],  correta: 1 },
       { disp: 'H2S', alts: ['ácido salicídrico', 'ácido enxofídrico', 'ácido sulfídrico'], correta: 2 },
     ] },
-  { faixa: 'quiz5-2', titulo: 'Questão 02: Qual a fórmula do ácido abaixo:', modo: 'nome', revelarEm: 5.0,
+  { faixa: 'quiz5-2', titulo: 'Questão 02: Qual a fórmula do ácido abaixo:', modo: 'nome', revelarEm: 5.28,   // (v1.304) "é ácido iodídrico"
     itens: [
       { disp: 'Ácido Iodídrico',  alts: ['HIO', 'HI', 'HIO<sub>2</sub>'], correta: 1 },
       { disp: 'Ácido Bromídrico', alts: ['HBm', 'HBO', 'HBr'],            correta: 2 },
-      { disp: 'Ácido Cianídrico', alts: ['HCO', 'HCNO', 'HCN'], correta: 2, faixa: 'quiz5-4', revelarEm: 1.0 },
+      { disp: 'Ácido Cianídrico', alts: ['HCO', 'HCNO', 'HCN'], correta: 2, faixa: 'quiz5-4', revelarEm: 1.12 },   // (v1.304) "ácido cianídrico"
     ] },
-  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o nox do elemento central nos oxiácidos a seguir:', modo: 'frasco', revelarEm: 5.5,
+  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o nox do elemento central nos oxiácidos a seguir:', modo: 'frasco', revelarEm: 5.16,   // (v1.304) "oxiácidos a seguir"
     itens: [
       { disp: 'H2CO3', alts: ['+3', '+3', '+4'], correta: 2 },   // C = +4
       { disp: 'H2SO4', alts: ['+4', '+6', '+2'], correta: 1 },   // S = +6

@@ -2,6 +2,36 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo3BW_v3": [
+    [0, 5.92, "Não, pensa bem. O NOX do iodo é +7, e esse é o maior NOX possível."],
+    [5.92, 7.84, "Então tem o prefixo hiper, né?"],
+    [8.84, 12.92, "Muito bem. Já temos tudo o que precisamos para dar nome para o ácido."],
+    [13.24, 16.72, "Ele tem prefixo hiper e a terminação é ICO."],
+    [16.92, 22.2, "Então o nome dele é ácido… hiper… iodo… ico."],
+    [22.84, 24.72, "Ácido hiperiódico."],
+    [25.13, 26.76, "Ácido hiperiódico, tá aí!"],
+    [27.38, 33.32, "Só um detalhe: quando o ácido tem o prefixo hiper, é comum usar o termo per no lugar."],
+    [33.36, 36.84, "Nesse caso aí, podemos chamá-lo de ácido periódico."],
+    [36.92, 37.64, "Legal, né?"]
+  ],
+  "dialogo3AW_v3": [
+    [0, 5.48, "Calma, vamos lembrar que de +5 em diante, o NOX é considerado alto."],
+    [5.48, 8.8, "E se o NOX for alto, a terminação é ICO, não é?"]
+  ],
+  "quiz5-5_v3": [
+    [0, 2.88, "Vamos trabalhar com os oxiácidos agora."],
+    [2.88, 6.48, "Qual o NOX do elemento central dos oxiácidos a seguir?"]
+  ],
+  "quiz5-4_v3": [
+    [0, 2.64, "Mais um: ácido cianídrico."]
+  ],
+  "quiz5-2_v3": [
+    [0, 4.62, "Agora vou te dar o nome e você marca a fórmula do hidrácido."],
+    [4.62, 7.04, "O primeiro é ácido iodídrico."]
+  ],
+  "quiz5-1_v3": [
+    [0, 3.84, "Primeira questão: qual o nome dos hidrácidos a seguir?"]
+  ],
   "dialogo1.7WH3PO2.H3BO3_v3": [
     [0, 2.08, "Caramba, você errou!"],
     [2.08, 4.48, "Esse ácido aí é uma exceção, tá bom?"],
