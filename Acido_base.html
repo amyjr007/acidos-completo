@@ -2561,7 +2561,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.302.0</div>
+<div id="versao">v1.303.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6188,10 +6188,10 @@ const FAIXAS = [
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn_v3.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D_v3.mp3',  titulo: 'Diálogo 1.5D' },
   { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6' },
-  { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
+  { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A_v3.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
   { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7.mp3',   titulo: 'Diálogo 1.7' },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3',  titulo: 'Diálogo 1.7A' },
-  { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
+  { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v3.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A.mp3',  titulo: 'Diálogo 1.8A' },
   { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B.mp3',  titulo: 'Diálogo 1.8B' },
@@ -6687,7 +6687,7 @@ const EVENTOS = {
   ]),
   'dialogo1.6A':  () => rodarStory([
     { t: 0.0,  fn: iniciarQuizMini },                               // some as estantes; fica só título + subtítulo
-    { t: 1.7,  fn: () => qmMostrar(0) },                            // 1ª questão (o frasco entra dramático)
+    { t: 1.94, fn: () => qmMostrar(0) },                            // 1ª questão (o frasco entra dramático), logo antes de "Esse ácido aqui é"
   ]),
   'dialogo1.7':   () => rodarStory([
     { t: 0.0,  fn: c17Iniciar },                                    // prepara a cena (mantém o título do 1.6)
@@ -11598,8 +11598,8 @@ const qmIssoAudio = new Audio('audios/isso!.mp3');
 const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!.mp3'), new Audio('audios/boa!.mp3')];
 const qmElogio = () => qmElogios[Math.floor(Math.random() * qmElogios.length)];
 const qmApplause = new Audio('audios/applause.mp3');
-const qmD16W = new Audio('audios/dialogo1.6W.mp3');
-const qmD16R = new Audio('audios/dialogo1.6R.mp3');
+const qmD16W = new Audio('audios/dialogo1.6W_v3.mp3');   // (v1.303) erros do mini-quiz com a voz 2
+const qmD16R = new Audio('audios/dialogo1.6R_v3.mp3');
 // transições: 1->2 eesseaqui, 2->3 maisesse, 3->4 eesseaqui, 4->5 maisesse, 5->6 sómaisesse
 const qmTransAudios = [
   new Audio('audios/eesseaqui.mp3'), new Audio('audios/maisesse.mp3'),
@@ -11701,13 +11701,13 @@ $id('qmContinuar').addEventListener('click', () => { esconderQuizMini(); const i
 // ---- Quiz 2 (dialogo1.7B): mono/di/tri/tetrácido, com exceções (mostra a equação) ----
 const quizMini2El = $id('quizMini2');
 const qm2R = [null,   // erro por categoria (1=mono, 2=di, 3=tri, 4=tetra)
-  new Audio('audios/dialogo1.7R1.mp3'), new Audio('audios/dialogo1.7R2.mp3'),
-  new Audio('audios/dialogo1.7R3.mp3'), new Audio('audios/dialogo1.7R4.mp3')];
+  new Audio('audios/dialogo1.7R1_v3.mp3'), new Audio('audios/dialogo1.7R2_v3.mp3'),   // (v1.303) voz 2
+  new Audio('audios/dialogo1.7R3_v3.mp3'), new Audio('audios/dialogo1.7R4_v3.mp3')];
 const qm2REH3PO3 = new Audio('audios/dialogo1.7REH3PO3.mp3');       // H3PO3 acerto
-const qm2WH3PO3 = new Audio('audios/dialogo1.7WH3PO3.mp3');        // H3PO3 erro
+const qm2WH3PO3 = new Audio('audios/dialogo1.7WH3PO3_v3.mp3');        // H3PO3 erro
 const qm2RH3BO3PO2 = new Audio('audios/dialogo1.7RH3BO3.H3PO2.mp3'); // H3PO2/H3BO3 acerto (1ª vez)
 const qm2R2PO2BO3 = new Audio('audios/dialogo1.7R2H3PO2.H3BO3.mp3'); // H3PO2/H3BO3 acerto (2ª exceção do par)
-const qm2WH3PO2BO3 = new Audio('audios/dialogo1.7WH3PO2.H3BO3.mp3'); // H3PO2/H3BO3 erro
+const qm2WH3PO2BO3 = new Audio('audios/dialogo1.7WH3PO2.H3BO3_v3.mp3'); // H3PO2/H3BO3 erro
 [qm2REH3PO3, qm2WH3PO3, qm2RH3BO3PO2, qm2R2PO2BO3, qm2WH3PO2BO3].concat(qm2R.slice(1)).forEach(a => a.preload = 'auto');
 // áudios de transição ao entrar um novo exemplo (como no quiz 2): sorteio de "próxima/mais uma/e esse aqui"; a última questão usa "só mais esse"
 const qm2TransPool = [new Audio('audios/próxima.mp3'), new Audio('audios/maisuma.mp3'), new Audio('audios/eesseaqui.mp3')];

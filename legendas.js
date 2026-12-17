@@ -2,6 +2,47 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.7WH3PO2.H3BO3_v3": [
+    [0, 2.08, "Caramba, você errou!"],
+    [2.08, 4.48, "Esse ácido aí é uma exceção, tá bom?"],
+    [4.48, 10.85, "Tem três H na fórmula, mas só um H⁺ é liberado na água, por isso é um monoácido."],
+    [10.85, 12.16, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7WH3PO3_v3": [
+    [0, 1.84, "Poxa, você errou!"],
+    [1.84, 7.32, "Esse ácido tem três H na fórmula, mas só dois ionizam, por isso é um diácido."],
+    [7.32, 8.56, "Pode olhar na equação aí."]
+  ],
+  "dialogo1.7R4_v3": [
+    [0, 2.24, "Que pena, você errou."],
+    [2.24, 7.2, "Nesse ácido tem quatro H ionizáveis, então só pode ser um tetrácido."]
+  ],
+  "dialogo1.7R3_v3": [
+    [0, 2.16, "Que pena, você errou."],
+    [2.16, 6.96, "Nesse ácido tem três H ionizáveis, então só pode ser um triácido."]
+  ],
+  "dialogo1.7R2_v3": [
+    [0, 2.28, "Que pena! Você errou."],
+    [2.28, 6.88, "Nesse ácido tem dois H ionizáveis, então é um diácido."]
+  ],
+  "dialogo1.7R1_v3": [
+    [0, 2.32, "Que pena, você errou."],
+    [2.32, 5.76, "Se só tem um H ionizável, é um monoácido."]
+  ],
+  "dialogo1.6R_v3": [
+    [0, 5.12, "Não, calma aí. Se tem oxigênio na molécula, é oxiácido, não é?"]
+  ],
+  "dialogo1.6W_v3": [
+    [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
+  ],
+  "dialogo1.7B_v3": [
+    [0, 2.8, "Muito bem, vamos ver se você entendeu."],
+    [2.8, 4.72, "Esse ácido aqui é…"]
+  ],
+  "dialogo1.6A_v3": [
+    [0, 2.2, "Vamos ver se você entendeu."],
+    [2.2, 4.08, "Esse ácido aqui é…"]
+  ],
   "quiz4-5_v3": [
     [0, 5.36, "O professor Amauri Júnior testou a condutibilidade elétrica de três ácidos diferentes,"],
     [5.36, 9.24, "na mesma concentração, e montou a imagem a seguir."],
@@ -1248,17 +1289,6 @@ var LEGENDAS = {
     [40.08, 42.44, "Com oxigênio: oxiácidos!"],
     [42.44, 44.04, "Moleza, né?!"]
   ],
-  "dialogo1.6A_v2": [
-    [0.0, 1.92, "Vamos ver se você entendeu."],
-    [1.92, 4.52, "Este ácido aqui é…"]
-  ],
-  "dialogo1.6R_v2": [
-    [0.0, 4.32, "Não, calma aí. Se tem oxigênio na molécula, é oxiácido,"],
-    [4.32, 5.48, "não é?"]
-  ],
-  "dialogo1.6W_v2": [
-    [0.0, 4.92, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
-  ],
   "dialogo1.7_v2": [
     [0.0, 3.12, "A próxima classificação também é bem simples."],
     [3.12, 7.2, "Ela leva em conta quantos hidrogênios são liberados na ionização,"],
@@ -1293,29 +1323,9 @@ var LEGENDAS = {
     [56.44, 57.35, "tá bom?"],
     [57.65, 61.0, "Vamos continuar com a classificação dos ácidos."]
   ],
-  "dialogo1.7B_v2": [
-    [0.0, 2.72, "Muito bem, vamos ver se você entendeu."],
-    [2.72, 5.32, "Este ácido aqui é…"]
-  ],
-  "dialogo1.7R1_v2": [
-    [0.0, 2.24, "Que pena, você errou."],
-    [2.24, 6.36, "Se só tem um H ionizável, é um monoácido."]
-  ],
-  "dialogo1.7R2_v2": [
-    [0.0, 2.24, "Que pena! Você errou."],
-    [2.24, 7.48, "Esse ácido tem dois H ionizáveis, então é um diácido."]
-  ],
   "dialogo1.7R2H3PO2.H3BO3_v2": [
     [0.0, 3.52, "Isso! De novo você acertou a exceção."],
     [3.52, 5.24, "Próximo exemplo."]
-  ],
-  "dialogo1.7R3_v2": [
-    [0.0, 2.08, "Que pena, você errou."],
-    [2.08, 7.72, "Esse ácido tem três H ionizáveis, então só pode ser um triácido."]
-  ],
-  "dialogo1.7R4_v2": [
-    [0.0, 2.16, "Que pena, você errou."],
-    [2.16, 7.64, "Esse ácido tem quatro H ionizáveis, então só pode ser um tetrácido."]
   ],
   "dialogo1.7REH3PO3_v2": [
     [0.0, 3.04, "Caramba! Você acertou a exceção!"],
@@ -1329,19 +1339,6 @@ var LEGENDAS = {
     [7.28, 9.32, "Por isso, é um monoácido."],
     [9.32, 10.52, "Tá ali na equação."],
     [10.52, 12.6, "Parabéns por ter notado!"]
-  ],
-  "dialogo1.7WH3PO2.H3BO3_v2": [
-    [0.0, 2.16, "Caramba, você errou!"],
-    [2.16, 4.48, "Esse ácido aí é uma exceção, tá bom?"],
-    [4.48, 8.12, "Tem três H na fórmula, mas só um se ioniza."],
-    [8.12, 10.12, "Por isso, é um monoácido."],
-    [10.12, 12.12, "Pode olhar na equação aí."]
-  ],
-  "dialogo1.7WH3PO3_v2": [
-    [0.0, 4.48, "Poxa, você errou! Esse ácido tem três H na fórmula,"],
-    [4.48, 6.36, "mas só dois se ionizam."],
-    [6.36, 8.2, "Por isso, é um diácido."],
-    [8.2, 10.2, "Pode olhar na equação aí."]
   ],
   "dialogo1.8_v2": [
     [0.0, 3.48, "Outra forma de classificar os ácidos é pela força!"],
