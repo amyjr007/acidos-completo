@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.319.0</div>
+<div id="versao">v1.320.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6713,8 +6713,9 @@ const EVENTOS = {
     { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // limpa a equação e vira pro quadro (posição 2)
   ]),
   'dialogo1.6':   () => rodarStory([
-    { t: 0.0,  fn: iniciarCena16 },                                   // "Classificação dos ácidos" no topo do quadro
+    { t: 0.0,  fn: iniciarCena16 },                                   // prepara a cena (sem texto ainda)
     { t: 2.0,  fn: () => { limparTelaCena16(); irParaCamera(CAM_2, true, 2000); } },  // limpa a cena (fade) + câmera pra posição 2 (chega ~4s)
+    { t: 4.05, fn: () => cena16El.querySelector('.c16-titulo').classList.add('show') },   // (v1.320) a câmera já está no quadro: "Classificação dos ácidos" se escreve
     { t: 14.4, fn: mostrarCena16Sub },                               // "a presença ou não de oxigênio": subtítulo "a) Quanto à presença de oxigênio"
     { t: 19.6, fn: mostrarCena16Estantes },                         // "vamos analisar essas duas colunas": duas colunas de frascos (hidrácidos | oxiácidos)
     { t: 23.36, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // "olhe só pra essa coluna": ilumina a esquerda + zoom enquadrando a coluna esquerda
@@ -11366,7 +11367,7 @@ function iniciarCena16() {
   cena16El.querySelector('.c16-sub').classList.remove('show');
   q16Zera();
   cena16FormulaGrande(false);   // (re)monta no tamanho normal, com nomes
-  cena16El.querySelector('.c16-titulo').classList.add('show');   // título no topo (t0)
+  cena16El.querySelector('.c16-titulo').classList.remove('show');   // (v1.320) o título só se escreve quando a câmera chega no quadro (4,05 s)
 }
 // t2: some o cenário 3D em fade, deixando só o quadro + o título
 function limparTelaCena16() {
