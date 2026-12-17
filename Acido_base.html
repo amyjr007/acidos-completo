@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.323.0</div>
+<div id="versao">v1.324.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4608,6 +4608,12 @@ function makeFlask(bulbR) {
 // ---------- Etiquetas com subscrito ----------
 // etiqueta de laboratório: papel creme com filete duplo; com 'nome', a faixa verde dos frascos da prateleira embaixo
 function labelTexture(parts, nome) {
+  const tex = texCrisp(new THREE.CanvasTexture(etiquetaCanvas(parts, nome)));
+  tex.anisotropy = 8;
+  return tex;
+}
+// (v1.324) a etiqueta de papel dos béqueres (fórmula + faixa verde com o nome), num canvas: serve também pros frascos do quadro (1.6)
+function etiquetaCanvas(parts, nome) {
   const W = 512, H = 300, cv = _cv(W, H), g = cv.getContext('2d');
   roundRect(g, 4, 4, W - 8, H - 8, 22); g.save(); g.clip();
   const pap = g.createLinearGradient(0, 0, 0, H); pap.addColorStop(0, '#fffaf0'); pap.addColorStop(1, '#eadfc6');
@@ -4629,10 +4635,9 @@ function labelTexture(parts, nome) {
   g.fillStyle = '#16301f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   let x = (W - larg(k)) / 2;
   parts.forEach(q => { g.font = fonte(q, k); g.fillText(q.t, x, meio + 43 * k + (q.sub ? 20 * k : 0)); x += g.measureText(q.t).width; });
-  const tex = texCrisp(new THREE.CanvasTexture(cv));
-  tex.anisotropy = 8;
-  return tex;
+  return cv;
 }
+const partesFormula = f => f.split(/(\d+)/).filter(Boolean).map(t => /^\d+$/.test(t) ? { t, sub: true } : { t });   // 'H2SO4' -> H, 2 (índice), SO, 4
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -7992,7 +7997,7 @@ function fnFrasco(cx, by, cfg, id, defs) {
   const ly = by - (cfg.lyoff || 26) - lh;      // canto inferior do rótulo a cfg.lyoff acima da base
   const ffF = cfg.ff || 15.5, ffN = cfg.fn || 8;
   const fY = cfg.n ? ly + lh * 0.52 : ly + lh * 0.64, nY = ly + lh * 0.87;   // sem nome -> fórmula centralizada no rótulo
-  const label = '<g>' +
+  const label = cfg.semRotulo ? '' : '<g>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#efe4c6" stroke="#c9b587" stroke-width="1.5"/>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="url(#gLabel)"/>' +
     '<text x="' + cx + '" y="' + fY + '" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="' + ffF + '" font-weight="700" fill="#2c2013">' + (cfg.fHTML || subFormula(cfg.f)) + '</text>' +
@@ -11234,13 +11239,13 @@ const C16_OXI = [     // 6 oxiácidos mais famosos (com oxigênio)
 const C16_CX = [80, 220], C16_BY = [150, 320, 490];
 // monta uma estante (coluna) com 6 frascos: 2 por prateleira, 3 prateleiras finas
 // grande = fórmula maior e SEM o nome do ácido no rótulo
-function montarEstante16(el, itens, idBase, grande) {
+function montarEstante16(el, itens, idBase, grande, semRotulo) {
   const defs = []; let bottles = '', shelves = '', id = idBase;
   itens.forEach((it, i) => {
     const cx = C16_CX[i % 2], by = C16_BY[(i / 2) | 0];
     const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.8,
       c: it.c || 'rgba(150,200,225,0.5)', f: it.f, n: grande ? '' : it.n,   // frascos 15% maiores (prateleiras mantêm o tamanho)
-      hs: 0.667, w2: 34.5, lw: 80, lh: grande ? 31 : 38, ff: grande ? 24 : 15, fn: 7.5, lyoff: 17 };
+      hs: 0.667, w2: 34.5, lw: 80, lh: grande ? 31 : 38, ff: grande ? 24 : 15, fn: 7.5, lyoff: 17, semRotulo };
     bottles += fnFrasco(cx, by, cfg, id++, defs);
   });
   C16_BY.forEach(by => { shelves += '<rect x="6" y="' + (by + 3) + '" width="288" height="8" rx="3" fill="#7a5a30" stroke="#3a2916" stroke-width="1.6"/>'; });
@@ -11298,10 +11303,38 @@ function mostrarCena16Sub() { Q16.cab.sT = animNow(); Q16.g.visible = true; q16A
   for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${0.3 + Math.random() * 0.6})`; g.fillRect(Math.random() * 150, Math.random() * 150, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6); }
   document.documentElement.style.setProperty('--giz', `url(${cv.toDataURL()})`);
 })();
+// (v1.324) etiqueta colada no vidro redondo: desenhada em fatias verticais, como se desse a volta no frasco
+// (mais estreita nas bordas, linhas num leve arco de quem olha um pouco de cima, sombra nas laterais e um brilho)
+function etiquetaColada(c, src, cx, y, w, h) {
+  const N = 48, A = 1.05, R = w / 2 / Math.sin(A), arco = h * 0.07;   // A: meia-volta coberta (rad); arco: quanto as bordas sobem
+  const xs = a => cx + R * Math.sin(a), ys = a => y - arco * (1 - Math.cos(a) / Math.cos(0)) / (1 - Math.cos(A)) * (1 - Math.cos(A));
+  for (let i = 0; i < N; i++) {
+    const a0 = -A + 2 * A * i / N, a1 = -A + 2 * A * (i + 1) / N;
+    const sx = src.width * i / N, sw = src.width / N, dx = xs(a0), dw = xs(a1) - dx + 0.6;
+    c.drawImage(src, sx, 0, sw, src.height, dx, ys((a0 + a1) / 2), dw, h);
+  }
+  // sombra nas laterais e um brilho estreito: o volume do vidro
+  c.save(); c.beginPath();
+  for (let i = 0; i <= N; i++) { const a = -A + 2 * A * i / N; c.lineTo(xs(a), ys(a)); }
+  for (let i = N; i >= 0; i--) { const a = -A + 2 * A * i / N; c.lineTo(xs(a), ys(a) + h); }
+  c.closePath(); c.clip();
+  const g = c.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
+  g.addColorStop(0, 'rgba(40,25,10,.38)'); g.addColorStop(0.22, 'rgba(40,25,10,.06)'); g.addColorStop(0.5, 'rgba(0,0,0,0)');
+  g.addColorStop(0.78, 'rgba(40,25,10,.08)'); g.addColorStop(1, 'rgba(40,25,10,.42)');
+  c.fillStyle = g; c.fillRect(cx - w / 2 - 2, y - arco - 2, w + 4, h + arco + 4);
+  const b = c.createLinearGradient(cx - w * 0.3, 0, cx - w * 0.12, 0);
+  b.addColorStop(0, 'rgba(255,255,255,0)'); b.addColorStop(0.5, 'rgba(255,255,255,.22)'); b.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = b; c.fillRect(cx - w * 0.3, y - arco - 2, w * 0.18, h + arco + 4);
+  c.restore();
+}
 function q16Desenha(lado) {
   const G = Q16.grupos[lado], c = G.cv.getContext('2d'), W = G.cv.width, hc = Q16_CAB * Q16_PX;
   c.clearRect(0, 0, W, G.cv.height);
-  if (G.img) c.drawImage(G.img, 0, hc, W, W * 520 / 300);
+  if (G.img) {
+    c.drawImage(G.img, 0, hc, W, W * 520 / 300);
+    const s = W / 300, lw = 54, lh = lw * 300 / 512;   // em unidades do SVG: ~3/4 da largura do frasco (69)
+    (G.etiquetas || []).forEach(e => etiquetaColada(c, e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s));
+  }
   if (G.k > 0) {   // o nome, em giz verde
     c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
     c.font = '800 ' + Math.round(hc * 0.6) + 'px system-ui, Segoe UI, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left';
@@ -11316,7 +11349,11 @@ function q16Desenha(lado) {
 }
 function q16Monta(lado, grande) {   // (re)desenha a estante do grupo (fórmula grande sem nome, ou normal)
   const G = Q16.grupos[lado];
-  const svg = montarEstante16(null, lado === 'esq' ? C16_HIDRA : C16_OXI, lado === 'esq' ? 1600 : 1620, grande).replace('<svg ', '<svg width="900" height="1560" ');
+  const itens = lado === 'esq' ? C16_HIDRA : C16_OXI;
+  const svg = montarEstante16(null, itens, lado === 'esq' ? 1600 : 1620, grande, true).replace('<svg ', '<svg width="900" height="1560" ');
+  // (v1.324) as etiquetas são as de papel dos béqueres (exemplos com pipeta): fórmula + faixa verde com o nome; grande = só a fórmula
+  G.etiquetas = itens.map((it, i) => ({ cv: etiquetaCanvas(partesFormula(it.f), grande ? '' : 'ác. ' + it.n.toLowerCase()),
+                                        cx: C16_CX[i % 2], by: C16_BY[(i / 2) | 0] }));
   const img = new Image(); img.onload = () => { G.img = img; q16Desenha(lado); };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
