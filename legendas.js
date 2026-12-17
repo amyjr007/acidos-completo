@@ -2,6 +2,29 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dicaQ5e": [
+    [0.0, 6.48, "Faça o caminho de volta: quatro H⁺ e um SiO₄⁴⁻ formam um ácido só."],
+    [6.48, 9.12, "Quantos hidrogênios ele precisa ter na fórmula?"]
+  ],
+  "dicaQ5d": [
+    [0.0, 5.2, "Faça o caminho de volta: junte os dois H⁺ com o CO₃²⁻."],
+    [5.2, 9.76, "A fórmula do ácido tem dois hidrogênios e o CO₃, sem carga."]
+  ],
+  "dicaQ5c": [
+    [0.0, 3.76, "Os dois H⁺ levaram duas cargas positivas."],
+    [3.76, 8.96, "Então, o que sobra, o SO₄, fica com duas cargas negativas."]
+  ],
+  "dicaQ5b": [
+    [0.0, 7.84, "O H₂S tem dois hidrogênios, e cada um sai como H⁺. Então, quantos H⁺ se formam?"]
+  ],
+  "dicaQ5a": [
+    [0.0, 4.52, "O hidrogênio sai do ácido sempre como um cátion de carga +1."],
+    [4.52, 6.8, "E o HI só tem um hidrogênio."]
+  ],
+  "dicaQ2": [
+    [0.0, 3.88, "Pegue cada substância com a pipeta e pingue na água."],
+    [3.88, 9.76, "Observe os íons que aparecem: o ácido de Arrhenius é o que libera cátions H⁺ na água."]
+  ],
   "quizg-4_v3": [
     [0, 2.0, "E, pra fechar…"],
     [2.0, 4.16, "4. Clique nos sais."]
