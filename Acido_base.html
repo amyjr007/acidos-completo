@@ -2561,7 +2561,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.301.0</div>
+<div id="versao">v1.302.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9868,12 +9868,12 @@ $id('qfContinuar').addEventListener('click', () => {
 // pras 2 prateleiras (Hidrácidos em cima, Oxiácidos embaixo). Mesma pegada do
 // minigame do 1.1E (arraste + sons de acerto/erro), mas SEM card de nota.
 // =================================================================================
-const quizF41  = new Audio('audios/quiz4-1.mp3');    // enunciado (toca ao entrar no quiz)
-const quizF41A = new Audio('audios/quiz4-1A.mp3');   // pede pra classificar (traz as prateleiras)
-const quizF42 = new Audio('audios/quiz4-2.mp3');     // enunciado da questão 2
-const quizF43 = new Audio('audios/quiz4-3.mp3');     // enunciado da questão 3
-const quizF44 = new Audio('audios/quiz4-4.mp3');     // enunciado da questão 4
-const quizF45 = new Audio('audios/quiz4-5.mp3');     // enunciado da questão 5
+const quizF41  = new Audio('audios/quiz4-1_v3.mp3');    // enunciado (toca ao entrar no quiz)
+const quizF41A = new Audio('audios/quiz4-1A_v3.mp3');   // pede pra classificar (traz as prateleiras)
+const quizF42 = new Audio('audios/quiz4-2_v3.mp3');     // enunciado da questão 2
+const quizF43 = new Audio('audios/quiz4-3_v3.mp3');     // enunciado da questão 3
+const quizF44 = new Audio('audios/quiz4-4_v3.mp3');     // enunciado da questão 4
+const quizF45 = new Audio('audios/quiz4-5_v3.mp3');   // (v1.302) quiz4-1…5 regravados com a voz 2     // enunciado da questão 5
 const essaagoraAudio = new Audio('audios/essaagora.mp3');   // transição (revezada com "próxima")
 const qfApplause = new Audio('audios/applause.mp3'); // aplausos no fim das questões
 [quizF41, quizF41A, quizF42, quizF43, quizF44, quizF45, essaagoraAudio, qfApplause].forEach(a => a.preload = 'auto');
@@ -10187,8 +10187,8 @@ function qfQuestao2() {
     qf.classList.remove('trocando');
     qf.classList.add('q2');
     tocarAudioQuiz(quizF42);                                   // enunciado da Q2
-    setTimeout(() => { if (tok === qfToken) qf.classList.add('q2-boxes'); }, 5000);   // 5s -> 4 caixas
-    setTimeout(() => { if (tok === qfToken) { qf.classList.add('q2-chip'); qf2State.interativo = true; } }, 9000);   // 9s -> fórmula + libera arraste
+    setTimeout(() => { if (tok === qfToken) qf.classList.add('q2-boxes'); }, 5040);   // "As categorias" -> 4 caixas
+    setTimeout(() => { if (tok === qfToken) { qf.classList.add('q2-chip'); qf2State.interativo = true; } }, 8500);   // "(sua) vez" -> fórmula + libera arraste
   }, 520);
 }
 
@@ -10477,14 +10477,14 @@ function abrirQuizF() {
   $id('quizFParabens').classList.remove('show');
   qf.classList.add('show');
   tocarAudioQuiz(quizF41);                                        // já toca o quiz4-1
-  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 3000);   // 3s -> 8 frascos + já libera arrastar
+  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2960);   // "Olhe" -> 8 frascos + já libera arrastar
   const onEnd41 = () => {
     quizF41.removeEventListener('ended', onEnd41);
     if (tok !== qfToken) return;
     setTimeout(() => {                                            // 1s de delay -> quiz4-1A
       if (tok !== qfToken) return;
       tocarAudioQuiz(quizF41A);
-      setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 1800);   // 1.8s -> prateleiras
+      setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 1600);   // "organização" -> prateleiras
     }, 1000);
   };
   quizF41.addEventListener('ended', onEnd41);

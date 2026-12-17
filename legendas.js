@@ -2,6 +2,34 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz4-5_v3": [
+    [0, 5.36, "O professor Amauri Júnior testou a condutibilidade elétrica de três ácidos diferentes,"],
+    [5.36, 9.24, "na mesma concentração, e montou a imagem a seguir."],
+    [9.24, 14.32, "Considerando seu conhecimento sobre força dos ácidos, qual deles é o ácido fraco?"]
+  ],
+  "quiz4-4_v3": [
+    [0, 5.36, "Analisando os béqueres a seguir, com três ácidos diferentes na mesma concentração,"],
+    [5.36, 9.36, "você vai tocar neles, organizando em ordem crescente de força."]
+  ],
+  "quiz4-3_v3": [
+    [0, 3.72, "Considerando o que você aprendeu sobre a força dos ácidos,"],
+    [3.72, 6.24, "essa grandeza está relacionada a…"]
+  ],
+  "quiz4-2_v3": [
+    [0, 5.04, "Agora você vai organizar os ácidos quanto ao número de hidrogênios ionizáveis."],
+    [5.04, 7.6, "As categorias são essas."],
+    [7.6, 8.96, "Agora é sua vez."],
+    [8.96, 11.76, "Arraste um por um para o quadro corretamente."]
+  ],
+  "quiz4-1A_v3": [
+    [0, 2.92, "Certo, e a primeira organização é essa."],
+    [2.92, 8.64, "Arraste um a um os frascos com os hidrácidos e oxiácidos nas prateleiras corretamente."]
+  ],
+  "quiz4-1_v3": [
+    [0, 2.96, "Muito bem, vamos para a primeira questão."],
+    [2.96, 7.48, "Olhe atentamente para todos os ácidos abaixo e me ajude a organizá-los"],
+    [7.48, 9.28, "de acordo com o que você aprendeu."]
+  ],
   "dica3_v3": [
     [0, 3.84, "O íon liberado pelos ácidos é sempre o H⁺."],
     [3.84, 9.2, "Já o ânion será formado com o que sobra da molécula, ou seja, Br⁻."]
@@ -1663,31 +1691,6 @@ var LEGENDAS = {
   ],
   "quiz1_v3": [
     [0.0, 4.96, "Observe os frascos a seguir e marque aquele que contém um ácido de Arrhenius."]
-  ],
-  "quiz4-1_v2": [
-    [0.0, 6.04, "Muito bem, vamos pra primeira questão: olhe com atenção pra todos os ácidos abaixo e"],
-    [6.04, 9.72, "me ajude a organizá-los de acordo com o que você aprendeu."]
-  ],
-  "quiz4-1A_v2": [
-    [0.0, 5.28, "A primeira organização é esta: arraste, um por um, os frascos de hidrácidos e"],
-    [5.28, 8.28, "oxiácidos pras prateleiras certas."]
-  ],
-  "quiz4-2_v2": [
-    [0.0, 4.72, "Agora, organize os ácidos pelo número de hidrogênios ionizáveis."],
-    [4.72, 6.72, "As categorias são estas…"],
-    [6.72, 10.6, "Vai lá: arraste um por um pro quadro certo."]
-  ],
-  "quiz4-3_v2": [
-    [0.0, 6.04, "Pelo que você aprendeu sobre a força dos ácidos, essa grandeza está relacionada a…"]
-  ],
-  "quiz4-4_v2": [
-    [0.0, 5.04, "Os béqueres a seguir têm três ácidos diferentes, na mesma concentração."],
-    [5.04, 8.28, "Toque neles em ordem crescente de força."]
-  ],
-  "quiz4-5_v2": [
-    [0.0, 4.56, "O professor Amauri Junior testou a condutibilidade elétrica de três ácidos"],
-    [4.56, 9.24, "diferentes, na mesma concentração, e montou a imagem a seguir."],
-    [9.24, 14.68, "Pelo que você sabe sobre força dos ácidos, qual deles é o ácido fraco?"]
   ],
   "dialogo0_v3": [
     [0.0, 5.16, "Olá… Seja bem-vindo a mais uma aula audiovisual interativa desenvolvida pelo"],
