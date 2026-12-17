@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.325.2</div>
+<div id="versao">v1.326.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11905,7 +11905,14 @@ function qmRenderFrasco(f) {
   const bottle = fnFrasco(160, 270, cfg, 1700, defs);
   $id('qmFrasco').innerHTML = '<svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
 }
+// (v1.326) nos quizzes 1.6A e 1.7B o fundo escurece 90 % (o véu do tutorial, abaixo do quiz); só este quiz o tira
+let veuQuizMini = false;
+function veuQuiz(on) {
+  if (on) { veuQuizMini = true; $id('veuTut').classList.add('on'); }
+  else if (veuQuizMini) { veuQuizMini = false; $id('veuTut').classList.remove('on'); }
+}
 function iniciarQuizMini() {
+  veuQuiz(true);
   if (Q16.g.visible) { q16Some(); irParaCamera(CAM_2, true, 1200); }   // (v1.319) os frascos do quadro saem e a câmera volta pro quadro inteiro
   cena16El.setAttribute('aria-hidden', 'false');
   cena16El.querySelector('.c16-titulo').classList.add('show');
@@ -11976,7 +11983,7 @@ function qmFimQuiz() {
   if (nota >= 6) festaConfete();
 }
 function esconderQuizMini() {
-  qmToken++;
+  qmToken++; veuQuiz(false);
   quizMiniEl.setAttribute('aria-hidden', 'true'); quizMiniEl.classList.remove('show');
   $id('qmFim').classList.remove('show');
   qmElogios.concat([qmApplause, qmD16W, qmD16R], qmTransAudios).forEach(pararAudioQuiz);
@@ -12027,6 +12034,7 @@ function qm2Sortear() {
   return qs;
 }
 function iniciarQuizMini2() {
+  veuQuiz(true);
   cena16El.setAttribute('aria-hidden', 'false');
   cena16El.querySelector('.c16-titulo').classList.add('show');
   cena17El.setAttribute('aria-hidden', 'false');
@@ -12110,7 +12118,7 @@ function qm2FimQuiz() {
   if (nota >= 6) festaConfete();
 }
 function esconderQuizMini2() {
-  qm2Token++;
+  qm2Token++; veuQuiz(false);
   quizMini2El.setAttribute('aria-hidden', 'true'); quizMini2El.classList.remove('show');
   $id('qm2Fim').classList.remove('show'); $id('qm2Prox').classList.remove('show');
   qmElogios.concat([qmApplause, qm2REH3PO3, qm2WH3PO3, qm2RH3BO3PO2, qm2R2PO2BO3, qm2WH3PO2BO3, qm2TransUltima], qm2R.slice(1), qm2TransPool).forEach(pararAudioQuiz);
