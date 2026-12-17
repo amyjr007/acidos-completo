@@ -2562,7 +2562,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.309.0</div>
+<div id="versao">v1.310.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9560,7 +9560,9 @@ function montarCenaQuizAcido() {
   demoInterativo = { ativo: false, encheu: false, derramou: false, expelindo: false };
   quizAcidoAtivo = true; qaEncheu = false; qaFonte = null;
   irParaCamera(CAM_QA, true, 1500);
-  focoExperimento(true, 1200);   // (v1.306) o fundo escurece: só a mesa da questão fica iluminada
+  // (v1.306) o fundo escurece: só a mesa da questão fica iluminada.
+  // (v1.310) só depois que a câmera chega: no meio do giro ela passava por trás dos panos escuros e a mesa apagava aos poucos
+  setTimeout(() => { if (quizAcidoAtivo) focoExperimento(true, 900); }, 1500);
   mostrarLabelsABC([QA_X.a, QA_X.b, QA_X.c], 1.3, 2.44, 0.92);   // A/B/C na frente do vidro (z~2.44), 20% menores
   mostrarNomeAcido(QA_X.agua, 'Água', 4.1, QA_X.agua - 1.1);     // "Água": 1 linha acima e ~2 linhas à esquerda
 }
@@ -9639,7 +9641,7 @@ function mostrarLabelsABC(xs = AC_X, y = 3.75, z = 1.5, sc = 1.15) {   // xs: po
   });
 }
 // monta a cena da questão 2: 3 béqueres (sem fórmula), câmera afastada, papel de tornassol azul
-const CAM_Q2 = { theta: -0.012, phi: 1.534, dist: 30, target: [2.7, 4.98, 0.76] };   // enquadra os 3 béqueres + o bloco de tiras
+const CAM_Q2 = { theta: -0.012, phi: 1.534, dist: 14.95, target: [3.77, 3.09, 0.84] };   // (v1.310) mais perto, pedido do professor   // enquadra os 3 béqueres + o bloco de tiras
 function montarCenaQuiz2() {
   esconderEquacao(); esconderEqTitulo(); limparHmais();
   if (typeof limparNomesAcido === 'function') limparNomesAcido();
@@ -12675,6 +12677,20 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   const registra = el => { if (!mexidos.has(el)) mexidos.set(el, { t0: lerT(el), s0: lerS(el), desc: descreve(el) }); };
   const marcaHover = el => { if (hover === el) return; if (hover) hover.classList.remove('ed-hover'); hover = el; if (el) el.classList.add('ed-hover'); };
   const marcaSel = el => { if (sel) sel.classList.remove('ed-sel'); sel = el; if (el) el.classList.add('ed-sel'); };
+  // (v1.310) a lupa segue um ponto 3D (LUPA.ancora): arrastar move esse ponto, e ela continua presa à cena quando a câmera anda
+  let lupaArr = null, lupaMexida = null;
+  function naLupa(x, y) {
+    if (typeof LUPA === 'undefined' || !LUPA.on || lupaEl.classList.contains('sai')) return false;
+    const r = lupaEl.getBoundingClientRect();
+    return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2;
+  }
+  function moveLupa(x, y) {
+    const an = LUPA.ancora || [WATER_X, 1.5, PLANE_Z];
+    const z = new THREE.Vector3(an[0], an[1], an[2]).project(camera).z;
+    const p = new THREE.Vector3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, z).unproject(camera);
+    LUPA.ancora = [+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2)];
+    lupaMexida = LUPA.ancora;
+  }
 
   function entraTextos() {
     if (modo) return;
@@ -12685,6 +12701,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   }
   function relatorioTextos() {
     const linhas = [];
+    if (lupaMexida) linhas.push(`• lupa: LUPA.ancora = [${lupaMexida.join(', ')}]`);
     mexidos.forEach((v, el) => {
       const t = lerT(el), s = lerS(el);
       const mt = Math.abs(t.x - v.t0.x) > 0.5 || Math.abs(t.y - v.t0.y) > 0.5, ms = Math.abs(s - v.s0) > 0.005;
@@ -12703,7 +12720,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
     const txt = relatorioTextos();
     marcaHover(null); marcaSel(null);
     mexidos.forEach((v, el) => el.classList.remove('ed-mudou'));
-    mexidos.clear(); dedos.clear(); arrasto = pinca = null;
+    mexidos.clear(); dedos.clear(); arrasto = pinca = lupaArr = lupaMexida = null; lupaEl.classList.remove('ed-mudou');
     document.body.classList.remove('ed-textos');
     if (!txt) { showMsg('Modo textos: nada foi alterado.'); return; }
     copiar(txt);
@@ -12721,6 +12738,12 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
       const [a, b] = [...dedos.values()]; arrasto = null;
       pinca = { d0: Math.hypot(a.x - b.x, a.y - b.y), s0: lerS(sel) }; registra(sel); return;
     }
+    if (dedos.size === 1 && naLupa(e.clientX, e.clientY)) {
+      marcaSel(lupaEl);
+      const r = lupaEl.getBoundingClientRect();
+      lupaArr = { id: e.pointerId, dx: r.left + r.width / 2 - e.clientX, dy: r.top + r.height / 2 - e.clientY };
+      return;
+    }
     const el = pega(e.clientX, e.clientY, e.shiftKey);
     marcaSel(el);
     if (el) { registra(el); arrasto = { id: e.pointerId, x0: e.clientX, y0: e.clientY, base: lerT(el) }; }
@@ -12728,11 +12751,12 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   addEventListener('pointermove', e => {
     if (modo !== 'textos') return;
     if (!dedos.has(e.pointerId)) {                           // mouse passando por cima: mostra o que vai pegar
-      if (e.pointerType === 'mouse' && !e.target.closest('#edBar')) marcaHover(pega(e.clientX, e.clientY, e.shiftKey));
+      if (e.pointerType === 'mouse' && !e.target.closest('#edBar')) marcaHover(naLupa(e.clientX, e.clientY) ? lupaEl : pega(e.clientX, e.clientY, e.shiftKey));
       return;
     }
     e.stopImmediatePropagation(); e.preventDefault();
     const p = dedos.get(e.pointerId); p.x = e.clientX; p.y = e.clientY;
+    if (lupaArr && lupaArr.id === e.pointerId) { moveLupa(e.clientX + lupaArr.dx, e.clientY + lupaArr.dy); lupaEl.classList.add('ed-mudou'); return; }
     if (pinca && sel && dedos.size === 2) {
       const [a, b] = [...dedos.values()];
       sel.style.scale = Math.max(0.2, Math.min(5, pinca.s0 * Math.hypot(a.x - b.x, a.y - b.y) / pinca.d0)).toFixed(3);
@@ -12748,13 +12772,14 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
     dedos.delete(e.pointerId);
     if (dedos.size < 2) pinca = null;
     if (arrasto && arrasto.id === e.pointerId) arrasto = null;
+    if (lupaArr && lupaArr.id === e.pointerId) lupaArr = null;
   };
   addEventListener('pointerup', solta, true);
   addEventListener('pointercancel', solta, true);
   addEventListener('wheel', e => {
     if (modo !== 'textos') return;
     e.stopImmediatePropagation(); e.preventDefault();
-    const el = pega(e.clientX, e.clientY, e.shiftKey) || sel; if (!el) return;
+    const el = pega(e.clientX, e.clientY, e.shiftKey) || sel; if (!el || el === lupaEl) return;
     marcaSel(el); registra(el);
     el.style.scale = Math.max(0.2, Math.min(5, lerS(el) * (e.deltaY > 0 ? 0.96 : 1.04))).toFixed(3);
     el.classList.add('ed-mudou');
