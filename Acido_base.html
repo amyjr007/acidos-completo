@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.324.0</div>
+<div id="versao">v1.325.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7997,6 +7997,11 @@ function fnFrasco(cx, by, cfg, id, defs) {
   const ly = by - (cfg.lyoff || 26) - lh;      // canto inferior do rótulo a cfg.lyoff acima da base
   const ffF = cfg.ff || 15.5, ffN = cfg.fn || 8;
   const fY = cfg.n ? ly + lh * 0.52 : ly + lh * 0.64, nY = ly + lh * 0.87;   // sem nome -> fórmula centralizada no rótulo
+  // (v1.325) cfg.adesivo: etiqueta de papel (a mesma da pipeta) colada no vidro, curvada como adesivo
+  if (cfg.adesivo && !cfg.semRotulo) return '<g>' + content +
+    '<path d="' + sil + '" fill="' + cfg.g + '"/>' + gloss +
+    '<path d="' + sil + '" fill="none" stroke="' + stroke + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+    stopper + etiquetaSVG(partesFormula(cfg.f), cfg.n || '', cx, by - (bodyTop < by ? (by - bodyTop) * 0.42 : 60), cfg.adesivo) + '</g>';
   const label = cfg.semRotulo ? '' : '<g>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="#efe4c6" stroke="#c9b587" stroke-width="1.5"/>' +
     '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh + '" rx="5" fill="url(#gLabel)"/>' +
@@ -11104,7 +11109,7 @@ function q5RenderFrasco(disp, modo) {
   // Questão 1: o MESMO frasco do minigame (fnFrasco), com a fórmula no rótulo
   const defs = [];
   const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.82, c: 'rgba(150,200,225,0.5)',
-    fHTML: subFormula(disp), n: '', hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26 };
+    f: disp, fHTML: subFormula(disp), n: '', hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26, adesivo: 80 };
   const bottle = fnFrasco(160, 270, cfg, 1750, defs);
   $id('q5svg').innerHTML = '<svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
 }
@@ -11326,6 +11331,15 @@ function etiquetaColada(c, src, cx, y, w, h) {
   b.addColorStop(0, 'rgba(255,255,255,0)'); b.addColorStop(0.5, 'rgba(255,255,255,.22)'); b.addColorStop(1, 'rgba(255,255,255,0)');
   c.fillStyle = b; c.fillRect(cx - w * 0.3, y - arco - 2, w * 0.18, h + arco + 4);
   c.restore();
+}
+// (v1.325) a etiqueta colada como <image> de SVG: centro (cx, cy) e largura lw, em unidades do SVG
+function etiquetaSVG(parts, nome, cx, cy, lw) {
+  const k = 4, lh = lw * 300 / 512, arco = lh * 0.07;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(lw * k + 4); cv.height = Math.ceil((lh + arco) * k + 4);
+  etiquetaColada(cv.getContext('2d'), etiquetaCanvas(parts, nome), cv.width / 2, arco * k + 2, lw * k, lh * k);
+  return '<image href="' + cv.toDataURL() + '" x="' + (cx - cv.width / k / 2) + '" y="' + (cy - lh / 2 - arco - 2 / k) +
+    '" width="' + (cv.width / k) + '" height="' + (cv.height / k) + '"/>';
 }
 function q16Desenha(lado) {
   const G = Q16.grupos[lado], c = G.cv.getContext('2d'), W = G.cv.width, hc = Q16_CAB * Q16_PX;
@@ -11887,7 +11901,7 @@ let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmToken = 0, qmUl
 function qmRenderFrasco(f) {
   const defs = [];
   const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.82, c: 'rgba(150,200,225,0.5)', f: f, n: '',
-    hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26 };
+    hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26, adesivo: 80 };
   const bottle = fnFrasco(160, 270, cfg, 1700, defs);
   $id('qmFrasco').innerHTML = '<svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
 }
