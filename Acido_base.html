@@ -2561,7 +2561,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.306.0</div>
+<div id="versao">v1.307.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5674,6 +5674,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
     ndc.y = -(e.clientY / innerHeight) * 2 + 1;
     raycaster.setFromCamera(ndc, camera);
     const iniciaArraste = () => {
+      if (quiz2Litmus) interagiuQuiz($id('quiz2'), quiz2Audio);   // (v1.307) regra 9: pegou o tornassol na questão 3 -> corta o enunciado
       const qi = quedaTiras.indexOf(papel); if (qi >= 0) quedaTiras.splice(qi, 1);   // se estava caindo/afundando, para
       raycaster.ray.intersectPlane(dragPlane, planePoint);
       litmusDrag = { id: e.pointerId, offX: planePoint.x - papel.position.x, offY: planePoint.y - papel.position.y, sx: e.clientX, sy: e.clientY, moved: false };
@@ -5696,6 +5697,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
   if (!pipDrag && !pipDragBloqueada) {
     const part = raycastPipette(e);
     if (part) {
+      if (quizAcidoAtivo) interagiuQuiz($id('quizAcido'), quiz2ExtraAudio);   // (v1.307) regra 9: pegou a pipeta na questão 2 -> corta o enunciado
       raycaster.ray.intersectPlane(dragPlane, planePoint);
       pipDrag = {
         id: e.pointerId, part, moved: false, action: null,
@@ -8598,6 +8600,7 @@ function qgRodada(r) {
     b.addEventListener('click', () => {
       if (qg.trava) return;
       vib18(8);
+      if (qg.voz && !qg.voz.paused) { qgCala(); qgTexto(qg.pergunta); }   // (v1.307) regra 9: tocou durante a pergunta ou a dica -> corta, e a pergunta fica inteira
       const sel = b.classList.toggle('sel');
       b.setAttribute('aria-pressed', String(sel));
       tocar18(sel ? sfx.right : sfx.salto);   // som de marcar e de desmarcar (toca em qualquer frasco, não diz se está certo)
@@ -9319,8 +9322,11 @@ const pararAudioQuiz = a => { try { a.pause(); a.currentTime = 0; } catch (e) {}
 // a narração de quiz atual (via tocarAudioQuiz) + o player principal (mini-quizzes narram pela faixa)
 function cortarAudiosQuiz() {
   if (_audioQuizAtual) { try { _audioQuizAtual.pause(); } catch (e) {} }
-  try { if (typeof player !== 'undefined' && player && !player.paused) player.pause(); } catch (e) {}
+  try { if (typeof player !== 'undefined' && player && !player.paused) { player.pause(); $id('playBtn').style.display = 'none'; } } catch (e) {}   // (v1.307) a fala cortada não volta pelo play: a aula segue pela interação (regra 7)
 }
+// (v1.307) REGRA 9: o aluno interagiu durante o enunciado da questão (ou antes de ele começar) -> corta já, e o enunciado
+// agendado não começa mais depois (q._interagiu é zerado ao abrir a questão)
+function interagiuQuiz(q, audio) { q._interagiu = true; if (audio) pararAudioQuiz(audio); }
 // questão 1: quando o enunciado ("Ex. lávaia1a") termina, espera 1s e toca o "quiz1"
 let _quiz1AudioTimer = null;
 exLavaia1a.addEventListener('ended', () => {
@@ -9408,6 +9414,7 @@ function abrirQuiz1() {
   vib18(10);
   $id('quizBtn').classList.remove('show');
   quizAcertos = 0; quizTotal = 0; quiz1Erros = 0;   // zera a pontuação no começo do quiz
+  $id('quiz1')._interagiu = false;
   montarQuiz1();
   $id('dica1Btn').style.display = 'none';   // (v1.300) sem o botão "Dicas": a dica vem sozinha no erro
   irParaCamera(CAM_Q1, true, 1500, true);
@@ -9415,7 +9422,7 @@ function abrirQuiz1() {
   setTimeout(() => {
     if (tok !== _q1Tok || !emQuizPrincipal()) return;
     $id('quiz1').classList.add('show');
-    setTimeout(() => { if (tok === _q1Tok && !quiz1Resp && $id('quiz1').classList.contains('show')) tocarAudioQuiz(quiz1Audio); }, 1000);
+    setTimeout(() => { if (tok === _q1Tok && !quiz1Resp && !$id('quiz1')._interagiu && $id('quiz1').classList.contains('show')) tocarAudioQuiz(quiz1Audio); }, 1000);
   }, 1500);
 }
 // some botão + questão e para a narração do enunciado (ao navegar pra outra faixa)
@@ -9434,6 +9441,7 @@ function responderQuiz1(letra, btn) {
   vib18(10);
   const certo = (letra === 'c');                 // C = H₂S, único ácido de Arrhenius
   const q = $id('quiz1');
+  interagiuQuiz(q);   // regra 9
   if (!certo) {
     // (v1.300) o ERRO: a questão fica; o frasco tocado balança em vermelho e sai do jogo, a tela treme e, no 1º erro,
     // a dica narrada toca sozinha (o botão dela no lugar do play); no 2º erro, o certo pulsa em âmbar
@@ -9562,8 +9570,9 @@ function abrirQuizAcido() {
   quizAcidoResp = false;
   const q = $id('quizAcido');
   q.querySelectorAll('.q2opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
+  q._interagiu = false;
   q.classList.add('show');
-  setTimeout(() => { if (q.classList.contains('show')) tocarAudioQuiz(quiz2ExtraAudio); }, 900);   // enunciado da Q2 (câmera já foi movida)
+  setTimeout(() => { if (q.classList.contains('show') && !q._interagiu) tocarAudioQuiz(quiz2ExtraAudio); }, 900);   // enunciado da Q2 (câmera já foi movida)
 }
 function fecharQuizAcido() {
   const estavaAtivo = quizAcidoAtivo;   // só reseta a pipeta se a Q2 interativa estava aberta (senão apaga a pipeta do 1.3/1.3A/1.3B)
@@ -9578,7 +9587,7 @@ function fecharQuizAcido() {
   pararAudioQuiz(quiz2ExtraAudio);
 }
 function responderQuizAcido(letra, btn) {
-  cortarAudiosQuiz();
+  cortarAudiosQuiz(); interagiuQuiz($id('quizAcido')); vib18(10);   // regra 9
   if (quizAcidoResp) return;
   quizAcidoResp = true;
   pararAudiosDasQuestoes();
@@ -9643,11 +9652,11 @@ function abrirQuiz2() {
   quiz2Resp = false;
   const q = $id('quiz2');
   q.querySelectorAll('.q2opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista'); });
-  q._erros = 0; q._tok = (q._tok || 0) + 1;
+  q._erros = 0; q._tok = (q._tok || 0) + 1; q._interagiu = false;
   $id('dica2Btn').style.display = 'none';   // (v1.301) sem o botão "Dicas": a dica vem sozinha no erro
   montarCenaQuiz2();
   q.classList.add('show');
-  setTimeout(() => { if (q.classList.contains('show')) tocarAudioQuiz(quiz2Audio); }, 1000);   // só o "quiz2", com 1s de delay
+  setTimeout(() => { if (q.classList.contains('show') && !q._interagiu) tocarAudioQuiz(quiz2Audio); }, 1000);   // só o "quiz2", com 1s de delay
 }
 function fecharQuiz2() {
   limparTransicao();   // cancela transição pendente (ex.: navegou antes)
@@ -9666,6 +9675,7 @@ function responderQuiz2(letra, btn) {
   vib18(10);
   const certo = (letra === 'b');            // B (béquer do meio) é o ácido
   const q = $id('quiz2');
+  interagiuQuiz(q);   // regra 9
     if (!certo) {   // (v1.301) erro com a dica narrada, como na questão 1
       quizErro(q, btn, '.q2opt[data-c="b"]', dica2Audio, () => !quiz2Resp && q.classList.contains('show'));
       return;
@@ -9706,11 +9716,11 @@ function abrirQuiz3() {
   quiz3Resp = false;
   const q = $id('quiz3');
   q.querySelectorAll('.q3opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista'); });
-  q._erros = 0; q._tok = (q._tok || 0) + 1;
+  q._erros = 0; q._tok = (q._tok || 0) + 1; q._interagiu = false;
   $id('q3eq').classList.remove('show');   // a equação do HBr só aparece enquanto a dica fala
   $id('dica3Btn').style.display = 'none';   // (v1.301) sem o botão "Dicas": a dica vem sozinha no erro
   q.classList.add('show');
-  setTimeout(() => { if (q.classList.contains('show')) tocarAudioQuiz(quiz3Audio); }, 1000);   // 1s de delay
+  setTimeout(() => { if (q.classList.contains('show') && !q._interagiu) tocarAudioQuiz(quiz3Audio); }, 1000);   // 1s de delay
 }
 function fecharQuiz3() {
   limparTransicao();
@@ -9725,6 +9735,7 @@ function responderQuiz3(letra, btn) {
   vib18(10);
   const certo = (letra === 'a');            // H⁺ e Br⁻
   const q = $id('quiz3');
+  interagiuQuiz(q);   // regra 9
     if (!certo) {   // (v1.301) erro com a dica narrada, como na questão 1
       quizErro(q, btn, '.q3opt[data-c="a"]', dica3Audio, () => !quiz3Resp && q.classList.contains('show'));
       return;
@@ -9981,6 +9992,10 @@ function qfTween(i, x, y, ms, done) {
 }
 function qfDown(e, i) {
   if (!qfState.interativo || qfState.drag || qfBottles[i].placed) return;
+  if (!qfState.pulou41) {   // (v1.307) regra 9: pegou um frasco durante o 4-1/4-1A -> corta, e as prateleiras entram já
+    qfState.pulou41 = true; pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A);
+    $id('quizF').classList.add('shelves-on'); vib18(8);
+  }
   const g = qfBottles[i].el, p = qfToSvg(e.clientX, e.clientY);
   qfState.drag = { i, id: e.pointerId, gx: p.x - g._x, gy: p.y - g._y };
   qfPoolG.appendChild(g);   // traz o frasco pra frente
@@ -10106,6 +10121,7 @@ function qf2BoxUnder(x, y) {
 }
 function qf2Down(e) {
   if (!qf2State.interativo || qf2Drag) return;
+  pararAudioQuiz(quizF42); vib18(8);   // (v1.307) regra 9
   const chip = $id('qf2chip');
   e.preventDefault();
   try { chip.setPointerCapture(e.pointerId); } catch (_) {}
@@ -10291,6 +10307,7 @@ function qf4Montar() {
 }
 function qf4Clique(b) {
   if (qf4Resp || b.classList.contains('sel')) return;
+  pararAudioQuiz(quizF44); vib18(10);   // (v1.307) regra 9: o 1º toque já corta o enunciado
   qf4Ordem.push(b);
   b.classList.add('sel');
   b.querySelector('.qf4ord').textContent = qf4Ordem.length + 'º';
@@ -10478,13 +10495,14 @@ function abrirQuizF() {
   qf.classList.remove('bottles-on', 'shelves-on', 'trocando', 'shake', 'q2', 'q2-boxes', 'q2-chip', 'q3', 'q4', 'q5', 'qforca', 'fim');
   $id('quizFParabens').classList.remove('show');
   qf.classList.add('show');
+  qfState.pulou41 = false;
   tocarAudioQuiz(quizF41);                                        // já toca o quiz4-1
   setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2960);   // "Olhe" -> 8 frascos + já libera arrastar
   const onEnd41 = () => {
     quizF41.removeEventListener('ended', onEnd41);
     if (tok !== qfToken) return;
     setTimeout(() => {                                            // 1s de delay -> quiz4-1A
-      if (tok !== qfToken) return;
+      if (tok !== qfToken || qfState.pulou41) return;
       tocarAudioQuiz(quizF41A);
       setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 1600);   // "organização" -> prateleiras
     }, 1000);
@@ -10652,6 +10670,7 @@ function esconderC19G() { c19gAtivo = false; _cgReset(); }
 // resposta da carga do Cl (correto = +1)
 function responderCargaCl(v, btn) {
   if (c19gResp) return; c19gResp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   const o = $id('c19gOpcoes'); if (o) o.querySelectorAll('.cg-opt').forEach(b => b.disabled = true);
   const certo = (v === 1);
   btn.classList.add(certo ? 'certo' : 'errado');
@@ -10699,6 +10718,7 @@ function _perguntaEsconder() { const p = $id('c19hPergunta'); if (p) p.classList
 function c19h1OpcoesMostrar() { c19h1Resp = false; _perguntaMostrar('O nox do cloro na molécula é:'); const o = $id('c19h1Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function c19h2OpcoesMostrar() { c19h2Resp = false; _perguntaMostrar('Tá entre os menores nox possíveis?'); const o = $id('c19h2Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function _responderNom(o, certo, btn, corr, faixaR, faixaW) {
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   cgPulsaLento(false);                 // para o pulso do +1 ao responder
   o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   btn.classList.add(certo ? 'certo' : 'errado');
@@ -10766,6 +10786,7 @@ function c2Inicio() {
 function c2OpcoesMostrar() { c2Resp = false; posicionarC2(); const o = $id('c2Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function responderC2(v, btn) {
   if (c2Resp) return; c2Resp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   const o = $id('c2Opcoes'); if (o) o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   const certo = (v === '5');   // P = +5 (3(+1) + P + 4(-2) = 0)
   btn.classList.add(certo ? 'certo' : 'errado');
@@ -10835,6 +10856,7 @@ function c2PulsaLento(on) { ['c2Pinc', 'c2w5'].forEach(id => { const e = $id(id)
 function c2aOpcoesMostrar() { c2aResp = false; _perguntaMostrar('O nox do fósforo calculado é +5. Isso é:'); c2PulsaLento(true); const o = $id('c2aOpcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function responderC2A(v, btn) {
   if (c2aResp) return; c2aResp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   c2PulsaLento(false);
   const o = $id('c2aOpcoes'); if (o) o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   const certo = (v === 'alto');   // P = +5 -> "alto"
@@ -10856,6 +10878,7 @@ let c2bResp = false;
 function c2bOpcoesMostrar() { c2bResp = false; _perguntaMostrar('O nox +5 é o maior nox possível?'); c2PulsaLento(true); const o = $id('c2bOpcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function responderC2B(v, btn) {
   if (c2bResp) return; c2bResp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   c2PulsaLento(false);
   const o = $id('c2bOpcoes'); if (o) o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   const certo = (v === 'nao');   // +5 não é o maior nox (o maior é +7)
@@ -10919,6 +10942,7 @@ let c3aResp = false;
 function c3aOpcoesMostrar() { c3aResp = false; _perguntaMostrar('O nox do iodo calculado é +7. Isso é:'); const o = $id('c3aOpcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function responderC3A(v, btn) {
   if (c3aResp) return; c3aResp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   const o = $id('c3aOpcoes'); if (o) o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   const certo = (v === 'alto');   // I = +7 -> "alto"
   btn.classList.add(certo ? 'certo' : 'errado');
@@ -10939,6 +10963,7 @@ let c3bResp = false;
 function c3bOpcoesMostrar() { c3bResp = false; _perguntaMostrar('O nox +7 é o maior nox possível?'); const o = $id('c3bOpcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function responderC3B(v, btn) {
   if (c3bResp) return; c3bResp = true;
+  cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   const o = $id('c3bOpcoes'); if (o) o.querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
   const certo = (v === 'sim');   // +7 é o maior nox possível
   btn.classList.add(certo ? 'certo' : 'errado');
@@ -11067,6 +11092,7 @@ function abrirQuiz5() {
 }
 function q5Responder(i, btn) {
   if (q5.resp) return; q5.resp = true;
+  cortarAudiosQuiz(); pararAudioQuiz(proximaAudio); pararAudioQuiz(maisumaAudio); vib18(10);   // (v1.307) regra 9
   const it = QUIZ5[q5.qi].itens[q5.ii], alts = $id('q5alts');
   alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
   const certo = (i === it.correta);
