@@ -2,6 +2,82 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quizg-4_v3": [
+    [0, 2.0, "E, pra fechar…"],
+    [2.0, 4.16, "4. Clique nos sais."]
+  ],
+  "quizg-3_v3": [
+    [0, 2.32, "Boa! Agora…"],
+    [2.32, 4.64, "3. Clique nos óxidos."]
+  ],
+  "quizg-2_v3": [
+    [0, 2.4, "Certo, agora…"],
+    [2.4, 4.72, "2. Clique nas bases."]
+  ],
+  "quizg-1b_v3": [
+    [0, 2.24, "Quais desses frascos têm ácidos?"]
+  ],
+  "quizg-1_v3": [
+    [0, 5.36, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
+    [5.36, 8.48, "1. Qual desses frascos tem um ácido?"]
+  ],
+  "dicag-falta_v3": [
+    [0.0, 3.68, "Tá quase! Ainda falta marcar algum. Olha de novo."]
+  ],
+  "dicag-sa3_v3": [
+    [0.0, 1.2, "Calma aí…"],
+    [1.2, 6.8, "Lembra que, pra achar os sais, é só eliminar os ácidos, as bases e os óxidos."]
+  ],
+  "dicag-sa2_v3": [
+    [0.0, 6.8, "Péra, pros sais, a gente usa a regra de exclusão: não é ácido, não é base e não é óxido."],
+    [6.8, 7.6, "Olha de novo."]
+  ],
+  "dicag-sa1_v3": [
+    [0.0, 7.04, "Não, calma. Os sais não começam com H, não terminam em OH e não são óxidos, lembra?"]
+  ],
+  "dicag-ox3_v3": [
+    [0.0, 4.56, "Calma aí… Lembra que os óxidos só têm dois elementos."],
+    [4.56, 6.64, "Conta de novo os elementos da fórmula."]
+  ],
+  "dicag-ox2_v3": [
+    [0.0, 6.16, "Péra, nos óxidos, um dos dois elementos é o oxigênio, do lado direito da fórmula."],
+    [6.16, 6.96, "Olha de novo."]
+  ],
+  "dicag-ox1_v3": [
+    [0.0, 6.16, "Não, calma. Os óxidos têm só dois elementos, com o oxigênio do lado direito, lembra?"]
+  ],
+  "dicag-nh3_v3": [
+    [0.0, 7.6, "Tá quase! Lembra da exceção: a amônia, NH₃, é uma base, mesmo sem ter OH na fórmula."]
+  ],
+  "dicag-nh2_v3": [
+    [0.0, 8.48, "Péra, as bases terminam com OH, mas tem uma exceção: a amônia, NH₃, que também é base."],
+    [8.48, 9.28, "Olha de novo."]
+  ],
+  "dicag-nh1_v3": [
+    [0.0, 4.68, "Não, calma. As bases terminam com OH na fórmula, lembra?"],
+    [4.68, 10.24, "E a amônia, NH₃, é a exceção: ela é base, mesmo sem ter OH."]
+  ],
+  "dicag-ba3_v3": [
+    [0.0, 5.04, "Calma aí… Lembra que o OH fica no final da fórmula das bases."]
+  ],
+  "dicag-ba2_v3": [
+    [0.0, 4.88, "Péra, as bases têm o OH do lado direito da fórmula. Olha de novo."]
+  ],
+  "dicag-ba1_v3": [
+    [0.0, 4.72, "Não, calma. As bases terminam com OH na fórmula, lembra?"]
+  ],
+  "dicag-agua_v3": [
+    [0.0, 5.84, "Péra, a água começa com H, mas é uma das exceções, lembra? Ela não é um ácido."]
+  ],
+  "dicag-ac3_v3": [
+    [0.0, 4.72, "Calma aí… Lembra que a fórmula dos ácidos sempre começa com H."]
+  ],
+  "dicag-ac2_v3": [
+    [0.0, 4.72, "Péra, os ácidos têm o H bem no começo da fórmula. Olha de novo."]
+  ],
+  "dicag-ac1_v3": [
+    [0.0, 5.04, "Não, calma. Os ácidos começam com H na frente da fórmula, lembra?"]
+  ],
   "dialogo3BW_v3": [
     [0, 5.92, "Não, pensa bem. O NOX do iodo é +7, e esse é o maior NOX possível."],
     [5.92, 7.84, "Então tem o prefixo hiper, né?"],
