@@ -783,6 +783,29 @@
     0%, 100% { transform: scale(1); filter: none; }
     50%      { transform: scale(1.25); filter: drop-shadow(0 0 6px rgba(255, 240, 160, 1)); }
   }
+  /* (v1.300) DICA DO ERRO narrada (modelo do app da tabela periódica): no lugar do play, as barras no ritmo
+     da fala e "dica"; acabada, o ↺ e "ouvir de novo" (tocado, repete). Sem o botão "Dicas" antigo. */
+  #dicaErro { position: fixed; right: 18px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 63; width: 53px; height: 53px; display: none; }
+  #dicaErro.show { display: block; }
+  #dicaErro button { width: 100%; height: 100%; border-radius: 50%; border: none; padding: 0; display: grid; place-items: center; cursor: default;
+    color: #3a2600; background: linear-gradient(145deg, #ffe08a, #f5b301); box-shadow: 0 4px 14px rgba(240, 180, 10, .45); transition: transform .15s ease; }
+  #dicaErro .barras { display: flex; align-items: center; gap: 3px; height: 24px; }
+  #dicaErro .barras i { display: block; width: 4px; height: 24px; border-radius: 2px; background: currentColor; transform: scaleY(var(--v, .2)); transition: transform .07s linear; }
+  #dicaErro .volta { display: none; width: 24px; height: 24px; }
+  #dicaErro.repete button { cursor: pointer; animation: dicaGlow 2.4s ease-in-out infinite; }
+  #dicaErro.repete button:active { transform: scale(.92); }
+  #dicaErro.repete .barras { display: none; }
+  #dicaErro.repete .volta { display: block; }
+  #dicaErro .rotulo { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    font: 700 10px/1 system-ui, sans-serif; letter-spacing: .03em; color: rgba(255, 235, 170, .9); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); white-space: nowrap; pointer-events: none; }
+  #dicaErro.repete .rotulo { animation: piscaOuvir 2.4s ease-in-out infinite; }
+  @keyframes piscaOuvir { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  body:has(#dicaErro.show) #repete { display: none !important; }   /* o ↺ da narração sai enquanto a dica está à vista */
+  /* o frasco errado balança; no 2º erro, o certo pulsa em âmbar */
+  #quiz1 .q1opt.treme { animation: q1Treme .42s ease; }
+  @keyframes q1Treme { 0%, 100% { translate: 0; } 20% { translate: -9px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 4px; } }
+  #quiz1 .q1opt.pista { animation: q1Pista 1.1s ease-in-out infinite; }
+  @keyframes q1Pista { 0%, 100% { box-shadow: 0 0 0 rgba(245, 179, 1, 0); border-color: rgba(245, 179, 1, .5); } 50% { box-shadow: 0 0 26px rgba(245, 179, 1, .85); border-color: #f5b301; } }
   /* ---- Questão 3 (íons do HBr; dica revela a equação) ---- */
   #quiz3 {
     position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
@@ -2538,7 +2561,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.299.0</div>
+<div id="versao">v1.300.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9282,7 +9305,7 @@ const quiz1Audio = new Audio('audios/quiz1_v3.mp3');       // (v1.299) enunciado
 const quiz2ExtraAudio = new Audio('audios/quiz2_extra.mp3'); // enunciado da NOVA questão 2 (interativa: pipeta + 4 béqueres)
 const quiz2Audio = new Audio('audios/quiz2.mp3');          // enunciado da questão 3 (tornassol; com 1s de delay)
 const quiz3Audio = new Audio('audios/quiz3.mp3');          // enunciado da questão 3
-const dica1Audio = new Audio('audios/dica1.mp3');          // dica da questão 1
+const dica1Audio = new Audio('audios/dica1_v3.mp3');       // (v1.300) dica do erro da questão 1 (voz 2): toca sozinha no 1º erro
 const dica2Audio = new Audio('audios/dica2.mp3');          // dica da questão 2
 const dica3Audio = new Audio('audios/dica3.mp3');          // dica da questão 3 (+ equação do HBr)
 const proximaAudio = new Audio('audios/próxima.mp3');      // transição antes da próxima questão
@@ -9368,46 +9391,127 @@ function montarQuiz1() {
   quiz1Resp = false;
   const q = $id('quiz1');
   q.querySelectorAll('.q1opt').forEach(b => {
-    b.disabled = false; b.classList.remove('certo', 'errado');
+    b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista');
     montarBequer(b.querySelector('.q1beaker'), QUIZ1_IONS[b.dataset.c]);
   });
 }
 function mostrarQuizBtn() { $id('quizBtn').classList.add('show'); }
 // o quiz principal (Q1..Q4) só existe enquanto a faixa atual for o 1.5D
 function emQuizPrincipal() { return FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5D'; }
+// (v1.300) a câmera vira do quadro para a parede escura da frente (θ − 2π: 90°, não 270°); a questão entra quando
+// ela chega, e o enunciado 1 s depois
+const CAM_Q1 = { ...CAM_COMECO, theta: CAM_COMECO.theta - 2 * Math.PI };
+let _q1Tok = 0, quiz1Erros = 0;
 function abrirQuiz1() {
   if (!emQuizPrincipal()) return;
+  vib18(10);
   $id('quizBtn').classList.remove('show');
-  quizAcertos = 0; quizTotal = 0;   // zera a pontuação no começo do quiz
+  quizAcertos = 0; quizTotal = 0; quiz1Erros = 0;   // zera a pontuação no começo do quiz
   montarQuiz1();
-  $id('dica1Btn').style.display = '';   // questão 1 tem dica
-  $id('quiz1').classList.add('show');
-  tocarAudioQuiz(quiz1Audio);   // (v1.299) direto o enunciado (o "Lá vai a primeira" saiu)
+  $id('dica1Btn').style.display = 'none';   // (v1.300) sem o botão "Dicas": a dica vem sozinha no erro
+  irParaCamera(CAM_Q1, true, 1500, true);
+  const tok = ++_q1Tok;
+  setTimeout(() => {
+    if (tok !== _q1Tok || !emQuizPrincipal()) return;
+    $id('quiz1').classList.add('show');
+    setTimeout(() => { if (tok === _q1Tok && !quiz1Resp && $id('quiz1').classList.contains('show')) tocarAudioQuiz(quiz1Audio); }, 1000);
+  }, 1500);
 }
 // some botão + questão e para a narração do enunciado (ao navegar pra outra faixa)
 function fecharQuiz1() {
   limparTransicao();
   clearTimeout(_quiz1AudioTimer);   // cancela o "quiz1" agendado
+  _q1Tok++; DicaErro.tira();
   $id('quizBtn').classList.remove('show');
   $id('quiz1').classList.remove('show');
   pararAudioQuiz(exLavaia1a); pararAudioQuiz(quiz1Audio); pararAudioQuiz(dica1Audio);
 }
 function responderQuiz1(letra, btn) {
   clearTimeout(_quiz1AudioTimer);   // cancela o "quiz1" agendado (caso o usuário clique antes de ele tocar)
+  if (quiz1Resp || btn.disabled) return;
   cortarAudiosQuiz();
-  if (quiz1Resp) return;
-  quiz1Resp = true;
-  pararAudiosDasQuestoes();   // corta o áudio que estiver tocando
+  vib18(10);
   const certo = (letra === 'c');                 // C = H₂S, único ácido de Arrhenius
-  quizTotal++; if (certo) quizAcertos++;
   const q = $id('quiz1');
+  if (!certo) {
+    // (v1.300) o ERRO: a questão fica; o frasco tocado balança em vermelho e sai do jogo, a tela treme e, no 1º erro,
+    // a dica narrada toca sozinha (o botão dela no lugar do play); no 2º erro, o certo pulsa em âmbar
+    quiz1Erros++;
+    btn.disabled = true; btn.classList.add('errado');
+    btn.classList.remove('treme'); void btn.offsetWidth; btn.classList.add('treme');
+    tremerVermelho(); playSfx('error');
+    if (quiz1Erros === 1) {
+      const tok = _q1Tok;
+      setTimeout(() => { if (tok === _q1Tok && !quiz1Resp && q.classList.contains('show')) DicaErro.toca(dica1Audio); },
+        Math.round(((sfx.error && sfx.error.duration) || .5) * 1000) + 150);
+    } else q.querySelector('.q1opt[data-c="c"]').classList.add('pista');
+    return;
+  }
+  quiz1Resp = true;
+  DicaErro.tira();
+  pararAudiosDasQuestoes();   // corta o áudio que estiver tocando
+  quizTotal++; if (quiz1Erros === 0) quizAcertos++;   // (v1.300) só conta acerto de primeira
   q.querySelectorAll('.q1opt').forEach(b => b.disabled = true);
-  btn.classList.add(certo ? 'certo' : 'errado');
-  q.querySelector('.q1opt[data-c="c"]').classList.add('certo');   // sempre destaca a correta
-  if (certo) { playSfx('right'); playSfx('funfare'); festaConfete(); }
-  else       { playSfx('error'); playSfx('lowscore'); }
-  agendarTransicao(proximaAudio, irParaQuizAcido, certo ? sfx.funfare : sfx.lowscore);   // "próxima" só depois do feedback -> nova Q2 (interativa)
+  btn.classList.remove('pista'); btn.classList.add('certo');
+  playSfx('right'); playSfx('funfare'); festaConfete();
+  agendarTransicao(proximaAudio, irParaQuizAcido, sfx.funfare);   // "próxima" só depois do feedback -> nova Q2 (interativa)
 }
+// ---- (v1.300) DICA DO ERRO narrada: o botão dela no lugar do play (barras no ritmo da fala, "dica"; depois ↺ "ouvir de novo") ----
+const DicaErro = {
+  audio: null, raf: 0, envs: {},
+  el() {
+    let d = $id('dicaErro');
+    if (!d) {
+      d = document.createElement('div'); d.id = 'dicaErro';
+      d.innerHTML = '<span class="rotulo"></span><button type="button" aria-label="Dica">'
+        + '<span class="barras"><i></i><i></i><i></i><i></i></span>'
+        + '<svg class="volta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>';
+      d.querySelector('button').addEventListener('click', e => {
+        e.stopPropagation();
+        if (d.classList.contains('repete') && this.audio) { vib18(10); this.toca(this.audio); }
+      });
+      document.body.appendChild(d);
+    }
+    return d;
+  },
+  estado(falando) {
+    const d = this.el();
+    d.classList.add('show'); d.classList.toggle('repete', !falando);
+    d.querySelector('.rotulo').textContent = falando ? 'dica' : 'ouvir de novo';
+    d.querySelector('button').setAttribute('aria-label', falando ? 'Dica' : 'Ouvir a dica de novo');
+    if (!falando) d.querySelectorAll('.barras i').forEach(i => i.style.removeProperty('--v'));
+  },
+  // o ritmo da fala: o volume de cada pedacinho de 40 ms, medido uma vez por arquivo
+  envelope(src) {
+    if (!this.envs[src]) this.envs[src] = fetch(src).then(r => r.arrayBuffer())
+      .then(buf => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100).decodeAudioData(buf))
+      .then(ab => {
+        const d = ab.getChannelData(0), passo = Math.round(ab.sampleRate * .04), env = [];
+        for (let i = 0; i < d.length; i += passo) { let q = 0; const f = Math.min(d.length, i + passo); for (let j = i; j < f; j++) q += d[j] * d[j]; env.push(Math.sqrt(q / (f - i))); }
+        const max = Math.max(...env) || 1; return env.map(v => v / max);
+      }).catch(() => null);
+    return this.envs[src];
+  },
+  toca(audio) {
+    this.cala();
+    this.audio = audio;
+    this.estado(true);
+    let env = null; this.envelope(audio.src).then(e => { env = e; });
+    const PESO = [.75, 1, .9, .6];
+    const anda = () => {
+      if (this.audio !== audio || audio.paused) return;
+      const k = Math.floor(audio.currentTime / .04), nivel = env ? (env[k] || 0) : .35 + .35 * Math.random();
+      this.el().querySelectorAll('.barras i').forEach((i, n) => i.style.setProperty('--v', Math.min(1, .18 + nivel * PESO[n] * (.75 + .5 * Math.random())).toFixed(2)));
+      this.raf = requestAnimationFrame(anda);
+    };
+    const fim = () => { audio.removeEventListener('ended', fim); audio.removeEventListener('pause', fim); cancelAnimationFrame(this.raf); if (this.audio === audio && $id('dicaErro').classList.contains('show')) this.estado(false); };
+    audio.addEventListener('ended', fim); audio.addEventListener('pause', fim);
+    tocarAudioQuiz(audio);
+    this.raf = requestAnimationFrame(anda);
+  },
+  cala() { cancelAnimationFrame(this.raf); if (this.audio) try { this.audio.pause(); } catch (e) {} },
+  tira() { this.cala(); this.audio = null; const d = $id('dicaErro'); if (d) d.classList.remove('show', 'repete'); },
+};
 $id('quizBtn').addEventListener('click', abrirQuiz1);
 $id('quiz1').querySelectorAll('.q1opt').forEach(b => b.addEventListener('click', () => responderQuiz1(b.dataset.c, b)));
 

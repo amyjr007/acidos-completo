@@ -1651,6 +1651,10 @@ var LEGENDAS = {
     [4.24, 8.32, "Já o ânion é formado com o que sobra da molécula, ou seja,"],
     [8.32, 10.28, "bê érri menos."]
   ],
+  "dica1_v3": [
+    [0.0, 5.18, "Para saber qual frasco contém o ácido, basta olhar para os íons em solução."],
+    [5.18, 8.16, "Procure o frasco que contém cátions H⁺."]
+  ],
   "quiz1_v3": [
     [0.0, 4.96, "Observe os frascos a seguir e marque aquele que contém um ácido de Arrhenius."]
   ],
