@@ -1413,19 +1413,21 @@ var LEGENDAS = {
     [4.16, 8.0, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
     [8.0, 9.36, "Toca ali pra gente começar!"]
   ],
-  "dialogo1.6_v2": [
-    [0.0, 2.88, "Muito bem, vamos dar continuidade ao assunto!"],
+  "dialogo1.6_v3": [
+    [0, 2.68, "Muito bem, vamos dar continuidade ao assunto!"],
     [2.88, 7.08, "Agora, vamos aprender a classificar os ácidos de Arrhenius."],
-    [7.44, 13.6, "Certo, vamos começar pela classificação mais óbvia: a presença ou não de oxigênio."],
-    [13.6, 16.68, "Dê uma olhada nestas duas colunas de ácidos."],
-    [17.17, 21.04, "Perceba que, nesta coluna, nenhum ácido tem oxigênio."],
-    [21.04, 24.4, "Nesse caso, chamamos eles de hidrácidos!"],
-    [24.4, 27.88, "Estes são os hidrácidos mais comuns na química!"],
-    [28.14, 33.2, "Agora, olha esta outra coluna: todos os ácidos aqui têm oxigênio!"],
-    [33.2, 36.48, "Nesse caso, chamamos eles de oxiácidos."],
-    [36.48, 40.08, "Pegou?! Sem oxigênio: hidrácidos."],
-    [40.08, 42.44, "Com oxigênio: oxiácidos!"],
-    [42.44, 44.04, "Moleza, né?!"]
+    [7.68, 11.28, "Tá, são vários os critérios de classificação de um ácido,"],
+    [11.36, 14.48, "mas vamos começar pela classificação mais direta:"],
+    [14.52, 17.52, "a presença ou não de oxigênio na molécula."],
+    [18.46, 21.92, "Pra começar, vamos analisar essas duas colunas de ácidos."],
+    [22.94, 25.04, "Agora olhe só pra essa coluna aqui."],
+    [25.44, 28.8, "Perceba que nenhum ácido aqui tem oxigênio na fórmula."],
+    [29.12, 32.08, "Nesse caso, chamamos eles de hidrácidos!"],
+    [33.23, 35.92, "Estes são os hidrácidos mais comuns na química!"],
+    [36.88, 41.44, "Agora, olha essa outra coluna: todos os ácidos aqui têm oxigênio."],
+    [41.76, 45.36, "Nesse caso, chamamos eles de oxiácidos! Pegou?!"],
+    [46.24, 49.6, "Sem oxigênio: hidrácidos. Com oxigênio:"],
+    [49.76, 51.76, "oxiácidos! Moleza, né?!"]
   ],
   "dialogo1.7_v2": [
     [0.0, 3.12, "A próxima classificação também é bem simples."],

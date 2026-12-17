@@ -1761,8 +1761,13 @@
     position: absolute; left: 0; right: 0; top: 27%;
     display: flex; gap: clamp(12px, 4vw, 44px); align-items: flex-start; justify-content: center;
     transform: scale(1); transform-origin: 50% 42%;
-    transition: transform .8s cubic-bezier(.3, .8, .35, 1);
+    transition: transform .8s cubic-bezier(.3, .8, .35, 1), translate .9s ease;
   }
+  /* (v1.318) esperando o toque: a câmera chega mais perto da coluna e passeia da fileira de cima até a de baixo */
+  #cena16.zoom-esq.passeia .c16-estantes { transform: scale(2.8) translateX(21%); }
+  #cena16.passeia.anda .c16-estantes { animation: c16Passeia 9s ease-in-out infinite; }
+  @keyframes c16Passeia { 0%, 100% { translate: 0 0; } 25% { translate: 0 var(--c16Cima, 0px); } 75% { translate: 0 var(--c16Baixo, 0px); } }
+  #cena16.passeia .c16-titulo.show, #cena16.passeia .c16-sub.show { opacity: 0; }   /* enquanto passeia, o título sai (os frascos passam por ali) */
   #cena16.zoom-esq .c16-estantes { transform: scale(2) translateX(21%); }    /* enquadra a coluna esquerda */
   #cena16.zoom-dir .c16-estantes { transform: scale(2) translateX(-21%); }   /* enquadra a coluna direita */
   #cena16 .c16-col {
@@ -2565,7 +2570,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.317.0</div>
+<div id="versao">v1.318.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6221,7 +6226,7 @@ const FAIXAS = [
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn_v3.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D_v3.mp3',  titulo: 'Diálogo 1.5D' },
-  { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6' },
+  { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6_v3.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
   { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A_v4.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
   { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7.mp3',   titulo: 'Diálogo 1.7' },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3',  titulo: 'Diálogo 1.7A' },
@@ -6707,17 +6712,17 @@ const EVENTOS = {
   'dialogo1.6':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena16 },                                   // "Classificação dos ácidos" no topo do quadro
     { t: 2.0,  fn: () => { limparTelaCena16(); irParaCamera(CAM_2, true, 2000); } },  // limpa a cena (fade) + câmera pra posição 2 (chega ~4s)
-    { t: 11.7, fn: mostrarCena16Sub },                               // subtítulo "a) Quanto à presença de oxigênio"
-    { t: 16.0, fn: mostrarCena16Estantes },                         // duas colunas de frascos (hidrácidos | oxiácidos)
-    { t: 19.0, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // ilumina a esquerda + zoom enquadrando a coluna esquerda
-    { t: 24.7, fn: () => cena16Nome('esq') },                       // "Hidrácidos" no topo da estante esquerda
-    { t: 29.0, fn: () => pausarAudio(2000) },                       // pausa de 2s
-    { t: 31.0, fn: () => { cena16Ilumina('dir'); cena16FormulaGrande(true); cena16Zoom('dir'); } },  // ilumina a direita + fórmulas grandes (sem nome) + zoom na coluna direita
-    { t: 36.4, fn: () => cena16Nome('dir') },                       // "Oxiácidos" no topo da estante direita
-    { t: 39.2, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },  // tira o zoom (mostra as duas prateleiras) + clareia a esquerda
-    { t: 40.0, fn: () => cena16Pulsa('esq') },                      // pulsa "Hidrácidos"
-    { t: 40.8, fn: () => cena16Ilumina('dir') },                    // inverte a iluminação
-    { t: 42.4, fn: () => cena16Pulsa('dir') },                      // destaca "Oxiácidos"
+    { t: 14.4, fn: mostrarCena16Sub },                               // "a presença ou não de oxigênio": subtítulo "a) Quanto à presença de oxigênio"
+    { t: 19.6, fn: mostrarCena16Estantes },                         // "vamos analisar essas duas colunas": duas colunas de frascos (hidrácidos | oxiácidos)
+    { t: 23.36, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // "olhe só pra essa coluna": ilumina a esquerda + zoom enquadrando a coluna esquerda
+    { t: 31.12, fn: () => cena16Nome('esq') },                      // "hidrácidos!": "Hidrácidos" no topo da estante esquerda
+    { t: 36.0, fn: () => { cena16Passeia(true); toqueNoMeio(36.5, true); } },   // silêncio depois de "mais comuns na química!": a câmera sobe e desce pelos frascos e espera o toque na tela
+    { t: 37.6, fn: () => { cena16Passeia(false); cena16Ilumina('dir'); cena16FormulaGrande(true); cena16Zoom('dir'); } },  // "essa outra coluna": ilumina a direita + fórmulas grandes (sem nome) + zoom na coluna direita
+    { t: 43.68, fn: () => cena16Nome('dir') },                      // "oxiácidos!": "Oxiácidos" no topo da estante direita
+    { t: 46.24, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },  // "Sem oxigênio": tira o zoom (mostra as duas prateleiras) + clareia a esquerda
+    { t: 47.44, fn: () => cena16Pulsa('esq') },                     // "hidrácidos": pulsa "Hidrácidos"
+    { t: 48.3, fn: () => cena16Ilumina('dir') },                    // "Com oxigênio": inverte a iluminação
+    { t: 49.76, fn: () => cena16Pulsa('dir') },                     // "oxiácidos!": destaca "Oxiácidos"
   ]),
   'dialogo1.6A':  () => rodarStory([
     { t: 0.0,  fn: iniciarQuizMini },                               // some as estantes; fica só título + subtítulo
@@ -11241,13 +11246,34 @@ function cena16FormulaGrande(on) {   // remonta as duas estantes (fórmula grand
   montarEstante16($id('c16fEsq'), C16_HIDRA, 1600, on);
   montarEstante16($id('c16fDir'), C16_OXI, 1620, on);
 }
+// (v1.318) no toque na tela do 1.6: a "câmera" sobe e desce devagar pela coluna enquadrada. Ao parar, volta suave pro meio.
+function cena16Passeia(on) {
+  const est = cena16El.querySelector('.c16-estantes');
+  clearTimeout(cena16Passeia._t);
+  if (on) {
+    est.style.translate = '';
+    cena16El.classList.add('passeia');                     // aproxima (transição de .8 s)…
+    cena16Passeia._t = setTimeout(() => {                  // …e, já perto, mede até onde ir: o topo da coluna e a última fileira (acima do "Toque na tela")
+      if (!cena16El.classList.contains('passeia')) return;
+      const col = $id('c16Esq').getBoundingClientRect();
+      est.style.setProperty('--c16Cima', Math.max(0, innerHeight * 0.06 - col.top) + 'px');
+      est.style.setProperty('--c16Baixo', Math.min(0, innerHeight - 185 - col.bottom) + 'px');
+      cena16El.classList.add('anda');
+    }, 900);
+    return;
+  }
+  if (!cena16El.classList.contains('passeia')) return;
+  est.style.translate = getComputedStyle(est).translate;   // congela onde está…
+  cena16El.classList.remove('passeia', 'anda'); void est.offsetWidth;
+  est.style.translate = '0px 0px';                         // …e volta ao meio com a transição
+}
 function cena16Zoom(qual) {   // enquadra (zoom) a coluna esquerda ou direita; null = sem zoom
   cena16El.classList.toggle('zoom-esq', qual === 'esq');
   cena16El.classList.toggle('zoom-dir', qual === 'dir');
 }
 function iniciarCena16() {
   cena16El.setAttribute('aria-hidden', 'false');
-  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir');
+  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir', 'passeia', 'anda'); cena16El.querySelector('.c16-estantes').style.translate = '';
   cena16El.querySelectorAll('.c16-col').forEach(c => c.classList.remove('apagada'));
   cena16El.querySelectorAll('.c16-nome').forEach(n => n.classList.remove('show', 'pulsa'));
   cena16El.querySelector('.c16-sub').classList.remove('show');
@@ -11279,7 +11305,7 @@ function cena16Pulsa(qual) {
 }
 function esconderCena16() {
   cena16El.setAttribute('aria-hidden', 'true');
-  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir');
+  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir', 'passeia', 'anda'); cena16El.querySelector('.c16-estantes').style.translate = '';
   cena16El.querySelector('.c16-titulo').classList.remove('show');
   const subA = cena16El.querySelector('.c16-sub'); subA.classList.remove('show'); subA.style.cssText = '';
   const est = cena16El.querySelector('.c16-estantes'); est.style.cssText = '';   // desfaz o deslize do 1.7
@@ -11708,7 +11734,7 @@ function iniciarQuizMini() {
   cena16El.querySelector('.c16-titulo').classList.add('show');
   const subA = cena16El.querySelector('.c16-sub'); subA.classList.add('show'); subA.style.cssText = '';
   const est = cena16El.querySelector('.c16-estantes'); est.style.cssText = '';
-  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir');   // some as estantes; título + subtítulo ficam
+  cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir', 'passeia', 'anda'); cena16El.querySelector('.c16-estantes').style.translate = '';   // some as estantes; título + subtítulo ficam
   const emb = arr => arr.slice().sort(() => Math.random() - 0.5);
   const hidras = emb(QM_POOL.filter(a => a.t === 'hidra')).slice(0, 3);   // 3 hidrácidos
   const oxis = emb(QM_POOL.filter(a => a.t === 'oxi')).slice(0, 3);       // 3 oxiácidos
