@@ -1506,17 +1506,21 @@ var LEGENDAS = {
     [41.3, 42.1, "Sacou?"],
     [42.15, 45.0, "É por isso que ele é um diácido."]
   ],
-  "dialogo1.7A2": [
-    [0.3, 4.65, "Já o H₃PO₂ também tem três hidrogênios na fórmula,"],
-    [4.7, 6.5, "mas só um é ionizável!"],
-    [6.53, 8.2, "Olha aqui!"],
-    [8.98, 12.25, "Esse ácido, portanto, é um monoácido."],
-    [12.3, 16.1, "Por fim, o ácido bórico, H₃BO₃."],
-    [16.12, 17.9, "Olha a ionização dele!"],
-    [18.0, 20.1, "Também é um monoácido!"],
-    [20.5, 25.05, "Só pra fechar: é claro que existe uma explicação química pra essas exceções,"],
-    [25.1, 29.4, "mas o objetivo aqui é trabalhar com a regra, sem detalhar muito, tá bom?"],
-    [29.7, 32.6, "Vamos continuar com a classificação dos ácidos."]
+  "dialogo1.7A2_v2": [
+    [0, 3.95, "Certo, por um motivo semelhante, o H₃PO₂,"],
+    [4.0, 6.5, "que também tem três hidrogênios na fórmula,"],
+    [6.55, 8.9, "só tem um hidrogênio ionizável!"],
+    [8.93, 10.8, "Olha aqui!"],
+    [11.75, 15.0, "Esse ácido, portanto, é um monoácido."],
+    [15.98, 20.6, "Vou deixar a fórmula aqui pra você ver como os hidrogênios estão ligados."]
+  ],
+  "dialogo1.7A3": [
+    [0.2, 4.0, "Por fim, o ácido bórico, H₃BO₃."],
+    [4.02, 5.8, "Olha a ionização dele!"],
+    [5.9, 8.0, "Também é um monoácido!"],
+    [8.4, 12.95, "Só pra fechar: é claro que existe uma explicação química pra essas exceções,"],
+    [13.0, 17.3, "mas o objetivo aqui é trabalhar com a regra, sem detalhar muito, tá bom?"],
+    [17.6, 20.37, "Vamos continuar com a classificação dos ácidos."]
   ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
