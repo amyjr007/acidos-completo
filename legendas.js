@@ -2063,16 +2063,18 @@ var LEGENDAS = {
     [42.87, 48.24, "Ou seja, a soma das cargas positivas e negativas sempre vai ser zero!"],
     [48.24, 51.48, "Lembre-se disso, vai ser importante mais à frente."]
   ],
-  "dialogo1.5A_v6": [
-    [0.0, 3.44, "Certo, deixa eu te mostrar como se monta essa equação."],
-    [3.44, 5.36, "É bem fácil, você vai ver."],
-    [5.36, 8.28, "Vamos usar os mesmos ácidos de antes."],
-    [8.56, 11.04, "Vamos começar pelo HCl aqui."],
-    [11.04, 14.6, "Vamos lá. Primeiro, do jeito que Arrhenius fazia."],
-    [14.72, 18.95, "H… Cl… Dissolve na água…"],
-    [18.95, 20.56, "E o resultado é um…"],
-    [20.56, 24.69, "H⁺. E um ânion Cl⁻ bem aqui."],
-    [24.69, 26.6, "Pronto! É isso!"]
+  "dialogo1.5A_v7": [
+    [0, 3.3, "Certo, deixa eu te mostrar como se monta essa equação."],
+    [3.3, 5.1, "É bem fácil, você vai ver."],
+    [5.1, 8.4, "A gente vai usar os mesmos ácidos de ainda há pouco, tá?"],
+    [8.68, 11.1, "Vamos começar pelo HCl aqui."],
+    [11.1, 14.5, "Vamos lá. Primeiro, do jeito que Arrhenius fazia."],
+    [14.75, 18.9, "H… Cl… Dissolve na água…"],
+    [19.05, 22.5, "E o resultado é… um cátion H⁺."],
+    [22.75, 25.35, "E um ânion Cl⁻ bem aqui."],
+    [25.35, 26.85, "Pronto! É isso!"],
+    [26.9, 30.15, "Essa é a equação de ionização do HCl."],
+    [30.15, 31.6, "Facinho, né?"]
   ],
   "dialogo1.5B_v3": [
     [0.0, 5.73, "Vejamos o próximo exemplo: o ácido carbônico, H₂CO₃."],

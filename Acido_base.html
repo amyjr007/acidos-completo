@@ -2589,7 +2589,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.329.0</div>
+<div id="versao">v1.330.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6286,7 +6286,7 @@ const FAIXAS = [
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A_v3.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v4.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v5.mp3',   titulo: 'Diálogo 1.5' },
-  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v6.mp3',  titulo: 'Diálogo 1.5A', toque: true },
+  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v7.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v3.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
@@ -6670,21 +6670,21 @@ const EVENTOS = {
     { t: 8.2, fn: lupaSair },                                      // some em fade 1 s antes de a câmera virar
     { t: 9.2, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de ionização": a câmera vira pro quadro
   ]),
-  'dialogo1.5A':  () => rodarStory([   // (v1.287) tempos do dialogo1.5A_v6: a câmera fica no quadro e tudo se escreve em giz
+  'dialogo1.5A':  () => rodarStory([   // (v1.287) tempos do dialogo1.5A_v7: a câmera fica no quadro e tudo se escreve em giz
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqHCl(); irParaCamera(CAM_2, true, 900); } },
-    { t: 9.6,  fn: () => lousaEscreve('a-h', 'a-cl') },                           // "Vamos começar pelo agá cê éli": a fórmula já no quadro
+    { t: 9.7,  fn: () => lousaEscreve('a-h', 'a-cl') },                           // "Vamos começar pelo agá cê éli": a fórmula já no quadro
     { t: 12.6, fn: () => lousaEscreve('rot1') },                                  // "do jeito que Arrhenius fazia"
-    { t: 14.7, fn: () => lousaTamanho('a-h', 1.35) },                             // "Agá…": o H aumenta
-    { t: 15.75, fn: () => lousaTamanho('a-cl', 1.35) },                           // "cê éli…": o Cl aumenta por 1 s
-    { t: 16.75, fn: () => lousaTamanho('a-cl', 1) },
-    { t: 17.1, fn: () => lousaEscreve('a-seta') },                                // "Dissolve"
-    { t: 17.9, fn: () => lousaEscreve('a-agua') },                                // "na água": H₂O em cima da seta
-    { t: 20.5, fn: () => { lousaEscreve('a-hm'); lousaTamanho('a-hm', 1.35); } }, // "agá mais"
-    { t: 21.9, fn: () => lousaTamanho('a-hm', 1) },
-    { t: 22.2, fn: () => lousaEscreve('a-mais') },                                // "E um ânion"
-    { t: 22.9, fn: () => { lousaEscreve('a-clm'); lousaTamanho('a-clm', 1.35); } },   // "cê éli menos bem aqui"
-    { t: 24.5, fn: () => lousaTamanho('a-clm', 1) },
-    { t: 25.7, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // "Pronto! É isso!": brilho, confetes e fanfarra; o áudio tem 2 s de silêncio antes do toque na tela
+    { t: 14.8, fn: () => lousaTamanho('a-h', 1.35) },                             // "Agá…": o H aumenta
+    { t: 15.9, fn: () => lousaTamanho('a-cl', 1.35) },                           // "cê éli…": o Cl aumenta por 1 s
+    { t: 16.9, fn: () => lousaTamanho('a-cl', 1) },
+    { t: 17.25,fn: () => lousaEscreve('a-seta') },                                // "Dissolve"
+    { t: 17.85,fn: () => lousaEscreve('a-agua') },                                // "na água": H₂O em cima da seta
+    { t: 21.3, fn: () => { lousaEscreve('a-hm'); lousaTamanho('a-hm', 1.35); } }, // "um cátion agá mais"
+    { t: 22.3, fn: () => lousaTamanho('a-hm', 1) },
+    { t: 22.8, fn: () => lousaEscreve('a-mais') },                                // "E um ânion"
+    { t: 23.5, fn: () => { lousaEscreve('a-clm'); lousaTamanho('a-clm', 1.35); } },   // "cê éli menos bem aqui"
+    { t: 25.0, fn: () => lousaTamanho('a-clm', 1) },
+    { t: 31.1, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // depois de "Facinho, né?": brilho, confetes e fanfarra, nos 2 s de silêncio antes do toque na tela
   ]),
   'dialogo1.5A1': () => rodarStory([   // (v1.290) a forma moderna e a volta à de Arrhenius; tempos do dialogo1.5A1_v3 (os da animação das ligações estão em _ligDesenha)
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); lousaEqHCl(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
