@@ -343,7 +343,7 @@
      com o convite respirando embaixo; o play some enquanto isso (regra 7) */
   #toqueTela { position: fixed; inset: 0; z-index: 57; cursor: pointer; display: none;
     -webkit-tap-highlight-color: transparent; }
-  #toqueTela.on { display: block; }
+  #toqueTela.on { display: block; touch-action: none; }   /* (v1.332) a lupa se arrasta também por baixo dele */
   body.cam-livre #toqueTela { pointer-events: none; }   /* (v1.328) no modo câmera o arraste passa para a cena */
   #toqueTela span { position: absolute; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     font: 700 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
@@ -2446,6 +2446,7 @@
   /* (v1.265) lupa mágica do 1.3 */
   #lupa { position: fixed; left: 50%; top: 50%; z-index: 30; pointer-events: none; display: none;
     width: min(62vw, 44vh, 360px); aspect-ratio: 1; translate: -50% -50%; transition: scale 1.2s ease; }
+  html.na-lupa, html.na-lupa * { cursor: grab !important; } html.com-lupa, html.com-lupa * { cursor: grabbing !important; }   /* (v1.332) a lupa se arrasta */
   #lupa.longe { scale: .6; }
   #lupa.mini { scale: .46; }
   #lupa.espelho svg { transform: scaleX(-1); }   /* (v1.311) cabo pro outro lado (questão 2 do quiz); os íons não espelham */
@@ -2589,7 +2590,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.331.0</div>
+<div id="versao">v1.332.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12545,18 +12546,23 @@ player.addEventListener('play', () => [estomagoEl, refriEl].forEach(e => e.class
 // ---------- A LUPA MÁGICA (1.3, v1.265) ----------
 // Um vidro redondo em cima do béquer, com a solução ampliada: bolhinhas e, quando a fala diz, os H⁺ e os Cl⁻ flutuando.
 const lupaEl = $id('lupa'), lupaCv = lupaEl.querySelector('canvas');
-const LUPA = { on: false, ions: [], bolhas: [], t: 0 };
+// (v1.332) A lupa se arrasta (dedo ou mouse), como na fábrica de moléculas: dx, dy = quanto ela saiu do lugar, na cena;
+// cx, cy = o mesmo tanto em raios do vidro. O que está lá dentro anda ao contrário, e por isso a solução parece parada
+// e entram no vidro íons e bolhas que estavam fora dele. O campo se repete a cada LUPA_P raios, para todos os lados.
+const LUPA = { on: false, ions: [], bolhas: [], t: 0, dx: 0, dy: 0, cx: 0, cy: 0 };
+const LUPA_P = 2.6, lupaVolta = v => v - LUPA_P * Math.round(v / LUPA_P);
+function lupaLugar() { const a = LUPA.ancora; return a || [WATER_X, 1.5, PLANE_Z]; }
+function lupaPonto() { const a = lupaLugar(); return [a[0] + LUPA.dx, a[1] + LUPA.dy, a[2]]; }
 function lupaEntrar() {
-  LUPA.on = true; LUPA.ions = []; LUPA.t = animNow(); lupaIonsEl.innerHTML = ''; lupaBrilho(false);
-  LUPA.bolhas = Array.from({ length: 16 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, r: 0.012 + Math.random() * 0.028, v: 0.10 + Math.random() * 0.16, f: Math.random() * 6 }));
+  LUPA.on = true; LUPA.dx = LUPA.dy = LUPA.cx = LUPA.cy = 0; LUPA.ions = []; LUPA.t = animNow(); lupaIonsEl.innerHTML = ''; lupaBrilho(false);
+  LUPA.bolhas = Array.from({ length: 24 }, () => ({ x: (Math.random() - 0.5) * LUPA_P, y: (Math.random() - 0.5) * LUPA_P, r: 0.012 + Math.random() * 0.028, v: 0.10 + Math.random() * 0.16, f: Math.random() * 6 }));
   lupaEl.classList.remove('sai'); void lupaEl.offsetWidth; lupaEl.classList.add('on');
   const c = lupaCv.getContext('2d'), centro = new THREE.Vector3();
   const passo = () => {
     if (!LUPA.on) return;
     const agora = animNow(), dt = Math.min(0.05, Math.max(0, (agora - LUPA.t) / 1000)); LUPA.t = agora;
     // presa ao meio da solução: acompanha a câmera
-    const an = LUPA.ancora;   // (v1.309) a questão 2 do quiz prende a lupa em outro ponto
-    centro.set(an ? an[0] : WATER_X, an ? an[1] : 1.5, an ? an[2] : PLANE_Z).project(camera);
+    centro.set(...lupaPonto()).project(camera);   // (v1.309) a questão 2 do quiz prende a lupa em outro ponto (LUPA.ancora)
     if (!lupaEl.classList.contains('sai')) { lupaEl.style.left = ((centro.x * 0.5 + 0.5) * innerWidth) + 'px'; lupaEl.style.top = ((0.5 - centro.y * 0.5) * innerHeight) + 'px'; }
     const lado = Math.round(lupaCv.clientWidth * Math.min(2, devicePixelRatio || 1));
     if (lado && lupaCv.width !== lado) lupaCv.width = lupaCv.height = lado;
@@ -12567,19 +12573,63 @@ function lupaEntrar() {
     c.fillStyle = ag; c.fillRect(0, 0, lado, lado);
     c.translate(R, R); c.scale(R, R);   // daqui em diante o vidro é o círculo de raio 1
     LUPA.bolhas.forEach(b => {
-      b.y -= b.v * dt; if (b.y < -1.1) { b.y = 1.1; b.x = Math.random() * 2 - 1; }
-      const x = b.x + Math.sin(agora / 700 + b.f) * 0.03;
+      b.y -= b.v * dt;
+      const x = lupaVolta(b.x - LUPA.cx) + Math.sin(agora / 700 + b.f) * 0.03, y = lupaVolta(b.y - LUPA.cy);
       c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 0.008; c.fillStyle = 'rgba(255,255,255,.14)';
-      c.beginPath(); c.arc(x, b.y, b.r, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.arc(x, y, b.r, 0, 7); c.fill(); c.stroke();
     });
     LUPA.ions.forEach(o => {   // flutuam devagar, como nas outras cenas
-      o.el.style.left = (50 + 50 * (o.x + Math.sin(agora / 1500 + o.f) * 0.035)) + '%';
-      o.el.style.top = (50 + 50 * (o.y + Math.sin(agora / 1000 + o.f * 1.7) * 0.06)) + '%';
+      o.el.style.left = (50 + 50 * (lupaVolta(o.x - LUPA.cx) + Math.sin(agora / 1500 + o.f) * 0.035)) + '%';
+      o.el.style.top = (50 + 50 * (lupaVolta(o.y - LUPA.cy) + Math.sin(agora / 1000 + o.f * 1.7) * 0.06)) + '%';
       o.el.style.opacity = o.op * Math.min(1, Math.max(0, (agora - o.nasce) / 450));
     });
     requestAnimationFrame(passo);
   };
   passo();
+}
+// ---- arrastar a lupa ----
+// Funciona por cima da cena e do "Toque na tela": arrastar move a lupa, e só o toque parado passa adiante. Não corta a fala.
+{
+  const raio = new THREE.Raycaster(), plano = new THREE.Plane(), pt = new THREE.Vector3(), v2 = new THREE.Vector2(), raiz = document.documentElement;
+  let arr = null, andou = false;
+  const naTela = p => { pt.set(p[0], p[1], p[2]).project(camera); return [(pt.x * 0.5 + 0.5) * innerWidth, (0.5 - pt.y * 0.5) * innerHeight]; };
+  const pegou = e => {
+    if (!LUPA.on || freeCam || lupaEl.classList.contains('sai') || document.body.classList.contains('ed-textos')) return false;
+    if (e.target !== renderer.domElement && !(e.target.closest && e.target.closest('#toqueTela'))) return false;
+    const r = lupaEl.getBoundingClientRect();
+    return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < r.width / 2;
+  };
+  const solta = e => { if (arr && (!e || e.pointerId === arr.id)) { arr = null; raiz.classList.remove('com-lupa'); if (e) e.stopImmediatePropagation(); } };
+  addEventListener('pointerdown', e => {
+    if (arr) return;
+    andou = false;
+    if (e.button > 0 || !pegou(e)) return;
+    e.stopImmediatePropagation();
+    const [x, y] = naTela(lupaPonto());
+    arr = { id: e.pointerId, ox: x - e.clientX, oy: y - e.clientY, x0: e.clientX, y0: e.clientY };
+    raiz.classList.add('com-lupa'); vib18(6);
+  }, true);
+  addEventListener('pointermove', e => {
+    if (!arr) { if (e.pointerType === 'mouse') raiz.classList.toggle('na-lupa', pegou(e)); return; }
+    if (e.pointerId !== arr.id) return;
+    if (!LUPA.on || (e.pointerType === 'mouse' && !e.buttons)) { solta(); return; }
+    e.stopImmediatePropagation();
+    if (Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0) > 6) andou = true;
+    if (!andou) return;
+    // o ponto da cena embaixo do dedo, no plano da lupa; o centro dela não sai da água do béquer
+    const a = lupaLugar(), copo = quizAcidoAtivo ? quizAcidoAgua : waterBeaker, k = copo.scale.x, antes = naTela(lupaPonto());
+    v2.set((e.clientX + arr.ox) / innerWidth * 2 - 1, 1 - (e.clientY + arr.oy) / innerHeight * 2);
+    raio.setFromCamera(v2, camera);
+    if (!raio.ray.intersectPlane(plano.set(new THREE.Vector3(0, 0, 1), -a[2]), pt)) return;
+    const lim = (v, m, M) => Math.min(M, Math.max(m, v));
+    LUPA.dx = lim(pt.x, copo.position.x - 1.6 * k, copo.position.x + 1.6 * k) - a[0];
+    LUPA.dy = lim(pt.y, copo.position.y, copo.position.y + 2.3 * k) - a[1];
+    const depois = naTela(lupaPonto()), R = lupaEl.offsetWidth * 0.44 * (parseFloat(getComputedStyle(lupaEl).scale) || 1);
+    LUPA.cx += (depois[0] - antes[0]) / R; LUPA.cy += (depois[1] - antes[1]) / R;
+  }, true);
+  addEventListener('pointerup', solta, true);
+  addEventListener('pointercancel', solta, true);
+  addEventListener('click', e => { if (andou) { andou = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // arrastou: não conta como toque na tela
 }
 const lupaIonsEl = lupaEl.querySelector('.ions');
 // seis H⁺ e, escurecidos no fundo, seis Cl⁻ (o HCl libera um de cada): [x, y, tamanho]
@@ -12596,7 +12646,9 @@ function lupaIons(anion = 'Cl<sup>−</sup>', hs = LUPA_H, ans = LUPA_CL, cation
     const el = document.createElement('div'); el.className = 'lab3d ion ' + cls; el.innerHTML = html; el.style.setProperty('--k', k); lupaIonsEl.appendChild(el);
     return { el, x, y, op, f: i * 1.9 + op, nasce: t + i * 220 };
   });
-  LUPA.ions = [...por(ans, anion, 'cl', 0.62), ...por(hs, cation, clsCation, 1)];
+  // (v1.332) os que ficam fora do vidro parado e entram quando a lupa anda: quatro de cada
+  const foraH = [[-1, -1, .16], [1, -0.98, .15], [-1.02, 1, .15], [0.98, 1.02, .16]], foraA = [[1.3, 0.16, .08], [0.12, 1.3, .08], [1.3, -0.5, .075], [-0.5, 1.3, .075]];
+  LUPA.ions = [...por([...ans, ...foraA], anion, 'cl', 0.62), ...por([...hs, ...foraH], cation, clsCation, 1)];
 }
 function lupaBrilho(sim) { lupaIonsEl.classList.toggle('brilha', sim); }
 function lupaSair() {
@@ -12604,7 +12656,7 @@ function lupaSair() {
   lupaEl.classList.add('sai');
   setTimeout(() => { if (lupaEl.classList.contains('sai')) lupaFora(); }, 700);
 }
-function lupaFora() { LUPA.ancora = null; LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe', 'mini', 'espelho'); }
+function lupaFora() { LUPA.ancora = null; LUPA.dx = LUPA.dy = LUPA.cx = LUPA.cy = 0; LUPA.on = false; LUPA.ions = []; lupaIonsEl.innerHTML = ''; lupaBrilho(false); lupaEl.classList.remove('on', 'sai', 'longe', 'mini', 'espelho'); }
 
 function resetCena13() {
   avisoTornassol(false);
@@ -13040,7 +13092,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
     return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2;
   }
   function moveLupa(x, y) {
-    const an = LUPA.ancora || [WATER_X, 1.5, PLANE_Z];
+    const an = lupaPonto(); LUPA.dx = LUPA.dy = 0;
     const z = new THREE.Vector3(an[0], an[1], an[2]).project(camera).z;
     const p = new THREE.Vector3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, z).unproject(camera);
     LUPA.ancora = [+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2)];
