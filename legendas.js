@@ -1493,6 +1493,19 @@ var LEGENDAS = {
     [19.1, 21.8, "apesar de ter três hidrogênios na fórmula."],
     [21.85, 23.0, "Sacou?!"]
   ],
+  "dialogo1.7A1B": [
+    [0, 3.6, "Antes de seguir, deixa eu te mostrar por que isso acontece."],
+    [3.7, 7.6, "Olha a estrutura dele."],
+    [7.82, 12.75, "Perceba que, dos três hidrogênios, só dois estão ligados a oxigênios."],
+    [12.84, 15.35, "E é justamente esse o segredo:"],
+    [15.38, 21.3, "nos oxiácidos, em geral, os hidrogênios ionizáveis são os que estão ligados ao oxigênio."],
+    [21.38, 24.6, "Por isso, só esses dois saem."],
+    [29.2, 32.7, "Já este outro aqui está ligado direto ao fósforo."],
+    [32.75, 36.8, "E o fósforo segura os elétrons quase do mesmo jeito que o hidrogênio,"],
+    [36.85, 40.5, "então a água não consegue arrancar esse hidrogênio."],
+    [41.3, 42.1, "Sacou?"],
+    [42.15, 45.0, "É por isso que ele é um diácido."]
+  ],
   "dialogo1.7A2": [
     [0.3, 4.65, "Já o H₃PO₂ também tem três hidrogênios na fórmula,"],
     [4.7, 6.5, "mas só um é ionizável!"],

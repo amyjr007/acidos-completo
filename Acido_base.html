@@ -2429,6 +2429,8 @@
   /* (v1.288) as ligações do HCl com a água, na tela escura do 1.5A1 */
   #ligCv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .6s ease; background: rgba(2, 8, 4, .86); }
   #ligCv.on { opacity: 1; }
+  #cena16, #cena17 { transition: opacity .6s ease; }
+  body.so-moleculas #cena16, body.so-moleculas #cena17 { opacity: 0 !important; }   /* (v1.342) no 1.7A1B, os textos do quadro saem da frente das moléculas */
   /* (v1.272) refrigerante e água com gás do 1.3A (classes on, agua, gas) */
   #refri { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; background: rgba(2, 8, 4, .8);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; padding-bottom: 12vh; box-sizing: border-box; font-family: system-ui, sans-serif; color: #f2fbe4; }
@@ -2602,7 +2604,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.341.0</div>
+<div id="versao">v1.342.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6319,6 +6321,7 @@ const FAIXAS = [
   { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v3.mp3',  titulo: 'Diálogo 1.73', toque: true },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A_v3.mp3', titulo: 'Diálogo 1.7A', ok: true },   // (v1.341) desmembrado: 1.7A (alerta, termina no OK), 1.7A1 (H₃PO₃) e 1.7A2 (H₃PO₂ e H₃BO₃)
   { id: 'dialogo1.7A1', arquivo: 'audios/dialogo1.7A1.mp3', titulo: 'Diálogo 1.7A1', toque: true },
+  { id: 'dialogo1.7A1B', arquivo: 'audios/dialogo1.7A1B.mp3', titulo: 'Diálogo 1.7A1B', toque: true },   // (v1.342) por que o H₃PO₃ é diácido (tela escura, moléculas)
   { id: 'dialogo1.7A2', arquivo: 'audios/dialogo1.7A2.mp3', titulo: 'Diálogo 1.7A2' },
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
@@ -6889,6 +6892,9 @@ const EVENTOS = {
     { t: 15.75, fn: () => c17aBrilha(0) },                         // e o 2H⁺ cresce com brilho
     { t: 18.2, fn: () => c17aNome(0, 18.2, 18.8) },                // "diácido"
     { t: 18.85, fn: () => c17aFeito(0) },
+  ]),
+  'dialogo1.7A1B': () => rodarStory([   // (v1.342) a tela escurece e a estrutura do H₃PO₃ explica o diácido (os tempos da animação estão em _ligFosforoso)
+    { t: 0.0,  fn: () => { c17aPronto(1); c17aAcende(1); $id('veuTut').classList.add('on'); ligEntrar(0, _ligFosforoso); } },
   ]),
   'dialogo1.7A2': () => rodarStory([   // o fim da gravação do 1.7A_v2 (H₃PO₂ e H₃BO₃)
     { t: 0.0,  fn: () => { c17aPronto(1); c17aAcende(1); } },
@@ -7634,8 +7640,8 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.8MR' && f.id !== 'dialogo1.8MW' && typeof fecharQuizF === 'function') fecharQuizF();   // some a Questão 4 de classificação (frascos) e para seus áudios
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
@@ -12572,20 +12578,21 @@ function digitarDef(texto, t0, t1) {
 // O desenho é função do tempo da fala (T, em segundos do dialogo1.5A1; os dois primeiros parágrafos são iguais na v2 e na v3): a ligação H–Cl se rompe e o par de elétrons fica
 // com o Cl; o H⁺, sem elétrons, é capturado por um par livre do oxigênio da água, e nasce o hidrônio.
 // Anda pelo animNow(): pausou a fala, as moléculas param. Caixa do desenho: 400 × 560.
-const ligCv = $id('ligCv'), lig = { on: false, t0: 0, T0: 0 };
-function ligEntrar(T0) { lig.on = true; lig.T0 = T0; lig.t0 = animNow(); ligCv.classList.add('on'); requestAnimationFrame(_ligQuadro); }
-function ligSair() { ligCv.classList.remove('on'); setTimeout(() => { if (!ligCv.classList.contains('on')) lig.on = false; }, 650); }
+const ligCv = $id('ligCv'), lig = { on: false, t0: 0, T0: 0, desenho: null };
+function ligEntrar(T0, desenho = _ligDesenha) { const andando = lig.on; lig.on = true; lig.desenho = desenho; document.body.classList.toggle('so-moleculas', desenho === _ligFosforoso); lig.T0 = T0; lig.t0 = animNow(); ligCv.classList.add('on'); if (!andando) requestAnimationFrame(_ligQuadro); }
+function ligSair() { ligCv.classList.remove('on'); document.body.classList.remove('so-moleculas'); setTimeout(() => { if (!ligCv.classList.contains('on')) lig.on = false; }, 650); }
 function _ligQuadro() {
   if (!lig.on) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
   if (ligCv.width !== Math.round(W * dpr) || ligCv.height !== Math.round(H * dpr)) { ligCv.width = Math.round(W * dpr); ligCv.height = Math.round(H * dpr); }
+  if (lig.desenho === _ligFosforoso && !player.ended && ligCv.classList.contains('on') && Math.abs(lig.T0 + (animNow() - lig.t0) / 1000 - player.currentTime) > 0.25) { lig.T0 = player.currentTime; lig.t0 = animNow(); }   // segue a fala, também se ela voltar
   const x = ligCv.getContext('2d'), T = lig.T0 + (animNow() - lig.t0) / 1000, e = Math.min(W / 400, H * 0.8 / 560);
   x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
   x.translate(W / 2 - 200 * e, H * 0.45 - 280 * e); x.scale(e, e);
-  _ligDesenha(x, T, 200 - W / 2 / e, 200 + W / 2 / e, 280 + H * 0.55 / e);
+  lig.desenho(x, T, 200 - W / 2 / e, 200 + W / 2 / e, 280 + H * 0.55 / e);
   requestAnimationFrame(_ligQuadro);
 }
-function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da tela, na medida do desenho
+function _ligKit(x, T) {   // as peças dos desenhos: átomos, elétrons, ligações, cargas e fórmulas
   const k = (a, b) => { const u = Math.max(0, Math.min(1, (T - a) / (b - a))); return u * u * (3 - 2 * u); };   // 0 -> 1 entre a e b, macio
   const mix = (a, b, u) => a + (b - a) * u, pt = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)];
   const polar = (c, g, r) => [c[0] + Math.cos(g * Math.PI / 180) * r, c[1] + Math.sin(g * Math.PI / 180) * r];
@@ -12607,6 +12614,90 @@ function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da
     ls.forEach(([c, n], i) => { fonte(n); x.fillText(c, q, y + (n === '_' ? px * 0.27 : n === '^' ? -px * 0.34 : 0)); q += w[i]; });
   };
   const AM = '#ffe96b', AZ = '#8fd0ff', VD = '#b9f04a', LIVRE = '#dfe9e2', H1 = '#f2f5f7', H2 = '#9fb0bd';
+  return { k, mix, pt, polar, treme, soma, com, bola, eletrons, traco, carga, formula, AM, AZ, VD, LIVRE, H1, H2 };
+}
+// (v1.342) Por que o H₃PO₃ é diácido, no dialogo1.7A1B: os dois H ligados a O saem, cada um com uma água (H₃O⁺); o H ligado ao P fica.
+// T = segundos da fala. Mesma caixa de 400 × 560.
+function _ligFosforoso(x, T) {
+  const { k, mix, pt, polar, treme, soma, com, bola, eletrons, traco, carga, formula, AM, AZ, VD, LIVRE, H1, H2 } = _ligKit(x, T);
+  x.translate(0, -30);
+  const OURO = '#ffb52e', janela = (a, b, d = 0.35) => k(a, a + d) * (1 - k(b, b + d));
+  const halo = (p, R, cor, op) => com(op, () => { x.shadowColor = cor; x.shadowBlur = 26; x.fillStyle = cor; x.beginPath(); x.arc(p[0], p[1], R * (1 + 0.1 * Math.sin(T * 6)), 0, 7); x.fill(); });
+  const brilhaLig = (a, b, cor, op) => com(op, () => { x.strokeStyle = cor; x.shadowColor = cor; x.shadowBlur = 18; x.lineWidth = 11; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
+  const texto = (t, y, px, cor, op) => com(op, () => { x.fillStyle = cor; x.font = '800 ' + px + 'px system-ui, Segoe UI, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 200, y); });
+  const t0 = treme(1, 1.6), P = soma([200, 195], t0);
+  const Ocima = soma([200, 108], t0), O = [soma([122, 236], t0), soma([278, 236], t0)], lado = [-1, 1];
+  // "a água não consegue arrancar": o H do fósforo é puxado duas vezes e volta
+  const puxa = janela(38.2, 39.9, 0.5) * Math.pow(Math.sin((T - 38.2) * 3.7), 2), HP = soma([200, 278 + 9 * puxa], t0);
+  // cada H ligado a O sai com a sua água
+  const tSai = [23.3, 25.2], rompe = tSai.map(t => k(t, t + 0.7)), cap = tSai.map(t => k(t + 0.1, t + 1.5)), forma = tSai.map(t => k(t + 1.6, t + 2.3));
+  const agua = lado.map((l, i) => soma(pt([200 + l * 290, 430], [200 + l * 129, 392], k(21.5 + i * 0.3, 23.2 + i * 0.3)), treme(4 + i, 1.8)));
+  const Hs = lado.map((l, i) => pt(soma([200 + l * 139, 196], t0), polar(agua[i], -90, 53), cap[i]));
+  // brilhos: os três H; os dois do O; a ligação O–H; o H do P; a ligação P–H
+  const tres = janela(8.7, 10.0), dois = Math.max(janela(10.4, 13.2), janela(17.3, 23.2)), ohLig = janela(19.5, 23.0), outro = janela(29.3, 32.6), phLig = janela(31.0, 37.2);
+  const nasce = (t, p) => { const u = k(t, t + 0.45); return [pt(P, p, u), u]; };
+  // ligações da molécula
+  com(k(4.4, 4.9), () => {
+    const [c] = nasce(4.4, Ocima); for (const l of lado) traco([P[0] + l * 5, P[1]], [c[0] + l * 5, c[1]]);   // P=O
+  });
+  lado.forEach((l, i) => {
+    com(k(4.7 + i * 0.3, 5.1 + i * 0.3), () => traco(P, nasce(4.7 + i * 0.3, O[i])[0]));
+    com(k(5.4 + i * 0.3, 5.7 + i * 0.3) * (1 - rompe[i]), () => { brilhaLig(O[i], Hs[i], VD, ohLig); traco(O[i], Hs[i]); });
+  });
+  com(k(6.0, 6.4), () => { brilhaLig(P, HP, OURO, phLig); traco(P, HP); });
+  // átomos
+  com(k(4.4, 4.7), () => bola(nasce(4.4, Ocima)[0], 27, '#ff8a7a', '#b3241c', 'O', '#3a0503'));
+  lado.forEach((l, i) => com(k(4.7 + i * 0.3, 5 + i * 0.3), () => bola(nasce(4.7 + i * 0.3, O[i])[0], 27, '#ff8a7a', '#b3241c', 'O', '#3a0503')));
+  com(k(3.7, 4.2), () => bola(P, 33, '#ffc98a', '#c05a12', 'P', '#3a1600', 0.6 + 0.4 * k(3.7, 4.2)));
+  com(k(6.0, 6.4), () => {
+    halo(HP, 20, OURO, Math.max(outro, janela(37.4, 40.2))); halo(HP, 20, AM, tres);
+    bola(HP, 18, H1, H2, 'H', '#22303a');
+    // o par da ligação P–H: bem no meio dos dois ("quase do mesmo jeito")
+    const c = pt([P[0], P[1] + 33], [HP[0], HP[1] - 18], 0.5), q = janela(33.0, 37.0);
+    com(1, () => eletrons([c[0], c[1] + q * 4 * Math.sin(T * 5)], 90, AM, 6 + q * 2));
+  });
+  // as águas: duas levam H⁺; a terceira tenta levar o H do fósforo e volta
+  const molAgua = (A, giro, gira, par) => {
+    const hs = [38 - giro, 142 + giro].map(g => polar(A, g, 53));
+    hs.forEach(h => traco(A, h)); if (gira) com(gira, () => traco(A, polar(A, -90, 53)));
+    com(1 - (gira || 0), () => eletrons(polar(A, -145, 31), -55, LIVRE, 5.5));
+    bola(A, 25, '#ff8a7a', '#b3241c', 'O', '#3a0503'); hs.forEach(h => bola(h, 16, H1, H2, 'H', '#22303a'));
+    eletrons(polar(A, -90, 33), mix(0, 90, gira || 0), AZ, 5.5);
+  };
+  agua.forEach((A, i) => com(k(21.5, 22), () => {
+    molAgua(A, 8 * forma[i], cap[i] >= 1 ? 1 : 0);
+    com(1 - k(tSai[i], tSai[i] + 0.5), () => formula('H_2O', A[0], A[1] + 70, 22, '#fff'));
+  }));
+  const A3 = soma(pt(pt([200, 800], [200, 372], k(36.2, 38.1)), [200, 418], k(40.0, 41.0)), treme(7, 1.6)); A3[1] -= 5 * puxa;
+  com(k(36.2, 36.6) * (1 - k(41.6, 42.2)), () => molAgua(A3, 0, 0));
+  com(janela(37.6, 41.6), () => formula('H_2O', A3[0], A3[1] + 66, 22, '#fff'));
+  // os dois H que saem, por cima de tudo
+  lado.forEach((l, i) => com(k(5.4 + i * 0.3, 5.8 + i * 0.3), () => {
+    const H = pt(O[i], Hs[i], k(5.4 + i * 0.3, 5.9 + i * 0.3)), solto = rompe[i] * (1 - forma[i]);
+    halo(H, 20, VD, Math.max(dois * (1 - forma[i]), solto)); halo(H, 20, AM, tres);
+    bola(H, 18, H1, H2, 'H', '#22303a');
+    // o par da ligação O–H: puxado pelo oxigênio; quando o H sai, fica com ele, e o O ganha a carga −
+    const g = Math.atan2(196 - 236, 61 * l) * 180 / Math.PI, preso = pt(polar(O[i], g, 27), polar(O[i], g, 55), 0.28);
+    com(k(5.9, 6.2), () => eletrons(pt(preso, polar(O[i], g, 33), rompe[i]), g + 90, AM, 6));
+    com(rompe[i], () => { const c = [O[i][0] + l * 14, O[i][1] + 32]; x.save(); x.translate(c[0], c[1]); x.scale(0.75, 0.75); carga([0, 0], '−', AZ); x.restore(); });
+    com(solto, () => { x.save(); x.translate(H[0] + l * 19, H[1] - 19); x.scale(0.75, 0.75); carga([0, 0], '+', VD); x.restore(); });
+  }));
+  // os hidrônios, entre colchetes
+  agua.forEach((A, i) => com(forma[i], () => {
+    x.strokeStyle = VD; x.lineWidth = 3; x.lineJoin = 'round';
+    for (const l of lado) { const a = A[0] + l * 68, b = a - l * 9; x.beginPath(); x.moveTo(b, A[1] - 77); x.lineTo(a, A[1] - 77); x.lineTo(a, A[1] + 52); x.lineTo(b, A[1] + 52); x.stroke(); }
+    x.save(); x.translate(A[0] + 54, A[1] - 66); x.scale(0.75, 0.75); carga([0, 0], '+', VD); x.restore();
+    formula('H_3O^+', A[0], A[1] + 76, 27, VD);
+  }));
+  // nome da espécie e o resumo
+  com(k(6.5, 7.0) * (1 - k(26.6, 27.1)), () => formula('H_3PO_3', 200, 48, 34, '#fff'));
+  com(k(27.2, 27.8), () => formula('HPO_3^2^−', 200, 48, 34, AZ));
+  texto('H ligado ao O: ionizável', 520, 22, VD, k(19.7, 20.2) * (1 - k(42.0, 42.4)));
+  texto('H ligado ao P: não sai', 552, 22, OURO, k(40.2, 40.7) * (1 - k(42.0, 42.4)));
+  com(k(43.3, 43.6), () => { const e = 1 + 0.35 * janela(43.3, 44.6, 0.3); x.translate(200, 520); x.scale(e, e); x.translate(-200, -520); texto('diácido', 520, 36, VD, 1); });
+}
+function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da tela, na medida do desenho
+  const { k, mix, pt, polar, treme, soma, com, bola, eletrons, traco, carga, formula, AM, AZ, VD, LIVRE, H1, H2 } = _ligKit(x, T);
   // a água em volta: "na água"
   com(k(7.8, 8.5), () => {
     const top = mix(fundo, 62, k(7.8, 8.9)), onda = () => { for (let q = esq; q <= dir + 12; q += 12) x[q === esq ? 'moveTo' : 'lineTo'](q, top + Math.sin(q * 0.058 + T * 2) * 4); };
