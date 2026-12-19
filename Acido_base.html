@@ -1817,6 +1817,11 @@
     color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); opacity: 0;
   }
   #cena17 .c17-sub.show { opacity: 1; }
+  /* (v1.338) "hidrogênios" / "ionizáveis": a palavra do subtítulo brilha. A folga em volta é pra máscara de giz não cortar o brilho */
+  #cena17 .c17-sub { padding: .7em 0; margin-top: -.7em; }
+  #cena17 .c17-pal { display: inline-block; transition: scale .3s cubic-bezier(.2, .9, .3, 1.4), color .3s ease, text-shadow .3s ease; }
+  #cena17 .c17-pal.brilha { scale: 1.1; color: #d4ff4a; text-shadow: 0 0 .5em rgba(166, 229, 52, .75); }
+  #cena17 .c17-pal + .c17-pal { transform-origin: 0 50%; }   /* cresce pra direita: não cobre o H */
   /* ---- Cena do dialogo1.8: força dos ácidos (subtítulo "c)") ---- */
   #cena18 { position: fixed; inset: 0; z-index: 43; pointer-events: none; }
   #cena18 .c18-sub {
@@ -2599,7 +2604,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.337.0</div>
+<div id="versao">v1.338.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2959,7 +2964,7 @@
 
 <!-- Cena do dialogo1.7: classificação quanto aos H ionizáveis (mono/di/tri/tetrácidos) -->
 <div id="cena17" aria-hidden="true">
-  <div class="c17-sub">b) Quanto aos H ionizáveis</div>
+  <div class="c17-sub">b) Quanto aos <span class="c17-pal">H</span> <span class="c17-pal">ionizáveis</span></div>
   <div class="c17-eqs" id="c17eqs"></div>
   <!-- 1.7A: alerta + 3 exceções importantes -->
   <div class="c17-alerta" id="c17Alerta"><span class="c17-alerta-ico">&#9888;&#65039;</span><span class="c17-alerta-txt">Alerta!</span></div>
@@ -6823,6 +6828,9 @@ const EVENTOS = {
   'dialogo1.7':   () => rodarStory([
     { t: 0.0,  fn: c17Iniciar },                                    // prepara a cena (mantém o título do 1.6)
     { t: 2.0,  fn: c17Deslizar },                                   // tudo desliza pra direita; "b)" entra pela esquerda (2s->5s)
+    { t: 7.9,  fn: () => c17Palavra(0) },                           // "os chamados hidrogênios": o H do subtítulo brilha
+    { t: 8.85, fn: () => c17Palavra(1) },                           // "ionizáveis": a palavra brilha (o H volta ao normal)
+    { t: 10.1, fn: () => c17Palavra(-1) },
     // "esses quatro exemplos aqui": no silêncio (12,5 a 16,3 s) os quatro ácidos se escrevem, um embaixo do outro, e sobra 1 s
     { t: 12.5, fn: () => c17Escreve('ac', [[12.5, 12.9], [13.15, 13.55], [13.8, 14.4], [14.65, 15.3]]) },
     // "rapidinho…": no silêncio (20,6 a 26,6 s) as quatro ionizações, em sequência
@@ -11680,6 +11688,7 @@ function c17Nome(i, parte, t0, t1) {
   if (parte === 2 && C17_EQS[i].pre.endsWith('a')) c17Linha(i, '.c17-p1 .c17-l').pop().classList.add('fora');
   c17Digita(c17Linha(i, parte === 1 ? '.c17-p1 .c17-l' : '.c17-p2 .c17-l'), t0, t1);
 }
+function c17Palavra(n) { cena17El.querySelectorAll('.c17-pal').forEach((p, i) => p.classList.toggle('brilha', i === n)); }   // 0 = H, 1 = ionizáveis, -1 = nenhuma
 function c17Brilha(i) { const e = c17q('h' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
 function c17Feito(i) { c17Normal('h' + i); c17q('h' + i).classList.remove('brilha'); c17Linha(i, '.c17-lab')[0].classList.add('destaca'); playSfx('yes'); }
 // as quatro equações na tela, com os nomes das n primeiras já escritos (começo do 1.71, 1.72, 1.73 e 1.7A)
@@ -11701,6 +11710,7 @@ function c17Normal(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1)'
 // (v1.336) os títulos desta parte são da tela e só caem no lugar certo com a câmera no quadro inteiro (CAM_2). Vindo do Sumário, a câmera
 // ainda está em outra cena (ou no enquadramento do 1.6) e faltam os títulos: arruma tudo. subA: o "a)" está na tela (é ele que o "b)" empurra)
 function c17Quadro(subA) {
+  c17Palavra(-1);
   if (Q16.g.visible) q16Some();
   if (Math.abs(dist - CAM_2.dist) > 0.05 || Math.abs(theta - CAM_2.theta) > 0.01 || Math.hypot(target.x - CAM_2.target[0], target.y - CAM_2.target[1], target.z - CAM_2.target[2]) > 0.05) irParaCamera(CAM_2, true, 1200);
   cena16El.setAttribute('aria-hidden', 'false');
