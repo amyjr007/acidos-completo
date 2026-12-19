@@ -1444,6 +1444,37 @@ var LEGENDAS = {
     [41.16, 43.16, "quatro hidrogênios ionizáveis."],
     [43.16, 46.28, "É um tetrácido! Facinho, né?!"]
   ],
+  "dialogo1.7_v3": [
+    [0, 2.95, "A próxima classificação também é bem simples."],
+    [3.05, 7.1, "Ela leva em conta quantos hidrogênios são liberados na ionização,"],
+    [7.1, 9.9, "os chamados hidrogênios ionizáveis."],
+    [10.4, 13.2, "Vejamos esses quatro exemplos aqui."],
+    [16.3, 21.0, "Agora… deixa eu montar a equação de ionização deles rapidinho…"],
+    [26.6, 27.2, "Pronto!"],
+    [27.3, 31.8, "Agora vamo classificar um por um, começando pelo HCl aqui:"],
+    [31.9, 35.6, "Repare que esse ácido tem apenas um hidrogênio ionizável."],
+    [35.8, 41.2, "Pela classificação, então, a gente chama ele de… mono… ácido."],
+    [41.4, 43.2, "Monoácido!"]
+  ],
+  "dialogo1.71": [
+    [0, 2.9, "Agora olhe pro H₂S aqui."],
+    [3.55, 6.1, "Ele tem dois hidrogênios ionizáveis."],
+    [6.1, 9.9, "Nesse caso, chamamos ele de di… ácido."],
+    [10.1, 11.8, "Diácido!"]
+  ],
+  "dialogo1.72": [
+    [0, 2.7, "Tá, H₃PO₄ agora:"],
+    [2.9, 6.4, "Repare, ele tem três hidrogênios ionizáveis."],
+    [6.4, 8.5, "É um tri… ácido!"],
+    [8.8, 10.4, "Triácido!"]
+  ],
+  "dialogo1.73": [
+    [0, 3.8, "Por último, o H₄SiO₄:"],
+    [3.95, 6.2, "quatro hidrogênios ionizáveis."],
+    [6.2, 8.7, "É um tetra… ácido."],
+    [8.95, 10.4, "Tetrácido!"],
+    [11.05, 12.4, "Facinho, né?!"]
+  ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
     [5.44, 9.16, "Vou te dar três exceções importantes pra você ficar ligado:"],

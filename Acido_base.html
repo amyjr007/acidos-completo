@@ -2001,6 +2001,7 @@
   #cena17 .c17-eq sup { font-size: .58em; vertical-align: super; position: relative; top: -.28em; }
   #cena17 .c17-eq sub { font-size: .58em; vertical-align: sub; }
   #cena17 .c17-ac, #cena17 .c17-h { position: relative; }   /* escaláveis (via transform) */
+  #cena17 .c17-ac { transform-origin: 100% 60%; } #cena17 .c17-h { padding: 0 .26em 0 .22em; }   /* (v1.335) o ácido cresce pra esquerda e o H⁺ tem folga: aumentados, não cobrem a seta nem o + */
   #cena17 .c17-ac { opacity: 0; transition: opacity .5s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   #cena17.acidos .c17-ac { opacity: 1; }
   #cena17 .c17-seta, #cena17 .c17-h, #cena17 .c17-plus, #cena17 .c17-an { opacity: 0; transition: opacity .5s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5); }
@@ -2008,12 +2009,17 @@
   #cena17 .c17-seta { position: relative; display: inline-block; padding: 0 .12em; }
   #cena17 .c17-agua { position: absolute; left: 50%; top: -.72em; transform: translateX(-50%); font-size: .4em; font-weight: 700; color: #cdeaff; white-space: nowrap; }
   #cena17 .c17-lab {
-    position: absolute; bottom: 108%; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 108%; right: 0;
     font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; white-space: nowrap;
-    font-size: .5em; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    font-size: .6em; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0, 0, 0, .5); transform-origin: 100% 100%;
   }
-  #cena17 .c17-lab .c17-p1, #cena17 .c17-lab .c17-p2 { opacity: 0; transition: opacity .4s ease; }
-  #cena17 .c17-lab .c17-p1.show, #cena17 .c17-lab .c17-p2.show { opacity: 1; }
+  /* (v1.335) tudo se escreve letra a letra; .off = ainda não escrita (o lugar dela já está guardado, nada pula) */
+  #cena17 .c17-l.off { opacity: 0; }
+  #cena17 .c17-lab .fora { display: none; }
+  #cena17 .c17-h.brilha { color: #d4ff6a; text-shadow: 0 0 .14em #a6e534, 0 0 .5em #a6e534, 0 2px 10px rgba(0, 0, 0, .55); animation: c17Brilho 1s ease-in-out infinite alternate; }
+  @keyframes c17Brilho { from { filter: brightness(1); } to { filter: brightness(1.25) drop-shadow(0 0 8px rgba(166, 229, 52, .9)); } }
+  #cena17 .c17-lab.destaca { animation: c17Destaca 1.7s ease-in-out; }
+  @keyframes c17Destaca { 0%, 100% { scale: 1; color: #a6e534; } 20%, 70% { scale: 1.5; color: #e8ff9a; text-shadow: 0 0 .2em #a6e534, 0 0 .7em #a6e534; } }
   /* ---- dialogo1.7A: alerta + 3 exceções (amarelo brilhante) ---- */
   #cena17 .c17-alerta {
     position: absolute; top: 21.5%; left: 0; right: 0; text-align: center;
@@ -2593,7 +2599,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.334.0</div>
+<div id="versao">v1.335.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6304,7 +6310,10 @@ const FAIXAS = [
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D_v3.mp3',  titulo: 'Diálogo 1.5D' },
   { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6_v3.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
   { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A_v4.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
-  { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7.mp3',   titulo: 'Diálogo 1.7' },
+  { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7_v3.mp3', titulo: 'Diálogo 1.7', toque: true },   // (v1.335) desmembrado: 1.7 (HCl), 1.71 (H₂S), 1.72 (H₃PO₄) e 1.73 (H₄SiO₄)
+  { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71.mp3',  titulo: 'Diálogo 1.71', toque: true },
+  { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
+  { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73.mp3',  titulo: 'Diálogo 1.73', toque: true },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3',  titulo: 'Diálogo 1.7A' },
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
@@ -6814,24 +6823,43 @@ const EVENTOS = {
   'dialogo1.7':   () => rodarStory([
     { t: 0.0,  fn: c17Iniciar },                                    // prepara a cena (mantém o título do 1.6)
     { t: 2.0,  fn: c17Deslizar },                                   // tudo desliza pra direita; "b)" entra pela esquerda (2s->5s)
-    { t: 9.8,  fn: c17MostrarAcidos },                              // 4 ácidos um embaixo do outro
-    { t: 14.5, fn: c17MostrarEquacoes },                            // equações de ionização de todos
-    { t: 18.6, fn: () => c17Maior('ac0') },                         // aumenta o HCl
-    { t: 20.2, fn: () => { c17Normal('ac0'); c17Maior('h0'); } },   // diminui HCl, aumenta o H⁺
-    { t: 23.4, fn: () => c17Lab(0, 1) },                            // "mono"
-    { t: 24.4, fn: () => c17Lab(0, 2) },                            // "ácido" -> monoácido
-    { t: 26.7, fn: () => { c17Maior('ac1'); c17Normal('h0'); } },   // aumenta H₂S (+ diminui o H⁺ anterior)
-    { t: 28.0, fn: () => { c17Normal('ac1'); c17Maior('h1'); } },   // diminui H₂S, aumenta o 2H⁺
-    { t: 31.0, fn: () => c17Lab(1, 1) },                            // "di"
-    { t: 31.7, fn: () => c17Lab(1, 2) },                            // "ácido" -> diácido
-    { t: 34.0, fn: () => { c17Maior('ac2'); c17Normal('h1'); } },   // aumenta H₃PO₄ (+ diminui o 2H⁺ anterior)
-    { t: 36.0, fn: () => { c17Normal('ac2'); c17Maior('h2'); } },   // diminui H₃PO₄, aumenta o 3H⁺
-    { t: 38.0, fn: () => c17Lab(2, 1) },                            // "tri"
-    { t: 39.0, fn: () => c17Lab(2, 2) },                            // "ácido" -> triácido
-    { t: 42.0, fn: () => { c17Maior('ac3'); c17Normal('h2'); } },   // aumenta H₄SiO₄ (+ diminui o 3H⁺ anterior)
-    { t: 44.2, fn: () => { c17Normal('ac3'); c17Maior('h3'); } },   // diminui H₄SiO₄, aumenta o 4H⁺
-    { t: 46.8, fn: () => c17Lab(3, 1) },                            // "tetr"
-    { t: 47.6, fn: () => c17Lab(3, 2) },                            // "ácido" -> tetrácido
+    // "esses quatro exemplos aqui": no silêncio (12,5 a 16,3 s) os quatro ácidos se escrevem, um embaixo do outro, e sobra 1 s
+    { t: 12.5, fn: () => c17Escreve('ac', [[12.5, 12.9], [13.15, 13.55], [13.8, 14.4], [14.65, 15.3]]) },
+    // "rapidinho…": no silêncio (20,6 a 26,6 s) as quatro ionizações, em sequência
+    { t: 20.7, fn: () => c17Escreve('eq', [[20.7, 21.75], [22.0, 23.05], [23.3, 24.5], [24.75, 26.0]]) },
+    { t: 30.4, fn: () => c17Maior('ac0') },                         // "começando pelo agá cê éli": o HCl aumenta por 1 s
+    { t: 31.4, fn: () => c17Normal('ac0') },
+    { t: 33.95, fn: () => c17Brilha(0) },                           // "apenas um": o H⁺ aumenta com brilho até o "yes"
+    { t: 39.5, fn: () => c17Nome(0, 1, 39.5, 40.0) },               // "mono…"
+    { t: 40.35, fn: () => c17Nome(0, 2, 40.35, 40.85) },            // "ácido"
+    { t: 42.4, fn: () => c17Feito(0) },                             // depois de "Monoácido!": yes + destaque do nome
+  ]),
+  'dialogo1.71':  () => rodarStory([
+    { t: 0.0,  fn: () => c17Pronto(1) },
+    { t: 1.1,  fn: () => c17Maior('ac1') },                         // "agá dois éssi": aumenta por 1 s
+    { t: 2.1,  fn: () => c17Normal('ac1') },
+    { t: 4.15, fn: () => c17Brilha(1) },                            // "dois hidrogênios": o 2H⁺
+    { t: 8.3,  fn: () => c17Nome(1, 1, 8.3, 8.6) },                 // "di…"
+    { t: 9.0,  fn: () => c17Nome(1, 2, 9.0, 9.5) },                 // "ácido"
+    { t: 11.0, fn: () => c17Feito(1) },                             // depois de "Diácido!"
+  ]),
+  'dialogo1.72':  () => rodarStory([
+    { t: 0.0,  fn: () => c17Pronto(2) },
+    { t: 0.6,  fn: () => c17Maior('ac2') },                         // "agá três pê ó quatro": aumenta por 1 s
+    { t: 1.6,  fn: () => c17Normal('ac2') },
+    { t: 4.25, fn: () => c17Brilha(2) },                            // "três hidrogênios": o 3H⁺
+    { t: 6.9,  fn: () => c17Nome(2, 1, 6.9, 7.3) },                 // "tri…"
+    { t: 7.7,  fn: () => c17Nome(2, 2, 7.7, 8.2) },                 // "ácido"
+    { t: 9.55, fn: () => c17Feito(2) },                             // depois de "Triácido!"
+  ]),
+  'dialogo1.73':  () => rodarStory([
+    { t: 0.0,  fn: () => c17Pronto(3) },
+    { t: 1.0,  fn: () => c17Maior('ac3') },                         // "agá quatro ésse i ó quatro": aumenta
+    { t: 2.9,  fn: () => c17Normal('ac3') },
+    { t: 4.0,  fn: () => c17Brilha(3) },                            // "quatro hidrogênios": o 4H⁺
+    { t: 6.7,  fn: () => c17Nome(3, 1, 6.7, 7.4) },                 // "tetra…" (o "a" vira o "á" de "ácido")
+    { t: 7.85, fn: () => c17Nome(3, 2, 7.85, 8.35) },               // "ácido"
+    { t: 9.85, fn: () => c17Feito(3) },                             // depois de "Tetrácido!"; "Facinho, né?!" vem em 11,1 s
   ]),
   'dialogo1.7A':  () => rodarStory([
     { t: 0.0,  fn: c17aIniciar },                                  // prepara a cena (4 equações do 1.7 na tela)
@@ -7584,8 +7612,8 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.8MR' && f.id !== 'dialogo1.8MW' && typeof fecharQuizF === 'function') fecharQuizF();   // some a Questão 4 de classificação (frascos) e para seus áudios
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
@@ -11616,35 +11644,64 @@ const C17_EQS = [
   { hp: 'H',             rest: 'Cl',              h: 'H<sup>+</sup>',  an: 'Cl<sup>&#8722;</sup>',              pre: 'mono' },
   { hp: 'H<sub>2</sub>', rest: 'S',               h: '2H<sup>+</sup>', an: 'S<sup>2&#8722;</sup>',              pre: 'di' },
   { hp: 'H<sub>3</sub>', rest: 'PO<sub>4</sub>',  h: '3H<sup>+</sup>', an: 'PO<sub>4</sub><sup>3&#8722;</sup>',  pre: 'tri' },
-  { hp: 'H<sub>4</sub>', rest: 'SiO<sub>4</sub>', h: '4H<sup>+</sup>', an: 'SiO<sub>4</sub><sup>4&#8722;</sup>', pre: 'tetr' },
+  { hp: 'H<sub>4</sub>', rest: 'SiO<sub>4</sub>', h: '4H<sup>+</sup>', an: 'SiO<sub>4</sub><sup>4&#8722;</sup>', pre: 'tetra' },
 ];
+// cada letra numa caixinha, pra escrever uma a uma
+const c17Letras = html => html.replace(/<[^>]+>|&[^;]+;|./gu, m => m[0] === '<' ? m : '<span class="c17-l">' + m + '</span>');
 function c17Montar() {
   $id('c17eqs').innerHTML = C17_EQS.map((e, i) =>
     '<div class="c17-row"><div class="c17-eq">' +
       '<span class="c17-ac" data-k="ac' + i + '">' +
-        '<span class="c17-acH" data-k="acH' + i + '">' + e.hp + '</span>' + e.rest +
-        '<span class="c17-lab"><span class="c17-p1">' + e.pre + '</span><span class="c17-p2">ácido</span></span>' +
+        '<span class="c17-for"><span class="c17-acH" data-k="acH' + i + '">' + c17Letras(e.hp) + '</span>' + c17Letras(e.rest) + '</span>' +
+        '<span class="c17-lab"><span class="c17-p1">' + c17Letras(e.pre) + '</span><span class="c17-p2">' + c17Letras('ácido') + '</span></span>' +
       '</span>' +
-      '<span class="c17-seta"><span class="c17-agua">H<sub>2</sub>O</span><span class="c17-arrow">&#8594;</span></span>' +
-      '<span class="c17-h" data-k="h' + i + '">' + e.h + '</span>' +
-      '<span class="c17-plus">+</span>' +
-      '<span class="c17-an">' + e.an + '</span>' +
+      '<span class="c17-seta"><span class="c17-arrow">' + c17Letras('&#8594;') + '</span><span class="c17-agua">' + c17Letras('H<sub>2</sub>O') + '</span></span>' +
+      '<span class="c17-h" data-k="h' + i + '">' + c17Letras(e.h) + '</span>' +
+      '<span class="c17-plus">' + c17Letras('+') + '</span>' +
+      '<span class="c17-an">' + c17Letras(e.an) + '</span>' +
     '</div></div>').join('');
+}
+const c17Linha = (i, sel) => [...$id('c17eqs').children[i].querySelectorAll(sel)];
+const C17_PARTE = { ac: '.c17-for .c17-l', eq: '.c17-seta .c17-l, .c17-h .c17-l, .c17-plus .c17-l, .c17-an .c17-l' };
+// escreve as letras no tempo da fala (pausou o áudio, a escrita para)
+function c17Digita(ls, t0, t1) {
+  const conta = contaTeclas();
+  const tick = () => {
+    if (!ls.length || !ls[0].isConnected) return;   // a cena foi remontada
+    const p = Math.max(0, Math.min(1, (player.currentTime - t0) / (t1 - t0))), k = Math.round(p * ls.length);
+    if (conta(k)) ls.forEach((e, i) => e.classList.toggle('off', i >= k));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  tick();
+}
+function c17Escreve(parte, tempos) { tempos.forEach(([a, b], i) => c17Digita(c17Linha(i, C17_PARTE[parte]), a, b)); }
+// o nome da classificação em duas partes: 1 = "mono", "di", "tri", "tetra"; 2 = "ácido" (em "tetrácido" o "a" cai)
+function c17Nome(i, parte, t0, t1) {
+  if (parte === 2 && C17_EQS[i].pre.endsWith('a')) c17Linha(i, '.c17-p1 .c17-l').pop().classList.add('fora');
+  c17Digita(c17Linha(i, parte === 1 ? '.c17-p1 .c17-l' : '.c17-p2 .c17-l'), t0, t1);
+}
+function c17Brilha(i) { const e = c17q('h' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
+function c17Feito(i) { c17Normal('h' + i); c17q('h' + i).classList.remove('brilha'); c17Linha(i, '.c17-lab')[0].classList.add('destaca'); playSfx('yes'); }
+// as quatro equações na tela, com os nomes das n primeiras já escritos (começo do 1.71, 1.72, 1.73 e 1.7A)
+function c17Pronto(n) {
+  sfx.yes.pause();   // tocou na tela antes de o "yes" acabar
+  cena17El.setAttribute('aria-hidden', 'false');
+  c17aReset(); c17Montar();
+  C17_EQS.forEach((e, i) => {
+    if (i >= n) c17Linha(i, '.c17-lab .c17-l').forEach(l => l.classList.add('off'));
+    else if (e.pre.endsWith('a')) c17Linha(i, '.c17-p1 .c17-l').pop().classList.add('fora');
+  });
+  cena17El.classList.add('acidos', 'equacoes');
+  const subB = cena17El.querySelector('.c17-sub'); subB.classList.add('show'); subB.style.transition = 'none'; subB.style.transform = 'none'; subB.style.opacity = '1';
 }
 const c17q = k => cena17El.querySelector('[data-k="' + k + '"]');
 function c17Maior(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1.5)'; }
 function c17Normal(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1)'; }
-function c17Lab(row, parte) {
-  const r = $id('c17eqs').children[row]; if (!r) return;
-  r.querySelector(parte === 1 ? '.c17-p1' : '.c17-p2').classList.add('show');
-}
-function c17MostrarAcidos() { cena17El.classList.add('acidos'); }
-function c17MostrarEquacoes() { cena17El.classList.add('equacoes'); }
 function c17Iniciar() {
   cena17El.setAttribute('aria-hidden', 'false');
-  cena17El.classList.remove('acidos', 'equacoes');
   if (typeof c17aReset === 'function') c17aReset();   // limpa fade/alerta/exceções do 1.7A ao (re)iniciar o 1.7
-  c17Montar();
+  c17Montar(); cena17El.querySelectorAll('.c17-l').forEach(l => l.classList.add('off'));   // tudo no lugar, nada escrito ainda
+  cena17El.classList.add('acidos', 'equacoes');
   const subB = cena17El.querySelector('.c17-sub');
   subB.classList.remove('show'); subB.style.transition = 'none'; subB.style.transform = 'translateX(-130vw)'; subB.style.opacity = '1';
 }
@@ -11687,11 +11744,7 @@ function c17aMontar() {
 }
 // t0: prepara a cena (garante as 4 equações do 1.7 visíveis) e monta as exceções escondidas
 function c17aIniciar() {
-  cena17El.setAttribute('aria-hidden', 'false');
-  c17aReset();
-  if (!$id('c17eqs').children.length) c17Montar();            // veio direto pro 1.7A (sem passar pelo 1.7)
-  cena17El.classList.add('acidos', 'equacoes');               // 4 equações completas na tela
-  const subB = cena17El.querySelector('.c17-sub'); subB.classList.add('show'); subB.style.transition = 'none'; subB.style.transform = 'none'; subB.style.opacity = '1';
+  c17Pronto(4);   // 4 equações completas na tela, com os nomes
   c17aMontar();
 }
 function c17aAlerta() { $id('c17Alerta').classList.add('show'); }          // alerta chamativo abaixo do "b)"
