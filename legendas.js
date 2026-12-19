@@ -2049,19 +2049,20 @@ var LEGENDAS = {
     [50.15, 53.67, "E simplificar a química pra você também é o nosso objetivo,"],
     [53.67, 54.59, "né?"]
   ],
-  "dialogo1.5A2_v2": [
+  "dialogo1.5A2_v3": [
     [0.0, 3.28, "Antes de continuar, dois detalhes importantes."],
     [3.28, 6.96, "O primeiro: o HCl é uma molécula, certo?!"],
     [6.96, 12.8, "Mas, ao reagir com água, ele se transforma em íons: um cátion e um ânion."],
     [12.8, 16.16, "A gente chama essa transformação de ionização."],
-    [16.16, 22.08, "Vem daí o nome \"equação de ionização\", nesse caso, a equação de ionização do ácido"],
-    [22.08, 23.32, "clorídrico."],
-    [23.67, 27.52, "O segundo detalhe: quando ocorre uma ionização de um ácido,"],
-    [27.52, 32.03, "a quantidade de cargas positivas é sempre igual à de cargas negativas,"],
-    [32.03, 36.56, "tá bom?! Como tem uma carga positiva aqui, tem que ter uma negativa aqui,"],
-    [36.56, 42.68, "no cloreto. A gente diz que a ionização forma uma solução eletricamente neutra."],
-    [42.87, 48.24, "Ou seja, a soma das cargas positivas e negativas sempre vai ser zero!"],
-    [48.24, 51.48, "Lembre-se disso, vai ser importante mais à frente."]
+    [16.16, 19.1, "Vem daí o nome \"equação de ionização\","],
+    [19.1, 23.3, "nesse caso, a equação de ionização do ácido clorídrico."],
+    [23.6, 28.5, "O segundo detalhe: numa solução, a quantidade de cargas positivas"],
+    [28.5, 32.1, "é sempre igual à de cargas negativas, tá bom?!"],
+    [32.15, 35.4, "Como tem uma carga positiva aqui, no H⁺,"],
+    [35.7, 38.3, "tem que ter uma negativa aqui, no cloreto."],
+    [38.7, 42.25, "A gente diz que a solução é eletricamente neutra."],
+    [42.3, 46.5, "Ou seja, a soma das cargas sempre vai ser zero!"],
+    [46.55, 49.2, "Lembre-se disso, vai ser importante mais à frente."]
   ],
   "dialogo1.5A_v7": [
     [0, 3.3, "Certo, deixa eu te mostrar como se monta essa equação."],
