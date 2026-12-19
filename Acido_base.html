@@ -2020,6 +2020,7 @@
   }
   /* (v1.335) tudo se escreve letra a letra; .off = ainda não escrita (o lugar dela já está guardado, nada pula) */
   #cena17 .c17-l.off { opacity: 0; }
+  #cena17 .c17-row.escura .c17-eq > span { opacity: .1; }   /* (v1.339) as linhas que a fala ainda não chegou */
   #cena17 .c17-lab .fora { display: none; }
   #cena17 .c17-h.brilha { color: #d4ff6a; text-shadow: 0 0 .14em #a6e534, 0 0 .5em #a6e534, 0 2px 10px rgba(0, 0, 0, .55); animation: c17Brilho 1s ease-in-out infinite alternate; }
   @keyframes c17Brilho { from { filter: brightness(1); } to { filter: brightness(1.25) drop-shadow(0 0 8px rgba(166, 229, 52, .9)); } }
@@ -2604,7 +2605,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.338.0</div>
+<div id="versao">v1.339.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11688,6 +11689,21 @@ function c17Nome(i, parte, t0, t1) {
   if (parte === 2 && C17_EQS[i].pre.endsWith('a')) c17Linha(i, '.c17-p1 .c17-l').pop().classList.add('fora');
   c17Digita(c17Linha(i, parte === 1 ? '.c17-p1 .c17-l' : '.c17-p2 .c17-l'), t0, t1);
 }
+// (v1.339) as equações acendem uma de cada vez, de cima pra baixo, e continuam acesas. Quem manda é o tempo da fala (não um evento que
+// já passou): voltou o áudio, as linhas voltam junto. [faixa]: [tempo da palavra, linhas acesas antes dela, linhas acesas a partir dela]
+const C17_LUZ = {
+  'dialogo1.7':  [29.55, 4, 1],   // "começando pelo agá cê éli": só o HCl fica aceso
+  'dialogo1.71': [1.08, 1, 2],    // "agá dois éssi"
+  'dialogo1.72': [0.48, 2, 3],    // "agá três pê ó quatro"
+  'dialogo1.73': [0.88, 3, 4],    // "agá quatro ésse i ó quatro"
+};
+function c17Luz() {
+  const f = FAIXAS[faixaAtual], L = f && C17_LUZ[f.id], n = !L ? 4 : player.currentTime >= L[0] ? L[2] : L[1];
+  [...$id('c17eqs').children].forEach((e, i) => e.classList.toggle('escura', i >= n));
+  return !!L;
+}
+let c17LuzRAF = 0;
+function c17LuzAnda() { cancelAnimationFrame(c17LuzRAF); const passo = () => { if (c17Luz()) c17LuzRAF = requestAnimationFrame(passo); }; passo(); }
 function c17Palavra(n) { cena17El.querySelectorAll('.c17-pal').forEach((p, i) => p.classList.toggle('brilha', i === n)); }   // 0 = H, 1 = ionizáveis, -1 = nenhuma
 function c17Brilha(i) { const e = c17q('h' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
 function c17Feito(i) { c17Normal('h' + i); c17q('h' + i).classList.remove('brilha'); c17Linha(i, '.c17-lab')[0].classList.add('destaca'); playSfx('yes'); }
@@ -11701,7 +11717,7 @@ function c17Pronto(n) {
     if (i >= n) c17Linha(i, '.c17-lab .c17-l').forEach(l => l.classList.add('off'));
     else if (e.pre.endsWith('a')) c17Linha(i, '.c17-p1 .c17-l').pop().classList.add('fora');
   });
-  cena17El.classList.add('acidos', 'equacoes');
+  cena17El.classList.add('acidos', 'equacoes'); c17LuzAnda();
   const subB = cena17El.querySelector('.c17-sub'); subB.classList.add('show'); subB.style.transition = 'none'; subB.style.transform = 'none'; subB.style.opacity = '1';
 }
 const c17q = k => cena17El.querySelector('[data-k="' + k + '"]');
@@ -11724,7 +11740,7 @@ function c17Iniciar() {
   cena17El.setAttribute('aria-hidden', 'false');
   if (typeof c17aReset === 'function') c17aReset();   // limpa fade/alerta/exceções do 1.7A ao (re)iniciar o 1.7
   c17Montar(); cena17El.querySelectorAll('.c17-l').forEach(l => l.classList.add('off'));   // tudo no lugar, nada escrito ainda
-  cena17El.classList.add('acidos', 'equacoes');
+  cena17El.classList.add('acidos', 'equacoes'); c17LuzAnda();
   const subB = cena17El.querySelector('.c17-sub');
   subB.classList.remove('show'); subB.style.transition = 'none'; subB.style.transform = 'translateX(-130vw)'; subB.style.opacity = '1';
 }
