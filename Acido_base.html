@@ -2589,7 +2589,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.330.0</div>
+<div id="versao">v1.331.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4353,7 +4353,7 @@ function lousaTamanho(id, para) {
 }
 function lousaPronto(...ids) { ids.forEach(id => { const p = _lousaPeca(id); p.t0 = -1e9; p.dur = 1; p.pronta = true; }); _lousaEqAnda(); }   // já escrita, sem animação
 function lousaSome(...ids) { if (!lousaEqOn) return; ids.forEach(id => { _lousaPeca(id).someT = animNow(); }); _lousaEqAnda(); }   // fade out
-function lousaApaga(grupo) { if (!lousaEqOn) return; lousaEq.apagaT = animNow(); lousaEq.apagaG = grupo; lousaEq.apagou = false; _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: grupo (menos as peças de "fica")
+function lousaApaga(grupo) { if (!lousaEqOn || !lousaEq.titulo) return; lousaEq.apagaT = animNow(); lousaEq.apagaG = grupo; lousaEq.apagou = false; _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: grupo (menos as peças de "fica")
 function lousaFesta() { if (!lousaEqOn) return; lousaEq.festaT = animNow(); _lousaEqAnda(); }   // as linhas com festa brilham, peça por peça (festa = a vez da primeira peça da linha)
 // a peça "id" nasce no lugar das peças "de" (que somem) e desliza até o lugar dela
 function lousaDesliza(id, de) {
@@ -4371,16 +4371,17 @@ function lousaDeslizaVolta(id, para) {
   _lousaPeca(id).t0 = null;
 }
 // o caminho do apagador em cada grupo de linhas, em px da lousa
-const APAGA_MS = 2300, APAGA_CAM = {
+const apagaMs = () => lousaEq.apagaG === 'tudo' ? 3200 : 2300, APAGA_CAM = {   // 'tudo' (v1.331): o quadro inteiro, com o título, num apagador maior
+  tudo: [[330, 76], [694, 84], [694, 160], [330, 152], [330, 232], [694, 240], [694, 318], [330, 310], [330, 390], [694, 398], [694, 476], [330, 470], [330, 530], [694, 530]],
   arr: [[352, 240], [688, 240], [692, 282], [462, 284], [462, 314], [692, 314]],
   mod: [[352, 244], [688, 244], [692, 300], [432, 302], [432, 334], [692, 334]]
 };
 function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi varrido; devolve onde está o apagador
-  const k = (ag - lousaEq.apagaT) / APAGA_MS, P = APAGA_CAM[lousaEq.apagaG], d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
+  const k = (ag - lousaEq.apagaT) / apagaMs(), P = APAGA_CAM[lousaEq.apagaG], d = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
   let r = d.reduce((a, b) => a + b, 0) * Math.min(1, k), pos = P[0]; const cam = [P[0]];
   for (let i = 0; i < d.length && r > 0; i++) { const u = Math.min(1, r / d[i]); pos = [P[i][0] + (P[i + 1][0] - P[i][0]) * u, P[i][1] + (P[i + 1][1] - P[i][1]) * u]; cam.push(pos); r -= d[i]; }
   const risca = () => { x.beginPath(); cam.forEach((c, i) => i ? x.lineTo(c[0], c[1]) : x.moveTo(c[0], c[1])); x.stroke(); };
-  x.save(); x.lineCap = x.lineJoin = 'round'; x.lineWidth = 52;
+  x.save(); x.lineCap = x.lineJoin = 'round'; x.lineWidth = lousaEq.apagaG === 'tudo' ? 92 : 52;
   x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; risca();
   x.globalCompositeOperation = 'source-over'; x.strokeStyle = 'rgba(235,242,235,' + 0.07 * Math.max(0, Math.min(1, (2.2 - k) / 1.2)) + ')'; risca();   // o pó de giz, que some
   x.restore();
@@ -4446,21 +4447,24 @@ function _lousaEqPasso() {
       x.restore();
     });
   };
-  const some = lousaEq.apagaT != null && ag - lousaEq.apagaT < APAGA_MS ? lousaEq.apagaG : null;   // o grupo que está sendo apagado
-  if (lousaEq.apagaT != null) {
+  const some = lousaEq.apagaT != null && ag - lousaEq.apagaT < apagaMs() ? lousaEq.apagaG : null;   // o grupo que está sendo apagado
+  const tudo = lousaEq.apagaT != null && lousaEq.apagaG === 'tudo';
+  if (tudo && !some && !lousaEq.apagou) { lousaEq.apagou = true; lousaEq.titulo = ''; lousaEq.linhas = []; }
+  if (lousaEq.apagaT != null && !tudo) {
     const d = ag - lousaEq.apagaT, doG = lousaEq.linhas.filter(l => l.apaga === lousaEq.apagaG);
     if (!some && !lousaEq.apagou) { lousaEq.apagou = true; doG.forEach(l => l.pecas.forEach(p => { if (!l.fica.includes(p.id)) p.t0 = null; })); }
     if (some) doG.forEach(l => linha(l, p => !l.fica.includes(p.id)));
-    if (d < APAGA_MS * 2.2) { mexe = true; apagador = _lousaApagador(x, ag); }
+    if (d < apagaMs() * 2.2) { mexe = true; apagador = _lousaApagador(x, ag); }
     if (some) doG.forEach(l => linha(l, p => l.fica.includes(p.id)));
   }
   if (lousaEq.brilhoT != null) { const d = ag - lousaEq.brilhoT; if (d < 2000) { mexe = true; br = Math.min(1, d / 250, (2000 - d) / 350); } }
-  _tituloGiz(x, lousaEq.titulo, br);
+  if (lousaEq.titulo) _tituloGiz(x, lousaEq.titulo, br);
   for (const l of lousaEq.linhas) if (!some || l.apaga !== some) linha(l, () => true);
+  if (tudo && ag - lousaEq.apagaT < apagaMs() * 2.2) { mexe = true; apagador = _lousaApagador(x, ag); }
   _folhaGiz();
   if (apagador) {   // o apagador: feltro escuro e cabo de madeira
     const [ax, ay] = apagador; x.setTransform(FESC, 0, 0, FESC, -FX * FESC, -FY * FESC);
-    x.save(); x.translate(ax, ay); x.rotate(-0.1);
+    x.save(); x.translate(ax, ay); x.rotate(-0.1); if (tudo) x.scale(1.5, 1.5);
     x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 16; x.shadowOffsetY = 7;
     x.fillStyle = '#2b2f2c'; x.fillRect(-26, -29, 52, 58); x.shadowColor = 'transparent';
     x.fillStyle = '#b9793f'; x.fillRect(-20, -27, 40, 54); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(-20, -27, 9, 54);
@@ -6777,7 +6781,8 @@ const EVENTOS = {
     { t: 10.8, fn: () => lousaTamanho('f-q', 1.8) },                              // "quantas cargas negativas"
   ]),
   'dialogo1.5D':  () => rodarStory([
-    { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // limpa a equação e vira pro quadro (posição 2)
+    { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // vira pro quadro (posição 2)
+    { t: 0.4, fn: () => lousaApaga('tudo') },                                     // (v1.331) "Olha, sobre equações…": o apagador passa no quadro inteiro (3,2 s)
   ]),
   'dialogo1.6':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena16 },                                   // prepara a cena (sem texto ainda)
@@ -7561,7 +7566,7 @@ function tocarFaixa(i) {
   }
   if (f.id !== 'dialogo1.4' && f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B') $id('indicadorTxt').classList.remove('show');   // texto dos indicadores só na família 1.4
   if (i < idxFaixa('dialogo1.5')) { $id('eqTitulo').classList.remove('show'); if (typeof esconderEquacao === 'function') esconderEquacao(); }   // equação persiste daqui pra frente; só some ao voltar pra antes do 1.5
-  if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function') desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3
+  if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function' && !(f.id === 'dialogo1.5D' && lousaEqOn)) desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3 (no 1.5D quem limpa o quadro é o apagador)
   if (i > idxFaixa('dialogo1.4') && typeof pipette !== 'undefined') { pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001; }   // a pipeta só existe no 1.3; some pra sempre a partir do 1.4
   if (f.id !== 'dialogo1.5Cy' && f.id !== 'dialogo1.5Cn') $id('quizCarga').classList.remove('show');   // quiz da carga só some ao sair (as respostas mantêm)
   if (typeof fecharQuiz1 === 'function') fecharQuiz1();   // some o botão/questão do quiz 1 e para a narração do exercício
