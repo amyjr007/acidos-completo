@@ -2605,7 +2605,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.339.0</div>
+<div id="versao">v1.340.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6319,7 +6319,7 @@ const FAIXAS = [
   { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7_v3.mp3', titulo: 'Diálogo 1.7', toque: true },   // (v1.335) desmembrado: 1.7 (HCl), 1.71 (H₂S), 1.72 (H₃PO₄) e 1.73 (H₄SiO₄)
   { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71.mp3',  titulo: 'Diálogo 1.71', toque: true },
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
-  { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v2.mp3',  titulo: 'Diálogo 1.73', toque: true },
+  { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v3.mp3',  titulo: 'Diálogo 1.73', toque: true },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3',  titulo: 'Diálogo 1.7A' },
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
@@ -6865,10 +6865,10 @@ const EVENTOS = {
     { t: 0.0,  fn: () => c17Pronto(3) },
     { t: 1.0,  fn: () => c17Maior('ac3') },                         // "agá quatro ésse i ó quatro": aumenta
     { t: 2.9,  fn: () => c17Normal('ac3') },
-    { t: 4.75, fn: () => c17Brilha(3) },                            // "tem quatro hidrogênios": o 4H⁺
-    { t: 7.36, fn: () => c17Nome(3, 1, 7.36, 8.1) },                 // "tetra…" (o "a" vira o "á" de "ácido")
-    { t: 8.5,  fn: () => c17Nome(3, 2, 8.5, 9.0) },               // "ácido"
-    { t: 9.66, fn: () => c17Feito(3) },                             // "Tetrácido!": tudo junto; "Facinho, né?!" vem em 10,8 s
+    { t: 4.78, fn: () => c17Brilha(3) },                            // "tem quatro hidrogênios": o 4H⁺
+    { t: 7.36, fn: () => c17Nome(3, 1, 7.36, 8.05) },                 // "tetra…" (o "a" vira o "á" de "ácido")
+    { t: 8.45, fn: () => c17Nome(3, 2, 8.45, 8.9) },               // "ácido"
+    { t: 9.5,  fn: () => c17Feito(3) },                             // "Tetrácido!": tudo junto; "Facinho, né?!" vem em 10,6 s
   ]),
   'dialogo1.7A':  () => rodarStory([
     { t: 0.0,  fn: c17aIniciar },                                  // prepara a cena (4 equações do 1.7 na tela)
@@ -11695,7 +11695,7 @@ const C17_LUZ = {
   'dialogo1.7':  [29.55, 4, 1],   // "começando pelo agá cê éli": só o HCl fica aceso
   'dialogo1.71': [1.08, 1, 2],    // "agá dois éssi"
   'dialogo1.72': [0.48, 2, 3],    // "agá três pê ó quatro"
-  'dialogo1.73': [0.88, 3, 4],    // "agá quatro ésse i ó quatro"
+  'dialogo1.73': [0.95, 3, 4],    // "agá quatro ésse i ó quatro"
 };
 function c17Luz() {
   const f = FAIXAS[faixaAtual], L = f && C17_LUZ[f.id], n = !L ? 4 : player.currentTime >= L[0] ? L[2] : L[1];
