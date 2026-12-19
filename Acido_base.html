@@ -338,6 +338,7 @@
   #toqueTela { position: fixed; inset: 0; z-index: 57; cursor: pointer; display: none;
     -webkit-tap-highlight-color: transparent; }
   #toqueTela.on { display: block; }
+  body.cam-livre #toqueTela { pointer-events: none; }   /* (v1.328) no modo câmera o arraste passa para a cena */
   #toqueTela span { position: absolute; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     font: 700 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
     padding: 11px 18px; border-radius: 999px; background: rgba(6, 13, 6, .78);   /* (v1.257) para ler também sobre a prateleira e os azulejos */
@@ -399,6 +400,12 @@
     .qg-f { height: min(34vh, 24vw); }
   }
   @media (max-height: 480px) { .qg-tit { top: 2px; font-size: 22px; } .qg-perg { top: 8vh; } .qg-pontos { top: 21vh; } .qg-grade { top: 24vh; bottom: 122px; } .qg-conf { bottom: 66px; padding: 11px 32px; } }
+  /* (v1.328) o toque estoura o convite: a pílula incha e some, as letras e as gotinhas voam (toqueEstourar) */
+  #toqueEstouro { position: fixed; inset: 0; z-index: 58; pointer-events: none; overflow: hidden; }
+  #toqueEstouro > * { position: absolute; }
+  #toqueEstouro .te-pilula { border-radius: 999px; background: rgba(166, 229, 52, .28); border: 2px solid var(--acid); box-sizing: border-box; }
+  #toqueEstouro .te-l { font: 800 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; text-transform: uppercase; color: var(--acid); text-shadow: 0 0 10px var(--acid-glow); }
+  #toqueEstouro .te-g { width: 7px; height: 7px; border-radius: 50%; background: #c6ff5a; box-shadow: 0 0 8px var(--acid-glow); }
   @keyframes toqueRespira { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   /* ---------- Camada de textos das narrações ---------- */
@@ -2393,7 +2400,7 @@
     #estomago { padding-top: 3vh; gap: .8vh; } #estomago .es-des svg { width: min(70vw, 31vh); } #estomago .es-info { gap: 1vh; }
     #estomago .es-c { padding: 5px 8px; } #estomago .es-c b { font-size: 15px; } #estomago .es-c span { font-size: 12px; } #estomago .es-f { font-size: 12.5px; padding: 5px 4px; }
   }
-  body:has(#estomago.on) #toqueTela span { bottom: calc(34px + env(safe-area-inset-bottom)); }
+  body:has(#estomago.on) #toqueTela span { bottom: calc(min(118px, 15vh) + env(safe-area-inset-bottom)); }
   @media (min-aspect-ratio: 1/1) {
     #estomago { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 5vw; }
     #estomago .es-tit { grid-column: 1 / -1; } #estomago .es-des svg { width: min(38vw, 62vh); } #estomago .es-info { width: min(40vw, 460px); gap: 18px; }
@@ -2573,7 +2580,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.327.0</div>
+<div id="versao">v1.328.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5339,6 +5346,8 @@ function mostrarH2CO3() {
   if (r.label) r.label.visible = false;    // aparece SEM etiqueta (a fórmula entra no fim do 1.3A)
   fade3D(r.beaker, 1, 800);                // copo aparece em fade in
 }
+function pipetaSome() { if (pipette.visible) fade3D(pipette, 0, 700); }
+function pipetaVoltaH2CO3() { pipette.position.set(AC_X[1], 3.4, PLANE_Z); fade3D(pipette, 1, 700); }
 function pipetaVaiMergulhaH2CO3() {
   tweenPipPos(AC_X[1], 3.4, 500, () => tweenPipPos(AC_X[1], 1.35, 600));   // pipeta vai e mergulha no ácido
 }
@@ -6170,6 +6179,8 @@ camBox.addEventListener('click', () => copiar(camBox.dataset.trecho || ''));
 const camDevBox = document.getElementById('camDev');
 function abrirCamLivre(silencioso) {
   freeCam = true; camLocked = false;
+  document.body.classList.add('cam-livre');
+  camGen++;   // (v1.328) encerra o movimento em curso: com o áudio pausado ele nunca acabava e puxava a câmera de volta a cada quadro (tremia)
   if (!silencioso) {   // via toque no selo: mostra o box (tem o "Fechar"); via tecla L: nada na tela
     camDevBox.hidden = false;
     showMsg('Câmera livre: 1 dedo gira · 2 dedos pan · pinça zoom · segure 2s copia');
@@ -6177,6 +6188,7 @@ function abrirCamLivre(silencioso) {
 }
 function fecharCamLivre() {
   freeCam = false; camLocked = true;
+  document.body.classList.remove('cam-livre');
   camDevBox.hidden = true; camBox.hidden = true; holdClear();
 }
 // selo de versão: 2 toques = modo câmera · segurar ~1 s = modo textos (ver MODOS DE EDIÇÃO no fim do arquivo)
@@ -6188,7 +6200,7 @@ document.getElementById('camDevGo').addEventListener('click', () => {
   const th = num('theta'), ph = num('phi'), di = num('dist');
   const tm = s.match(/target\s*:\s*\[\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/);
   if (th != null && ph != null && di != null && tm) {
-    irParaCamera({ theta: th, phi: ph, dist: di, target: [parseFloat(tm[1]), parseFloat(tm[2]), parseFloat(tm[3])] }, true, 900);
+    irParaCamera({ theta: th, phi: ph, dist: di, target: [parseFloat(tm[1]), parseFloat(tm[2]), parseFloat(tm[3])] }, true, 900, true);   // relógio real: o áudio está pausado
   } else {
     showMsg('Cole um irParaCamera({...}) válido');
   }
@@ -6543,7 +6555,7 @@ const EVENTOS = {
     { t: 9.1,  fn: () => toqueNoMeio(9.7) },                       // silêncio depois de "o íon H⁺": espera o toque na tela
     { t: 14.9, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 15.9, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
-    { t: 22.1, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima já aqui (em pé, centrada na água)
+    { t: 21.6, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // (v1.328: 0,5 s antes) "bem aqui no béquer": a câmera aproxima já aqui (em pé, centrada na água)
     { t: 27.1, fn: () => irParaCamera(cam13Dois(), true, 1500) },     // "Essa aqui…": em pé, os dois béqueres na tela (posição do professor); fica até a lupa
     { t: 27.0, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
     { t: 32.8, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
@@ -6551,6 +6563,7 @@ const EVENTOS = {
     { t: 37.5, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
     { t: 39.9, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
     { t: 40.6, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
+    { t: 41.4, fn: pipetaSome },                                   // (v1.328) com a lupa no lugar, a pipeta sai; volta no 1.3A, 2 s antes de ser usada
     { t: 43.6, fn: lupaIons },                                     // silêncio entre "nessa solução…" e "Tá aí…": os H⁺ (e os Cl⁻, escuros, ao fundo) aparecem dentro dela
     { t: 51.2, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.add('longe'); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1200); } } },   // "a substância": em pé, a câmera recua pra caber o béquer sem rótulo
     { t: 52.5, fn: () => { limparRotuloAcido(); mostrarRotuloAcido(AC_X[0]); } },   // "é um ácido de Arrhenius": "Ácido" em cima do béquer sem rótulo
@@ -6572,6 +6585,7 @@ const EVENTOS = {
   'dialogo1.3A':  () => rodarStory([   // (v1.272) tempos do dialogo1.3A_v3: o ácido carbônico
     { t: 0.0,  fn: iniciarCena13A },
     { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(cam13A(3.65), true, 1500); } },   // "Olha esta outra substância": copo sem etiqueta + câmera nele
+    { t: 3.8,  fn: pipetaVoltaH2CO3 },                             // 2 s antes de ser usada: a pipeta aparece em cima do copo
     { t: 5.8,  fn: pipetaVaiMergulhaH2CO3 },                       // "Só tem um jeito de saber": a pipeta vai e mergulha
     { t: 7.8,  fn: pipetaEncheSemMover },                          // "Eeeencheeee…"
     { t: 9.3,  fn: pipetaVaiPraAgua },                             // "agora coloca na água"
@@ -6579,6 +6593,7 @@ const EVENTOS = {
     { t: 11.2, fn: pipetaExpele },                                 // "eeeeee…": pinga na água
     { t: 14.2, fn: () => irParaCamera(CAM_4, true, 1500) },        // "esperar e olhar bem de perto": aproxima da água
     { t: 15.6, fn: lupaEntrar },                                   // "pela lupa mágica"
+    { t: 16.4, fn: pipetaSome },                                   // a pipeta sai (volta no 1.3B)
     { t: 18.1, fn: () => lupaIons('HCO<sub>3</sub><sup>−</sup>', LUPA_H2, LUPA_HCO3) },   // "eeee…": no silêncio, os H⁺ e, escuros ao fundo, os HCO₃⁻
     { t: 22.6, fn: () => { lupaEl.classList.add('longe'); irParaCamera(innerWidth < innerHeight ? { theta: 0.024, phi: 1.438, dist: 29.5, target: [0.3, 2.56, -3.54] } : cam13A(0), true, 1400); } },   // "Então essa substância": recua pra caber o copo e a lupa
     { t: 24.7, fn: () => mostrarRotuloAcido(AC_X[1]) },            // "também é um ácido"
@@ -6600,6 +6615,7 @@ const EVENTOS = {
   'dialogo1.3B2': () => rodarStory([   // (v1.277) tempos do dialogo1.3B2_v3
     { t: 0.1,  fn: () => { reagents[2].label.visible = false; irParaCamera(CAM_7, true, 1000); } },   // "Isso!": aproxima da água
     { t: 0.6,  fn: lupaEntrar },                                    // "Agora, olha aqui…": a lupa
+    { t: 1.4,  fn: pipetaSome },                                    // a pipeta sai
     { t: 1.9,  fn: () => lupaIons(H2PO4_HTML, LUPA_H2, LUPA_HCO3) },   // no silêncio: os H⁺ e, escuros ao fundo, os H₂PO₄⁻
     { t: 6.0,  fn: () => { const pc = innerWidth >= innerHeight; lupaEl.classList.add(pc ? 'longe' : 'mini'); irParaCamera(camExp(CAM_8), true, 1500); } },   // "Ou seja, essa substância": volta pra bancada
     { t: 8.6,  fn: () => mostrarRotuloAcido(AC_X[2]) },             // "também é um ácido"
@@ -7660,8 +7676,38 @@ $id('okBtn').addEventListener('click', () => {
 });
 // se a fala voltar por outro caminho (ex.: botão do fone), o convite também sai
 player.addEventListener('play', () => { if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; } });
+// o convite espoca como uma bolha: cada letra sai voando do lugar em que estava
+function toqueEstourar() {
+  const span = $id('toqueTela').querySelector('span'), no = span.firstChild, r = span.getBoundingClientRect();
+  if (!r.width || !no) return;
+  const velho = $id('toqueEstouro'); if (velho) velho.remove();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const caixa = document.createElement('div'); caixa.id = 'toqueEstouro'; caixa.setAttribute('aria-hidden', 'true');
+  const poe = (cls, x, y, txt) => { const e = document.createElement('span'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; if (txt) e.textContent = txt; caixa.appendChild(e); return e; };
+  const pil = poe('te-pilula', r.left, r.top); pil.style.width = r.width + 'px'; pil.style.height = r.height + 'px';
+  const voa = [], faixa = document.createRange();
+  for (let i = 0; i < no.length; i++) {
+    const ch = no.data[i]; if (ch === ' ') continue;
+    faixa.setStart(no, i); faixa.setEnd(no, i + 1);
+    const b = faixa.getBoundingClientRect();
+    voa.push({ e: poe('te-l', b.left, b.top, ch), dx: (b.left + b.width / 2 - cx) * (.35 + Math.random() * .4) + (Math.random() - .5) * 50, dy: (Math.random() < .65 ? -1 : 1) * (35 + Math.random() * 75), g: (Math.random() - .5) * 300, d: 800 + Math.random() * 300 });
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2 + Math.random() * .3, f = 45 + Math.random() * 55;
+    voa.push({ e: poe('te-g', cx + Math.cos(a) * r.width / 2, cy + Math.sin(a) * r.height / 2), dx: Math.cos(a) * f, dy: Math.sin(a) * f, g: 0, d: 600 + Math.random() * 250 });
+  }
+  document.body.appendChild(caixa);
+  pil.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12, 1.35)', opacity: .9, offset: .4 }, { transform: 'scale(1.4, 2)', opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'both' });
+  voa.forEach(v => v.e.animate([
+    { transform: 'none', opacity: 1 },
+    { transform: `translate(${v.dx * .8}px, ${v.dy}px) rotate(${v.g * .7}deg) scale(1.5)`, opacity: 1, offset: .5 },
+    { transform: `translate(${v.dx}px, ${v.dy + 28}px) rotate(${v.g}deg) scale(.4)`, opacity: 0 }
+  ], { duration: v.d, delay: 70, easing: 'cubic-bezier(.2, .6, .5, 1)', fill: 'both' }));
+  setTimeout(() => caixa.remove(), 1250);
+}
 $id('toqueTela').addEventListener('click', () => {
   vib18(10);
+  toqueEstourar();
   if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; const p = player.play(); if (p && p.catch) p.catch(() => {}); return; }
   toqueEsconder();
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
@@ -9269,13 +9315,13 @@ function iniciarCena13A() {
   const hcl = reagents[0].beaker;   // entrando direto pelo sumário, o copo do HCl (com a etiqueta) também precisa estar na bancada
   hcl.visible = true; if (reagents[0].label) reagents[0].label.visible = true;
   hcl.traverse(o => { if (o.material && o.material.userData._baseOp != null) o.material.opacity = o.material.userData._baseOp; });
-  fade3D(pipette, 1, 400);
-  pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;   // pipeta vazia (continua do 1.3)
+  pipette.visible = false;   // (v1.328) só volta 2 s antes de ser usada (pipetaVoltaH2CO3)
+  pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;   // pipeta vazia
 }
 // início da 3ª demonstração (dialogo1.3B) — interativa
 function iniciarCena13B() {
   esconderHmaisFade();                      // só os H+ da solução somem em fade; os "Ácido" ficam
-  fade3D(pipette, 0, 600);                  // a pipeta some (reaparece pronta em t13)
+  if (pipette.visible) fade3D(pipette, 0, 600);   // a pipeta some (reaparece pronta em "testando na água")
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
   // HCl e H2CO3: garante nome + etiqueta + visíveis (mesmo pulando direto pra cá pelo sumário),
   // e ficam escurecidos e bloqueados; só o H3PO4 é usável
