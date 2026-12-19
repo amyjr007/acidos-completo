@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.326.0</div>
+<div id="versao">v1.326.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3227,6 +3227,35 @@
 </button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* (v1.326.1) A NARRAÇÃO VEM PRIMEIRO. O app cria dezenas de áudios (quizzes, dicas, efeitos) e todos baixavam
+   já na abertura: em rede lenta o COMEÇAR virava a câmera e a fala ficava presa na fila. Agora um áudio criado
+   com arquivo nasce sem baixar; depois que a narração carrega, eles baixam um por vez (FilaAudio).
+   Quem for tocado antes da sua vez baixa na hora, pelo próprio play(). */
+const FilaAudio = { itens: [], livre: false, ocupada: false,
+  proximo() {
+    if (!this.livre || this.ocupada) return;
+    if (!player.paused && player.readyState < 4) { setTimeout(() => this.proximo(), 1000); return; }   // a narração ainda está baixando: espera
+    const a = this.itens.shift();
+    if (!a) return;
+    if (a.readyState > 0 || !a.paused) { this.proximo(); return; }   // já foi tocado
+    this.ocupada = true;
+    let t = 0;
+    const fim = () => { if (!this.ocupada || !t) return; clearTimeout(t); t = 0; a.removeEventListener('canplaythrough', fim); a.removeEventListener('error', fim); this.ocupada = false; this.proximo(); };
+    t = setTimeout(fim, 8000);   // o iPhone não baixa antes do toque: segue a fila
+    a.addEventListener('canplaythrough', fim); a.addEventListener('error', fim);
+    a.preload = 'auto';
+  },
+  liberar() { if (!this.livre) { this.livre = true; this.proximo(); } }
+};
+{
+  const Nativo = window.Audio;
+  window.Audio = function (src) {
+    const a = new Nativo();
+    if (src !== undefined) { a.preload = 'none'; a.src = src; if (!FilaAudio.livre) FilaAudio.itens.push(a); }
+    return a;
+  };
+  window.Audio.prototype = Nativo.prototype;
+}
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x16241b);
 scene.fog = new THREE.Fog(0x16241b, 60, 140);
@@ -4887,7 +4916,7 @@ let h2oJaTocou = false;     // dialogo1.8h2o só 1x por sessão do app (NÃO res
 let c18gEscolherUsado = false, eleUsado = false;   // já abriu o carrossel / já mexeu no botão dos eletrodos
 let maoTutTimer = null;     // timer da mãozinha-tutorial (reaparece de 10 em 10s até o usuário apertar)
 let setaTutAlvo = null, maoTutAlvo = null;   // alvos dos ponteiros-tutorial (acompanhados no animate); {x,y,z} 3D ou {el} HTML
-const audioH2O18 = new Audio('audios/dialogo1.8h2o.mp3'); audioH2O18.preload = 'auto';
+const audioH2O18 = new Audio('audios/dialogo1.8h2o.mp3');
 let lamp18Forca = 1;   // fator de brilho da lâmpada (0..1) conforme o ácido escolhido
 // brilho realista da lâmpada: halos aditivos (núcleo + auréola) que "vazam" do bulbo, com cintilação
 let glow18a = null, glow18b = null, glow18Base = { a: 0, b: 0 };
@@ -4922,7 +4951,6 @@ function seta18Tex(cima) {   // triângulo azul brilhante (▲/▼) em canvas
 // sons do aparelho + vibração
 const snd18Click = new Audio('audios/click_sound.mp3');   // (convertido de .m4a — o m4a não tocava em todos os navegadores)
 const snd18Arm = new Audio('audios/moving_arm.mp3'); snd18Arm.volume = 0.5;   // som do braço a 50%
-snd18Click.preload = 'auto'; snd18Arm.preload = 'auto';
 function tocar18(a) { try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function vib18(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 // tween de escala: o objeto some encolhendo (para=0) ou aparece crescendo (para=1)
@@ -7308,7 +7336,6 @@ function c18ExResponder(op) {
 const sndErro18 = new Audio('audios/error.mp3');
 const sndLow18 = new Audio('audios/lowscore.mp3');
 const sndProx18 = new Audio('audios/próximo.mp3');
-[sndErro18, sndLow18, sndProx18].forEach(a => a.preload = 'auto');
 // 5s do 1.8H: câmera de volta à posição 1 (vista padrão do lab); quando o movimento termina, o aparelho
 // (e o béquer escolhido) somem em fade out, a UI de escolha se recolhe e a iluminação volta ao padrão
 function c18hCameraESai() {
@@ -7432,6 +7459,7 @@ function c18fPreparar() {
 
 const player = new Audio();
 player.preload = 'auto';
+player.addEventListener('canplaythrough', () => FilaAudio.liberar());   // a narração carregou: os outros áudios começam a baixar
 let faixaAtual = -1;
 let faixaTerminou = false;  // true quando a faixa acaba: próximo play toca a próxima
 let jogarPronto = false;    // true quando o 1.1E acaba: o play vira "JOGAR"
@@ -7513,6 +7541,7 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
   if (f.id !== 'dialogo1.7B' && typeof esconderQuizMini2 === 'function') esconderQuizMini2();   // quiz dos H ionizáveis só no 1.7B
   pb.style.display = (f.auto || f.semPlay) ? 'none' : '';   // faixa automática (ou marcada semPlay, ex.: 1.8I) toca sem o botão de play
+  largarPreCapa(f.arquivo);
   player.src = f.arquivo;              // novo src já começa em 0 (não força currentTime antes de carregar)
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
@@ -7524,6 +7553,15 @@ function tocarFaixa(i) {
   preloadProxima(i);   // já baixa a próxima faixa (transição mais rápida)
 }
 
+// na capa, baixa as narrações dos dois botões (primeiro a do COMEÇAR); ao começar, larga a que não for usada
+const capaPre = [];
+function preloadCapa() {
+  const baixa = id => { const a = new Audio(); a.preload = 'auto'; a.src = FAIXAS[FAIXAS.findIndex(f => f.id === id)].arquivo; capaPre.push(a); return a; };
+  baixa('dialogo1').addEventListener('canplaythrough', () => { if (faixaAtual < 0) baixa('dialogo0'); }, { once: true });
+}
+function largarPreCapa(arquivo) {
+  capaPre.splice(0).forEach(a => { if (a.getAttribute('src') !== arquivo) { a.removeAttribute('src'); a.load(); } });
+}
 // pré-carrega o áudio da próxima faixa em segundo plano
 let audioPreload = null;
 function preloadProxima(i) {
@@ -9367,7 +9405,6 @@ const dicaQ5Audios = ['a', 'b_v2', 'c', 'd', 'e'].map(l => new Audio('audios/dic
 const dica3Audio = new Audio('audios/dica3_v3.mp3');       // (v1.301) dica do erro da questão 4 (+ equação do HBr), voz 2
 const proximaAudio = new Audio('audios/próxima.mp3');      // transição antes da próxima questão
 const maisumaAudio = new Audio('audios/maisuma.mp3');      // transição antes da questão 3
-[exLavaia1a, quiz1Audio, quiz2ExtraAudio, quiz2Audio, quiz3Audio, dica1Audio, dica2Audio, dica3Audio, proximaAudio, maisumaAudio].forEach(a => a.preload = 'auto');
 let _audioQuizAtual = null;   // última narração de quiz tocada (pra cortar assim que o usuário responde)
 const tocarAudioQuiz = a => { try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); _audioQuizAtual = a; } catch (e) {} };
 const pararAudioQuiz = a => { try { a.pause(); a.currentTime = 0; } catch (e) {} };
@@ -9964,7 +10001,6 @@ const quizF44 = new Audio('audios/quiz4-4_v4.mp3');     // enunciado da questão
 const quizF45 = new Audio('audios/quiz4-5_v4.mp3');   // (v1.302) quiz4-1…5 regravados com a voz 2     // enunciado da questão 5
 const essaagoraAudio = new Audio('audios/essaagora.mp3');   // transição (revezada com "próxima")
 const qfApplause = new Audio('audios/applause.mp3'); // aplausos no fim das questões
-[quizF41, quizF41A, quizF42, quizF43, quizF44, quizF45, essaagoraAudio, qfApplause].forEach(a => a.preload = 'auto');
 
 const qfSvg = $id('qfSvg');
 function qfSetTitulo(txt) { $id('qfTitulo').innerHTML = txt; }
@@ -11891,7 +11927,6 @@ const qmTransAudios = [
   new Audio('audios/eesseaqui.mp3'), new Audio('audios/maisesse.mp3'),
   new Audio('audios/eesseaqui.mp3'), new Audio('audios/maisesse.mp3'), new Audio('audios/sómaisesse.mp3'),
 ];
-qmElogios.concat([qmApplause, qmD16W, qmD16R], qmTransAudios).forEach(a => a.preload = 'auto');
 const QM_POOL = [
   { f: 'HF', t: 'hidra' }, { f: 'HCl', t: 'hidra' }, { f: 'HBr', t: 'hidra' }, { f: 'HI', t: 'hidra' }, { f: 'H2S', t: 'hidra' }, { f: 'HCN', t: 'hidra' },
   { f: 'H2SO4', t: 'oxi' }, { f: 'HNO3', t: 'oxi' }, { f: 'H3PO4', t: 'oxi' }, { f: 'H2CO3', t: 'oxi' }, { f: 'HClO', t: 'oxi' }, { f: 'HClO4', t: 'oxi' }, { f: 'H4SiO4', t: 'oxi' },
@@ -12002,11 +12037,9 @@ const qm2WH3PO3 = new Audio('audios/dialogo1.7WH3PO3_v3.mp3');        // H3PO3 e
 const qm2RH3BO3PO2 = new Audio('audios/dialogo1.7RH3BO3.H3PO2.mp3'); // H3PO2/H3BO3 acerto (1ª vez)
 const qm2R2PO2BO3 = new Audio('audios/dialogo1.7R2H3PO2.H3BO3.mp3'); // H3PO2/H3BO3 acerto (2ª exceção do par)
 const qm2WH3PO2BO3 = new Audio('audios/dialogo1.7WH3PO2.H3BO3_v3.mp3'); // H3PO2/H3BO3 erro
-[qm2REH3PO3, qm2WH3PO3, qm2RH3BO3PO2, qm2R2PO2BO3, qm2WH3PO2BO3].concat(qm2R.slice(1)).forEach(a => a.preload = 'auto');
 // áudios de transição ao entrar um novo exemplo (como no quiz 2): sorteio de "próxima/mais uma/e esse aqui"; a última questão usa "só mais esse"
 const qm2TransPool = [new Audio('audios/próxima.mp3'), new Audio('audios/maisuma.mp3'), new Audio('audios/eesseaqui.mp3')];
 const qm2TransUltima = new Audio('audios/sómaisesse.mp3');
-qm2TransPool.concat([qm2TransUltima]).forEach(a => a.preload = 'auto');
 const qm2Trans = prox => (prox >= 7) ? qm2TransUltima : qm2TransPool[Math.floor(Math.random() * qm2TransPool.length)];
 let qm2ParExcAcertado = false;   // já acertou uma das exceções do par H3PO2/H3BO3?
 const QM2_NORMAIS = [
@@ -13082,7 +13115,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   let s = null;
   try { s = JSON.parse(sessionStorage.getItem(K)); } catch (e) {}
   sessionStorage.removeItem(K);
-  if (!s || !FAIXAS[s.i]) return;
+  if (!s || !FAIXAS[s.i]) { preloadCapa(); return; }
   const cv = $id('cover'); cv.style.transition = 'none'; cv.classList.add('saindo');
   requestAnimationFrame(() => { cv.style.transition = ''; });
   tocarFaixa(s.i);
