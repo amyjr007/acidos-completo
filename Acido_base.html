@@ -16,6 +16,9 @@
 <link rel="icon" type="image/png" href="imagens/icon-192.png">
 <style>
   html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; background: #10141d; touch-action: none; }
+  /* (v1.334) nenhum texto do app pode ser selecionado: sem isso, o toque num texto abria o "Toque para ver os resultados da pesquisa" do Chrome */
+  html { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  input, textarea { user-select: text; -webkit-user-select: text; }
 
   /* Puxar-pra-atualizar */
   #pullRefresh {
@@ -2590,7 +2593,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.333.0</div>
+<div id="versao">v1.334.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
