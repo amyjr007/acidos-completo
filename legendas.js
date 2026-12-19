@@ -1506,13 +1506,15 @@ var LEGENDAS = {
     [41.3, 42.1, "Sacou?"],
     [42.15, 45.0, "É por isso que ele é um diácido."]
   ],
-  "dialogo1.7A2_v2": [
-    [0, 3.95, "Certo, por um motivo semelhante, o H₃PO₂,"],
-    [4.0, 6.5, "que também tem três hidrogênios na fórmula,"],
-    [6.55, 8.9, "só tem um hidrogênio ionizável!"],
-    [8.93, 10.8, "Olha aqui!"],
-    [11.75, 15.0, "Esse ácido, portanto, é um monoácido."],
-    [15.98, 20.6, "Vou deixar a fórmula aqui pra você ver como os hidrogênios estão ligados."]
+  "dialogo1.7A2_v3": [
+    [0, 4.0, "Certo, por um motivo semelhante, o H₃PO₂,"],
+    [4.04, 6.56, "que também tem três hidrogênios na fórmula,"],
+    [6.6, 8.85, "só tem um hidrogênio ionizável."],
+    [8.88, 10.7, "Olha aqui!"],
+    [11.2, 14.5, "Bom, se só tem um H ionizável em água,"],
+    [14.55, 17.2, "então ele é um monoácido, certo?"],
+    [17.9, 21.95, "Vou deixar a fórmula aqui pra você ver como os hidrogênios estão ligados,"],
+    [21.98, 26.2, "pra você ver que a lógica é a mesma do exemplo anterior."]
   ],
   "dialogo1.7A3": [
     [0.2, 4.0, "Por fim, o ácido bórico, H₃BO₃."],
