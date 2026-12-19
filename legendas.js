@@ -1954,6 +1954,9 @@ var LEGENDAS = {
     [0.0, 6.08, "Pronto… Agora, arraste a pipeta até a água e aperte de novo a ponta pra soltar o"],
     [6.08, 7.8, "líquido no béquer."]
   ],
+  "dialogo1.3Bn": [
+    [0.0, 2.96, "Não, pera. Tem que jogar na água, lembra?"]
+  ],
   "dialogo1.3B2_v3": [
     [0.0, 2.6, "Isso! Agora, olha aqui…"],
     [2.96, 5.92, "Olha só. Também liberou H⁺."],

@@ -211,6 +211,12 @@
     0%, 100% { transform: scale(1);    box-shadow: 0 6px 18px var(--acid-glow); }
     50%      { transform: scale(1.1);  box-shadow: 0 0 0 10px rgba(166,229,52,.22), 0 0 34px var(--acid-glow); }
   }
+  /* (v1.329) a faixa acabou e a aula espera o play: brilho verde intermitente */
+  #playBtn.pronto:not(.pisca) { animation: playPronto 1.3s ease-in-out infinite; }
+  @keyframes playPronto {
+    0%, 100% { box-shadow: 0 0 6px 0 rgba(166,229,52,.35); filter: brightness(.95); }
+    50%      { box-shadow: 0 0 0 7px rgba(166,229,52,.28), 0 0 30px 12px rgba(166,229,52,.85); filter: brightness(1.22); }
+  }
   #playBtn > svg:not(#playRing) { width: 24px; height: 24px; fill: #0a1a06; }
   /* anel que marca o tempo da narração ao redor do play */
   #playRing {
@@ -400,12 +406,14 @@
     .qg-f { height: min(34vh, 24vw); }
   }
   @media (max-height: 480px) { .qg-tit { top: 2px; font-size: 22px; } .qg-perg { top: 8vh; } .qg-pontos { top: 21vh; } .qg-grade { top: 24vh; bottom: 122px; } .qg-conf { bottom: 66px; padding: 11px 32px; } }
-  /* (v1.328) o toque estoura o convite: a pílula incha e some, as letras e as gotinhas voam (toqueEstourar) */
+  /* (v1.329) o toque espoca o convite, como os botões do app de moléculas (toqueEstourar) */
   #toqueEstouro { position: fixed; inset: 0; z-index: 58; pointer-events: none; overflow: hidden; }
-  #toqueEstouro > * { position: absolute; }
-  #toqueEstouro .te-pilula { border-radius: 999px; background: rgba(166, 229, 52, .28); border: 2px solid var(--acid); box-sizing: border-box; }
-  #toqueEstouro .te-l { font: 800 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; text-transform: uppercase; color: var(--acid); text-shadow: 0 0 10px var(--acid-glow); }
-  #toqueEstouro .te-g { width: 7px; height: 7px; border-radius: 50%; background: #c6ff5a; box-shadow: 0 0 8px var(--acid-glow); }
+  #toqueEstouro > * { position: absolute; box-sizing: border-box; border-radius: 999px; }
+  #toqueEstouro .te-texto { font: 700 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+    padding: 11px 18px; background: rgba(6, 13, 6, .78); color: var(--acid); text-shadow: 0 0 10px var(--acid-glow); }
+  #toqueEstouro .te-anel { border: 3px solid var(--acid); }
+  #toqueEstouro .te-gota { background: var(--acid); box-shadow: 0 0 6px var(--acid); }
+  #toqueEstouro .te-gota:nth-child(3n) { background: #fff; box-shadow: 0 0 6px #fff; }
   @keyframes toqueRespira { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   /* ---------- Camada de textos das narrações ---------- */
@@ -832,6 +840,7 @@
     font-size: clamp(16px, 4.4vw, 23px); margin-bottom: .7em; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
   }
   /* equação de ionização do HBr (aparece só quando a dica é acionada) */
+  .q3est { font-size: .55em; font-weight: 600; vertical-align: -.25em; margin-left: .05em; }
   #quiz3 .q3eq {
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
     font-family: "Cambria Math", Georgia, system-ui, serif; font-weight: 800; color: #f5b301;
@@ -2400,7 +2409,7 @@
     #estomago { padding-top: 3vh; gap: .8vh; } #estomago .es-des svg { width: min(70vw, 31vh); } #estomago .es-info { gap: 1vh; }
     #estomago .es-c { padding: 5px 8px; } #estomago .es-c b { font-size: 15px; } #estomago .es-c span { font-size: 12px; } #estomago .es-f { font-size: 12.5px; padding: 5px 4px; }
   }
-  body:has(#estomago.on) #toqueTela span { bottom: calc(min(118px, 15vh) + env(safe-area-inset-bottom)); }
+  body:has(#estomago.on) #toqueTela span { bottom: calc(min(88px, 11.2vh) + env(safe-area-inset-bottom)); }
   @media (min-aspect-ratio: 1/1) {
     #estomago { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 5vw; }
     #estomago .es-tit { grid-column: 1 / -1; } #estomago .es-des svg { width: min(38vw, 62vh); } #estomago .es-info { width: min(40vw, 460px); gap: 18px; }
@@ -2580,7 +2589,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.328.0</div>
+<div id="versao">v1.329.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2741,7 +2750,7 @@
   <div class="q3card">
     <div class="q3num">Questão 4</div>
     <div class="q3tit">Observando a molécula do ácido Bromídrico, HBr, qual alternativa contém os íons que essa molécula produz em solução?</div>
-    <div class="q3eq" id="q3eq"><span class="q3mol">HBr</span><span class="q3seta"><span class="q3agua">H<sub>2</sub>O</span><span class="q3arrow">&#8594;</span></span><span class="q3prod">H<sup>+</sup> + Br<sup>&#8722;</sup></span></div>
+    <div class="q3eq" id="q3eq"><span class="q3mol">HBr<small class="q3est">(aq)</small></span><span class="q3seta"><span class="q3agua">H<sub>2</sub>O<small class="q3est">(l)</small></span><span class="q3arrow">&#8594;</span></span><span class="q3prod">H<sup>+</sup><small class="q3est">(aq)</small> + Br<sup>&#8722;</sup><small class="q3est">(aq)</small></span></div>
     <div class="q3opts">
       <button class="q3opt" data-c="a">H<sup>+</sup> e Br<sup>&#8722;</sup></button>
       <button class="q3opt" data-c="b">H<sup>&#8722;</sup> e Br<sup>+</sup></button>
@@ -4320,17 +4329,17 @@ function _tituloGiz(x, txt, brilho) {   // brilho de 0 a 1
 const GIZ = { branco: '#f7f9f4', cation: '#b9f04a', anion: '#8fd0ff', nota: '#c9d3c6', erro: '#ff7b6b' };
 const lousaEq = { titulo: '', linhas: [], brilhoT: null, festaT: null, apagaT: null, onde: {}, rodando: false };
 function lousaEqAbrir(titulo, linhas) {
-  // linhas: [{ y, px, pecas: [[id, texto, cor, espaço antes]] }]; texto '→' (seta) ou '⟋' (risco por cima da peça de trás) com 5º item = comprimento
+  // linhas: [{ y, px, pecas: [[id, texto, cor, espaço antes]] }]; texto '→' (seta) ou '⟋' (risco por cima da peça de trás) com 5º item = comprimento; 6º item = estado físico ('aq', 'l'), escrito pequeno depois da peça e que não aumenta com ela
   lousaEq.titulo = titulo; lousaEq.brilhoT = lousaEq.festaT = lousaEq.apagaT = null; lousaEq.onde = {};
-  lousaEq.linhas = linhas.map(l => ({ ...l, pecas: l.pecas.map(([id, txt, cor, gap = 0, larg]) =>
-    ({ id, txt, cor, gap, larg, t0: null, dur: 0, e0: 1, e1: 1, eT: 0, carga: { e0: 1, e1: 1, eT: 0 }, someT: null, vem: null, teclas: contaTeclas() })) }));
+  lousaEq.linhas = linhas.map(l => ({ ...l, pecas: l.pecas.map(([id, txt, cor, gap = 0, larg, est]) =>
+    ({ id, txt, cor, gap, larg, est, t0: null, dur: 0, e0: 1, e1: 1, eT: 0, carga: { e0: 1, e1: 1, eT: 0 }, someT: null, vem: null, teclas: contaTeclas() })) }));
   _folhaLimpa(); lousaEqOn = true; _lousaEqAnda();
 }
 const _lousaPeca = id => { for (const l of lousaEq.linhas) for (const p of l.pecas) if (p.id === id) return p; return null; };
 function lousaEscreve(...ids) {   // uma peça depois da outra
   if (!lousaEqOn) return;
   let t = animNow();
-  ids.forEach(id => { const p = _lousaPeca(id); p.t0 = t; p.dur = p.larg ? 420 : Math.max(120, p.txt.replace(/[_^]/g, '').length * 80); t += p.dur + 60; });
+  ids.forEach(id => { const p = _lousaPeca(id); p.t0 = t; p.dur = p.larg ? 420 : Math.max(120, (p.txt.replace(/[_^]/g, '').length + (p.est ? p.est.length + 2 : 0)) * 80); t += p.dur + 60; });
   _lousaEqAnda();
 }
 // aumenta uma peça (ou várias juntas, numa lista: o H e o Cl da molécula) e, com ^ no fim do id ('m-hid^'), só a carga dela.
@@ -4391,17 +4400,21 @@ function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só med
   ler.forEach(([ch, m], i) => { if (i < n) { fonte(m); x.fillText(ch, q, y + (m === '_' ? px * 0.27 : m === '^' ? -px * 0.34 : 0)); } q += ls[i]; });
   return tot;
 }
+// o estado físico da peça: (aq), (l)… menor e embaixo, como índice; x = null: não desenha, só mede. q = onde começa
+const _estFonte = px => '600 ' + px * 0.52 + 'px system-ui, Segoe UI, sans-serif';
+function _estMede(x, p, px) { if (!p.est) return 0; x.font = _estFonte(px); return x.measureText('(' + p.est + ')').width + px * 0.04; }
+function _estPinta(x, p, px, q, y, n) { if (!p.est || n <= 0) return; x.font = _estFonte(px); x.fillStyle = p.cor; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(('(' + p.est + ')').slice(0, n), q + px * 0.04, y + px * 0.3); }
 function _lousaEqAnda() { if (!lousaEq.rodando) { lousaEq.rodando = true; _lousaEqPasso(); } }
 function _lousaEqPasso() {
   if (!lousaEqOn) { lousaEq.rodando = false; return; }
   const ag = animNow(), x = _folhaLimpa(true), onde = lousaEq.onde;
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
-    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; return { e, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e }; });
+    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
     const tot = l.pecas.reduce((a, p, i) => a + p.gap + med[i].w, 0);
-    let q = (l.sobre ? onde[l.sobre].cx : 512) - tot / 2;
+    let q = (l.sobre ? onde[l.sobre].mx : 512) - tot / 2;
     l.pecas.forEach((p, i) => {
-      q += p.gap; let cx = q + med[i].w / 2, y = l.y, px = l.px; q += med[i].w; onde[p.id] = { cx, y, px, w: med[i].w };
+      q += p.gap; let cx = q + med[i].w / 2, y = l.y, px = l.px; q += med[i].w; onde[p.id] = { cx, y, px, w: med[i].w, mx: cx - med[i].st / 2 };   // mx: o meio só da fórmula, sem o estado físico
       if (!quais(p)) return;
       if (p.t0 == null || ag < p.t0) { if (p.t0 != null) mexe = true; return; }
       if (p.vem) { const u = Math.min(1, (ag - p.vem.t) / 900), s = u * u * (3 - 2 * u); if (u < 1) mexe = true; cx = p.vem.cx + (cx - p.vem.cx) * s; y = p.vem.y + (y - p.vem.y) * s; px = p.vem.px + (px - p.vem.px) * s; }
@@ -4419,9 +4432,10 @@ function _lousaEqPasso() {
           x.strokeStyle = p.cor; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y + h); x.lineTo(a + med[i].w * k, y + h - 2 * h * k); x.stroke();
           return;
         }
-        const n = Math.max(1, Math.ceil(p.txt.replace(/[_^]/g, '').length * k));
+        const nt = p.txt.replace(/[_^]/g, '').length, ne = p.est ? p.est.length + 2 : 0, n = Math.max(1, Math.ceil((nt + ne) * k));
         if (!p.pronta && p.teclas(n) && n === 1) TECLAS.bate();
-        _gizPeca(x, p, px * med[i].e, cx, y, n);
+        const st = _estMede(x, p, px), lg = _gizPeca(x, p, px * med[i].e, cx - st / 2, y, n);
+        _estPinta(x, p, px, cx - st / 2 + lg / 2, y, n - nt);
       };
       x.save(); x.globalAlpha = op; pinta();
       if (l.festa && lousaEq.festaT != null) {   // o brilho corre a equação duas vezes, da esquerda pra direita
@@ -4460,12 +4474,12 @@ function _lousaEqPasso() {
 function _linhasTres(nova) {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, de = (q, n) => nova === q ? n : 0;
   return [
-    { y: 298, px: 33, pecas: [['a-hcl', 'HCl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
-    { y: 275, px: 19, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
-    { y: 390, px: 27, festa: de('c', 1), pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B], ['c-seta', '→', B, 8, 42], ['c-2', '2', C, 8], ['c-hm', 'H^+', C, 1], ['c-mais', '+', B, 8], ['c-co3', 'CO_3', A, 8], ['c-carga', '^2^−', A, 1]] },
-    { y: 368, px: 18, festa: de('c', 3), sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B]] },
-    { y: 482, px: 27, festa: de('f', 1), pecas: [['f-h', 'H_3', B], ['f-po', 'PO_4', B], ['f-seta', '→', B, 8, 42], ['f-3', '3', C, 8], ['f-hm', 'H^+', C, 1], ['f-mais', '+', B, 8], ['f-po4', 'PO_4', A, 8], ['f-carga', '^3^−', A, 1]] },
-    { y: 460, px: 18, festa: de('f', 3), sobre: 'f-seta', pecas: [['f-agua', 'H_2O', B]] },
+    { y: 298, px: 28, pecas: [['a-hcl', 'HCl', B, 0, 0, 'aq'], ['a-seta', '→', B, 6, 56], ['a-hm', 'H^+', C, 8, 0, 'aq'], ['a-mais', '+', B, 7], ['a-clm', 'Cl^−', A, 7, 0, 'aq']] },
+    { y: 275, px: 19, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
+    { y: 390, px: 21, festa: de('c', 1), pecas: [['c-h', 'H_2', B], ['c-co', 'CO_3', B, 0, 0, 'aq'], ['c-seta', '→', B, 4, 40], ['c-2', '2', C, 6], ['c-hm', 'H^+', C, 1, 0, 'aq'], ['c-mais', '+', B, 5], ['c-co3', 'CO_3', A, 5], ['c-carga', '^2^−', A, 1, 0, 'aq']] },
+    { y: 369, px: 16, festa: de('c', 3), sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B, 0, 0, 'l']] },
+    { y: 482, px: 21, festa: de('f', 1), pecas: [['f-h', 'H_3', B], ['f-po', 'PO_4', B, 0, 0, 'aq'], ['f-seta', '→', B, 4, 40], ['f-3', '3', C, 6], ['f-hm', 'H^+', C, 1, 0, 'aq'], ['f-mais', '+', B, 5], ['f-po4', 'PO_4', A, 5], ['f-carga', '^3^−', A, 1, 0, 'aq']] },
+    { y: 461, px: 16, festa: de('f', 3), sobre: 'f-seta', pecas: [['f-agua', 'H_2O', B, 0, 0, 'l']] },
   ];
 }
 const HCL_IDS = ['a-hcl', 'a-seta', 'a-hm', 'a-mais', 'a-clm', 'a-agua'];
@@ -4480,7 +4494,7 @@ function lousaEqCarb() {   // 1.5B: começa com a do HCl e a conta, como o 1.5A2
   lousaPronto(...HCL_IDS, 's-c', 's-a', 's-i', 's-0');
 }
 function lousaEqFosf(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras prontas; ids = o que já está escrito da terceira
-  lousaEqAbrir('Equação de ionização', [..._linhasTres('f'), { y: 482, px: 27, sobre: 'f-carga', pecas: [['f-q', '^?', GIZ.anion]] }]);   // o "?" no lugar da carga
+  lousaEqAbrir('Equação de ionização', [..._linhasTres('f'), { y: 482, px: 21, sobre: 'f-carga', pecas: [['f-q', '^?', GIZ.anion]] }]);   // o "?" no lugar da carga
   lousaPronto(...HCL_IDS, ...CARB_IDS, ...ids);
 }
 // a equação do HCl, do jeito de Arrhenius (1.5A, fim do 1.5A1 e 1.5A2) e na forma moderna (1.5A1)
@@ -4489,10 +4503,10 @@ function lousaEqHCl() {
   const B = GIZ.branco, C = GIZ.cation, A = GIZ.anion, N = GIZ.nota;
   lousaEqAbrir('Equação de ionização', [
     { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['rot1', 'Como Arrhenius fazia', N]] },
-    { y: 298, px: 33, festa: 1, apaga: 'arr', fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B], ['a-seta', '→', B, 14, 66], ['a-hm', 'H^+', C, 14], ['a-mais', '+', B, 11], ['a-clm', 'Cl^−', A, 11]] },
-    { y: 275, px: 19, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B]] },
+    { y: 298, px: 28, festa: 1, apaga: 'arr', fica: ['a-h', 'a-cl'], pecas: [['a-h', 'H', B], ['a-cl', 'Cl', B, 0, 0, 'aq'], ['a-seta', '→', B, 6, 56], ['a-hm', 'H^+', C, 8, 0, 'aq'], ['a-mais', '+', B, 7], ['a-clm', 'Cl^−', A, 7, 0, 'aq']] },
+    { y: 275, px: 19, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 244, px: 19, apaga: 'mod', fica: [], pecas: [['rot2', 'Como a gente escreve hoje', N]] },
-    { y: 318, px: 26, apaga: 'mod', fica: ['m-hcl'], festa: 1, pecas: [['m-hcl', 'HCl', B], ['m-m1', '+', B, 7], ['m-agua', 'H_2O', B, 7], ['m-seta', '→', B, 8, 30], ['m-hid', 'H_3O^+', C, 8], ['m-m2', '+', B, 7], ['m-clm', 'Cl^−', A, 7]] },
+    { y: 318, px: 21, apaga: 'mod', fica: ['m-hcl'], festa: 1, pecas: [['m-hcl', 'HCl', B, 0, 0, 'aq'], ['m-m1', '+', B, 4], ['m-agua', 'H_2O', B, 4, 0, 'l'], ['m-seta', '→', B, 4, 24], ['m-hid', 'H_3O^+', C, 5, 0, 'aq'], ['m-m2', '+', B, 4], ['m-clm', 'Cl^−', A, 4, 0, 'aq']] },
     { y: 250, px: 28, sobre: 'a-mais', pecas: [['s-c', '+1', C], ['s-a', '− 1', A, 9], ['s-i', '=', B, 11], ['s-0', '0', B, 11]] },
   ]);
 }
@@ -5562,26 +5576,30 @@ function tornarVermelho(g, surf) {
 }
 // (v1.314) questão do tornassol: a tira não atravessa o vidro. Só entra no béquer por cima (pela boca) e, lá dentro, só sai por cima.
 // O béquer no plano da tira é um retângulo: x em cx ± R, de base até base + H (raio 1,1 e altura 2,6, os de makeBeaker dos reagents).
+// R: raio do vidro · fora: folga do meio da tira até o vidro, por fora · dentro: até onde o meio da tira vai, por dentro
 function coposVidro() {
-  if (!quiz2Litmus) return [];
-  return reagents.filter(r => r.beaker && r.beaker.visible).map(r => ({ obj: r.beaker, cx: r.beaker.position.x, base: r.beaker.position.y, R: 1.1, H: 2.6 }));
+  const copo = (b, R, H, fora, dentro) => ({ obj: b, cx: b.position.x, base: b.position.y, R, H, fora, dentro });
+  if (quiz2Litmus) return reagents.filter(r => r.beaker && r.beaker.visible).map(r => copo(r.beaker, 1.1, 2.6, 0.3, 0.8));
+  return litmusAtivo && waterBeaker.visible ? [copo(waterBeaker, 1.6, 3.4, 0.42, 1.15)] : [];   // (v1.329) 1.4A/1.4B: o béquer da solução também
 }
 function tiraDentroDe(g) {   // em qual béquer a tira está agora (ponta abaixo da boca e entre as paredes)
   const c = coposVidro().find(c => g.position.y - LITMUS_HH < c.base + c.H && Math.abs(g.position.x - c.cx) < c.R);
   return c ? c.obj : null;
 }
 function tiraVidro(g, nx, ny) {   // corrige o ponto (nx, ny) pedido pra tira g, a partir de onde ela está
-  const m = LITMUS_W / 2 + 0.05;
   for (const c of coposVidro()) {
-    const topo = c.base + c.H, dentro = [c.cx - (c.R - m), c.cx + (c.R - m)];
-    const prende = () => { nx = Math.min(dentro[1], Math.max(dentro[0], nx)); ny = Math.max(ny, c.base + 0.08 + LITMUS_HH); };
+    const topo = c.base + c.H, lim = c.R + c.fora;
+    const prende = () => { nx = Math.min(c.cx + c.dentro, Math.max(c.cx - c.dentro, nx)); ny = Math.max(ny, c.base + 0.08 + LITMUS_HH); };
     if (g._copo === c.obj) {                                      // está dentro: só sai subindo acima da boca
       if (ny - LITMUS_HH < topo) prende(); else g._copo = null;
       continue;
     }
-    if (ny - LITMUS_HH >= topo || Math.abs(nx - c.cx) >= c.R + m) continue;   // acima da boca ou longe do béquer
-    if (g.position.y - LITMUS_HH >= topo - 0.05 && Math.abs(nx - c.cx) <= c.R) { g._copo = c.obj; prende(); }   // desceu pela boca: entra
-    else nx = g.position.x < c.cx ? c.cx - (c.R + m) : c.cx + (c.R + m);   // veio de lado: para no vidro
+    if (ny - LITMUS_HH >= topo) continue;                         // acima da boca
+    const lado = g.position.x < c.cx ? -1 : 1;
+    if (g.position.y - LITMUS_HH >= topo - 0.05) {                // vinha por cima da boca
+      if (Math.abs(nx - c.cx) <= c.R) { g._copo = c.obj; prende(); }                        // desceu pela boca: entra
+      else if (Math.abs(nx - c.cx) < lim) nx = c.cx + (nx < c.cx ? -lim : lim);             // na borda: escorrega pra fora
+    } else if ((nx - c.cx) * lado < lim) nx = c.cx + lado * lim;  // veio de lado: para no vidro (mesmo num arraste rápido, que pularia o béquer inteiro)
   }
   return [nx, ny];
 }
@@ -5648,6 +5666,7 @@ function startBulbPress(drag) {
 // toque (sem segurar): ponta mergulhada -> enche tudo; cheia -> derrama
 function endBulbPress(drag) {
   sucking = false;
+  if (!drag.moved && typeof calarAvisoAgua === 'function') calarAvisoAgua();   // regra 9: a próxima ação corta o aviso
   if (drag.moved) return;                  // arraste só REPOSICIONA a pipeta (não enche/derrama)
   if (pipFill <= 0.1) {                     // vazia + toque: enche se a ponta estiver num líquido liberado
     const c = tipContainer();
@@ -6036,7 +6055,8 @@ function animate() {
           demoInterativo.derramou = true; demoInterativo.ativo = false;
           if (typeof onDerramouPipeta === 'function') onDerramouPipeta();
         } else {                                                       // errou a água
-          showMsg('Tente de novo. O líquido precisa ser expelido no béquer com água.');
+          if (!LEGENDA.liga) showMsg('Tente de novo. O líquido precisa ser expelido no béquer com água.');   // com a legenda ligada, a frase da voz já aparece
+          if (typeof avisoForaDaAgua === 'function') avisoForaDaAgua();
         }
       }
     }
@@ -6584,12 +6604,11 @@ const EVENTOS = {
   ]),
   'dialogo1.3A':  () => rodarStory([   // (v1.272) tempos do dialogo1.3A_v3: o ácido carbônico
     { t: 0.0,  fn: iniciarCena13A },
-    { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(cam13A(3.65), true, 1500); } },   // "Olha esta outra substância": copo sem etiqueta + câmera nele
+    { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(camExp(CAM_13A), true, 1500); } },   // "Olha esta outra substância": copo sem etiqueta; em pé, a água e os dois copos na tela (posição do professor), até a lupa
     { t: 3.8,  fn: pipetaVoltaH2CO3 },                             // 2 s antes de ser usada: a pipeta aparece em cima do copo
     { t: 5.8,  fn: pipetaVaiMergulhaH2CO3 },                       // "Só tem um jeito de saber": a pipeta vai e mergulha
     { t: 7.8,  fn: pipetaEncheSemMover },                          // "Eeeencheeee…"
     { t: 9.3,  fn: pipetaVaiPraAgua },                             // "agora coloca na água"
-    { t: 9.9,  fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13A(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta
     { t: 11.2, fn: pipetaExpele },                                 // "eeeeee…": pinga na água
     { t: 14.2, fn: () => irParaCamera(CAM_4, true, 1500) },        // "esperar e olhar bem de perto": aproxima da água
     { t: 15.6, fn: lupaEntrar },                                   // "pela lupa mágica"
@@ -6638,7 +6657,7 @@ const EVENTOS = {
     { t: 0.0,  fn: () => { reagents.forEach(r => { r.beaker.visible = false; }); limparNomesAcido(); } },   // quem pulou o fim do 1.4 também começa só com a solução
     { t: 3.8,  fn: esconderIndicador },                                      // "Indicadores..." some em fade
     { t: 4.6,  fn: () => mostrarIndicador('"Papel de tornassol"', true) },   // aparece no lugar (2px menor)
-    { t: 7.1,  fn: () => { mostrarBlocoTornassol(); irParaCamera({ theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, true, 1500); } },  // papel azul (fade in) + câmera aproxima
+    { t: 7.1,  fn: () => { mostrarBlocoTornassol(innerWidth < innerHeight ? 1.9 : LITMUS_X); irParaCamera({ theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, true, 1500); } },  // papel azul (fade in) + câmera aproxima
     { t: 10.6, fn: () => mostrarIndicador('"Papel de tornassol <span class="azul">azul</span>"', true) },  // complementa com "azul"
     { t: 19.1, fn: () => { if (!litmusVermelhoUsado) { esconderIndicador(); avisoTornassol(true); } } },   // "É só pegar um e soltar…": o aviso fica até o papel avermelhar
   ]),
@@ -7510,6 +7529,7 @@ const CAM_7 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3
 // experimento sem zoom (1.3 a 1.3B2): no PC, sempre esta posição; em pé, a de cada cena
 const CAM_EXP = { theta: -0.012, phi: 1.534, dist: 18.5, target: [3.17, 5.99, 0.77] };
 const camExp = emPe => innerWidth < innerHeight ? emPe : CAM_EXP;
+const CAM_13A = { theta: 0.014, phi: 1.381, dist: 26.54, target: [0.21, 3.35, -3.52] };   // 1.3A em pé: a água e os dois copos (posição do professor)
 const CAM_INTER = { theta: -0.006, phi: 1.545, dist: 14.81, target: [2.62, 5.26, 0.7] };   // interação do 1.3B no PC
 const CAM_8 = { theta: -0.012, phi: 1.534, dist: 30.61, target: [1.64, 7.74, 0.69] };    // posição 8
 const CAM_QA = { theta: -0.029, phi: 1.551, dist: 21.96, target: [-7.03, 3.81, 0.69] };  // Questão 2 do quiz (4 béqueres à esquerda)
@@ -7676,34 +7696,26 @@ $id('okBtn').addEventListener('click', () => {
 });
 // se a fala voltar por outro caminho (ex.: botão do fone), o convite também sai
 player.addEventListener('play', () => { if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; } });
-// o convite espoca como uma bolha: cada letra sai voando do lugar em que estava
+// o convite espoca como os botões do app de moléculas (Espoca.botao): o texto incha e estoura, com um anel e gotinhas
 function toqueEstourar() {
-  const span = $id('toqueTela').querySelector('span'), no = span.firstChild, r = span.getBoundingClientRect();
-  if (!r.width || !no) return;
+  const span = $id('toqueTela').querySelector('span'), r = span.getBoundingClientRect();
+  if (!r.width) return;
   const velho = $id('toqueEstouro'); if (velho) velho.remove();
-  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const caixa = document.createElement('div'); caixa.id = 'toqueEstouro'; caixa.setAttribute('aria-hidden', 'true');
-  const poe = (cls, x, y, txt) => { const e = document.createElement('span'); e.className = cls; e.style.left = x + 'px'; e.style.top = y + 'px'; if (txt) e.textContent = txt; caixa.appendChild(e); return e; };
-  const pil = poe('te-pilula', r.left, r.top); pil.style.width = r.width + 'px'; pil.style.height = r.height + 'px';
-  const voa = [], faixa = document.createRange();
-  for (let i = 0; i < no.length; i++) {
-    const ch = no.data[i]; if (ch === ' ') continue;
-    faixa.setStart(no, i); faixa.setEnd(no, i + 1);
-    const b = faixa.getBoundingClientRect();
-    voa.push({ e: poe('te-l', b.left, b.top, ch), dx: (b.left + b.width / 2 - cx) * (.35 + Math.random() * .4) + (Math.random() - .5) * 50, dy: (Math.random() < .65 ? -1 : 1) * (35 + Math.random() * 75), g: (Math.random() - .5) * 300, d: 800 + Math.random() * 300 });
-  }
-  for (let i = 0; i < 16; i++) {
-    const a = i / 16 * Math.PI * 2 + Math.random() * .3, f = 45 + Math.random() * 55;
-    voa.push({ e: poe('te-g', cx + Math.cos(a) * r.width / 2, cy + Math.sin(a) * r.height / 2), dx: Math.cos(a) * f, dy: Math.sin(a) * f, g: 0, d: 600 + Math.random() * 250 });
-  }
+  const poe = (cls, x, y, w, h) => { const e = document.createElement('div'); e.className = cls; e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; caixa.appendChild(e); return e; };
+  const texto = poe('te-texto', r.left, r.top, r.width, r.height), anel = poe('te-anel', r.left, r.top, r.width, r.height);
+  texto.textContent = span.textContent;
   document.body.appendChild(caixa);
-  pil.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12, 1.35)', opacity: .9, offset: .4 }, { transform: 'scale(1.4, 2)', opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'both' });
-  voa.forEach(v => v.e.animate([
-    { transform: 'none', opacity: 1 },
-    { transform: `translate(${v.dx * .8}px, ${v.dy}px) rotate(${v.g * .7}deg) scale(1.5)`, opacity: 1, offset: .5 },
-    { transform: `translate(${v.dx}px, ${v.dy + 28}px) rotate(${v.g}deg) scale(.4)`, opacity: 0 }
-  ], { duration: v.d, delay: 70, easing: 'cubic-bezier(.2, .6, .5, 1)', fill: 'both' }));
-  setTimeout(() => caixa.remove(), 1250);
+  texto.animate([{ transform: 'scale(1)', opacity: 1, filter: 'brightness(1)' }, { transform: 'scale(1.16)', opacity: 1, filter: 'brightness(1.25)', offset: .5 },
+    { transform: 'scale(1.4)', opacity: 0, filter: 'brightness(1.5)' }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+  anel.animate([{ transform: 'scale(1)', opacity: .95 }, { transform: 'scale(1.55)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2 + Math.random() * .3, d = 18 + Math.random() * 26, tam = 4 + Math.random() * 5;
+    const g = poe('te-gota', r.left + r.width / 2 * (1 + Math.cos(a)) - tam / 2, r.top + r.height / 2 * (1 + Math.sin(a)) - tam / 2, tam, tam);
+    g.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }],
+      { duration: 380 + Math.random() * 180, easing: 'cubic-bezier(.15,.8,.3,1)', fill: 'forwards' });
+  }
+  setTimeout(() => caixa.remove(), 650);
 }
 $id('toqueTela').addEventListener('click', () => {
   vib18(10);
@@ -7722,6 +7734,8 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].toque) { pedirToque(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].ok) { okMostrar(); return; }
   if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; if (!qgGrade.children.length && quizGEl.classList.contains('on')) qgRodada(0); return; }   // quiz dos grupos: quem segue é o Confirmar (v1.325.2: se a fala acabou antes do cue, os frascos entram aqui)
+  // fim do 1.3B/1.3B1: a aula espera a pipeta do aluno (regra 7), sem play
+  if (demoInterativo.ativo && FAIXAS[faixaAtual] && /^dialogo1\.3B1?$/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }
   // fim do 1.5C: em vez do play, abre o quiz da carga do ânion
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5C') { $id('playBtn').style.display = 'none'; mostrarQuizCarga(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cn') { quizCargaSemPlay(); return; }   // depois da ajuda, o quiz continua esperando
@@ -7844,7 +7858,7 @@ $id('btnComecar').addEventListener('click', () => {
   irParaCamera(CAM_COMECO, true, 1600, true);   // …e vira para a parede da frente já no clique
 });
 $id('homeBtn').addEventListener('click', () => {
-  player.pause();
+  player.pause(); calarAvisoAgua();
   limparStory();
   prateleira(null);
   mesaTransparente(false);
@@ -9341,6 +9355,14 @@ function iniciarCena13B() {
 }
 // usuário encheu a pipeta -> toca 1.3B1
 function onEncheuPipeta() { const i = idxFaixa('dialogo1.3B1'); if (i >= 0) tocarFaixa(i); }
+// (v1.329) soltou o ácido fora da água: "Não, péra. Tem que jogar na água, lembra?" — a pipeta fica livre pra encher e tentar de novo
+const avisoAguaAudio = new Audio('audios/dialogo1.3Bn.mp3');
+function calarAvisoAgua() { avisoAguaAudio.pause(); }
+function avisoForaDaAgua() {
+  if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a narração sem congelar a cena (a pipeta precisa continuar enchendo)
+  avisoAguaAudio.currentTime = 0;
+  const p = avisoAguaAudio.play(); if (p && p.catch) p.catch(() => {});
+}
 // usuário derramou tudo na água -> toca 1.3B2
 function onDerramouPipeta() { $id('ajudaBtn').style.display = 'none'; const i = idxFaixa('dialogo1.3B2'); if (i >= 0) tocarFaixa(i); }
 
@@ -9504,6 +9526,7 @@ function pararAudiosDasQuestoes() {
 // fechar/minimizar o app (aba oculta) corta TODO áudio
 function pausarTodoAudio() {
   try { player.pause(); } catch (e) {}
+  try { calarAvisoAgua(); } catch (e) {}
   [exLavaia1a, quiz1Audio, quiz2ExtraAudio, quiz2Audio, quiz3Audio, dica1Audio, dica2Audio, dica3Audio, proximaAudio, maisumaAudio].forEach(a => { try { a.pause(); } catch (e) {} });
   try { [quizF41, quizF41A, quizF42, quizF43, quizF44, quizF45, essaagoraAudio, qfApplause].forEach(a => a.pause()); } catch (e) {}
   try { Object.values(sfx).forEach(a => a.pause()); } catch (e) {}
@@ -12901,11 +12924,11 @@ const REPETE = {
 };
 {
   const _tf = tocarFaixa, _tfs = tocarFaixaSuave;
-  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); tut0Limpar(); toqueEsconder(); return _tf.apply(this, arguments); };
+  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); calarAvisoAgua(); tut0Limpar(); toqueEsconder(); return _tf.apply(this, arguments); };
   tocarFaixaSuave = function () { REPETE.suave = true; REPETE.calaVoz(); return _tfs.apply(this, arguments); };
 }
 REPETE.el.addEventListener('click', e => { e.stopPropagation(); REPETE.clique(); });
-setInterval(() => REPETE.tique(), 200);
+setInterval(() => { REPETE.tique(); $id('playBtn').classList.toggle('pronto', faixaTerminou && player.paused); }, 200);
 $id('navLeg').addEventListener('click', e => { e.stopPropagation(); LEGENDA.trocar(); });
 Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
 </script>
