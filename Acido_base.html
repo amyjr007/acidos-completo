@@ -2599,7 +2599,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.336.0</div>
+<div id="versao">v1.337.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6313,7 +6313,7 @@ const FAIXAS = [
   { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7_v3.mp3', titulo: 'Diálogo 1.7', toque: true },   // (v1.335) desmembrado: 1.7 (HCl), 1.71 (H₂S), 1.72 (H₃PO₄) e 1.73 (H₄SiO₄)
   { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71.mp3',  titulo: 'Diálogo 1.71', toque: true },
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
-  { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73.mp3',  titulo: 'Diálogo 1.73', toque: true },
+  { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v2.mp3',  titulo: 'Diálogo 1.73', toque: true },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3',  titulo: 'Diálogo 1.7A' },
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
@@ -6832,7 +6832,7 @@ const EVENTOS = {
     { t: 33.95, fn: () => c17Brilha(0) },                           // "apenas um": o H⁺ aumenta com brilho até o "yes"
     { t: 39.5, fn: () => c17Nome(0, 1, 39.5, 40.0) },               // "mono…"
     { t: 40.35, fn: () => c17Nome(0, 2, 40.35, 40.85) },            // "ácido"
-    { t: 42.4, fn: () => c17Feito(0) },                             // depois de "Monoácido!": yes + destaque do nome
+    { t: 41.45, fn: () => c17Feito(0) },                            // (v1.337) "Monoácido!": a fala, o yes e o destaque do nome, tudo junto
   ]),
   'dialogo1.71':  () => rodarStory([
     { t: 0.0,  fn: () => c17Pronto(1) },
@@ -6841,7 +6841,7 @@ const EVENTOS = {
     { t: 4.15, fn: () => c17Brilha(1) },                            // "dois hidrogênios": o 2H⁺
     { t: 8.3,  fn: () => c17Nome(1, 1, 8.3, 8.6) },                 // "di…"
     { t: 9.0,  fn: () => c17Nome(1, 2, 9.0, 9.5) },                 // "ácido"
-    { t: 11.0, fn: () => c17Feito(1) },                             // depois de "Diácido!"
+    { t: 10.12, fn: () => c17Feito(1) },                            // "Diácido!": tudo junto
   ]),
   'dialogo1.72':  () => rodarStory([
     { t: 0.0,  fn: () => c17Pronto(2) },
@@ -6850,16 +6850,16 @@ const EVENTOS = {
     { t: 4.25, fn: () => c17Brilha(2) },                            // "três hidrogênios": o 3H⁺
     { t: 6.9,  fn: () => c17Nome(2, 1, 6.9, 7.3) },                 // "tri…"
     { t: 7.7,  fn: () => c17Nome(2, 2, 7.7, 8.2) },                 // "ácido"
-    { t: 9.55, fn: () => c17Feito(2) },                             // depois de "Triácido!"
+    { t: 8.82, fn: () => c17Feito(2) },                             // "Triácido!": tudo junto
   ]),
   'dialogo1.73':  () => rodarStory([
     { t: 0.0,  fn: () => c17Pronto(3) },
     { t: 1.0,  fn: () => c17Maior('ac3') },                         // "agá quatro ésse i ó quatro": aumenta
     { t: 2.9,  fn: () => c17Normal('ac3') },
-    { t: 4.0,  fn: () => c17Brilha(3) },                            // "quatro hidrogênios": o 4H⁺
-    { t: 6.7,  fn: () => c17Nome(3, 1, 6.7, 7.4) },                 // "tetra…" (o "a" vira o "á" de "ácido")
-    { t: 7.85, fn: () => c17Nome(3, 2, 7.85, 8.35) },               // "ácido"
-    { t: 9.85, fn: () => c17Feito(3) },                             // depois de "Tetrácido!"; "Facinho, né?!" vem em 11,1 s
+    { t: 4.75, fn: () => c17Brilha(3) },                            // "tem quatro hidrogênios": o 4H⁺
+    { t: 7.36, fn: () => c17Nome(3, 1, 7.36, 8.1) },                 // "tetra…" (o "a" vira o "á" de "ácido")
+    { t: 8.5,  fn: () => c17Nome(3, 2, 8.5, 9.0) },               // "ácido"
+    { t: 9.66, fn: () => c17Feito(3) },                             // "Tetrácido!": tudo junto; "Facinho, né?!" vem em 10,8 s
   ]),
   'dialogo1.7A':  () => rodarStory([
     { t: 0.0,  fn: c17aIniciar },                                  // prepara a cena (4 equações do 1.7 na tela)

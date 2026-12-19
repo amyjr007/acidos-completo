@@ -1468,12 +1468,12 @@ var LEGENDAS = {
     [6.4, 8.5, "É um tri… ácido!"],
     [8.8, 10.4, "Triácido!"]
   ],
-  "dialogo1.73": [
-    [0, 3.8, "Por último, o H₄SiO₄:"],
-    [3.95, 6.2, "quatro hidrogênios ionizáveis."],
-    [6.2, 8.7, "É um tetra… ácido."],
-    [8.95, 10.4, "Tetrácido!"],
-    [11.05, 12.4, "Facinho, né?!"]
+  "dialogo1.73_v2": [
+    [0, 3.6, "Por último, o H₄SiO₄:"],
+    [3.7, 6.85, "Veja, tem quatro hidrogênios ionizáveis."],
+    [6.9, 9.4, "É um tetra… ácido."],
+    [9.6, 10.75, "Tetrácido!"],
+    [10.8, 12.4, "Facinho, né?!"]
   ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
