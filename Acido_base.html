@@ -2573,7 +2573,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.326.1</div>
+<div id="versao">v1.327.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6544,11 +6544,10 @@ const EVENTOS = {
     { t: 14.9, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 15.9, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
     { t: 22.1, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima já aqui (em pé, centrada na água)
-    { t: 27.1, fn: () => irParaCamera(cam13Zoom(0.85), true, 1500) },     // "Essa aqui…": em pé, desliza para o béquer sem rótulo
+    { t: 27.1, fn: () => irParaCamera(cam13Dois(), true, 1500) },     // "Essa aqui…": em pé, os dois béqueres na tela (posição do professor); fica até a lupa
     { t: 27.0, fn: mostrarHClPipeta },                              // "Essa aqui…": HCl (sem etiqueta) + pipeta em fade in
     { t: 32.8, fn: pipetaMergulha },                               // "a gente pega": pipeta mergulha no ácido
     { t: 34.1, fn: pipetaEnche },                                  // "uma porção dela, assim…": enche (depois sobe e vai pra cima da água)
-    { t: 36.0, fn: () => { if (innerWidth < innerHeight) irParaCamera(cam13Zoom(-2.95), true, 1200); } },   // em pé, a câmera acompanha a pipeta até a água
     { t: 37.5, fn: pipetaExpele },                                 // "bem assim": expele o líquido na água
     { t: 39.9, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar uma lupa": câmera aproxima da água
     { t: 40.6, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
@@ -7484,6 +7483,10 @@ const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1
 // 1.3A: em pé, perto de um copo só (x); deitada, a bancada inteira
 const cam13A = x => innerWidth < innerHeight ? cam13Zoom(x) : CAM_EXP;
 const cam13Zoom = x => ({ theta: 0.051, phi: 1.363, dist: 16.33, target: [innerWidth < innerHeight ? x : -1.22, 2.8, -3.58] });
+// 1.3, "Essa aqui…", em pé: a água e o béquer sem rótulo inteiros (posição do professor, tela 415×707); tela mais estreita recua até caberem os dois
+const cam13Dois = () => innerWidth < innerHeight
+  ? { theta: 0.018, phi: 1.342, dist: 5.1 + 12.49 * Math.max(1, 0.587 / (innerWidth / innerHeight)), target: [-1.2, 3.05, -3.58] }
+  : cam13Zoom(0);
 const CAM_4 = { theta: -0.04,  phi: 1.534, dist: 14.9,  target: [-2.51, 2.35, -3.36] };  // posição 4 (água, close)
 const CAM_5 = { theta: 0.013,  phi: 1.534, dist: 19.36, target: [-0.41, 5.18, 0.84] };   // posição 5
 const CAM_6 = { theta: -0.006, phi: 1.545, dist: 22.71, target: [0.43, 6.91, 0.72] };    // posição 6
