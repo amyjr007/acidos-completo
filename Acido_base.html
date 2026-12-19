@@ -2599,7 +2599,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.335.0</div>
+<div id="versao">v1.336.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11685,6 +11685,7 @@ function c17Feito(i) { c17Normal('h' + i); c17q('h' + i).classList.remove('brilh
 // as quatro equações na tela, com os nomes das n primeiras já escritos (começo do 1.71, 1.72, 1.73 e 1.7A)
 function c17Pronto(n) {
   sfx.yes.pause();   // tocou na tela antes de o "yes" acabar
+  c17Quadro(false);
   cena17El.setAttribute('aria-hidden', 'false');
   c17aReset(); c17Montar();
   C17_EQS.forEach((e, i) => {
@@ -11697,7 +11698,19 @@ function c17Pronto(n) {
 const c17q = k => cena17El.querySelector('[data-k="' + k + '"]');
 function c17Maior(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1.5)'; }
 function c17Normal(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1)'; }
+// (v1.336) os títulos desta parte são da tela e só caem no lugar certo com a câmera no quadro inteiro (CAM_2). Vindo do Sumário, a câmera
+// ainda está em outra cena (ou no enquadramento do 1.6) e faltam os títulos: arruma tudo. subA: o "a)" está na tela (é ele que o "b)" empurra)
+function c17Quadro(subA) {
+  if (Q16.g.visible) q16Some();
+  if (Math.abs(dist - CAM_2.dist) > 0.05 || Math.abs(theta - CAM_2.theta) > 0.01 || Math.hypot(target.x - CAM_2.target[0], target.y - CAM_2.target[1], target.z - CAM_2.target[2]) > 0.05) irParaCamera(CAM_2, true, 1200);
+  cena16El.setAttribute('aria-hidden', 'false');
+  cena16El.querySelector('.c16-titulo').classList.add('show');
+  const a = cena16El.querySelector('.c16-sub');
+  a.style.cssText = subA ? '' : 'transition: none; transform: translateX(130vw)';
+  a.classList.toggle('show', subA);
+}
 function c17Iniciar() {
+  c17Quadro(true);
   cena17El.setAttribute('aria-hidden', 'false');
   if (typeof c17aReset === 'function') c17aReset();   // limpa fade/alerta/exceções do 1.7A ao (re)iniciar o 1.7
   c17Montar(); cena17El.querySelectorAll('.c17-l').forEach(l => l.classList.add('off'));   // tudo no lugar, nada escrito ainda
@@ -12204,6 +12217,7 @@ function qm2Sortear() {
   return qs;
 }
 function iniciarQuizMini2() {
+  c17Quadro(false);
   veuQuiz(true);
   cena16El.setAttribute('aria-hidden', 'false');
   cena16El.querySelector('.c16-titulo').classList.add('show');
