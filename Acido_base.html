@@ -634,7 +634,7 @@
   #quizCarga .opt.errado { background: rgba(230, 50, 50, .32); border-color: #ff5a5a; color: #fff; }
   #quizCarga .opt sup { font-size: .62em; }
   /* ---- Botão "Quiz" (fim do dialogo1.5D) ---- */
-  #quizBtn, #quizFBtn, #quiz5Btn {
+  #quizBtn, #quizFBtn, #quiz3Btn, #quiz5Btn {
     position: fixed; right: 18px; bottom: calc(12px + env(safe-area-inset-bottom)); transform: scale(.9);   /* (v1.299) redondo, do tamanho e no lugar do play */
     z-index: 60; display: none; opacity: 0; pointer-events: none;
     width: 53px; height: 53px; padding: 0; align-items: center; justify-content: center;
@@ -645,8 +645,8 @@
     box-shadow: 0 6px 22px rgba(120, 200, 40, .45), inset 0 2px 4px rgba(255, 255, 255, .5);
     transition: opacity .4s ease, transform .25s ease;
   }
-  #quizBtn.show, #quizFBtn.show, #quiz5Btn.show { display: flex; opacity: 1; pointer-events: auto; transform: scale(1); animation: quizBtnPulse 1.8s ease-in-out infinite; }
-  #quizBtn:active, #quizFBtn:active, #quiz5Btn:active { transform: scale(.94); }
+  #quizBtn.show, #quizFBtn.show, #quiz3Btn.show, #quiz5Btn.show { display: flex; opacity: 1; pointer-events: auto; transform: scale(1); animation: quizBtnPulse 1.8s ease-in-out infinite; }
+  #quizBtn:active, #quizFBtn:active, #quiz3Btn:active, #quiz5Btn:active { transform: scale(.94); }
   @keyframes quizBtnPulse {
     0%, 100% { box-shadow: 0 6px 22px rgba(120, 200, 40, .45), inset 0 2px 4px rgba(255, 255, 255, .5); }
     50%      { box-shadow: 0 6px 30px rgba(166, 229, 52, .8),  inset 0 2px 4px rgba(255, 255, 255, .5); }
@@ -2060,14 +2060,15 @@
   #cena17 .c17-erow { display: contents; }
   #cena17 .c17-eac { justify-self: end; position: relative; display: inline-block; opacity: 0; transition: opacity .5s ease; }
   #cena17 .c17-erow.na-tela .c17-eac { opacity: 1; }
-  #cena17 .c17-erow.escura .c17-eac { opacity: .1; }   /* (v1.341) as exceções que a fala ainda não chegou */
+  #cena17 .c17-erow > * { transition: opacity .5s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5) !important; }
+  #cena17 .c17-erow.escura > *, #cena17 .c17-erow.na-tela.escura .c17-eac { opacity: .1; }   /* (v1.341) as exceções que a fala ainda não chegou */
   #cena17 .c17-erow.entra .c17-eac { animation: qm2Entra .6s cubic-bezier(.2, .9, .25, 1.6) both; }
   #cena17 .c17-eacH { display: inline-block; transform-origin: 100% 60%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   #cena17 .c17-eseta { justify-self: center; position: relative; display: inline-block; padding: 0 .12em; }
   #cena17 .c17-eh { justify-self: start; display: inline-block; position: relative; padding: 0 .26em 0 .22em; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   #cena17 .c17-eh.brilha { color: #fff3b0; text-shadow: 0 0 .14em #ffd21e, 0 0 .5em #ffd21e; animation: c17Brilho 1s ease-in-out infinite alternate; }
   #cena17 .c17-eplus { justify-self: center; }
-  #cena17 .c17-ean { justify-self: start; }
+  #cena17 .c17-ean { justify-self: start; display: inline-block; transform-origin: 0 60%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   #cena17 .c17-exc-eqs sup { font-size: .58em; vertical-align: super; position: relative; top: -.28em; }
   #cena17 .c17-exc-eqs sub { font-size: .58em; vertical-align: sub; }
   #cena17 .c17-eagua { position: absolute; left: 50%; top: -.72em; transform: translateX(-50%); font-size: .4em; font-weight: 700; color: #cdeaff; white-space: nowrap; }
@@ -2603,7 +2604,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.346.0</div>
+<div id="versao">v1.347.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2640,6 +2641,7 @@
 
 <!-- Botão "Quiz" da Questão 4 (aparece no fim do dialogo1.8MR/1.8MW) -->
 <button id="quizFBtn">Quiz</button>
+<button id="quiz3Btn">Quiz</button>
 
 <!-- Botão "Quiz" do encerramento (fim do dialogo4) -> abre o Quiz 5 -->
 <button id="quiz5Btn">Quiz</button>
@@ -6323,6 +6325,7 @@ const FAIXAS = [
   { id: 'dialogo1.7A1B', arquivo: 'audios/dialogo1.7A1B.mp3', titulo: 'Diálogo 1.7A1B', toque: true },   // (v1.342) por que o H₃PO₃ é diácido (tela escura, moléculas)
   { id: 'dialogo1.7A2', arquivo: 'audios/dialogo1.7A2_v3.mp3', titulo: 'Diálogo 1.7A2', toque: true },   // (v1.343) regravado: só o H₃PO₂, com a fórmula estrutural no fim
   { id: 'dialogo1.7A3', arquivo: 'audios/dialogo1.7A3_v2.mp3', titulo: 'Diálogo 1.7A3', toque: true },   // (v1.345) H₃BO₃: a pegadinha do boro, com a estrutura
+  { id: 'dialogo1.7A4', arquivo: 'audios/dialogo1.7A4.mp3', titulo: 'Diálogo 1.7A4', ok: true, quiz: true },   // (v1.347) H₂BO₃⁻ é a forma simplificada; termina no botão "Quiz"
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A.mp3',  titulo: 'Diálogo 1.8A' },
@@ -6915,6 +6918,14 @@ const EVENTOS = {
     { t: 8.2,  fn: () => c17aNome(2, 8.2, 8.85) },                 // "monoácido"
     { t: 11.0, fn: () => c17aFeito(2) },                           // o H⁺ volta ao normal antes de escurecer
     { t: 11.7, fn: () => { $id('veuTut').classList.add('on'); ligEntrar(11.7, _ligBorico); } },   // "Olha a estrutura dele"
+  ]),
+  'dialogo1.7A4': () => rodarStory([   // (v1.347) a tela clareia e o quadro volta com as três equações
+    { t: 0.0,  fn: () => { c17aPronto(3); c17aAcende(3); } },
+    { t: 1.3,  fn: () => c17aSo(2) },                              // "ver a equação assim": só a do H₃BO₃ fica acesa
+    { t: 4.25, fn: () => c17aAnion(2, 1.4) },                      // "agá dois bê ó três menos": cresce o ânion
+    { t: 9.4,  fn: () => { c17aAnion(2, 1); c17aBrilha(2); } },    // "o agá mais aqui": cresce o H⁺
+    { t: 13.0, fn: () => { c17aFeito(2); c17aAcende(3); } },       // na pausa, tudo volta ao normal
+    { t: 15.9, fn: okMostrar },                                    // "Clica ali no quiz": o botão "Quiz" entra no lugar do play
   ]),
   'dialogo1.7B':  () => rodarStory([
     { t: 0.0,  fn: iniciarQuizMini2 },                             // some as equações; fica título + subtítulo "b)"
@@ -7645,8 +7656,8 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.8MR' && f.id !== 'dialogo1.8MW' && typeof fecharQuizF === 'function') fecharQuizF();   // some a Questão 4 de classificação (frascos) e para seus áudios
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
@@ -7761,8 +7772,13 @@ function toqueNoMeio(ate, cenaAnda = false) {
 }
 function toqueEsconder() { toqueMeio = cenaSegue = false; $id('toqueTela').classList.remove('on'); }
 // botão OK no fim da faixa (FAIXAS com ok: true): entra no lugar do play e leva à próxima (regra 7)
-function okMostrar() { $id('playBtn').style.display = 'none'; $id('okBtn').classList.add('on'); }
-function okEsconder() { $id('okBtn').classList.remove('on'); }
+// (com quiz: true, quem entra é o botão redondo "Quiz")
+function okMostrar() { $id('playBtn').style.display = 'none'; if (FAIXAS[faixaAtual].quiz) $id('quiz3Btn').classList.add('show'); else $id('okBtn').classList.add('on'); }
+function okEsconder() { $id('okBtn').classList.remove('on'); $id('quiz3Btn').classList.remove('show'); }
+$id('quiz3Btn').addEventListener('click', () => {
+  vib18(20); okEsconder(); tocarFaixa(idxFaixa('dialogo1.7B'));
+  player.addEventListener('loadedmetadata', () => { player.currentTime = 2.6; }, { once: true });   // o 1.7A4 já disse "vamos ver se você entendeu": o quiz começa no "Questão 1"
+});
 $id('okBtn').addEventListener('click', () => {
   vib18(20); okEsconder();
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
@@ -11816,6 +11832,8 @@ function c17aPronto(n) {
 }
 function c17aEntra(i) { $id('c17ExcEqs').children[i].classList.add('na-tela', 'entra'); }                              // o ácido i entra (dramático)
 function c17aAcende(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i >= n)); }     // as n primeiras acesas, as outras escuras
+function c17aSo(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i !== n)); }     // só a linha n acesa
+function c17aAnion(i, escala) { c17aLinha(i, '.c17-ean')[0].style.transform = 'scale(' + escala + ')'; }
 function c17aEscreve(i, t0, t1) { c17Digita(c17aLinha(i, C17A_EQ), t0, t1); }
 function c17aNome(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab .c17-l'), t0, t1); }
 function c17aBrilha(i) { const e = c17q('eh' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }

@@ -1531,6 +1531,14 @@ var LEGENDAS = {
     [42.7, 46.1, "Como sai um H⁺ só, ele é um monoácido."],
     [46.13, 47.6, "Sacou?"]
   ],
+  "dialogo1.7A4": [
+    [0, 2.7, "Nos livros, você vai ver a equação assim,"],
+    [2.72, 7.05, "com o ânion escrito como H₂BO₃⁻,"],
+    [7.08, 8.9, "que é uma forma simplificada."],
+    [8.95, 12.9, "Mas o H⁺ aqui mostra que é um monoácido."],
+    [13.55, 15.85, "Muito bem, vamos ver se você entendeu?"],
+    [15.9, 18.3, "Clica ali no quiz pra gente treinar."]
+  ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
     [5.44, 9.16, "Vou te dar três exceções importantes pra você ficar ligado:"],
