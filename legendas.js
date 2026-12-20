@@ -1642,15 +1642,15 @@ var LEGENDAS = {
     [35.56, 39.8, "quanto mais H⁺ ele libera, mais forte será esse ácido."],
     [39.83, 41.2, "Sacou?!"]
   ],
-  "dialogo1.81": [
-    [0.2, 3.2, "Deixa eu te mostrar na prática para você entender."],
-    [3.78, 8.1, "Olhe esses dois ácidos aqui na nossa bancada, o ácido clorídrico e o ácido"],
-    [8.1, 12.9, "isociânico. Considere ambos puros em seus respectivos recipientes."],
-    [13.0, 16.15, "Agora vem a ideia-chave para você entender isso."],
-    [16.2, 20.6, "Quando jogamos um ácido desses na água, nem todas as moléculas deles sofrem"],
-    [20.6, 23.0, "ionização. Quer ver?"],
-    [23.05, 26.55, "Vamos começar com o ácido isociânico primeiro."],
-    [26.6, 29.46, "Pegue a pipeta aí e encha com o ácido ali."]
+  "dialogo1.81_v2": [
+    [0, 2.6, "Certo, deixa eu te mostrar isso na prática."],
+    [3.3, 7.4, "Olhe estes dois ácidos aqui na nossa bancada: o ácido clorídrico"],
+    [7.44, 12.0, "e o ácido isociânico, os dois puros, cada um no seu recipiente."],
+    [12.5, 16.95, "Agora vem a ideia-chave: quando colocamos um ácido desses na água,"],
+    [17.0, 19.2, "nem todas as moléculas se ionizam!"],
+    [19.25, 20.1, "Quer ver?!"],
+    [20.45, 22.95, "Vamos começar pelo ácido isociânico."],
+    [23.0, 25.36, "Pegue a pipeta aí e encha com o ácido!"]
   ],
   "dica1.7-a": [
     [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
@@ -1730,26 +1730,26 @@ var LEGENDAS = {
     [55.2, 58.88, "Quer ver?! Vamos começar pelo ácido isociânico."],
     [58.88, 61.8, "Pegue a pipeta aí e encha com o ácido!"]
   ],
-  "dialogo1.8A_v2": [
-    [0.0, 6.0, "Pronto! Agora, só um detalhe: considere que cada sugada da pipeta pega só cem"],
-    [6.0, 8.0, "moléculas do ácido puro."],
-    [8.0, 12.6, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
-    [12.6, 15.6, "mas, como isso é uma simulação, a gente pode fazer assim,"],
-    [15.6, 16.6, "certo?!"],
-    [17.17, 21.24, "Enfim… Vai lá! Coloca essas cem moléculas na água!"]
+  "dialogo1.8A_v3": [
+    [0, 2.7, "Pronto! Agora, só um detalhe:"],
+    [2.74, 7.85, "considere que cada sugada da pipeta pega só 100 moléculas do ácido puro."],
+    [7.9, 12.55, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
+    [12.58, 16.3, "mas, como isso é uma simulação, a gente pode fazer assim, certo?!"],
+    [17.05, 20.56, "Enfim… Vai lá! Coloca essas 100 moléculas na água!"]
   ],
-  "dialogo1.8B_v2": [
-    [0.0, 1.64, "Olha só que legal…"],
-    [1.64, 5.04, "Das cem moléculas de H ene cê ó que você colocou ali,"],
-    [5.04, 8.55, "só três se ionizaram e liberaram H⁺!"],
-    [8.68, 13.48, "Ou seja, o grau de ionização desse ácido é de apenas três por cento."],
-    [13.48, 15.04, "Isso é pouquíssimo!"],
-    [15.04, 19.36, "Um ácido com grau de ionização de três por cento é classificado como fraco,"],
-    [19.36, 26.2, "ok?! Agora, olha que curioso: apesar de fraco, o ácido isociânico é tóxico e muito"],
-    [26.2, 28.0, "perigoso pra saúde humana."],
-    [28.0, 32.32, "Isso reforça o que eu falei lá no início: a força de um ácido tem a ver com a"],
-    [32.32, 37.24, "capacidade de liberar H⁺ na água, e não com o quanto ele é perigoso!"],
-    [37.24, 38.84, "Lembre-se disso."]
+  "dialogo1.8B_v3": [
+    [0, 1.6, "Olha só que legal…"],
+    [1.63, 5.25, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
+    [5.28, 8.5, "só 3 se ionizaram e liberaram H⁺!"],
+    [8.9, 13.6, "Ou seja, o grau de ionização desse ácido é de apenas 3%."],
+    [13.63, 15.3, "Isso é pouquíssimo!"],
+    [15.7, 20.7, "Um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
+    [21.1, 24.25, "Agora, olha que curioso: apesar de fraco,"],
+    [24.28, 28.83, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
+    [28.87, 31.13, "Isso reforça o que eu falei lá no início:"],
+    [31.15, 35.8, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
+    [35.83, 38.1, "e não com o quanto ele é corrosivo!"],
+    [38.12, 39.2, "Lembre-se disso."]
   ],
   "dialogo1.8C_v2": [
     [0.0, 3.44, "Muito bem, agora vamos pro ácido clorídrico."],

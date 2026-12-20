@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.354.0</div>
+<div id="versao">v1.355.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3191,13 +3191,13 @@
 <div id="okHand">&#128077;</div>
 
 <!-- Nomes dos ácidos (1.8) projetados em cima dos frascos -->
-<div id="nomeHCl" class="nomeAc">ácido clorídrico</div>
-<div id="nomeHNCO" class="nomeAc">Ácido Isociânico</div>
+<div id="nomeHCl" class="nomeAc">Ácido clorídrico</div>
+<div id="nomeHNCO" class="nomeAc">Ácido isociânico</div>
 
 <!-- Rótulos do dialogo1.8B projetados na cena -->
 <div id="c18bAlfa" class="proj18 alfa">&#945; = 3%</div>
 <div id="c18bFraco" class="proj18 fraco">Fraco</div>
-<div id="c18bCorr" class="proj18 corr"><span class="ic">&#9888;&#65039;</span><span>Super<br>Corrosivo</span></div>
+<div id="c18bCorr" class="proj18 corr"><span class="ic">&#9888;&#65039;</span><span>Tóxico e<br>perigoso</span></div>
 
 <!-- Rótulos do dialogo1.8D projetados na cena -->
 <div id="c18dAlfa" class="proj18 alfa">&#945; = 92%</div>
@@ -6175,11 +6175,11 @@ function animate() {
 
   // nomes dos ácidos (1.8) acompanhando os frascos: HNCO (x=-1.8) e HCl/balão (x=1.0)
   projNomeAc(document.getElementById('nomeHNCO'), -1.8);
-  projNomeAc(document.getElementById('nomeHCl'), 1.0);
-  // rótulos do 1.8B: α e "Fraco" em cima da água (x=3.8); "Super Corrosivo" em cima do HNCO (x=-1.8)
-  projNomeAc(document.getElementById('c18bAlfa'), 3.8, 4.8);
+  projNomeAc(document.getElementById('nomeHCl'), 1.0, 4.9);
+  // rótulos do 1.8B: α e "Fraco" em cima da água (x=3.8); "Tóxico e perigoso" em cima do HNCO (x=-1.8)
+  projNomeAc(document.getElementById('c18bAlfa'), 3.8, 5.1);
   projNomeAc(document.getElementById('c18bFraco'), 3.8, 4.0);
-  projNomeAc(document.getElementById('c18bCorr'), -1.8, 3.5);
+  projNomeAc(document.getElementById('c18bCorr'), -1.8, 3.85);
   // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
   projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
   projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
@@ -6375,9 +6375,9 @@ const FAIXAS = [
   { id: 'dialogo1.7A4', arquivo: 'audios/dialogo1.7A4.mp3', titulo: 'Diálogo 1.7A4', ok: true, quiz: true },   // (v1.347) H₂BO₃⁻ é a forma simplificada; termina no botão "Quiz"
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8_v2.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
-  { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81.mp3',  titulo: 'Diálogo 1.81' },   // a parte final da gravação antiga do 1.8
-  { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A.mp3',  titulo: 'Diálogo 1.8A' },
-  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B.mp3',  titulo: 'Diálogo 1.8B' },
+  { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81_v2.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
+  { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v3.mp3',  titulo: 'Diálogo 1.8A' },
+  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v3.mp3',  titulo: 'Diálogo 1.8B', toque: true },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
@@ -6991,28 +6991,29 @@ const EVENTOS = {
     { t: 25.9, fn: () => $id('c18Alerta').classList.remove('show') },
     { t: 26.3, fn: () => quadroForca([26.3, 31.95], [33.65, 39.7]) },   // em giz no quadro: "A força de um ácido tem a ver com…" e, depois de "Entenda assim", "Pra mesma quantidade…"; não somem mais
   ]),
-  'dialogo1.81':  () => rodarStory([   // (v1.353) o fim da gravação antiga do 1.8 (a partir de "Deixa eu te mostrar na prática")
+  'dialogo1.81':  () => rodarStory([   // (v1.355) regravado
     { t: 0.0,  fn: c18Pronto },
     { t: 0.3,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1800) },   // câmera vai pra bancada (só a água)
-    { t: 3.3, fn: c18Acidos },                                    // frascos: HCl (balão) + HNCO (líquido, esq)
-    { t: 6.0, fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
-    { t: 7.3, fn: () => $id('nomeHNCO').classList.add('show') },     // "Ácido Isociânico" em cima do HNCO
-    { t: 13.3, fn: () => { $id('nomeHCl').classList.remove('show'); $id('nomeHNCO').classList.remove('show'); } },
-    { t: 18.3, fn: () => stShow('center', '“Nem todas as moléculas de um ácido são ionizáveis”', 'st-menor3 st-sobe1') },   // menor ainda + sobe 1 linha
-    { t: 22.3, fn: stSair },
-    { t: 24.3, fn: c18EscurecerHCl },                              // escurece o balão de HCl em fade (e trava)
-    { t: 26.3, fn: c18PipetaInterativa },                         // pipeta entra em fade in e já fica interativa (encher no HNCO)
+    { t: 3.2,  fn: c18Acidos },                                    // "Olhe estes dois ácidos": HCl (balão) + HNCO (líquido, esq)
+    { t: 6.2,  fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
+    { t: 7.6,  fn: () => $id('nomeHNCO').classList.add('show') },     // "ácido isociânico" em cima do HNCO
+    { t: 12.5, fn: () => { $id('nomeHCl').classList.remove('show'); $id('nomeHNCO').classList.remove('show'); } },   // "Agora vem a ideia-chave"
+    { t: 17.0, fn: () => stShow('center', '“Nem todas as moléculas de um ácido se ionizam”', 'st-menor3 st-sobe1') },   // "nem todas as moléculas se ionizam"
+    { t: 20.2, fn: stSair },                                          // depois do "Quer ver?!"
+    { t: 21.4, fn: c18EscurecerHCl },                              // "ácido isociânico": escurece o balão de HCl em fade (e trava)
+    { t: 23.0, fn: c18PipetaInterativa },                         // "Pegue a pipeta aí": entra em fade in e já fica interativa (encher no HNCO)
   ]),
   'dialogo1.8B':  () => rodarStory([
     { t: 0.3,  fn: () => fade3D(pipette, 0, 300) },                    // a pipeta some rápido (0,3s)
-    { t: 1.0,  fn: () => { irParaCamera({ theta: -0.002, phi: 1.534, dist: 15.0, target: [3.6, 4.4, 0.85] }, true, 1500); stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1'); } },   // zoom na água + texto (menor + sobe 1 linha)
-    { t: 5.0,  fn: () => stShow('center', 'somente 3 ionizaram', 'st-menor2 st-sobe1') },   // embaixo do anterior
-    { t: 10.5, fn: stSair },                                          // os dois textos somem 0,5s antes do α
-    { t: 11.0, fn: () => $id('c18bAlfa').classList.add('show') },      // α = 3% (grau de ionização) em cima da água
-    { t: 19.2, fn: () => $id('c18bFraco').classList.add('show') },     // "Fraco" em cima da água
-    { t: 21.3, fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500) },   // câmera volta ao estado antes do zoom (bancada)
-    { t: 26.0, fn: () => $id('c18bCorr').classList.add('show') },      // ⚠️ "Super Corrosivo" (2 linhas) em cima do ácido isociânico (HNCO)
-    { t: 32.0, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // tudo some em fade out
+    { t: 1.0,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 15.0, target: [3.6, 4.4, 0.85] }, true, 1500) },   // zoom na água
+    { t: 1.6,  fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },   // "Das 100 moléculas"
+    { t: 5.2,  fn: () => stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1') },   // "só 3 se ionizaram": embaixo do anterior
+    { t: 11.2, fn: stSair },                                          // os dois textos somem pouco antes do α
+    { t: 11.8, fn: () => $id('c18bAlfa').classList.add('show') },      // "apenas 3%": α = 3% em cima da água
+    { t: 19.5, fn: () => $id('c18bFraco').classList.add('show') },     // "classificado como fraco"
+    { t: 21.1, fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500) },   // "Agora, olha que curioso": câmera volta pra bancada
+    { t: 25.8, fn: () => $id('c18bCorr').classList.add('show') },      // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
+    { t: 31.1, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
   ]),
   'dialogo1.8C':  () => rodarStory([
     { t: 0.0,  fn: c18cCena },                                    // câmera + escurece o vidro de HNCO em fade
