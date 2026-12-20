@@ -1623,6 +1623,12 @@ var LEGENDAS = {
     [3.68, 7.84, "O H₃BO₃ também engana, mas é um monoácido."],
     [7.84, 8.64, "Parabéns!"]
   ],
+  "perfeito!": [
+    [0, 1.18, "Perfeito!"]
+  ],
+  "excelente!": [
+    [0, 1.18, "Excelente!"]
+  ],
   "dica1.7-a": [
     [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
     [4.0, 6.88, "Aqui, todos eles são ionizáveis."],

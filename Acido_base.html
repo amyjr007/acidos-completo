@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.351.0</div>
+<div id="versao">v1.352.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12137,8 +12137,8 @@ function limparOverlaysQuiz() {
 }
 // (v1.348) elogios e transições (próxima, mais uma, e esse aqui…) regravados com a voz 2: arquivos _v2
 const qmIssoAudio = new Audio('audios/isso!_v2.mp3');
-// elogio de acerto: reveza aleatoriamente entre "isso!", "muito bem!" e "boa!" (quiz 2 e quiz 3)
-const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!_v2.mp3'), new Audio('audios/boa!_v2.mp3')];
+// elogio de acerto: reveza aleatoriamente entre "isso!", "muito bem!", "boa!", "perfeito!" e "excelente!" (quiz 2 e quiz 3)
+const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!_v2.mp3'), new Audio('audios/boa!_v2.mp3'), new Audio('audios/perfeito!.mp3'), new Audio('audios/excelente!.mp3')];
 const qmElogio = () => qmElogios[Math.floor(Math.random() * qmElogios.length)];
 const qmApplause = new Audio('audios/applause.mp3');
 const qmD16W = new Audio('audios/dialogo1.6W_v3.mp3');   // (v1.303) erros do mini-quiz com a voz 2
