@@ -2594,7 +2594,7 @@
 
   <h1 class="titulo">FUN&Ccedil;&Otilde;ES INORG&Acirc;NICAS</h1>
   <div class="subtema">&Aacute;CIDOS</div>
-  <p class="lema">"Um Audiobook Interativo"</p>
+  <p class="lema">"Aula audiovisual interativa"</p>
 
   <div class="capa-botoes">
     <button id="btnTutorial" type="button">TUTORIAL</button>
@@ -2604,7 +2604,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.347.0</div>
+<div id="versao">v1.348.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7453,7 +7453,7 @@ function c18ExResponder(op) {
 }
 const sndErro18 = new Audio('audios/error.mp3');
 const sndLow18 = new Audio('audios/lowscore.mp3');
-const sndProx18 = new Audio('audios/próximo.mp3');
+const sndProx18 = new Audio('audios/próximo_v2.mp3');
 // 5s do 1.8H: câmera de volta à posição 1 (vista padrão do lab); quando o movimento termina, o aparelho
 // (e o béquer escolhido) somem em fade out, a UI de escolha se recolhe e a iluminação volta ao padrão
 function c18hCameraESai() {
@@ -9564,8 +9564,8 @@ const dica2Audio = new Audio('audios/dica2_v3.mp3');       // (v1.301) dica do e
 const dicaQ2Audio = new Audio('audios/dicaQ2.mp3');        // (v1.308) dica do erro da questão 2 (pipeta), voz 2
 const dicaQ5Audios = ['a', 'b_v2', 'c', 'd', 'e'].map(l => new Audio('audios/dicaQ5' + l + '.mp3'));   // (v1.315) b regravada: "agá dois éssi"   // (v1.308) dicas do erro da questão 5, uma por reação
 const dica3Audio = new Audio('audios/dica3_v3.mp3');       // (v1.301) dica do erro da questão 4 (+ equação do HBr), voz 2
-const proximaAudio = new Audio('audios/próxima.mp3');      // transição antes da próxima questão
-const maisumaAudio = new Audio('audios/maisuma.mp3');      // transição antes da questão 3
+const proximaAudio = new Audio('audios/próxima_v2.mp3');      // transição antes da próxima questão
+const maisumaAudio = new Audio('audios/maisuma_v2.mp3');      // transição antes da questão 3
 let _audioQuizAtual = null;   // última narração de quiz tocada (pra cortar assim que o usuário responde)
 const tocarAudioQuiz = a => { try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); _audioQuizAtual = a; } catch (e) {} };
 const pararAudioQuiz = a => { try { a.pause(); a.currentTime = 0; } catch (e) {} };
@@ -10161,7 +10161,7 @@ const quizF42 = new Audio('audios/quiz4-2_v4.mp3');     // enunciado da questão
 const quizF43 = new Audio('audios/quiz4-3_v4.mp3');     // enunciado da questão 3
 const quizF44 = new Audio('audios/quiz4-4_v4.mp3');     // enunciado da questão 4
 const quizF45 = new Audio('audios/quiz4-5_v4.mp3');   // (v1.302) quiz4-1…5 regravados com a voz 2     // enunciado da questão 5
-const essaagoraAudio = new Audio('audios/essaagora.mp3');   // transição (revezada com "próxima")
+const essaagoraAudio = new Audio('audios/essaagora_v2.mp3');   // transição (revezada com "próxima")
 const qfApplause = new Audio('audios/applause.mp3'); // aplausos no fim das questões
 
 const qfSvg = $id('qfSvg');
@@ -12144,17 +12144,18 @@ function limparOverlaysQuiz() {
   const qb = $id('quizBtn'); if (qb) qb.classList.remove('show');
   document.querySelectorAll('.dicaBtn').forEach(b => { b.style.display = 'none'; });
 }
-const qmIssoAudio = new Audio('audios/isso!.mp3');
+// (v1.348) elogios e transições (próxima, mais uma, e esse aqui…) regravados com a voz 2: arquivos _v2
+const qmIssoAudio = new Audio('audios/isso!_v2.mp3');
 // elogio de acerto: reveza aleatoriamente entre "isso!", "muito bem!" e "boa!" (quiz 2 e quiz 3)
-const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!.mp3'), new Audio('audios/boa!.mp3')];
+const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!_v2.mp3'), new Audio('audios/boa!_v2.mp3')];
 const qmElogio = () => qmElogios[Math.floor(Math.random() * qmElogios.length)];
 const qmApplause = new Audio('audios/applause.mp3');
 const qmD16W = new Audio('audios/dialogo1.6W_v3.mp3');   // (v1.303) erros do mini-quiz com a voz 2
 const qmD16R = new Audio('audios/dialogo1.6R_v3.mp3');
 // transições: 1->2 eesseaqui, 2->3 maisesse, 3->4 eesseaqui, 4->5 maisesse, 5->6 sómaisesse
 const qmTransAudios = [
-  new Audio('audios/eesseaqui.mp3'), new Audio('audios/maisesse.mp3'),
-  new Audio('audios/eesseaqui.mp3'), new Audio('audios/maisesse.mp3'), new Audio('audios/sómaisesse.mp3'),
+  new Audio('audios/eesseaqui_v2.mp3'), new Audio('audios/maisesse_v2.mp3'),
+  new Audio('audios/eesseaqui_v2.mp3'), new Audio('audios/maisesse_v2.mp3'), new Audio('audios/sómaisesse_v2.mp3'),
 ];
 const QM_POOL = [
   { f: 'HF', t: 'hidra' }, { f: 'HCl', t: 'hidra' }, { f: 'HBr', t: 'hidra' }, { f: 'HI', t: 'hidra' }, { f: 'H2S', t: 'hidra' }, { f: 'HCN', t: 'hidra' },
@@ -12261,16 +12262,16 @@ const quizMini2El = $id('quizMini2');
 const qm2R = [null,   // erro por categoria (1=mono, 2=di, 3=tri, 4=tetra)
   new Audio('audios/dialogo1.7R1_v3.mp3'), new Audio('audios/dialogo1.7R2_v3.mp3'),   // (v1.303) voz 2
   new Audio('audios/dialogo1.7R3_v3.mp3'), new Audio('audios/dialogo1.7R4_v3.mp3')];
-const qm2REH3PO3 = new Audio('audios/dialogo1.7REH3PO3.mp3');       // H3PO3 acerto
+// (v1.348) acerto das exceções, voz 2: um áudio por ácido e por vez (1ª, 2ª ou 3ª exceção acertada no quiz)
+const qm2ExcAudio = {};
+for (const [k, f] of [['po3', 'H3PO3'], ['po2', 'H3PO2'], ['bo3', 'H3BO3']]) qm2ExcAudio[k] = [1, 2, 3].map(n => new Audio('audios/dialogo1.7E' + n + '-' + f + '.mp3'));
 const qm2WH3PO3 = new Audio('audios/dialogo1.7WH3PO3_v3.mp3');        // H3PO3 erro
-const qm2RH3BO3PO2 = new Audio('audios/dialogo1.7RH3BO3.H3PO2.mp3'); // H3PO2/H3BO3 acerto (1ª vez)
-const qm2R2PO2BO3 = new Audio('audios/dialogo1.7R2H3PO2.H3BO3.mp3'); // H3PO2/H3BO3 acerto (2ª exceção do par)
 const qm2WH3PO2BO3 = new Audio('audios/dialogo1.7WH3PO2.H3BO3_v3.mp3'); // H3PO2/H3BO3 erro
 // áudios de transição ao entrar um novo exemplo (como no quiz 2): sorteio de "próxima/mais uma/e esse aqui"; a última questão usa "só mais esse"
-const qm2TransPool = [new Audio('audios/próxima.mp3'), new Audio('audios/maisuma.mp3'), new Audio('audios/eesseaqui.mp3')];
-const qm2TransUltima = new Audio('audios/sómaisesse.mp3');
+const qm2TransPool = [new Audio('audios/próxima_v2.mp3'), new Audio('audios/maisuma_v2.mp3'), new Audio('audios/eesseaqui_v2.mp3')];
+const qm2TransUltima = new Audio('audios/sómaisesse_v2.mp3');
 const qm2Trans = prox => (prox >= 7) ? qm2TransUltima : qm2TransPool[Math.floor(Math.random() * qm2TransPool.length)];
-let qm2ParExcAcertado = false;   // já acertou uma das exceções do par H3PO2/H3BO3?
+let qm2ExcAcertos = 0;   // quantas exceções já acertou neste quiz
 const QM2_NORMAIS = [
   { f: 'HCl', cat: 1 }, { f: 'HNO3', cat: 1 }, { f: 'HClO', cat: 1 }, { f: 'HF', cat: 1 }, { f: 'HBr', cat: 1 }, { f: 'HClO4', cat: 1 },
   { f: 'H2SO4', cat: 2 }, { f: 'H2CO3', cat: 2 }, { f: 'H2S', cat: 2 }, { f: 'H2SO3', cat: 2 },
@@ -12304,7 +12305,7 @@ function iniciarQuizMini2() {
   cena17El.querySelector('.c17-sub').classList.add('show');
   cena17El.classList.remove('acidos', 'equacoes');   // some as equações do 1.7; fica só o subtítulo "b)"
   if (typeof c17aReset === 'function') c17aReset();   // limpa alerta/exceções que ficaram do 1.7A
-  qm2Questoes = qm2Sortear(); qm2Idx = 0; qm2Acertos = 0; qm2Token++; qm2ParExcAcertado = false;
+  qm2Questoes = qm2Sortear(); qm2Idx = 0; qm2Acertos = 0; qm2Token++; qm2ExcAcertos = 0;
   quizMini2El.setAttribute('aria-hidden', 'false'); quizMini2El.classList.remove('show');
   $id('qm2Fim').classList.remove('show');
 }
@@ -12342,11 +12343,7 @@ function qm2Responder(cat) {
   let narr;
   if (certo) {
     qm2Acertos++; playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete();
-    if (q.exc === 'po3') narr = qm2REH3PO3;                                  // H3PO3 (diácido): áudio próprio
-    else if (q.exc) {                                                        // par H3PO2/H3BO3
-      narr = qm2ParExcAcertado ? qm2R2PO2BO3 : qm2RH3BO3PO2;                 // 1ª acerto do par -> atual; 2ª -> R2
-      qm2ParExcAcertado = true;
-    } else narr = qmElogio();
+    narr = q.exc ? qm2ExcAudio[q.exc][qm2ExcAcertos++] : qmElogio();
     tocarAudioQuiz(narr);
     if (q.exc) qm2MostrarEquacao(q);   // revela a equação de ionização junto com o áudio
   } else {
@@ -12384,7 +12381,7 @@ function esconderQuizMini2() {
   qm2Token++; veuQuiz(false);
   quizMini2El.setAttribute('aria-hidden', 'true'); quizMini2El.classList.remove('show');
   $id('qm2Fim').classList.remove('show'); $id('qm2Prox').classList.remove('show');
-  qmElogios.concat([qmApplause, qm2REH3PO3, qm2WH3PO3, qm2RH3BO3PO2, qm2R2PO2BO3, qm2WH3PO2BO3, qm2TransUltima], qm2R.slice(1), qm2TransPool).forEach(pararAudioQuiz);
+  qmElogios.concat([qmApplause, qm2WH3PO3, qm2WH3PO2BO3, qm2TransUltima], ...Object.values(qm2ExcAudio), qm2R.slice(1), qm2TransPool).forEach(pararAudioQuiz);
 }
 quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { const h = () => qm2Responder(parseInt(b.dataset.cat, 10)); b.addEventListener('click', h); b.addEventListener('pointerup', h); });
 { const pb = $id('qm2Prox'); const h = () => { if (!pb.classList.contains('show')) return; pb.classList.remove('show'); qm2Proceder(); }; pb.addEventListener('click', h); pb.addEventListener('pointerup', h); }   // botão "Próximo" das exceções (guarda contra disparo duplo click+pointerup)

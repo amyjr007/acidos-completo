@@ -1539,6 +1539,90 @@ var LEGENDAS = {
     [13.55, 15.85, "Muito bem, vamos ver se você entendeu?"],
     [15.9, 18.3, "Clica ali no quiz pra gente treinar."]
   ],
+  "próxima_v2": [
+    [0, 0.97, "Próxima!"]
+  ],
+  "próximo_v2": [
+    [0, 0.97, "Próximo!"]
+  ],
+  "maisuma_v2": [
+    [0, 0.99, "Mais uma!"]
+  ],
+  "eesseaqui_v2": [
+    [0, 1.09, "E esse aqui?"]
+  ],
+  "maisesse_v2": [
+    [0, 1.02, "Mais esse!"]
+  ],
+  "sómaisesse_v2": [
+    [0, 1.2, "Só mais esse!"]
+  ],
+  "essaagora_v2": [
+    [0, 1.12, "Essa agora!"]
+  ],
+  "isso!_v2": [
+    [0, 1.0, "Isso!"]
+  ],
+  "muitobem!_v2": [
+    [0, 1.12, "Muito bem!"]
+  ],
+  "boa!_v2": [
+    [0, 0.93, "Boa!"]
+  ],
+  "dialogo1.7E1-H3PO3": [
+    [0, 1.2, "Perfeito!"],
+    [1.2, 4.08, "O H₃PO₃ é uma exceção:"],
+    [4.08, 7.6, "tem três hidrogênios na fórmula, mas é um diácido."],
+    [7.6, 8.48, "Muito bem!"]
+  ],
+  "dialogo1.7E2-H3PO3": [
+    [0, 0.8, "Isso!"],
+    [0.8, 3.4, "De novo, você acertou a exceção:"],
+    [3.4, 6.36, "o H₃PO₃ é um diácido."],
+    [6.36, 7.2, "Mandou bem!"]
+  ],
+  "dialogo1.7E3-H3PO3": [
+    [0, 1.12, "Caramba!"],
+    [1.12, 3.68, "Você acertou as três exceções!"],
+    [3.68, 7.52, "O H₃PO₃ também engana, mas é um diácido."],
+    [7.52, 8.32, "Parabéns!"]
+  ],
+  "dialogo1.7E1-H3PO2": [
+    [0, 1.28, "Perfeito!"],
+    [1.28, 3.92, "O H₃PO₂ é uma exceção:"],
+    [3.92, 7.64, "tem três hidrogênios na fórmula, mas é um monoácido."],
+    [7.64, 8.48, "Muito bem!"]
+  ],
+  "dialogo1.7E2-H3PO2": [
+    [0, 0.88, "Isso!"],
+    [0.88, 3.52, "De novo, você acertou a exceção:"],
+    [3.52, 6.6, "o H₃PO₂ é um monoácido."],
+    [6.6, 7.44, "Mandou bem!"]
+  ],
+  "dialogo1.7E3-H3PO2": [
+    [0, 1.12, "Caramba!"],
+    [1.12, 3.68, "Você acertou as três exceções!"],
+    [3.68, 7.68, "O H₃PO₂ também engana, mas é um monoácido."],
+    [7.68, 8.48, "Parabéns!"]
+  ],
+  "dialogo1.7E1-H3BO3": [
+    [0, 1.28, "Perfeito!"],
+    [1.28, 4.32, "O H₃BO₃ é uma exceção:"],
+    [4.32, 8.04, "tem três hidrogênios na fórmula, mas é um monoácido."],
+    [8.04, 8.88, "Muito bem!"]
+  ],
+  "dialogo1.7E2-H3BO3": [
+    [0, 0.88, "Isso!"],
+    [0.88, 3.48, "De novo, você acertou a exceção:"],
+    [3.48, 6.64, "o H₃BO₃ é um monoácido."],
+    [6.64, 7.6, "Mandou bem!"]
+  ],
+  "dialogo1.7E3-H3BO3": [
+    [0, 1.2, "Caramba!"],
+    [1.2, 3.68, "Você acertou as três exceções!"],
+    [3.68, 7.84, "O H₃BO₃ também engana, mas é um monoácido."],
+    [7.84, 8.64, "Parabéns!"]
+  ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
     [5.44, 9.16, "Vou te dar três exceções importantes pra você ficar ligado:"],
