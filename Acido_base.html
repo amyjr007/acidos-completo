@@ -2628,7 +2628,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.366.0</div>
+<div id="versao">v1.367.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -13121,17 +13121,20 @@ const C18_HNCO = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.2
 const C18_IONS = [[-0.46, -0.42, 0.03, -0.38], [0.28, 0.02, 0.74, 0.06], [-0.42, 0.5, 0.06, 0.54]];   // onde ficam o H⁺ e o NCO⁻ de cada uma
 function c18LupaEntrar() {
   const ag = bench18.find(it => it.water).beaker;
-  lupaEntrar(); lupaEl.classList.add('c18'); LUPA.ancora = [ag.position.x, 1.5, PLANE_Z]; LUPA.copo = ag;
+  lupaEl.style.transition = 'none'; lupaEl.classList.add('c18');   // (v1.367) já no tamanho final: sem encolher enquanto aparece
+  lupaEntrar(); LUPA.ancora = [ag.position.x, 1.5, PLANE_Z]; LUPA.copo = ag;
+  void lupaEl.offsetWidth; requestAnimationFrame(() => { lupaEl.style.transition = ''; });
 }
 // (v1.365) 1 s depois de a lupa entrar, aparecem todos de uma vez
 function c18LupaIons() {
   if (!LUPA.on || LUPA.ions.length) return;
-  C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75));
-  C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1); });
+  const t = animNow();   // (v1.367) todos juntos, num fade curto (sem estalo)
+  C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75, t));
+  C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, t); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, t); });
 }
-function _c18Peca(html, cls, x, y, k, op) {
+function _c18Peca(html, cls, x, y, k, op, nasce = -1e9) {
   const el = document.createElement('div'); el.className = 'lab3d ion ' + cls; el.innerHTML = html; el.style.setProperty('--k', k); lupaIonsEl.appendChild(el);
-  LUPA.ions.push({ el, x, y, op, f: x * 7 + y * 3, nasce: -1e9 });   // já nascido: sem entrada em fade
+  el.style.opacity = 0; LUPA.ions.push({ el, x, y, op, f: x * 7 + y * 3, nasce });   // nasce -1e9 = já nascido, sem fade
 }
 // (v1.365) α = 3/100 com a fração empilhada (o 100 embaixo do 3)
 const c18Fracao = com100 => '&#945; = <span class="fr' + (com100 ? ' com' : '') + '"><span>3</span><span class="den">100</span></span>';
