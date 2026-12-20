@@ -2628,7 +2628,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.367.0</div>
+<div id="versao">v1.368.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7053,11 +7053,12 @@ const EVENTOS = {
     { t: 23.5, fn: c18PipetaInterativa },                         // "Pegue a pipeta aí": entra em fade in e já fica interativa (encher no HNCO)
   ]),
   'dialogo1.8A':  () => rodarStory([
+    { t: 0.0,  fn: () => c18Retomar('A') },                        // (v1.368) recarregou a página aqui: remonta a bancada (pipeta cheia de HNCO)
     { t: 5.1,  fn: () => stShow('center', 'Pega só<br>100 moléculas', 'st-menor3 st-sobe1 st-fade') },   // "pega só 100 moléculas": fica até a pipeta ser liberada, no fim da fala
   ]),
   'dialogo1.8B':  () => rodarStory([   // (v1.365) regravado (dialogo1.8B_v5); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
-    { t: 0.0,  fn: () => c18Alfa('&#945;', true) },
-    { t: 0.2,  fn: () => fade3D(pipette, 0, 300) },                    // a pipeta some rápido (0,3s)
+    { t: 0.0,  fn: () => { c18Retomar('B'); c18Alfa('&#945;', true); } },   // (v1.368) recarregou a página aqui: remonta a bancada
+    { t: 0.2,  fn: () => { if (pipette.visible) fade3D(pipette, 0, 300); } },                    // a pipeta some rápido (0,3s)
     { t: 0.3,  fn: () => { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); } },   // zoom na água
     { t: 2.24, fn: c18LupaEntrar },                                    // "a lupa mágica aqui": a lupa entra em fade, vazia
     { t: 3.24, fn: c18LupaIons },                                      // 1 s depois (no "eeee…"): as moléculas e os íons, todos de uma vez
@@ -12118,6 +12119,19 @@ function tocarFaixaSuave(id) {
 }
 // câmera do professor para a tela larga (1.81 a 1.8B)
 const CAM_18PC = { theta: -0.002, phi: 1.534, dist: 16.82, target: [0.64, 5.97, 0.73] };
+// (v1.368) o 1.8A e o 1.8B tocam por cima da bancada montada no 1.81. Recarregando a página (Ctrl+Shift+R) a aula volta
+// direto neles e a bancada não existe: monta o quadro, o HNCO, o balão de HCl(g) escurecido, a água e a pipeta no ponto certo.
+function c18Retomar(etapa) {
+  const hnco = acidos18.find(a => a.name === 'HNCO');
+  if (hnco && hnco.beaker.visible) return;   // caminho normal: a bancada já está ali
+  c18Pronto(); c18Acidos(); c18EscurecerHCl(); focoExperimento(true, 0);
+  if (etapa === 'A') { c18PipetaInterativa(); pipFill = pipTargetFill = 1; escurecerBeakerFade(pipette, true, 0); $id('playBtn').style.display = ''; }   // cheia; o fim do 1.8A libera
+  else {   // já pingou: a pipeta não volta; o 1.8B segue com a lupa
+    cena18Pipeta = true; pip18Ativo = true; pipReagentes = acidos18; pipAguaX = bench18.find(it => it.water).beaker.position.x;
+    pipette.visible = false; pipFill = pipTargetFill = 0; pipLiquid.scale.y = 0.0001; c18Pingou = true; $id('playBtn').style.display = 'none';
+  }
+  $id('ajudaBtn').style.display = 'none'; c18Encheu = true; pipDragBloqueada = true;
+}
 function c18Dialogo18A() { pipDragBloqueada = true; escurecerBeakerFade(pipette, true, 400); tocarFaixaSuave('dialogo1.8A'); $id('playBtn').style.display = ''; }   // pipeta cheia -> 1.8A (trava + escurece a pipeta; normaliza no fim do áudio)
 function c18Dialogo18B() { pipDragBloqueada = true; tocarFaixaSuave('dialogo1.8B'); }   // pingou os 3 H+ -> 1.8B (zoom na água em 1s)
 
@@ -13128,7 +13142,7 @@ function c18LupaEntrar() {
 // (v1.365) 1 s depois de a lupa entrar, aparecem todos de uma vez
 function c18LupaIons() {
   if (!LUPA.on || LUPA.ions.length) return;
-  const t = animNow();   // (v1.367) todos juntos, num fade curto (sem estalo)
+  const t = player.paused || player.currentTime > 3.8 ? -1e9 : animNow();   // (v1.367) todos juntos, num fade curto (sem estalo); retomando depois disso, já prontos
   C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75, t));
   C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, t); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, t); });
 }
