@@ -2602,7 +2602,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.359.0</div>
+<div id="versao">v1.360.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6928,6 +6928,7 @@ const EVENTOS = {
     { t: 7.36, fn: () => c17Nome(3, 1, 7.36, 8.05) },                 // "tetra…" (o "a" vira o "á" de "ácido")
     { t: 8.45, fn: () => c17Nome(3, 2, 8.45, 8.9) },               // "ácido"
     { t: 9.5,  fn: () => c17Feito(3) },                             // "Tetrácido!": tudo junto; "Facinho, né?!" vem em 10,6 s
+    { t: 10.63, fn: pedirToque },                                   // (v1.360) "Facinho, né?!": o toque na tela aparece junto (tocar corta a fala e segue)
   ]),
   'dialogo1.7A':  () => rodarStory([   // (v1.341) tempos do dialogo1.7A_v3
     { t: 0.0,  fn: c17aIniciar },                                  // prepara a cena (4 equações do 1.7 na tela)
