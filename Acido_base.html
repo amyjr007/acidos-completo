@@ -2030,6 +2030,10 @@
   #cena17 .c17-lab .fora { display: none; }
   #cena17 .c17-h.brilha { color: #d4ff6a; text-shadow: 0 0 .14em #a6e534, 0 0 .5em #a6e534, 0 2px 10px rgba(0, 0, 0, .55); animation: c17Brilho 1s ease-in-out infinite alternate; }
   @keyframes c17Brilho { from { filter: brightness(1); } to { filter: brightness(1.25) drop-shadow(0 0 8px rgba(166, 229, 52, .9)); } }
+  /* (v1.361) brilhos do 1.7A */
+  #cena17 .c17-h, #cena17 .c17-an, #cena17 .c17-acH { transition: opacity .5s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5), color .25s ease, text-shadow .25s ease; }
+  #cena17 .luz { color: #e8ff9a; text-shadow: 0 0 .14em #a6e534, 0 0 .5em #a6e534, 0 2px 10px rgba(0, 0, 0, .55); }
+  #cena17 .c17-lab.luz { scale: 1.3; transition: opacity .3s ease, scale .25s ease; }
   #cena17 .c17-lab.destaca { animation: c17Destaca 1.7s ease-in-out; }
   @keyframes c17Destaca { 0%, 100% { scale: 1; color: #a6e534; } 20%, 70% { scale: 1.5; color: #e8ff9a; text-shadow: 0 0 .2em #a6e534, 0 0 .7em #a6e534; } }
   /* ---- dialogo1.7A: alerta + 3 exceções (amarelo brilhante) ---- */
@@ -2602,7 +2606,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.360.0</div>
+<div id="versao">v1.361.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6373,7 +6377,7 @@ const FAIXAS = [
   { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71.mp3',  titulo: 'Diálogo 1.71', toque: true },
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
   { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v3.mp3',  titulo: 'Diálogo 1.73', toque: true },
-  { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A_v3.mp3', titulo: 'Diálogo 1.7A', ok: true },   // (v1.341) desmembrado: 1.7A (alerta, termina no OK), 1.7A1 (H₃PO₃) e 1.7A2 (H₃PO₂ e H₃BO₃)
+  { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A_v4.mp3', titulo: 'Diálogo 1.7A', ok: true },   // (v1.341) desmembrado: 1.7A (alerta, termina no OK), 1.7A1 (H₃PO₃) e 1.7A2 (H₃PO₂ e H₃BO₃)
   { id: 'dialogo1.7A1', arquivo: 'audios/dialogo1.7A1.mp3', titulo: 'Diálogo 1.7A1', toque: true },
   { id: 'dialogo1.7A1B', arquivo: 'audios/dialogo1.7A1B.mp3', titulo: 'Diálogo 1.7A1B', toque: true },   // (v1.342) por que o H₃PO₃ é diácido (tela escura, moléculas)
   { id: 'dialogo1.7A2', arquivo: 'audios/dialogo1.7A2_v3.mp3', titulo: 'Diálogo 1.7A2', toque: true },   // (v1.343) regravado: só o H₃PO₂, com a fórmula estrutural no fim
@@ -6930,16 +6934,23 @@ const EVENTOS = {
     { t: 9.5,  fn: () => c17Feito(3) },                             // "Tetrácido!": tudo junto; "Facinho, né?!" vem em 10,6 s
     { t: 10.63, fn: pedirToque },                                   // (v1.360) "Facinho, né?!": o toque na tela aparece junto (tocar corta a fala e segue)
   ]),
-  'dialogo1.7A':  () => rodarStory([   // (v1.341) tempos do dialogo1.7A_v3
+  'dialogo1.7A':  () => rodarStory([   // (v1.361) tempos do dialogo1.7A_v4
     { t: 0.0,  fn: c17aIniciar },                                  // prepara a cena (4 equações do 1.7 na tela)
-    { t: 1.6,  fn: c17aAlerta },                                   // "alerta": "⚠️ Alerta!" chamativo abaixo do "b)"
-    { t: 4.05, fn: () => c17aTodosH(1.5) },                        // "todos os hidrogênios da fórmula": crescem os Hₙ das fórmulas
-    { t: 5.6,  fn: () => { c17aTodosH(1); c17aTodosHp(1.4); } },   // "ionizáveis": eles diminuem e crescem os H⁺
-    { t: 7.0,  fn: () => c17aTodosHp(1) },
-    { t: 7.55, fn: c17aExcecoes },                                 // "três exceções importantes": somem as 4 equações (fade); entra o título
-    { t: 10.8, fn: () => c17aEntra(0) },                           // "o agá três pê ó três"
-    { t: 12.65, fn: () => c17aEntra(1) },                          // "o agá três pê ó dois"
-    { t: 14.45, fn: () => c17aEntra(2) },                          // "e o agá três bê ó três"
+    { t: 5.68, fn: () => c17aLuzIons(true) },                      // "a equação de ionização": brilham todos os íons por 1 s
+    { t: 6.68, fn: () => c17aLuzIons(false) },
+    { t: 12.88, fn: () => c17aLuzNome(0) },                        // "mono": brilham o "monoácido" e o H da fórmula
+    { t: 13.44, fn: () => c17aLuzNome(1) },                        // "di": apaga o anterior; brilham o "diácido" e o H₂
+    { t: 13.92, fn: () => c17aLuzNome(2) },                        // "tri"
+    { t: 14.40, fn: () => c17aLuzNome(3) },                        // "tetrácido": fica aceso por 1 s
+    { t: 15.40, fn: () => c17aLuzNome(-1) },
+    { t: 20.96, fn: c17aAlerta },                                  // "Mas nem sempre": "⚠️ Alerta!" abaixo do "b)"
+    { t: 22.0, fn: () => c17aTodosH(1.5) },                        // "os hidrogênios da fórmula": crescem os Hₙ das fórmulas
+    { t: 25.36, fn: () => { c17aTodosH(1); c17aTodosHp(1.4); } },  // "ionizáveis em água": eles diminuem e crescem os H⁺
+    { t: 26.8, fn: () => c17aTodosHp(1) },
+    { t: 28.0, fn: c17aExcecoes },                                 // "três exceções importantes": somem as 4 equações (fade); entra o título
+    { t: 31.2, fn: () => c17aEntra(0) },                           // "o agá três pê ó três"
+    { t: 33.04, fn: () => c17aEntra(1) },                          // "o agá três pê ó dois"
+    { t: 34.8, fn: () => c17aEntra(2) },                           // "e o agá três bê ó três"
   ]),
   'dialogo1.7A1': () => rodarStory([
     { t: 0.0,  fn: () => c17aPronto(0) },
@@ -11912,11 +11923,15 @@ function c17aIniciar() {
   c17Pronto(4);   // 4 equações completas na tela, com os nomes
   c17aMontar();
 }
+// (v1.361) brilhos do 1.7A: todos os íons das equações; o nome i e o Hₙ da fórmula dele (-1 = nenhum)
+function c17aLuzIons(on) { cena17El.querySelectorAll('#c17eqs .c17-h, #c17eqs .c17-an').forEach(e => e.classList.toggle('luz', on)); }
+function c17aLuzNome(n) { [...$id('c17eqs').children].forEach((r, i) => r.querySelectorAll('.c17-lab, .c17-acH').forEach(e => e.classList.toggle('luz', i === n))); }
 function c17aAlerta() { $id('c17Alerta').classList.add('show'); }          // alerta chamativo abaixo do "b)"
 function c17aTodosH(escala) { C17_EQS.forEach((e, i) => { const el = c17q('acH' + i); if (el) { el.style.transformOrigin = '100% 60%'; el.style.transform = 'scale(' + escala + ')'; } }); $id('c17eqs').classList.toggle('sem-nomes', escala > 1); }   // cresce/normaliza os Hₙ de todas as fórmulas
 function c17aTodosHp(escala) { C17_EQS.forEach((e, i) => { const el = c17q('h' + i); if (el) el.style.transform = 'scale(' + escala + ')'; }); }      // ... e todos os H⁺
 function c17aExcecoes() { $id('c17eqs').classList.add('sumindo'); $id('c17ExcTit').classList.add('show'); }   // some as 4 equações; entra "3 exceções importantes!"
 function c17aReset() {
+  cena17El.querySelectorAll('.luz').forEach(e => e.classList.remove('luz'));
   $id('c17eqs').classList.remove('sumindo', 'sem-nomes');
   $id('c17Alerta').classList.remove('show');
   $id('c17ExcTit').classList.remove('show');

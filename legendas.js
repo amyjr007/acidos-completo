@@ -1475,13 +1475,19 @@ var LEGENDAS = {
     [9.48, 10.6, "Tetrácido!"],
     [10.63, 12.2, "Facinho, né?!"]
   ],
-  "dialogo1.7A_v3": [
-    [0, 2.5, "Tá, deixa eu te dar só um alerta:"],
-    [2.55, 6.75, "nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
-    [6.8, 10.65, "Vou te dar três exceções importantes pra você ficar ligado:"],
-    [10.68, 16.3, "o H₃PO₃, o H₃PO₂ e o H₃BO₃."],
-    [16.35, 18.8, "Com esses você precisa tomar cuidado."],
-    [18.83, 19.8, "Quer ver?"]
+  "dialogo1.7A_v4": [
+    [0, 0.8, "Muito bem."],
+    [1.04, 4.08, "Mas alguém pode olhar pra esse resumo e se perguntar:"],
+    [4.64, 8.64, "Pra que colocar a equação de ionização pra classificar esses ácidos?"],
+    [8.88, 12.32, "Não é mais fácil olhar pra fórmula química deles direto"],
+    [12.4, 15.12, "pra saber se é mono, di, tri ou tetrácido?"],
+    [16.22, 20.68, "Na maioria esmagadora dos ácidos, como é o caso desses exemplos, sim."],
+    [20.96, 23.28, "Mas nem sempre os hidrogênios da fórmula"],
+    [23.36, 26.64, "coincidem com o número de hidrogênios ionizáveis em água!"],
+    [27.44, 31.04, "Vou te dar três exceções importantes pra você ficar ligado:"],
+    [31.12, 36.56, "o H₃PO₃, o H₃PO₂ e o H₃BO₃."],
+    [36.8, 39.2, "Com esses você precisa tomar cuidado."],
+    [39.36, 40.0, "Quer ver?"]
   ],
   "dialogo1.7A1": [
     [0, 3.1, "Vamo começar pelo H₃PO₃."],
