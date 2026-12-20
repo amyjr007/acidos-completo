@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.355.0</div>
+<div id="versao">v1.356.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3706,6 +3706,7 @@ function focoExperimento(on, ms = 1200) {
     const k = ms ? Math.min(1, (performance.now() - t0) / ms) : 1;
     focoK = k < 1 ? de + (alvo - de) * k : alvo;
     focoPano.visible = focoK > 0; focoMat.opacity = FOCO_PANO * focoK;
+    if (folhaLarga) folhaLarga.material.opacity = 1 - FOCO_PANO * focoK;   // o giz do quadro também escurece (1.8, tela larga)
     const luz = 1 - (1 - FOCO_MESA) * focoK;
     mesaMats.forEach(m => { m.color.copy(m.userData.cor).multiplyScalar(luz); if (m.userData.env !== undefined) m.envMapIntensity = m.userData.env * luz; });
     if (k < 1) requestAnimationFrame(passo);
@@ -6994,6 +6995,7 @@ const EVENTOS = {
   'dialogo1.81':  () => rodarStory([   // (v1.355) regravado
     { t: 0.0,  fn: c18Pronto },
     { t: 0.3,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1800) },   // câmera vai pra bancada (só a água)
+    { t: 2.0,  fn: () => focoExperimento(true, 1200) },            // chegando na bancada, o fundo escurece e só o experimento fica iluminado (até a câmera virar no 1.8F)
     { t: 3.2,  fn: c18Acidos },                                    // "Olhe estes dois ácidos": HCl (balão) + HNCO (líquido, esq)
     { t: 6.2,  fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
     { t: 7.6,  fn: () => $id('nomeHNCO').classList.add('show') },     // "ácido isociânico" em cima do HNCO
@@ -7016,6 +7018,7 @@ const EVENTOS = {
     { t: 31.1, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
   ]),
   'dialogo1.8C':  () => rodarStory([
+    { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
     { t: 0.0,  fn: c18cCena },                                    // câmera + escurece o vidro de HNCO em fade
     { t: 1.0,  fn: c18cPiscaAgua },                               // a água pisca (fade out/in) e reaparece sem os 3 H+
     { t: 12.0, fn: c18cMontar },                                  // aparato (HCl -> água) em fade in + arma a válvula
@@ -7050,7 +7053,7 @@ const EVENTOS = {
     { t: 11.0, fn: () => stShow('center', 'Como os químicos sabem se liberam mais ou menos H<sup>+</sup> em solução?', 'st-menor3 st-sobe3') },   // bem menor + sobe 3 linhas
     { t: 18.8, fn: () => stShow('center', 'Um indicador ácido-base faz isso?', 'st-menor2 st-amarelo') },   // embaixo, em amarelo
     { t: 27.3, fn: stSair },                                           // os dois textos saem (animação padrão)
-    { t: 28.0, fn: () => { irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 5000); c18fSomeBancada(); } },   // câmera vira (chega em 33s); béqueres/nomes/α saem em fade out
+    { t: 28.0, fn: () => { focoExperimento(false, 1500); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 5000); c18fSomeBancada(); } },   // câmera vira (chega em 33s); béqueres/nomes/α saem em fade out
     { t: 34.0, fn: () => stShow('center', 'Vamos medir a condutibilidade elétrica da solução.', 'st-menor3 st-sobe25') },   // bem menor + sobe 2,5 linhas
     { t: 38.0, fn: stSair },
     { t: 43.4, fn: montarAparelho18e },                                // o aparelho todo em fade in (lâmpada apagada, botões travados; o 1.8G guia a interação)
@@ -7720,7 +7723,7 @@ function tocarFaixa(i) {
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
   marcarSumario();
-  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B'].includes(f.id));   // no 1.3 e no 1.4 ele entra no meio da fala
+  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id));   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
   mesaTransparente(f.id.startsWith('dialogo1.1'));   // do 1.1 ao 1.1E a mesa do centro fica transparente (o professor vai dizer quando ela volta)
   limparStory();
   if (typeof EVENTOS[f.id] === 'function') EVENTOS[f.id]();
