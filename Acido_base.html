@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.353.0</div>
+<div id="versao">v1.354.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4253,6 +4253,10 @@ function texLousa() {
 const FX = 322, FY = 50, FW = 380, FH = 540, FESC = 2.4;
 const slideCv = _cv(Math.round(FW * FESC), Math.round(FH * FESC)), slideCtx = slideCv.getContext('2d');
 const slideTex = texCrisp(new THREE.CanvasTexture(slideCv)); slideTex.anisotropy = 8;
+// folha larga (PC, tablet e celular deitados): mesma escala e altura, quase toda a largura da lousa. Só as frases da força a usam.
+const LX = 132, LW = 760, largaCv = _cv(Math.round(LW * 2), Math.round(FH * 2)), largaCtx = largaCv.getContext('2d');
+const largaTex = texCrisp(new THREE.CanvasTexture(largaCv)); largaTex.anisotropy = 8;
+let folhaLarga = null;   // a malha dela, criada em montarLousa
 const GRAO_GIZ = (() => {   // furinhos que o giz deixa ao passar na pedra
   const cv = _cv(256, 256), g = cv.getContext('2d');
   for (let i = 0; i < 5200; i++) { g.fillStyle = `rgba(0,0,0,${0.15 + Math.random() * 0.45})`; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6); }
@@ -4271,15 +4275,15 @@ let quadroForcaOn = false;   // as frases da força (1.8) estão no quadro?
 let lousaEqOn = false;   // a cena das equações em giz está no quadro?
 function _folhaLimpa(daEq) {   // apaga a folha e deixa o desenho em px da lousa
   const x = slideCtx;
+  if (folhaLarga) folhaLarga.visible = false;
   if (!daEq) lousaEqOn = false;   // outro desenho tomou a folha: a cena das equações para
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, slideCv.width, slideCv.height);
   x.setTransform(FESC, 0, 0, FESC, -FX * FESC, -FY * FESC);
   return x;
 }
-function _folhaGiz() {   // fura o que está escrito com o grão do giz
-  const x = slideCtx;
+function _folhaGiz(x = slideCtx) {   // fura o que está escrito com o grão do giz
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out';
-  x.fillStyle = x.createPattern(GRAO_GIZ, 'repeat'); x.fillRect(0, 0, slideCv.width, slideCv.height);
+  x.fillStyle = x.createPattern(GRAO_GIZ, 'repeat'); x.fillRect(0, 0, x.canvas.width, x.canvas.height);
   x.globalCompositeOperation = 'source-over';
 }
 // txt = definição completa; k = quantos caracteres mostrar (typing); caret = mostrar cursor
@@ -4317,27 +4321,38 @@ desenharSlide('', 0, false);
 // Ficam no quadro durante toda a família 1.8.
 const FORCA_FRASES = [['A força de um ácido tem a ver com a facilidade com que ele se ioniza na água, liberando H⁺.', '#f7f9f4'],
   ['Pra mesma quantidade de ácido, quanto mais H⁺ ele libera, mais forte será esse ácido.', '#ffd94a']];
-let forcaRAF = 0;
-function _forcaDesenha(ks) {
-  const x = _folhaLimpa(), LT = 300, lh = 33, esq = 512 - LT / 2; let y = 215;
-  x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = '600 23px system-ui, Segoe UI, sans-serif';
+let forcaRAF = 0, forcaKs = null;
+function _forcaDesenha(ks) {   // justificadas, com as mesmas margens; na tela deitada, letra maior e linhas largas
+  forcaKs = ks;
+  const larga = innerWidth > innerHeight && !!folhaLarga;
+  let x = _folhaLimpa();
+  if (larga) {
+    x = largaCtx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, largaCv.width, largaCv.height);
+    x.setTransform(2, 0, 0, 2, -LX * 2, -FY * 2); folhaLarga.visible = true;
+  }
+  const [LT, lh, letra, vaoFrases] = larga ? [690, 48, 32, 34] : [300, 33, 23, 20], esq = 512 - LT / 2; let y = larga ? 240 : 215;
+  x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = `600 ${letra}px system-ui, Segoe UI, sans-serif`;
+  const compr = t => x.measureText(t).width;
   FORCA_FRASES.forEach(([txt, cor], f) => {
     let resta = ks[f];
-    _slideWrap(x, txt, LT).forEach(ln => {
+    const linhas = _slideWrap(x, txt, LT);
+    linhas.forEach((ln, i) => {
+      const pal = ln.split(' '), vao = i === linhas.length - 1 ? compr(' ') : (LT - pal.reduce((t, w) => t + compr(w), 0)) / (pal.length - 1);
       let px = esq;
-      if (resta > 0) for (const w of ln.split(' ')) {
+      for (const w of pal) {
         if (resta <= 0) break;
         x.fillStyle = w.startsWith('H⁺') ? GIZ.cation : cor; x.fillText(w.slice(0, resta), px, y);
-        px += x.measureText(w + ' ').width; resta -= w.length + 1;
+        px += compr(w) + vao; resta -= w.length + 1;
       }
       y += lh;
     });
-    y += 20;
+    y += vaoFrases;
   });
-  _folhaGiz(); slideTex.needsUpdate = true;
+  _folhaGiz(x); slideTex.needsUpdate = true; if (larga) largaTex.needsUpdate = true;
 }
+addEventListener('resize', () => { if (quadroForcaOn && forcaKs) _forcaDesenha(forcaKs); });   // girou a tela: refaz no outro formato
 function quadroForca(a, b) {
-  cancelAnimationFrame(forcaRAF); quadroForcaOn = true;
+  cancelAnimationFrame(forcaRAF); quadroForcaOn = true; forcaKs = null;
   const tempos = [a, b], contas = [contaTeclas(), contaTeclas()];
   const anda = () => {
     if (!quadroForcaOn) return;
@@ -4595,6 +4610,9 @@ function quadroFoto(src, nome) {
   const u = larg / 1024, escrita = folha(FW * u, FH * u, new THREE.MeshBasicMaterial({ map: slideTex, transparent: true, depthWrite: false, fog: false }),
     (FX + FW / 2 - 512) * u, (340 - FY - FH / 2) * u, 0.04);
   escrita.renderOrder = 1;
+  folhaLarga = folha(LW * u, FH * u, new THREE.MeshBasicMaterial({ map: largaTex, transparent: true, depthWrite: false, fog: false }),
+    (LX + LW / 2 - 512) * u, (340 - FY - FH / 2) * u, 0.045);
+  folhaLarga.renderOrder = 1; folhaLarga.visible = false;
   // moldura de madeira, com um filete mais claro por dentro
   // (madeira mais fechada que a dos armários: aqui o refletor da parede bate forte)
   const mad = matMadeiraLab.clone(), madEsc = matMadeiraEsc.clone(); mad.color.set(0x7a5a42); madEsc.color.set(0x4e3628);
@@ -6964,7 +6982,7 @@ const EVENTOS = {
   'dialogo1.8':   () => rodarStory([
     { t: 0.0,  fn: c18Iniciar },                                   // prepara a cena (título do 1.6 + "b)" do 1.7)
     { t: 0.0,  fn: c18BancadaInicio },                             // béquer com água (direita) entra no início
-    { t: 1.4,  fn: c18Deslizar },                                  // "outra forma de classificar": "b)" sai; "c)" entra pela esquerda
+    { t: 6.3,  fn: c18Deslizar },                                  // "pela força": "b)" sai; "c)" entra pela esquerda
     { t: 9.4,  fn: () => c18Forca('“Fraco”') },                    // "fraco", "forte", "moderado": abaixo do subtítulo
     { t: 10.2, fn: () => c18Forca('“Forte”') },
     { t: 10.85, fn: () => c18Forca('“Moderado”') },
