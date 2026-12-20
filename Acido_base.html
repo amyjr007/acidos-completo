@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.352.0</div>
+<div id="versao">v1.353.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4267,6 +4267,7 @@ function _slideWrap(x, text, maxW) {
   lines.push(line);
   return lines;
 }
+let quadroForcaOn = false;   // as frases da força (1.8) estão no quadro?
 let lousaEqOn = false;   // a cena das equações em giz está no quadro?
 function _folhaLimpa(daEq) {   // apaga a folha e deixa o desenho em px da lousa
   const x = slideCtx;
@@ -4283,6 +4284,7 @@ function _folhaGiz() {   // fura o que está escrito com o grão do giz
 }
 // txt = definição completa; k = quantos caracteres mostrar (typing); caret = mostrar cursor
 function desenharSlide(txt, k, caret) {
+  quadroForcaOn = false;
   const x = _folhaLimpa();
   const n = k == null ? (txt ? txt.length : 0) : k;
   if (txt && n) {
@@ -4310,6 +4312,42 @@ function desenharSlide(txt, k, caret) {
   slideTex.needsUpdate = true;
 }
 desenharSlide('', 0, false);
+
+// (v1.353) as duas frases da força, em giz, uma embaixo da outra (1.8). Cada uma se escreve entre [t0, t1] da fala; null = já escrita.
+// Ficam no quadro durante toda a família 1.8.
+const FORCA_FRASES = [['A força de um ácido tem a ver com a facilidade com que ele se ioniza na água, liberando H⁺.', '#f7f9f4'],
+  ['Pra mesma quantidade de ácido, quanto mais H⁺ ele libera, mais forte será esse ácido.', '#ffd94a']];
+let forcaRAF = 0;
+function _forcaDesenha(ks) {
+  const x = _folhaLimpa(), LT = 300, lh = 33, esq = 512 - LT / 2; let y = 215;
+  x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = '600 23px system-ui, Segoe UI, sans-serif';
+  FORCA_FRASES.forEach(([txt, cor], f) => {
+    let resta = ks[f];
+    _slideWrap(x, txt, LT).forEach(ln => {
+      let px = esq;
+      if (resta > 0) for (const w of ln.split(' ')) {
+        if (resta <= 0) break;
+        x.fillStyle = w.startsWith('H⁺') ? GIZ.cation : cor; x.fillText(w.slice(0, resta), px, y);
+        px += x.measureText(w + ' ').width; resta -= w.length + 1;
+      }
+      y += lh;
+    });
+    y += 20;
+  });
+  _folhaGiz(); slideTex.needsUpdate = true;
+}
+function quadroForca(a, b) {
+  cancelAnimationFrame(forcaRAF); quadroForcaOn = true;
+  const tempos = [a, b], contas = [contaTeclas(), contaTeclas()];
+  const anda = () => {
+    if (!quadroForcaOn) return;
+    const ks = tempos.map((t, i) => Math.round((t ? Math.max(0, Math.min(1, (player.currentTime - t[0]) / (t[1] - t[0]))) : 1) * FORCA_FRASES[i][0].length));
+    const mudou = ks.map((k, i) => contas[i](k));
+    if (mudou.some(Boolean) || !a) _forcaDesenha(ks);
+    if (a && ks.some((k, i) => k < FORCA_FRASES[i][0].length)) forcaRAF = requestAnimationFrame(anda);
+  };
+  anda();
+}
 
 // título grande em giz, sublinhado, no alto da faixa visível da lousa (1.5)
 function quadroTitulo(txt) { _tituloGiz(_folhaLimpa(), txt, 0); _folhaGiz(); slideTex.needsUpdate = true; }
@@ -6318,7 +6356,8 @@ const FAIXAS = [
   { id: 'dialogo1.7A3', arquivo: 'audios/dialogo1.7A3_v2.mp3', titulo: 'Diálogo 1.7A3', toque: true },   // (v1.345) H₃BO₃: a pegadinha do boro, com a estrutura
   { id: 'dialogo1.7A4', arquivo: 'audios/dialogo1.7A4.mp3', titulo: 'Diálogo 1.7A4', ok: true, quiz: true },   // (v1.347) H₂BO₃⁻ é a forma simplificada; termina no botão "Quiz"
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B_v4.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
-  { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3',   titulo: 'Diálogo 1.8' },
+  { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8_v2.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
+  { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81.mp3',  titulo: 'Diálogo 1.81' },   // a parte final da gravação antiga do 1.8
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A.mp3',  titulo: 'Diálogo 1.8A' },
   { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B.mp3',  titulo: 'Diálogo 1.8B' },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
@@ -6925,24 +6964,26 @@ const EVENTOS = {
   'dialogo1.8':   () => rodarStory([
     { t: 0.0,  fn: c18Iniciar },                                   // prepara a cena (título do 1.6 + "b)" do 1.7)
     { t: 0.0,  fn: c18BancadaInicio },                             // béquer com água (direita) entra no início
-    { t: 2.0,  fn: c18Deslizar },                                  // "b)" sai; "c)" entra pela esquerda (2s -> 3s)
-    { t: 6.0,  fn: () => c18Forca('“Fraco”') },                    // abaixo do subtítulo
-    { t: 7.0,  fn: () => c18Forca('“Forte”') },
-    { t: 8.0,  fn: () => c18Forca('“Moderado”') },
-    { t: 10.0, fn: c18ForcasSomem },                               // somem as 3 palavras
-    { t: 12.3, fn: () => $id('c18Alerta').classList.add('show') },    // alerta: força x corrosão (triângulo chamativo)
-    { t: 21.7, fn: () => $id('c18Alerta').classList.remove('show') },
-    { t: 24.0, fn: () => stShow('center', '“A força tem a ver com a capacidade dele liberar H<sup>+</sup>”') },
-    { t: 29.0, fn: () => stShow('center', '“Quanto mais fácil um ácido libera H<sup>+</sup>, mais forte ele é”', 'st-menor2 st-amarelo') },   // embaixo do anterior (2pt menor + amarelo)
-    { t: 34.0, fn: () => { stSair(); irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1800); } },   // somem os textos; câmera vai pra bancada (só a água)
-    { t: 37.0, fn: c18Acidos },                                    // frascos: HCl (balão) + HNCO (líquido, esq)
-    { t: 39.7, fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
-    { t: 41.0, fn: () => $id('nomeHNCO').classList.add('show') },     // "Ácido Isociânico" em cima do HNCO
-    { t: 47.0, fn: () => { $id('nomeHCl').classList.remove('show'); $id('nomeHNCO').classList.remove('show'); } },
-    { t: 52.0, fn: () => stShow('center', '“Nem todas as moléculas de um ácido são ionizáveis”', 'st-menor3 st-sobe1') },   // menor ainda + sobe 1 linha
-    { t: 56.0, fn: stSair },
-    { t: 58.0, fn: c18EscurecerHCl },                              // escurece o balão de HCl em fade (e trava)
-    { t: 60.0, fn: c18PipetaInterativa },                         // 1min: pipeta entra em fade in e já fica interativa (encher no HNCO)
+    { t: 1.4,  fn: c18Deslizar },                                  // "outra forma de classificar": "b)" sai; "c)" entra pela esquerda
+    { t: 9.4,  fn: () => c18Forca('“Fraco”') },                    // "fraco", "forte", "moderado": abaixo do subtítulo
+    { t: 10.2, fn: () => c18Forca('“Forte”') },
+    { t: 10.85, fn: () => c18Forca('“Moderado”') },
+    { t: 12.5, fn: c18ForcasSomem },                               // "Mas antes": somem as 3 palavras
+    { t: 15.5, fn: () => $id('c18Alerta').classList.add('show') },    // "a força de um ácido não tem nada a ver com…": alerta
+    { t: 25.9, fn: () => $id('c18Alerta').classList.remove('show') },
+    { t: 26.3, fn: () => quadroForca([26.3, 31.95], [33.65, 39.7]) },   // em giz no quadro: "A força de um ácido tem a ver com…" e, depois de "Entenda assim", "Pra mesma quantidade…"; não somem mais
+  ]),
+  'dialogo1.81':  () => rodarStory([   // (v1.353) o fim da gravação antiga do 1.8 (a partir de "Deixa eu te mostrar na prática")
+    { t: 0.0,  fn: c18Pronto },
+    { t: 0.3,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1800) },   // câmera vai pra bancada (só a água)
+    { t: 3.3, fn: c18Acidos },                                    // frascos: HCl (balão) + HNCO (líquido, esq)
+    { t: 6.0, fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
+    { t: 7.3, fn: () => $id('nomeHNCO').classList.add('show') },     // "Ácido Isociânico" em cima do HNCO
+    { t: 13.3, fn: () => { $id('nomeHCl').classList.remove('show'); $id('nomeHNCO').classList.remove('show'); } },
+    { t: 18.3, fn: () => stShow('center', '“Nem todas as moléculas de um ácido são ionizáveis”', 'st-menor3 st-sobe1') },   // menor ainda + sobe 1 linha
+    { t: 22.3, fn: stSair },
+    { t: 24.3, fn: c18EscurecerHCl },                              // escurece o balão de HCl em fade (e trava)
+    { t: 26.3, fn: c18PipetaInterativa },                         // pipeta entra em fade in e já fica interativa (encher no HNCO)
   ]),
   'dialogo1.8B':  () => rodarStory([
     { t: 0.3,  fn: () => fade3D(pipette, 0, 300) },                    // a pipeta some rápido (0,3s)
@@ -7636,7 +7677,7 @@ function tocarFaixa(i) {
   }
   if (f.id !== 'dialogo1.4' && f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B') $id('indicadorTxt').classList.remove('show');   // texto dos indicadores só na família 1.4
   if (i < idxFaixa('dialogo1.5')) { $id('eqTitulo').classList.remove('show'); if (typeof esconderEquacao === 'function') esconderEquacao(); }   // equação persiste daqui pra frente; só some ao voltar pra antes do 1.5
-  if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function' && !(f.id === 'dialogo1.5D' && lousaEqOn)) desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3 (no 1.5D quem limpa o quadro é o apagador)
+  if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function' && !(f.id === 'dialogo1.5D' && lousaEqOn) && !(quadroForcaOn && /^dialogo1\.8./.test(f.id))) desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3 (no 1.5D quem limpa o quadro é o apagador)
   if (i > idxFaixa('dialogo1.4') && typeof pipette !== 'undefined') { pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001; }   // a pipeta só existe no 1.3; some pra sempre a partir do 1.4
   if (f.id !== 'dialogo1.5Cy' && f.id !== 'dialogo1.5Cn') $id('quizCarga').classList.remove('show');   // quiz da carga só some ao sair (as respostas mantêm)
   if (typeof fecharQuiz1 === 'function') fecharQuiz1();   // some o botão/questão do quiz 1 e para a narração do exercício
@@ -7647,9 +7688,9 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.8MR' && f.id !== 'dialogo1.8MW' && typeof fecharQuizF === 'function') fecharQuizF();   // some a Questão 4 de classificação (frascos) e para seus áudios
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
-  if (!['dialogo1.8', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
@@ -7892,9 +7933,9 @@ player.addEventListener('ended', () => {
     $id('playBtn').style.display = 'none'; mostrarQuizFBtn(); return;
   }
   // fim do 1.8 / 1.8A / 1.8C / 1.8G / 1.8G1 / 1.8G2: cena interativa -> esconde o play.
-  if (FAIXAS[faixaAtual] && ['dialogo1.8', 'dialogo1.8A', 'dialogo1.8C', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2'].includes(FAIXAS[faixaAtual].id)) {
+  if (FAIXAS[faixaAtual] && ['dialogo1.81', 'dialogo1.8A', 'dialogo1.8C', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2'].includes(FAIXAS[faixaAtual].id)) {
     const _id18 = FAIXAS[faixaAtual].id;
-    if (_id18 === 'dialogo1.8' && !pip18Ativo) c18PipetaInterativa();   // fallback: se o áudio acabar antes do cue de 60s, garante a pipeta interativa
+    if (_id18 === 'dialogo1.81' && !pip18Ativo) c18PipetaInterativa();   // fallback: se o áudio acabar antes do cue de 60s, garante a pipeta interativa
     if (_id18 === 'dialogo1.8A') { pipDragBloqueada = false; escurecerBeakerFade(pipette, false, 400); }   // libera + normaliza a pipeta ao terminar o 1.8A
     if (_id18 === 'dialogo1.8C') { if (!c18cArmado && (!aparato18 || !aparato18.visible)) c18cMontar(); c18cDicaLoop(); }   // garante o aparato; lembrete do dedinho começa 5s depois
     if (_id18 === 'dialogo1.8G' && !c18g1Disparado) maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado);   // sem play: mãozinha no interruptor
@@ -11849,6 +11890,7 @@ function c17aReset() {
 const cena18El = $id('cena18');
 // prepara a cena: "c)" começa fora da tela, à esquerda (o título do 1.6 e o "b)" do 1.7 continuam na tela)
 function c18Iniciar() {
+  if (FAIXAS[faixaAtual].id === 'dialogo1.8' && (Math.abs(dist - CAM_2.dist) > 0.05 || Math.abs(theta - CAM_2.theta) > 0.01)) irParaCamera(CAM_2, true, 1200);   // vindo do Sumário: o quadro
   // garante título "Classificação dos ácidos" + subtítulo "b)" na tela (também quando se pula direto pro 1.8 pelo sumário)
   cena16El.setAttribute('aria-hidden', 'false');
   cena16El.querySelector('.c16-titulo').classList.add('show');
@@ -11869,6 +11911,13 @@ function c18Deslizar() {
   void subC.offsetWidth;
   subC.style.transition = 'transform 1s ease'; subC.style.transform = 'translateX(0)';
   subC.classList.add('show');
+}
+// (v1.353) começo do 1.81: o quadro como o 1.8 deixou
+function c18Pronto() {
+  c18Iniciar(); c18BancadaInicio();
+  const subB = cena17El.querySelector('.c17-sub'); subB.style.transform = 'translateX(130vw)';
+  const subC = cena18El.querySelector('.c18-sub'); subC.style.transform = 'translateX(0)'; subC.classList.add('show');
+  quadroForca(null, null);
 }
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {

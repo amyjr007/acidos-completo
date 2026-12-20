@@ -1629,6 +1629,29 @@ var LEGENDAS = {
   "excelente!": [
     [0, 1.18, "Excelente!"]
   ],
+  "dialogo1.8_v2": [
+    [0, 3.93, "Muito bem, vamos ver outra forma de classificar os ácidos."],
+    [3.96, 7.45, "Por exemplo, podemos classificá-los pela força deles."],
+    [7.48, 12.2, "Ou seja, saber se um ácido é fraco, forte ou moderado."],
+    [12.5, 15.53, "Mas antes, vamos tirar logo uma coisa do caminho:"],
+    [15.56, 20.52, "a força de um ácido NÃO tem nada a ver com o poder de corrosão dele."],
+    [20.56, 26.25, "Um ácido ser forte ou fraco não quer dizer que ele seja mais ou menos corrosivo."],
+    [26.3, 29.4, "A força de um ácido tem a ver com a facilidade"],
+    [29.4, 32.3, "com que ele se ioniza na água, liberando H⁺."],
+    [32.55, 35.53, "Entenda assim: pra mesma quantidade de ácido,"],
+    [35.56, 39.8, "quanto mais H⁺ ele libera, mais forte será esse ácido."],
+    [39.83, 41.2, "Sacou?!"]
+  ],
+  "dialogo1.81": [
+    [0.2, 3.2, "Deixa eu te mostrar na prática para você entender."],
+    [3.78, 8.1, "Olhe esses dois ácidos aqui na nossa bancada, o ácido clorídrico e o ácido"],
+    [8.1, 12.9, "isociânico. Considere ambos puros em seus respectivos recipientes."],
+    [13.0, 16.15, "Agora vem a ideia-chave para você entender isso."],
+    [16.2, 20.6, "Quando jogamos um ácido desses na água, nem todas as moléculas deles sofrem"],
+    [20.6, 23.0, "ionização. Quer ver?"],
+    [23.05, 26.55, "Vamos começar com o ácido isociânico primeiro."],
+    [26.6, 29.46, "Pegue a pipeta aí e encha com o ácido ali."]
+  ],
   "dica1.7-a": [
     [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
     [4.0, 6.88, "Aqui, todos eles são ionizáveis."],
