@@ -2628,7 +2628,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.365.0</div>
+<div id="versao">v1.366.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6174,6 +6174,9 @@ function animate() {
           c18Pingou = true; pipDragBloqueada = true;
           setTimeout(c18Dialogo18B, 2000);
         }
+      } else if (!c18Pingou && typeof avisoForaDaAgua === 'function') {   // (v1.366) despejou fora da água: "Não, calma…" e a pipeta fica livre pra encher de novo
+        if (!LEGENDA.liga) showMsg('Tente de novo. O ácido precisa ser despejado no béquer com água.');
+        avisoForaDaAgua(avisoAgua18Audio);
       }
     }
   }
@@ -9555,11 +9558,12 @@ function iniciarCena13B() {
 function onEncheuPipeta() { const i = idxFaixa('dialogo1.3B1'); if (i >= 0) tocarFaixa(i); }
 // (v1.329) soltou o ácido fora da água: "Não, péra. Tem que jogar na água, lembra?" — a pipeta fica livre pra encher e tentar de novo
 const avisoAguaAudio = new Audio('audios/dialogo1.3Bn.mp3');
-function calarAvisoAgua() { avisoAguaAudio.pause(); }
-function avisoForaDaAgua() {
+const avisoAgua18Audio = new Audio('audios/dialogo1.8n.mp3');   // (v1.366) no 1.8: "Não, calma. Tem que despejar na água. Tenta de novo."
+function calarAvisoAgua() { avisoAguaAudio.pause(); avisoAgua18Audio.pause(); }
+function avisoForaDaAgua(au = avisoAguaAudio) {
   if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a narração sem congelar a cena (a pipeta precisa continuar enchendo)
-  avisoAguaAudio.currentTime = 0;
-  const p = avisoAguaAudio.play(); if (p && p.catch) p.catch(() => {});
+  calarAvisoAgua(); au.currentTime = 0;
+  const p = au.play(); if (p && p.catch) p.catch(() => {});
 }
 // usuário derramou tudo na água -> toca 1.3B2
 function onDerramouPipeta() { $id('ajudaBtn').style.display = 'none'; const i = idxFaixa('dialogo1.3B2'); if (i >= 0) tocarFaixa(i); }
