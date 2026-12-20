@@ -822,9 +822,9 @@
   @keyframes piscaOuvir { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   body:has(#dicaErro.show) #repete { display: none !important; }   /* o ↺ da narração sai enquanto a dica está à vista */
   /* o frasco errado balança; no 2º erro, o certo pulsa em âmbar */
-  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme { animation: q1Treme .42s ease; }
+  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme, #quizMini2 .qm2-opt.treme { animation: q1Treme .42s ease; }
   @keyframes q1Treme { 0%, 100% { translate: 0; } 20% { translate: -9px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 4px; } }
-  #quiz1 .q1opt.pista, #quiz2 .q2opt.pista, #quiz3 .q3opt.pista, #quizAcido .q2opt.pista, #quiz4 .q4chip.pista { animation: q1Pista 1.1s ease-in-out infinite; }
+  #quiz1 .q1opt.pista, #quiz2 .q2opt.pista, #quiz3 .q3opt.pista, #quizAcido .q2opt.pista, #quiz4 .q4chip.pista, #quizMini2 .qm2-opt.pista { animation: q1Pista 1.1s ease-in-out infinite; }
   @keyframes q1Pista { 0%, 100% { box-shadow: 0 0 0 rgba(245, 179, 1, 0); border-color: rgba(245, 179, 1, .5); } 50% { box-shadow: 0 0 26px rgba(245, 179, 1, .85); border-color: #f5b301; } }
   /* ---- Questão 3 (íons do HBr; dica revela a equação) ---- */
   #quiz3 {
@@ -2596,7 +2596,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.350.0</div>
+<div id="versao">v1.351.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12250,7 +12250,10 @@ $id('qmContinuar').addEventListener('click', () => { esconderQuizMini(); const i
 
 // ---- Quiz 2 (dialogo1.7B): mono/di/tri/tetrácido, com exceções (mostra a equação) ----
 const quizMini2El = $id('quizMini2');
-const qm2R = [null,   // erro por categoria (1=mono, 2=di, 3=tri, 4=tetra)
+// (v1.351) dica do 1º erro (voz 2), sem dar a resposta; a explicação (qm2R, qm2W…), que diz o nome, só toca no 2º erro
+const qm2Dicas = [new Audio('audios/dica1.7-a.mp3'), new Audio('audios/dica1.7-b.mp3')], qm2DicaPO = new Audio('audios/dica1.7-po.mp3'), qm2DicaBO = new Audio('audios/dica1.7-bo.mp3');
+let qm2DicaVez = 0;   // as duas dicas das questões comuns se revezam
+const qm2R = [null,   // explicação por categoria (1=mono, 2=di, 3=tri, 4=tetra)
   new Audio('audios/dialogo1.7R1_v3.mp3'), new Audio('audios/dialogo1.7R2_v3.mp3'),   // (v1.303) voz 2
   new Audio('audios/dialogo1.7R3_v3.mp3'), new Audio('audios/dialogo1.7R4_v3.mp3')];
 // (v1.348) acerto das exceções, voz 2: um áudio por ácido e por vez (1ª, 2ª ou 3ª exceção acertada no quiz)
@@ -12274,7 +12277,7 @@ const QM2_EXC = [   // exceções: mostram a equação de ionização (o nº de 
   { f: 'H3PO2', cat: 1, exc: 'po2', eq: 'H<sub>3</sub>PO<sub>2</sub> &#8594; H<sup>+</sup> + H<sub>2</sub>PO<sub>2</sub><sup>&#8722;</sup>' },
   { f: 'H3BO3', cat: 1, exc: 'bo3', eq: 'H<sub>3</sub>BO<sub>3</sub> &#8594; H<sup>+</sup> + H<sub>2</sub>BO<sub>3</sub><sup>&#8722;</sup>' },
 ];
-let qm2Questoes = [], qm2Idx = 0, qm2Resp = false, qm2Acertos = 0, qm2Token = 0, qm2UltimaCerta = true;
+let qm2Questoes = [], qm2Idx = 0, qm2Resp = false, qm2Acertos = 0, qm2Token = 0;
 function qm2Sortear() {
   const emb = arr => arr.slice().sort(() => Math.random() - 0.5);
   const tri = emb(QM2_NORMAIS.filter(a => a.cat === 3)).slice(0, 1);
@@ -12302,8 +12305,9 @@ function iniciarQuizMini2() {
 }
 function qm2Mostrar(i) {
   qm2Idx = i; qm2Resp = false;
+  quizMini2El._erros = 0; quizMini2El._tok = (quizMini2El._tok || 0) + 1; DicaErro.tira();   // cada questão começa sem erros e sem dica
   $id('qm2Num').textContent = 'Questão ' + (i + 1);
-  quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
+  quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista'); });
   const q = qm2Questoes[i], fEl = $id('qm2Formula'), eEl = $id('qm2Eq');
   eEl.classList.remove('entra-esq', 'sai'); eEl.innerHTML = '';                          // equação escondida (reseta um push anterior)
   fEl.classList.remove('eq', 'sai', 'sai-dir', 'entra'); fEl.innerHTML = fmtFormula(q.f); // começa SEMPRE só com a fórmula
@@ -12322,40 +12326,44 @@ function qm2MostrarEquacao(q) {
   fEl.classList.remove('entra'); void fEl.offsetWidth; fEl.classList.add('sai-dir');
   eEl.innerHTML = q.eq; eEl.classList.remove('sai'); void eEl.offsetWidth; eEl.classList.add('entra-esq');
 }
+// (v1.351) errou: a questão não passa. A opção errada sai do jogo e o aluno tenta outra; o ponto só vale de primeira.
+// 1º erro: dica sem a resposta. 2º erro: a certa pulsa e a explicação toca (nas exceções, com a equação).
 function qm2Responder(cat) {
-  cortarAudiosQuiz();
-  if (qm2Resp || !quizMini2El.classList.contains('show')) return; qm2Resp = true;
-  const q = qm2Questoes[qm2Idx], certo = (cat === q.cat);
-  qm2UltimaCerta = certo;
-  quizMini2El.querySelectorAll('.qm2-opt').forEach(b => b.disabled = true);
-  quizMini2El.querySelector('.qm2-opt[data-cat="' + cat + '"]').classList.add(certo ? 'certo' : 'errado');
-  quizMini2El.querySelector('.qm2-opt[data-cat="' + q.cat + '"]').classList.add('certo');   // destaca a correta
-  let narr;
-  if (certo) {
-    qm2Acertos++; playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete();
-    narr = q.exc ? qm2ExcAudio[q.exc][qm2ExcAcertos++] : qmElogio();
-    tocarAudioQuiz(narr);
-    if (q.exc) qm2MostrarEquacao(q);   // revela a equação de ionização junto com o áudio
-  } else {
-    playSfx('error'); playSfx('lowscore');
-    narr = q.exc === 'po3' ? qm2WH3PO3 : (q.exc ? qm2WH3PO2BO3 : qm2R[q.cat]);
-    const nn = narr, tok = qm2Token, qq = q;
-    setTimeout(() => { if (tok === qm2Token) { tocarAudioQuiz(nn); if (qq.exc) qm2MostrarEquacao(qq); } }, 900);
+  const btn = quizMini2El.querySelector('.qm2-opt[data-cat="' + cat + '"]');
+  if (qm2Resp || btn.disabled || !quizMini2El.classList.contains('show')) return;
+  cortarAudiosQuiz(); vib18(10);
+  const q = qm2Questoes[qm2Idx], aberta = () => !qm2Resp && quizMini2El.classList.contains('show');
+  if (cat !== q.cat) {
+    quizErro(quizMini2El, btn, '.qm2-opt[data-cat="' + q.cat + '"]', q.exc ? (q.exc === 'bo3' ? qm2DicaBO : qm2DicaPO) : qm2Dicas[qm2DicaVez++ % 2], aberta);
+    if (quizMini2El._erros === 2) {
+      const tok = quizMini2El._tok = quizMini2El._tok + 1;
+      setTimeout(() => {
+        if (tok !== quizMini2El._tok || !aberta()) return;
+        DicaErro.toca(q.exc === 'po3' ? qm2WH3PO3 : (q.exc ? qm2WH3PO2BO3 : qm2R[q.cat]));
+        if (q.exc) qm2MostrarEquacao(q);
+      }, 900);
+    }
+    return;
   }
-  // (v1.350) quando o áudio acaba, a próxima questão entra sozinha, também nas exceções
-  qm2UmaVez(narr, qm2Depois, 25000);
+  qm2Resp = true; DicaErro.tira();
+  const deUma = !quizMini2El._erros;
+  quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { b.disabled = true; b.classList.remove('pista', 'treme'); });
+  btn.classList.add('certo');
+  if (deUma) qm2Acertos++;
+  playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete();
+  const narr = q.exc && deUma ? qm2ExcAudio[q.exc][qm2ExcAcertos++] : qmElogio();   // o elogio da exceção é de quem acerta de primeira
+  tocarAudioQuiz(narr);
+  if (q.exc && !$id('qm2Eq').innerHTML) qm2MostrarEquacao(q);   // revela a equação de ionização junto com o áudio
+  qm2UmaVez(narr, () => setTimeout(qm2Proceder, q.exc && !deUma ? 1500 : 0), 25000);   // a próxima entra sozinha (elogio curto: mais tempo pra ler a equação)
 }
 function qm2Proceder() {
+  if (!qm2Resp || !quizMini2El.classList.contains('show')) return;   // o quiz foi fechado no meio-tempo
   if (qm2Idx >= 7) { qm2FimQuiz(); return; }
   const atual = qm2Questoes[qm2Idx];
   const el = atual.exc ? $id('qm2Eq') : $id('qm2Formula');   // nas exceções quem está na tela é a equação
   el.classList.remove('entra', 'entra-esq'); void el.offsetWidth; el.classList.add('sai');
   const tok = qm2Token, prox = qm2Idx + 1, trans = qm2Trans(prox);
   setTimeout(() => { if (tok !== qm2Token) return; tocarAudioQuiz(trans); qm2Mostrar(prox); }, 520);   // áudio de transição junto com a entrada do novo exemplo
-}
-function qm2Depois() {
-  if (!qm2UltimaCerta) { const tok = qm2Token; setTimeout(() => { if (tok === qm2Token) qm2Proceder(); }, 1000); }   // 1s de delay depois do áudio de erro
-  else qm2Proceder();
 }
 function qm2FimQuiz() {
   quizMini2El.classList.remove('show');
@@ -12367,10 +12375,10 @@ function qm2FimQuiz() {
   if (nota >= 6) festaConfete();
 }
 function esconderQuizMini2() {
-  qm2Token++; veuQuiz(false);
+  qm2Token++; if (quizMini2El.classList.contains('show')) { quizMini2El._tok++; DicaErro.tira(); } veuQuiz(false);
   quizMini2El.setAttribute('aria-hidden', 'true'); quizMini2El.classList.remove('show');
   $id('qm2Fim').classList.remove('show');
-  qmElogios.concat([qmApplause, qm2WH3PO3, qm2WH3PO2BO3, qm2TransUltima], ...Object.values(qm2ExcAudio), qm2R.slice(1), qm2TransPool).forEach(pararAudioQuiz);
+  qmElogios.concat([qmApplause, qm2WH3PO3, qm2WH3PO2BO3, qm2TransUltima], ...Object.values(qm2ExcAudio), qm2Dicas, [qm2DicaPO, qm2DicaBO], qm2R.slice(1), qm2TransPool).forEach(pararAudioQuiz);
 }
 quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { const h = () => qm2Responder(parseInt(b.dataset.cat, 10)); b.addEventListener('click', h); b.addEventListener('pointerup', h); });
 $id('qm2Refazer').addEventListener('click', () => { const i = idxFaixa('dialogo1.7B'); if (i >= 0) tocarFaixa(i); });   // refaz o quiz 2

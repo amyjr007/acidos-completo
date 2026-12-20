@@ -1623,6 +1623,30 @@ var LEGENDAS = {
     [3.68, 7.84, "O H₃BO₃ também engana, mas é um monoácido."],
     [7.84, 8.64, "Parabéns!"]
   ],
+  "dica1.7-a": [
+    [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
+    [4.0, 6.88, "Aqui, todos eles são ionizáveis."],
+    [6.9, 7.95, "Tenta de novo!"]
+  ],
+  "dica1.7-b": [
+    [0, 1.2, "Ainda não!"],
+    [1.25, 4.45, "O nome vem do número de hidrogênios ionizáveis:"],
+    [4.5, 10.1, "mono é um, di é dois, tri é três e tetra é quatro."],
+    [10.15, 11.45, "Quantos tem nesse?"],
+    [11.48, 12.6, "Tenta de novo!"]
+  ],
+  "dica1.7-po": [
+    [0, 3.2, "Opa! Esse aí é uma das três exceções."],
+    [3.25, 8.0, "Lembra da estrutura dele: só saem os hidrogênios ligados ao oxigênio."],
+    [8.1, 9.1, "Quantos são?"],
+    [9.15, 10.25, "Tenta de novo!"]
+  ],
+  "dica1.7-bo": [
+    [0, 3.35, "Opa! Esse aí é uma das três exceções."],
+    [3.4, 6.98, "Lembra do boro: ele puxa o OH da água."],
+    [7.0, 9.35, "E aí, sobram quantos H⁺?"],
+    [9.4, 10.5, "Tenta de novo!"]
+  ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
     [5.44, 9.16, "Vou te dar três exceções importantes pra você ficar ligado:"],
