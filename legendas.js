@@ -1516,13 +1516,20 @@ var LEGENDAS = {
     [17.9, 21.95, "Vou deixar a fórmula aqui pra você ver como os hidrogênios estão ligados,"],
     [21.98, 26.2, "pra você ver que a lógica é a mesma do exemplo anterior."]
   ],
-  "dialogo1.7A3": [
-    [0.2, 4.0, "Por fim, o ácido bórico, H₃BO₃."],
-    [4.02, 5.8, "Olha a ionização dele!"],
-    [5.9, 8.0, "Também é um monoácido!"],
-    [8.4, 12.95, "Só pra fechar: é claro que existe uma explicação química pra essas exceções,"],
-    [13.0, 17.3, "mas o objetivo aqui é trabalhar com a regra, sem detalhar muito, tá bom?"],
-    [17.6, 20.37, "Vamos continuar com a classificação dos ácidos."]
+  "dialogo1.7A3_v2": [
+    [0, 4.0, "Por fim, o ácido bórico, H₃BO₃."],
+    [4.05, 7.1, "Olha a ionização dele!"],
+    [7.3, 9.4, "Também é um monoácido!"],
+    [9.55, 11.65, "Mas aqui tem uma pegadinha."],
+    [11.7, 14.5, "Olha a estrutura dele."],
+    [15.3, 19.15, "Perceba que os três hidrogênios estão ligados a oxigênios!"],
+    [19.2, 23.7, "Pela regra, ele devia ser um triácido, certo? Mas não é."],
+    [23.85, 26.1, "É que o boro é um caso especial."],
+    [26.15, 32.5, "Em vez de soltar um hidrogênio, ele \"puxa\" um pedacinho da água, o OH."],
+    [33.5, 37.5, "E, com isso, sobra o H⁺ da água, solto na solução."],
+    [37.53, 42.2, "Ou seja, o H⁺ que aparece nem é do ácido: vem da água!"],
+    [42.7, 46.1, "Como sai um H⁺ só, ele é um monoácido."],
+    [46.13, 47.6, "Sacou?"]
   ],
   "dialogo1.7A_v2": [
     [0.0, 5.44, "Só um alerta: nem sempre todos os hidrogênios da fórmula são ionizáveis!"],
