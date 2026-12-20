@@ -1489,15 +1489,17 @@ var LEGENDAS = {
     [36.8, 39.2, "Com esses você precisa tomar cuidado."],
     [39.36, 40.0, "Quer ver?"]
   ],
-  "dialogo1.7A1": [
-    [0, 3.1, "Vamo começar pelo H₃PO₃."],
-    [3.6, 7.0, "Perceba, ele tem três hidrogênios na fórmula."],
-    [7.1, 10.45, "Mas, se você pesquisar a equação de ionização dele,"],
-    [10.5, 13.7, "percebe que só dois hidrogênios são ionizáveis."],
-    [13.73, 15.6, "Olha!"],
-    [16.8, 19.1, "Ou seja, ele é um diácido,"],
-    [19.1, 21.8, "apesar de ter três hidrogênios na fórmula."],
-    [21.85, 23.0, "Sacou?!"]
+  "dialogo1.7A1_v2": [
+    [0, 3.08, "Vamo começar pelo H₃PO₃."],
+    [3.73, 7.36, "Perceba, ele tem três hidrogênios na fórmula, logo,"],
+    [7.4, 10.48, "um aluno desavisado o chamaria de triácido, certo?"],
+    [11.12, 11.87, "Errado!"],
+    [12.6, 15.36, "Se você pesquisar a equação de ionização dele,"],
+    [15.41, 19.8, "vai descobrir que, dos três, só dois hidrogênios são ionizáveis."],
+    [19.92, 20.41, "Olha aqui."],
+    [23.04, 25.84, "Ora, se tem dois hidrogênios ionizáveis, ele é um di… ácido,"],
+    [26.04, 30.48, "apesar de ter três hidrogênios na fórmula."],
+    [30.6, 31.04, "Sacou?!"]
   ],
   "dialogo1.7A1B": [
     [0, 3.6, "Antes de seguir, deixa eu te mostrar por que isso acontece."],

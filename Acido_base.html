@@ -2088,6 +2088,12 @@
     font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; white-space: nowrap;
     font-size: .6em; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
   }
+  /* (v1.363) o "triácido" errado do H₃PO₃: riscado de vermelho e depois sai */
+  #cena17 .c17-efalso { transition: opacity .5s ease, color .3s ease; }
+  #cena17 .c17-efalso.riscado { color: #ff8a8a; }
+  #cena17 .c17-efalso::after { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: .16em; border-radius: .08em; background: #ff3b3b; box-shadow: 0 0 6px rgba(255, 59, 59, .8); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease-out; }
+  #cena17 .c17-efalso.riscado::after { transform: scaleX(1); }
+  #cena17 .c17-efalso.sai { opacity: 0; }
   /* ---- Quiz rápido (hidrácido x oxiácido) entre 1.6 e 1.7 ---- */
   #quizMini { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; }
   #quizMini.show { display: block; }   /* escondido = display:none -> some do hit-test (não intercepta outro quiz) */
@@ -2609,7 +2615,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.362.0</div>
+<div id="versao">v1.363.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6381,7 +6387,7 @@ const FAIXAS = [
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
   { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73_v3.mp3',  titulo: 'Diálogo 1.73', toque: true },
   { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A_v4.mp3', titulo: 'Diálogo 1.7A', ok: true },   // (v1.341) desmembrado: 1.7A (alerta, termina no OK), 1.7A1 (H₃PO₃) e 1.7A2 (H₃PO₂ e H₃BO₃)
-  { id: 'dialogo1.7A1', arquivo: 'audios/dialogo1.7A1.mp3', titulo: 'Diálogo 1.7A1', toque: true },
+  { id: 'dialogo1.7A1', arquivo: 'audios/dialogo1.7A1_v2.mp3', titulo: 'Diálogo 1.7A1', toque: true },
   { id: 'dialogo1.7A1B', arquivo: 'audios/dialogo1.7A1B.mp3', titulo: 'Diálogo 1.7A1B', toque: true },   // (v1.342) por que o H₃PO₃ é diácido (tela escura, moléculas)
   { id: 'dialogo1.7A2', arquivo: 'audios/dialogo1.7A2_v3.mp3', titulo: 'Diálogo 1.7A2', toque: true },   // (v1.343) regravado: só o H₃PO₂, com a fórmula estrutural no fim
   { id: 'dialogo1.7A3', arquivo: 'audios/dialogo1.7A3_v2.mp3', titulo: 'Diálogo 1.7A3', toque: true },   // (v1.345) H₃BO₃: a pegadinha do boro, com a estrutura
@@ -6955,15 +6961,19 @@ const EVENTOS = {
     { t: 33.04, fn: () => c17aEntra(1) },                          // "o agá três pê ó dois"
     { t: 34.8, fn: () => c17aEntra(2) },                           // "e o agá três bê ó três"
   ]),
-  'dialogo1.7A1': () => rodarStory([
+  'dialogo1.7A1': () => rodarStory([   // (v1.363) tempos do dialogo1.7A1_v2 (com 2 s de silêncio depois de "Olha aqui.", para a equação se escrever)
     { t: 0.0,  fn: () => c17aPronto(0) },
-    { t: 1.0,  fn: () => c17aAcende(1) },                          // "pelo agá três pê ó três": os outros dois escurecem
-    { t: 4.95, fn: () => c17Maior('eacH0') },                      // "três hidrogênios na fórmula": cresce o H₃
-    { t: 7.1,  fn: () => c17Normal('eacH0') },
-    { t: 14.1, fn: () => c17aEscreve(0, 14.1, 15.6) },             // depois de "Olha!": no silêncio (14,0 a 16,8 s) a equação se escreve
-    { t: 15.75, fn: () => c17aBrilha(0) },                         // e o 2H⁺ cresce com brilho
-    { t: 18.2, fn: () => c17aNome(0, 18.2, 18.8) },                // "diácido"
-    { t: 22.3, fn: () => c17aFeito(0) },                           // (v1.343) o 2H⁺ só volta ao normal no fim do áudio
+    { t: 1.08, fn: () => c17aAcende(1) },                          // "pelo agá três pê ó três": os outros dois escurecem
+    { t: 5.04, fn: () => c17Maior('eacH0') },                      // "três hidrogênios na fórmula": cresce o H₃
+    { t: 6.8,  fn: () => c17Normal('eacH0') },                     // "logo"
+    { t: 9.36, fn: () => c17aFalso(0, 9.36, 10.08) },              // "triácido": o nome se escreve, como os outros
+    { t: 11.12, fn: () => c17aRisca(0) },                          // "Errado!": risca de vermelho o "triácido"
+    { t: 20.45, fn: () => c17aEscreve(0, 20.45, 22.1) },           // depois de "Olha aqui.": no silêncio (20,3 a 23,0 s) a equação se escreve
+    { t: 22.2, fn: () => c17aBrilha(0) },                          // e o 2H⁺ cresce com brilho
+    { t: 23.04, fn: () => c17aFalsoSai(0) },                       // "Ora": o "triácido" riscado sai
+    { t: 24.56, fn: () => c17aNomeParte(0, 0, 2, 24.56, 25.12) },  // "di…"
+    { t: 25.28, fn: () => c17aNomeParte(0, 2, 7, 25.28, 25.84) },  // "ácido"
+    { t: 30.9, fn: () => c17aFeito(0) },                           // o 2H⁺ só volta ao normal no fim do áudio
   ]),
   'dialogo1.7A1B': () => rodarStory([   // (v1.342) a tela escurece e a estrutura do H₃PO₃ explica o diácido (os tempos da animação estão em _ligFosforoso)
     { t: 0.0,  fn: () => { c17aPronto(1); c17aAcende(1); $id('veuTut').classList.add('on'); ligEntrar(0, _ligFosforoso); } },
@@ -11888,7 +11898,7 @@ function esconderCena17() {
 // ---- dialogo1.7A: alerta + 3 exceções (H3PO3, H3BO3, H3PO2) ----
 // ordem na tela (de cima pra baixo), a mesma da fala: 0=H3PO3, 1=H3PO2, 2=H3BO3
 const C17_EXC = [
-  { hp: 'H<sub>3</sub>', rest: 'PO<sub>3</sub>', h: '2H<sup>+</sup>', an: 'HPO<sub>3</sub><sup>2&#8722;</sup>',             pre: 'di' },    // H3PO3 diácido
+  { hp: 'H<sub>3</sub>', rest: 'PO<sub>3</sub>', h: '2H<sup>+</sup>', an: 'HPO<sub>3</sub><sup>2&#8722;</sup>',             pre: 'di', falso: 'tri' },    // H3PO3 diácido (v1.363: antes, o "triácido" errado, riscado)
   { hp: 'H<sub>3</sub>', rest: 'PO<sub>2</sub>', h: 'H<sup>+</sup>',  an: 'H<sub>2</sub>PO<sub>2</sub><sup>&#8722;</sup>', pre: 'mono' },  // H3PO2 monoácido
   { hp: 'H<sub>3</sub>', rest: 'BO<sub>3</sub>', h: 'H<sup>+</sup>',  an: 'H<sub>2</sub>BO<sub>3</sub><sup>&#8722;</sup>', pre: 'mono' },  // H3BO3 monoácido
 ];
@@ -11898,6 +11908,7 @@ function c17aMontar() {
       '<span class="c17-eac" data-k="eac' + i + '">' +
         '<span class="c17-eacH" data-k="eacH' + i + '">' + e.hp + '</span>' + e.rest +
         '<span class="c17-elab">' + c17Letras(e.pre + 'ácido') + '</span>' +
+        (e.falso ? '<span class="c17-elab c17-efalso">' + c17Letras(e.falso + 'ácido') + '</span>' : '') +
       '</span>' +
       '<span class="c17-eseta"><span class="c17-arrow">' + c17Letras('&#8594;') + '</span><span class="c17-eagua">' + c17Letras('H<sub>2</sub>O') + '</span></span>' +
       '<span class="c17-eh" data-k="eh' + i + '">' + c17Letras(e.h) + '</span>' +
@@ -11911,14 +11922,19 @@ const C17A_EQ = '.c17-eseta .c17-l, .c17-eh .c17-l, .c17-eplus .c17-l, .c17-ean 
 // os três ácidos já na tela, com as n primeiras equações e nomes prontos (começo do 1.7A1, 1.7A2 e 1.7A3)
 function c17aPronto(n) {
   c17aIniciar(); c17aAlerta(); c17aExcecoes();
-  C17_EXC.forEach((e, i) => { $id('c17ExcEqs').children[i].classList.add('na-tela'); if (i < n) c17aLinha(i, '.c17-l').forEach(l => l.classList.remove('off')); });
+  C17_EXC.forEach((e, i) => { $id('c17ExcEqs').children[i].classList.add('na-tela'); if (i < n) { c17aLinha(i, '.c17-l').forEach(l => l.classList.remove('off')); c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('sai')); } });
 }
 function c17aEntra(i) { $id('c17ExcEqs').children[i].classList.add('na-tela', 'entra'); }                              // o ácido i entra (dramático)
 function c17aAcende(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i >= n)); }     // as n primeiras acesas, as outras escuras
 function c17aSo(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i !== n)); }     // só a linha n acesa
 function c17aAnion(i, escala) { c17aLinha(i, '.c17-ean')[0].style.transform = 'scale(' + escala + ')'; }
 function c17aEscreve(i, t0, t1) { c17Digita(c17aLinha(i, C17A_EQ), t0, t1); }
-function c17aNome(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab .c17-l'), t0, t1); }
+function c17aNome(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab:not(.c17-efalso) .c17-l'), t0, t1); }
+// (v1.363) o nome em partes (letras a..b-1), o nome errado ("triácido") que se escreve, é riscado de vermelho e sai
+function c17aNomeParte(i, a, b, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab:not(.c17-efalso) .c17-l').slice(a, b), t0, t1); }
+function c17aFalso(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-efalso .c17-l'), t0, t1); }
+function c17aRisca(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('riscado')); }
+function c17aFalsoSai(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('sai')); }
 function c17aBrilha(i) { const e = c17q('eh' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
 function c17aFeito(i) { c17Normal('eh' + i); c17q('eh' + i).classList.remove('brilha'); }   // o nome não cresce (v1.343)
 // t0: prepara a cena (garante as 4 equações do 1.7 visíveis) e monta as exceções escondidas
