@@ -1629,28 +1629,28 @@ var LEGENDAS = {
   "excelente!": [
     [0, 1.18, "Excelente!"]
   ],
-  "dialogo1.8_v2": [
-    [0, 3.93, "Muito bem, vamos ver outra forma de classificar os ácidos."],
-    [3.96, 7.45, "Por exemplo, podemos classificá-los pela força deles."],
-    [7.48, 12.2, "Ou seja, saber se um ácido é fraco, forte ou moderado."],
-    [12.5, 15.53, "Mas antes, vamos tirar logo uma coisa do caminho:"],
-    [15.56, 20.52, "a força de um ácido NÃO tem nada a ver com o poder de corrosão dele."],
-    [20.56, 26.25, "Um ácido ser forte ou fraco não quer dizer que ele seja mais ou menos corrosivo."],
-    [26.3, 29.4, "A força de um ácido tem a ver com a facilidade"],
-    [29.4, 32.3, "com que ele se ioniza na água, liberando H⁺."],
-    [32.55, 35.53, "Entenda assim: pra mesma quantidade de ácido,"],
-    [35.56, 39.8, "quanto mais H⁺ ele libera, mais forte será esse ácido."],
-    [39.83, 41.2, "Sacou?!"]
+  "dialogo1.8_v3": [
+    [0, 3.7, "Muito bem, vamos ver outra forma de classificar os ácidos."],
+    [3.73, 7.3, "Por exemplo, podemos classificá-los pela força deles."],
+    [7.33, 12.0, "Ou seja, saber se um ácido é fraco, forte ou moderado."],
+    [12.5, 15.45, "Mas antes, vamos tirar logo uma coisa do caminho:"],
+    [15.48, 20.93, "a força de um ácido NÃO tem nada a ver com o nível de periculosidade dele."],
+    [20.96, 26.6, "Um ácido ser forte ou fraco não quer dizer que ele seja mais ou menos perigoso."],
+    [27.1, 29.87, "A força de um ácido tem a ver com a facilidade"],
+    [29.9, 33.1, "com que ele se ioniza na água, liberando H⁺."],
+    [33.8, 36.8, "Entenda assim: “Pra mesma quantidade de ácido,"],
+    [36.84, 41.35, "quanto mais H⁺ ele libera, mais forte será esse ácido.”"],
+    [41.4, 41.92, "Sacou?!"]
   ],
-  "dialogo1.81_v2": [
-    [0, 2.6, "Certo, deixa eu te mostrar isso na prática."],
-    [3.3, 7.4, "Olhe estes dois ácidos aqui na nossa bancada: o ácido clorídrico"],
-    [7.44, 12.0, "e o ácido isociânico, os dois puros, cada um no seu recipiente."],
-    [12.5, 16.95, "Agora vem a ideia-chave: quando colocamos um ácido desses na água,"],
-    [17.0, 19.2, "nem todas as moléculas se ionizam!"],
-    [19.25, 20.1, "Quer ver?!"],
-    [20.45, 22.95, "Vamos começar pelo ácido isociânico."],
-    [23.0, 25.36, "Pegue a pipeta aí e encha com o ácido!"]
+  "dialogo1.81_v3": [
+    [0, 2.95, "Certo, deixa eu te mostrar isso na prática."],
+    [3.45, 7.47, "Olhe estes dois ácidos aqui na nossa bancada: o ácido clorídrico"],
+    [7.5, 12.4, "e o ácido isociânico, os dois puros, cada um no seu recipiente."],
+    [12.9, 17.3, "Agora vem a ideia-chave: quando colocamos um ácido desses na água,"],
+    [17.33, 19.6, "nem todas as moléculas se ionizam!"],
+    [19.65, 20.4, "Quer ver?!"],
+    [20.9, 23.5, "Vamos começar pelo ácido isociânico."],
+    [23.53, 25.84, "Pegue a pipeta aí e encha com o ácido!"]
   ],
   "dica1.7-a": [
     [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
@@ -1730,26 +1730,28 @@ var LEGENDAS = {
     [55.2, 58.88, "Quer ver?! Vamos começar pelo ácido isociânico."],
     [58.88, 61.8, "Pegue a pipeta aí e encha com o ácido!"]
   ],
-  "dialogo1.8A_v3": [
-    [0, 2.7, "Pronto! Agora, só um detalhe:"],
-    [2.74, 7.85, "considere que cada sugada da pipeta pega só 100 moléculas do ácido puro."],
-    [7.9, 12.55, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
-    [12.58, 16.3, "mas, como isso é uma simulação, a gente pode fazer assim, certo?!"],
-    [17.05, 20.56, "Enfim… Vai lá! Coloca essas 100 moléculas na água!"]
+  "dialogo1.8A_v4": [
+    [0, 2.8, "Pronto! Agora, só um detalhe:"],
+    [2.83, 7.9, "considere que cada sugada da pipeta pega só 100 moléculas do ácido puro."],
+    [7.95, 12.65, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
+    [12.7, 17.55, "mas, como isso é uma simulação, a gente pode fazer essa consideração, certo?!"],
+    [17.58, 21.04, "Enfim… Vai lá! Coloca essas 100 moléculas na água!"]
   ],
-  "dialogo1.8B_v3": [
-    [0, 1.6, "Olha só que legal…"],
-    [1.63, 5.25, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
-    [5.28, 8.5, "só 3 se ionizaram e liberaram H⁺!"],
-    [8.9, 13.6, "Ou seja, o grau de ionização desse ácido é de apenas 3%."],
-    [13.63, 15.3, "Isso é pouquíssimo!"],
-    [15.7, 20.7, "Um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
-    [21.1, 24.25, "Agora, olha que curioso: apesar de fraco,"],
-    [24.28, 28.83, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
-    [28.87, 31.13, "Isso reforça o que eu falei lá no início:"],
-    [31.15, 35.8, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
-    [35.83, 38.1, "e não com o quanto ele é corrosivo!"],
-    [38.12, 39.2, "Lembre-se disso."]
+  "dialogo1.8B_v4": [
+    [0, 1.85, "Olha só que legal…"],
+    [1.88, 5.65, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
+    [5.68, 9.0, "só 3 se ionizaram e liberaram H⁺!"],
+    [9.4, 14.75, "Ou seja, o grau de ionização desse ácido, representado pela letra grega “alfa” aqui,"],
+    [15.0, 16.8, "é de 3 em 100."],
+    [16.85, 19.4, "Ou seja, é de apenas 3%."],
+    [19.43, 20.9, "Isso é pouquíssimo!"],
+    [21.4, 27.8, "Pelo critério químico, um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
+    [28.2, 31.48, "Agora, olha que curioso: apesar de fraco,"],
+    [31.5, 36.28, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
+    [36.3, 38.65, "Isso reforça o que eu falei lá no início:"],
+    [38.67, 43.4, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
+    [43.45, 46.1, "e não com o grau de periculosidade dele!"],
+    [46.14, 47.2, "Lembre-se disso."]
   ],
   "dialogo1.8C_v2": [
     [0.0, 3.44, "Muito bem, agora vamos pro ácido clorídrico."],
