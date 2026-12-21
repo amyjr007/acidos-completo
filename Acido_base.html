@@ -2631,7 +2631,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.372.0</div>
+<div id="versao">v1.373.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7080,13 +7080,13 @@ const EVENTOS = {
   ]),
   'dialogo1.8C':  () => rodarStory([
     { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
-    { t: 0.0,  fn: c18cCena },                                    // câmera + escurece o vidro de HNCO em fade
+    { t: 0.0,  fn: () => { c18Retomar('C'); c18cCena(); } },   // (v1.373) recarregou a página aqui: remonta a bancada                                    // câmera + escurece o vidro de HNCO em fade
     { t: 1.0,  fn: c18cPiscaAgua },                               // a água pisca (fade out/in) e reaparece sem os 3 H+
     { t: 12.0, fn: c18cMontar },                                  // aparato (HCl -> água) em fade in + arma a válvula
     { t: 15.9, fn: c18cDica },                                    // dedinho apertando o botão (válvula) — fica 2s e some
   ]),
   'dialogo1.8D':  () => rodarStory([   // (v1.372) regravado (dialogo1.8D_v3): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
-    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18LupaEntrar('HCl'); } },   // a lupa entra em fade, vazia
+    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18Retomar('D'); c18LupaEntrar('HCl'); } },   // (v1.373) recarregou a página aqui: remonta a bancada   // a lupa entra em fade, vazia
     { t: 1.0,  fn: c18LupaIons },                                      // 1 s depois: as moléculas e os íons, todos de uma vez
     { t: 2.04, fn: () => lupaBrilho(true) },                           // "a quantidade de H⁺": os H⁺ brilham e os outros escurecem
     { t: 8.8,  fn: () => lupaBrilho(false) },                          // "Vamos aos números"
@@ -12130,7 +12130,12 @@ const CAM_18PC = { theta: -0.002, phi: 1.534, dist: 16.82, target: [0.64, 5.97, 
 function c18Retomar(etapa) {
   const hnco = acidos18.find(a => a.name === 'HNCO');
   if (hnco && hnco.beaker.visible) return;   // caminho normal: a bancada já está ali
-  c18Pronto(); c18Acidos(); c18EscurecerHCl(); focoExperimento(true, 0);
+  c18Pronto(); c18Acidos(); focoExperimento(true, 0);
+  if (etapa === 'A' || etapa === 'B') c18EscurecerHCl();
+  else {   // (v1.373) 1.8C/1.8D: o HNCO escurecido e o HCl é o analisado
+    escurecerBeakerFade(hnco.beaker, true, 0, 0.1);
+    if (etapa === 'D') { if (!aparato18) { aparato18 = makeAparato(); scene.add(aparato18); } aparato18.visible = true; c18cArmado = false; limparHmais(); c18ZoomAguaJa(); }
+  }
   if (etapa === 'A') { c18PipetaInterativa(); pipFill = pipTargetFill = 1; escurecerBeakerFade(pipette, true, 0); $id('playBtn').style.display = ''; }   // cheia; o fim do 1.8A libera
   else {   // já pingou: a pipeta não volta; o 1.8B segue com a lupa
     cena18Pipeta = true; pip18Ativo = true; pipReagentes = acidos18; pipAguaX = bench18.find(it => it.water).beaker.position.x;
@@ -12257,6 +12262,7 @@ function c18cValvulaPress() {
   setTimeout(() => { limparHmais(); c18ZoomAgua(); }, 4000);   // (v1.372) os H⁺ não aparecem mais na água: no 1.8D eles são vistos pela lupa; a câmera já se aproxima da água (como no 1.8B)
   setTimeout(() => c18Dialogo18D(), 6000);                            // 1.8D atrasado +2s (2s depois dos H+)
 }
+function c18ZoomAguaJa() { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, false); }   // (v1.373) recarregou no 1.8D: já no zoom
 function c18ZoomAgua() { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); }   // o mesmo zoom do 1.8B
 function c18Dialogo18D() { tocarFaixaSuave('dialogo1.8D'); }
 // 1.8D t22: somem as vidrarias dos ácidos (balão de HCl + béquer de HNCO) e o aparato
