@@ -1885,16 +1885,20 @@
   #cena18 #c18iLista .c18i-tit,
   #cena18 #c18iLista .c18i-sub { font-size: 1.3em; }
   #cena18 #c18iLista #c18iMod,
-  #cena18 #c18iLista #c18iFracos { margin-top: .78em; }
-  /* (v1.403) tela larga: fortes e moderado à esquerda, fracos à direita (numa coluna só, os últimos saíam da tela) */
-  @media (orientation: landscape) {
-    #cena18 #c18iLista { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; column-gap: 3.4em; font-size: clamp(13px, 3.7vh, 30px); }
-    #cena18 #c18iLista > * { grid-column: 1; }
+  #cena18 #c18iLista #c18iFracos { margin-top: .45em; }
+  /* (v1.409) frascos com etiqueta (fórmula + nome), fotografados do mesmo frasco 3D da estante */
+  #cena18 #c18iLista .c18i-frs { display: flex; justify-content: center; gap: .1em; margin-top: .1em; }
+  #cena18 #c18iLista .fr { display: block; }
+  #cena18 #c18iLista .fr img { display: block; height: clamp(60px, 11vh, 130px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+  @media (orientation: landscape) {   /* tela larga: os três grupos lado a lado */
+    #cena18 #c18iLista { display: grid; grid-template-columns: auto auto auto; justify-content: center; justify-items: center; column-gap: 2.2em; row-gap: .3em; font-size: clamp(13px, 3.7vh, 30px); }
     #cena18 #c18iLista > #c18iTit { grid-column: 1 / -1; }
-    #cena18 #c18iLista > #c18iFracos, #cena18 #c18iLista > #c18iFracos ~ * { grid-column: 2; }
-    #cena18 #c18iLista #c18iFortes, #cena18 #c18iLista #c18iFracos { grid-row: 2; margin-top: .22em; }
-    #c18iFracos + * { grid-row: 3; } #c18iFracos + * + * { grid-row: 4; } #c18iFracos + * + * + * { grid-row: 5; } #c18iFracos + * + * + * + * { grid-row: 6; }
-    #cena18 #c18iLista #c18iMod { grid-row: 7; margin-top: 0; } #c18iMod + * { grid-row: 8; }
+    #cena18 #c18iLista #c18iMod, #cena18 #c18iLista #c18iFracos { margin-top: .22em; }
+    #cena18 #c18iLista > :nth-child(2), #cena18 #c18iLista > :nth-child(3) { grid-column: 1; }
+    #cena18 #c18iLista > :nth-child(4), #cena18 #c18iLista > :nth-child(5) { grid-column: 2; }
+    #cena18 #c18iLista > :nth-child(6), #cena18 #c18iLista > :nth-child(7) { grid-column: 3; }
+    #cena18 #c18iLista > :nth-child(2n) { grid-row: 2; } #cena18 #c18iLista > :nth-child(2n+3) { grid-row: 3; }
+    #cena18 #c18iLista .fr img { height: clamp(64px, min(18vh, 11vw), 170px); }
   }
   body:has(#c18iFracos.show) #toqueTela span { bottom: calc(62px + env(safe-area-inset-bottom)); }   /* a lista cheia desce até perto do convite */
   /* 1.8J (oxiácidos): mesma escala do 1.8I */
@@ -2710,7 +2714,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.408.0</div>
+<div id="versao">v1.409.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3095,16 +3099,11 @@
   <div class="c18i-lista" id="c18iLista">
     <div class="c18i-tit" id="c18iTit">Hidrácidos</div>
     <div class="c18i-sub" id="c18iFortes">Fortes:</div>
-    <div class="c18i-lin"><span class="n" id="c18iN1">Ácido Clorídrico</span><span class="f" id="c18iF1">HCl</span></div>
-    <div class="c18i-lin"><span class="n" id="c18iN2">Ácido Bromídrico</span><span class="f" id="c18iF2">HBr</span></div>
-    <div class="c18i-lin"><span class="n" id="c18iN3">Ácido Iodídrico</span><span class="f" id="c18iF3">HI</span></div>
+    <div class="c18i-frs"><span class="fr" id="c18iN1" data-f="HCl" data-n="ác. clorídrico"></span><span class="fr" id="c18iN2" data-f="HBr" data-n="ác. bromídrico"></span><span class="fr" id="c18iN3" data-f="HI" data-n="ác. iodídrico"></span></div>
     <div class="c18i-sub" id="c18iMod">Moderado:</div>
-    <div class="c18i-lin"><span class="n" id="c18iN4">Ácido Fluorídrico</span><span class="f" id="c18iF4">HF</span></div>
+    <div class="c18i-frs"><span class="fr" id="c18iN4" data-f="HF" data-n="ác. fluorídrico"></span></div>
     <div class="c18i-sub" id="c18iFracos">Fracos:</div>
-    <div class="c18i-lin"><span class="n" id="c18iN5">Ácido Sulfídrico</span><span class="f" id="c18iF5">H<sub>2</sub>S</span></div>
-    <div class="c18i-lin"><span class="n" id="c18iN6">Ácido Cianídrico</span><span class="f" id="c18iF6">HCN</span></div>
-    <div class="c18i-lin"><span class="n" id="c18iN7">Ácido Selenídrico</span><span class="f" id="c18iF7">H<sub>2</sub>Se</span></div>
-    <div class="c18i-lin"><span class="n" id="c18iN8">Ácido Telurídrico</span><span class="f" id="c18iF8">H<sub>2</sub>Te</span></div>
+    <div class="c18i-frs"><span class="fr" id="c18iN5" data-f="H2S" data-n="ác. sulfídrico"></span><span class="fr" id="c18iN6" data-f="HCN" data-n="ác. cianídrico"></span><span class="fr" id="c18iN7" data-f="H2Se" data-n="ác. selenídrico"></span><span class="fr" id="c18iN8" data-f="H2Te" data-n="ác. telurídrico"></span></div>
   </div>
   <!-- 1.8J: regra dos oxiácidos (entra no lugar dos hidrácidos) -->
   <div class="c18i-lista" id="c18jLista">
@@ -7329,22 +7328,18 @@ const EVENTOS = {
     { t: 15.76, fn: c18hCameraESai },                                  // fim de "fórmula do ácido!": a câmera vira pro quadro; ao terminar, o aparelho some
   ]),
   'dialogo1.8I':  () => rodarStory([   // (v1.403) regravado
-    { t: 0.0,   fn: c18iPreparar },                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
+    { t: 0.0,   fn: () => { c18iPreparar(); c18iFotos(); } },   // (v1.409) + fotos dos frascos                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
     { t: 5.36,  fn: () => c18eTabShow('c18iTit') },      // "hidrácidos": título amarelo embaixo do "c)"
     { t: 7.36,  fn: () => c18eTabShow('c18iFortes') },   // "Os fortes primeiro"
     { t: 9.68,  fn: () => c18eTabShow('c18iN1') },       // "ácido clorídrico"
-    { t: 11.08, fn: () => c18eTabShow('c18iF1') },       // "agá cê éli"
     { t: 12.32, fn: () => c18eTabShow('c18iN2') },       // "ácido bromídrico"
-    { t: 13.68, fn: () => c18eTabShow('c18iF2') },       // "agá bê érri"
     { t: 15.04, fn: () => c18eTabShow('c18iN3') },       // "ácido iodídrico"
-    { t: 16.6,  fn: () => c18eTabShow('c18iF3') },       // "agá í"
     { t: 21.3,  fn: () => toqueNoMeio(21.85) },          // silêncio depois de "que conhecemos": espera o toque na tela
     { t: 22.96, fn: () => c18eTabShow('c18iMod') },      // "moderados"
     { t: 27.44, fn: () => c18eTabShow('c18iN4') },       // "ácido fluorídrico"
-    { t: 28.92, fn: () => c18eTabShow('c18iF4') },       // "agá éfi"
     { t: 41.05, fn: () => toqueNoMeio(41.55) },          // silêncio depois de "corrosão": espera o toque na tela
     { t: 43.12, fn: () => c18eTabShow('c18iFracos') },   // "fracos"
-    { t: 47.68, fn: () => ['c18iN5', 'c18iF5', 'c18iN6', 'c18iF6', 'c18iN7', 'c18iF7', 'c18iN8', 'c18iF8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
+    { t: 47.68, fn: () => ['c18iN5', 'c18iN6', 'c18iN7', 'c18iN8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
   ]),
   'dialogo1.8J':  () => rodarStory([
     { t: 0.0,  fn: c18jPreparar },                                    // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
@@ -7684,6 +7679,38 @@ function dialogo4Some() {
   ['c3aOpcoes', 'c3bOpcoes'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
   const b = $id('c19bOxi'); if (b) b.classList.remove('show');
   setTimeout(() => { if (typeof c3NomeReset === 'function') c3NomeReset(); }, 600);   // limpa o texto dos nomes depois do fade
+}
+// (v1.409) foto de um frasco 3D da estante (etiqueta com fórmula e nome) num PNG transparente, pra usar no quadro
+const _fotoFr = {};
+function fotoFrasco(f, nome, cor = 0xf4e6b0) {
+  if (_fotoFr[f]) return _fotoFr[f];
+  const W = 400, H = 500, fr = frascoComRotulo(f, nome, cor, { liquido: true, nivel: 0.68, tampa: matMadeiraEsc });
+  const cena = new THREE.Scene(); cena.environment = scene.environment;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x4a554a, 1.0));
+  const sol = new THREE.DirectionalLight(0xffffff, 0.75); sol.position.set(8, 7, 4); cena.add(sol);
+  cena.add(fr);
+  const box = new THREE.Box3().setFromObject(fr), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const cam = new THREE.PerspectiveCamera(20, W / H, 0.1, 200), d = (sz.y * 0.56) / Math.tan(10 * Math.PI / 180);
+  cam.position.set(c.x + d, c.y + sz.y * 0.1, c.z); cam.lookAt(c);
+  const rt = new THREE.WebGLRenderTarget(W, H), ant = renderer.getRenderTarget(), cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(cena, cam);
+  const px = new Uint8Array(W * H * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, H, px);
+  renderer.setRenderTarget(ant); renderer.setClearColor(cc, ca); rt.dispose();
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), im = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // vira de cabeça pra cima e desfaz a pré-multiplicação do alfa
+    const o = ((H - 1 - y) * W + x) * 4, q = (y * W + x) * 4, a = px[o + 3];
+    if (!a) continue;
+    im.data[q] = Math.min(255, px[o] * 255 / a); im.data[q + 1] = Math.min(255, px[o + 1] * 255 / a); im.data[q + 2] = Math.min(255, px[o + 2] * 255 / a); im.data[q + 3] = a;
+  }
+  g.putImageData(im, 0, 0);
+  return (_fotoFr[f] = cv.toDataURL('image/png'));
+}
+function c18iFotos() {
+  $id('c18iLista').querySelectorAll('.fr').forEach(el => {
+    if (el.firstChild) return;
+    const img = new Image(); img.alt = el.dataset.f; img.src = fotoFrasco(el.dataset.f, el.dataset.n, el.dataset.f === 'HBr' ? 0xf3e3b5 : 0xf4e6b0); el.appendChild(img);
+  });
 }
 function c18iSome() { const li = $id('c18iLista'); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // lista dos hidrácidos sai em fade
 // Pulo direto pro 1.8I pelo sumário (item 19): reconstrói a cena como no fim do 1.8H — título + "c)" na tela,
