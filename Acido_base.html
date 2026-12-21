@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.398.0</div>
+<div id="versao">v1.399.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5370,6 +5370,7 @@ function atualizarLampada18e() {   // circuito fechado (fonte ligada + eletrodos
   if (c18g3Armado) {   // primeira vez que a lâmpada acende após a escolha -> 1.8G3 (1s de respiro)
     c18g3Armado = false;
     const g3 = lamp18Forca >= 0.75 ? 'dialogo1.8G3forte' : 'dialogo1.8G3fraco';   // (v1.396) a fala depende da força do 1º ácido aceso
+    c18gG3Var = g3; c18gG3Ac = c18gAcAtual;   // guarda a cena, pro ↻ refazer a comparação
     setTimeout(() => { if (typeof tocarFaixaSuave === 'function') tocarFaixaSuave(g3); }, 1000);
   }
 }
@@ -5417,7 +5418,9 @@ function c18gEleClick() {
 // carrossel do 1.8G1: troca só o líquido do teste. O béquer atual sai em fade e entra um novo com a
 // etiqueta da fórmula. Se o suporte estiver abaixado, ele CONTINUA mergulhado (não reseta mais a máquina):
 // só muda a intensidade do brilho conforme a nova substância.
+let c18gAcAtual = null, c18gG3Var = null, c18gG3Ac = null;
 function c18gTrocarLiquido(ac) {
+  c18gAcAtual = ac;
   c18gAguaAtual = !!ac.agua;
   const antigo = (beq18sel && beq18sel.visible) ? beq18sel : (beq18e && beq18e.visible ? beq18e : null);
   if (antigo) escala3D(antigo, 0, 450, () => {   // o antigo encolhe até sumir
@@ -6316,7 +6319,7 @@ function animate() {
   // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
   projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
   projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
-  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 7.41, 5.74) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
+  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 1.53, 5.93) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
   projNomeAc(document.getElementById('c18dLabHCl'), 3.8, 3.9);
   projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
   projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
@@ -8267,6 +8270,13 @@ SUMARIO.forEach(item => {
 
 // wiring da lista "Béquer" (1.8G1) — botão abre um menu vertical com todos os líquidos empilhados; escolher fecha (encolhe)
 const c18gLista = $id('c18gLista');
+function c18gRefazerComparacao() {   // (v1.399) ↻ no 1.8G3: volta o 1º ácido escolhido e refaz a fala forte/fraco com a mãozinha
+  c18gRotTxt(null); c18gFecharLista(); maoTutParar(); c18gTravado = true;
+  if (!fonte18Ligada) togglePower18();
+  if (!eletrodos18Baixo) toggleEletrodos18();
+  if (c18gG3Ac && c18gAcAtual !== c18gG3Ac) c18gTrocarLiquido(c18gG3Ac);
+  setTimeout(() => tocarFaixaSuave(c18gG3Var), 1400);   // depois que o béquer troca e a lâmpada acende
+}
 function c18gModerado(i) { const f = C18G_ACIDOS[i].f; return f > 0.1 && f < 0.75; }
 // (v1.396) 1.8G3 forte/fraco: a mãozinha abre a lista e escolhe o ácido de força oposta; a fala espera a lâmpada acender (+0,5 s)
 let _c18gDemoT = 0;
@@ -13895,6 +13905,7 @@ const REPETE = {
     this.calaVoz();
     if (a === player) {
       if (faixaAtual < 0) return;
+      if (FAIXAS[faixaAtual].id === 'dialogo1.8G3' && c18gG3Var) { player.pause(); c18gRefazerComparacao(); return; }   // (v1.399) refaz a cena da comparação
       if (this.suave) tocarFaixaSuave(FAIXAS[faixaAtual].id); else tocarFaixa(faixaAtual);
       return;
     }
