@@ -1994,7 +1994,6 @@
     padding: 10px 24px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
     opacity: 0; pointer-events: none; transition: opacity .5s ease, border-color .2s ease, background .2s ease;
   }
-  @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } }   /* PC: à direita, perto do aparelho */
   #c18gEscolher.show { opacity: 1; pointer-events: auto; }
   #c18gEscolher.aberto { border-color: #a6e534; background: rgba(30, 46, 16, .9); }
   #c18gLista {
@@ -2004,6 +2003,7 @@
     opacity: 0; pointer-events: none; transition: opacity .26s ease, transform .3s cubic-bezier(.2, .9, .3, 1.15);
   }
   #c18gLista.show { opacity: 1; pointer-events: auto; transform: scaleY(1); }   /* sobe (cresce pra cima) */
+  @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } #c18gLista { left: calc(12px + 72vw); bottom: 96px; } }   /* PC: à direita, perto do aparelho */
   .c18g-item {
     font-family: "Cambria Math", Georgia, serif; font-weight: 800; font-size: clamp(16px, 4.6vw, 21px);
     color: #f2fbe4; background: rgba(10, 16, 8, .92); border: 1px solid rgba(166, 229, 52, .35);
@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.389.0</div>
+<div id="versao">v1.390.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
