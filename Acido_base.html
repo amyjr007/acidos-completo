@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.397.0</div>
+<div id="versao">v1.398.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5409,7 +5409,11 @@ function c18gPowerClick() {
     setTimeout(() => { if (typeof tocarFaixaSuave === 'function') tocarFaixaSuave('dialogo1.8G1'); }, 1000);
   }
 }
-function c18gEleClick() { if (!c18gTravado && !ele18Bloqueado) { eleUsado = true; maoTutParar(); vib18(20); toggleEletrodos18(); } }
+function c18gEleClick() {
+  if (c18gTravado || ele18Bloqueado) return;
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G2' && !player.paused) { player.pause(); $id('playBtn').style.display = 'none'; }   // (v1.398) tocou durante a fala: corta o áudio (regra 9)
+  eleUsado = true; maoTutParar(); vib18(20); toggleEletrodos18();
+}
 // carrossel do 1.8G1: troca só o líquido do teste. O béquer atual sai em fade e entra um novo com a
 // etiqueta da fórmula. Se o suporte estiver abaixado, ele CONTINUA mergulhado (não reseta mais a máquina):
 // só muda a intensidade do brilho conforme a nova substância.
@@ -6312,7 +6316,7 @@ function animate() {
   // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
   projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
   projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
-  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { _nomeVec.set(1.67, 7.5, 0.6).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
+  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 7.41, 5.74) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
   projNomeAc(document.getElementById('c18dLabHCl'), 3.8, 3.9);
   projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
   projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
@@ -7230,7 +7234,7 @@ const EVENTOS = {
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável
-    { t: 1.84, fn: () => setaTutApontar(1.67, 5.65, 0.65) },           // "aqui" (bem aqui tem uma lâmpada): seta -> lâmpada (fade in)
+    { t: 1.84, fn: () => setaTutApontar(1.67, 6.43, 0.31) },           // "aqui" (bem aqui tem uma lâmpada): seta -> lâmpada (fade in)
     { t: 5.2,  fn: setaTutSair },                                      // fim de "energia": seta some
     { t: 5.92, fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "aqui" (E aqui estão os dois eletrodos): seta -> eletrodos
     { t: 10.5, fn: setaTutSair },                                      // fim de "solução": seta some
@@ -7240,7 +7244,7 @@ const EVENTOS = {
     { t: 1.68, fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // botão "Escolha o líquido" + mão apontando
   ]),
   'dialogo1.8G2': () => rodarStory([
-    { t: 1.68, fn: () => maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado) },   // "aqui"   // mão -> botão que sobe/baixa os eletrodos
+    { t: 1.68, fn: () => { ele18Bloqueado = false; c18g3Armado = true; maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado); } },   // "aqui": a mãozinha aparece e o suporte já pode ser tocado   // mão -> botão que sobe/baixa os eletrodos
   ]),
   'dialogo1.8G3forte': () => rodarStory([
     { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },   // trava tudo até o toque
@@ -7916,7 +7920,7 @@ function tocarFaixa(i) {
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
   marcarSumario();
-  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id));   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
+  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8G/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
   mesaTransparente(f.id.startsWith('dialogo1.1'));   // do 1.1 ao 1.1E a mesa do centro fica transparente (o professor vai dizer quando ela volta)
   limparStory();
   if (typeof EVENTOS[f.id] === 'function') EVENTOS[f.id]();
