@@ -2699,7 +2699,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.401.0</div>
+<div id="versao">v1.402.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6553,7 +6553,7 @@ const FAIXAS = [
   { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte.mp3', titulo: 'Diálogo 1.8G3 (ácido forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
   { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco.mp3', titulo: 'Diálogo 1.8G3 (ácido fraco)', toque: true },   // 1º ácido aceso fraco
   { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo_v2.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
-  { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H' },
+  { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H_v3.mp3',  titulo: 'Diálogo 1.8H', toque: true },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I' },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J.mp3',  titulo: 'Diálogo 1.8J' },
@@ -7300,8 +7300,8 @@ const EVENTOS = {
     { t: 20.8,  fn: () => { hfLiberado = true; c18gRender(); } },          // "brilho da lâmpada" (fim): o HF (moderado) é liberado na lista
   ]),
   'dialogo1.8H':  () => rodarStory([
-    { t: 0.0,  fn: maoTutParar },                                      // limpa qualquer mãozinha-tutorial pendente
-    { t: 5.0,  fn: c18hCameraESai },                                   // câmera vira pra posição 1; ao terminar, o aparelho some em fade out
+    { t: 0.0,  fn: () => { maoTutParar(); c18gTravado = true; c18gRotTxt(null); c18gEsconderEscolha(); } },   // (v1.402) a experiência acabou: a lista e o aparelho não respondem mais
+    { t: 15.76, fn: c18hCameraESai },                                  // fim de "fórmula do ácido!": a câmera vira pro quadro; ao terminar, o aparelho some
   ]),
   'dialogo1.8I':  () => rodarStory([
     { t: 0.0,  fn: c18iPreparar },                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
@@ -7685,7 +7685,7 @@ function c18iPreparar() {
     pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
   }
   c18LimparTextos();
-  irParaCamera(CAM_1, false);   // posição 1 (vista padrão do lab), instantânea — igual ao fim do 1.8H
+  irParaCamera(CAM_2, false);   // (v1.402) o quadro, instantânea — igual ao fim do 1.8H
 }
 // Pulo direto pro 1.8J pelo sumário (item 20): se a lista dos hidrácidos NÃO está na tela, é pulo direto —
 // reconstrói a cena "c)" limpa (igual ao 1.8I). No fluxo normal (vindo do 1.8I1, com a lista visível) não faz
@@ -7735,17 +7735,17 @@ function c18ExResponder(op) {
 const sndErro18 = new Audio('audios/error.mp3');
 const sndLow18 = new Audio('audios/lowscore.mp3');
 const sndProx18 = new Audio('audios/próximo_v2.mp3');
-// 5s do 1.8H: câmera de volta à posição 1 (vista padrão do lab); quando o movimento termina, o aparelho
+// 1.8H: a câmera vira pro quadro, na posição do começo do 1.8 (v1.402); quando o movimento termina, o aparelho
 // (e o béquer escolhido) somem em fade out, a UI de escolha se recolhe e a iluminação volta ao padrão
 function c18hCameraESai() {
   c18gEsconderEscolha();
-  irParaCamera(CAM_1, true, 1800);
+  focoExperimento(false, 1500);   // o fundo volta enquanto a câmera vira
+  irParaCamera(CAM_2, true, 1800);
   setTimeout(() => {
     if (aparelho18e && aparelho18e.visible) fade3D(aparelho18e, 0, 700);
     if (beq18sel && beq18sel.visible) fade3D(beq18sel, 0, 700);
     escurecerCena18g(false);   // iluminação da cena volta ao padrão
     c18gRotTxt(null);
-    focoExperimento(false, 700);   // o fundo volta
   }, 1850);
 }
 function c18eTabShow(id) { const el = $id(id); if (el) el.classList.add('show'); }
@@ -7953,7 +7953,7 @@ function tocarFaixa(i) {
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
   marcarSumario();
-  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8G/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
+  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8[GH]/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
   mesaTransparente(f.id.startsWith('dialogo1.1'));   // do 1.1 ao 1.1E a mesa do centro fica transparente (o professor vai dizer quando ela volta)
   limparStory();
   if (typeof EVENTOS[f.id] === 'function') EVENTOS[f.id]();

@@ -1897,6 +1897,14 @@ var LEGENDAS = {
     [16.16, 17.72, "concentração, tá bom?"],
     [17.72, 20.84, "Teste os outros ácidos e veja você mesmo!"]
   ],
+  "dialogo1.8H_v3": [
+    [0.0, 4.4, "Muito bem. Falta só mais uma coisa sobre a força dos ácidos…"],
+    [5.01, 9.44, "Você sabia que dá pra estimar a força deles sem precisar do grau de ionização"],
+    [9.6, 11.6, "nem do teste de condutibilidade?!"],
+    [12.08, 15.8, "Sim! Dá pra estimar só olhando pra fórmula do ácido!"],
+    [16.0, 18.0, "É isso que vou te mostrar agora."],
+    [18.08, 19.75, "Toca na tela aí pra gente começar!"]
+  ],
   "dialogo1.8H_v2": [
     [0.0, 1.72, "Muito bem, meu querido…"],
     [1.72, 5.32, "Falta só mais uma coisa sobre a força dos ácidos…"],
