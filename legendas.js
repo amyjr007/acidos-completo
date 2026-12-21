@@ -1969,6 +1969,14 @@ var LEGENDAS = {
     [22.32, 24.84, "que é a última parte deste aplicativo."],
     [24.84, 28.44, "Mas, antes, precisamos fazer o nosso quiz, né?!"]
   ],
+  "dialogo1.8h2o_v3": [
+    [0.0, 3.28, "Viu só? Com a água pura, a lâmpada não acende!"],
+    [3.6, 8.16, "Ela até se ioniza, mas tão pouquinho que quase não tem íons livres,"],
+    [8.2, 11.84, "e aí a corrente que passa é fraca demais pra acender a lâmpada."],
+    [12.4, 14.48, "Sem íons, sem condutibilidade!"],
+    [14.88, 19.36, "É por isso que, quando a gente coloca um ácido na água, a lâmpada acende:"],
+    [19.44, 22.72, "são os íons que ele libera que fazem a corrente passar."]
+  ],
   "dialogo1.8h2o_v2": [
     [0.0, 1.52, "Olha que interessante!"],
     [1.52, 4.16, "A água pura não acende a lâmpada."],
