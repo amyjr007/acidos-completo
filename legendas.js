@@ -1854,13 +1854,32 @@ var LEGENDAS = {
   "dialogo1.8G2_v3": [
     [0.0, 4.88, "Pronto! Agora, toque aqui no suporte pra descer os eletrodos até o líquido."]
   ],
-  "dialogo1.8G3_v5": [
-    [0.0, 4.84, "Muito bem! A lâmpada acendeu porque esse ácido produz íons em solução."],
-    [5.04, 11.92, "E quanto mais íons um ácido produz na solução, mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
-    [12.32, 16.0, "Então, o brilho dá uma ideia visual da força do ácido."],
-    [16.88, 22.72, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
-    [23.04, 29.28, "Teste as outras substâncias pra você ter uma ideia da força dos ácidos a partir da condutibilidade elétrica!"],
-    [29.36, 34.48, "Você vai ver que, na mesma concentração, uns ácidos produzem mais íons que outros."]
+  "dialogo1.8G3forte": [
+    [0.0, 3.96, "Muito bem! A lâmpada acendeu de forma bem intensa, né?!"],
+    [4.54, 7.92, "Isso quer dizer que o ácido escolhido é bem forte!"],
+    [8.0, 16.08, "Lembre-se: quanto mais íons na solução um ácido produz, mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
+    [16.2, 20.16, "Então, o brilho dá uma ideia visual da força do ácido."],
+    [20.24, 22.11, "Olha esse outro ácido em comparação."],
+    [22.92, 25.2, "Tá vendo a lâmpada bem fraquinha?"],
+    [25.28, 27.84, "É porque esse ácido ioniza pouco."],
+    [28.0, 29.44, "Logo, é um ácido fraco!"]
+  ],
+  "dialogo1.8G3fraco": [
+    [0.0, 3.36, "Olha que legal. A lâmpada acendeu bem fraquinha, né?!"],
+    [4.06, 6.8, "Isso significa que o ácido escolhido é fraco!"],
+    [7.28, 11.6, "Lembre-se: um ácido fraco vai liberar poucos íons na solução,"],
+    [11.68, 14.32, "por isso a condução elétrica é tímida aí."],
+    [14.44, 18.32, "Então, o brilho dá uma ideia visual da força do ácido."],
+    [18.4, 20.56, "Olha esse outro ácido em comparação."],
+    [20.94, 22.88, "Tá vendo a lâmpada bem intensa?"],
+    [23.26, 25.76, "É porque esse ácido ioniza muito."],
+    [25.92, 27.76, "Logo, é um ácido forte!"]
+  ],
+  "dialogo1.8G3fixo": [
+    [0.0, 6.12, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
+    [6.4, 12.88, "Teste outras substâncias aí pra você ter uma ideia da força delas a partir da condutibilidade elétrica!"],
+    [13.0, 18.32, "Você vai ver que, pra mesma concentração, cada ácido produz mais ou menos íons,"],
+    [18.4, 20.56, "como pode ser visto no brilho da lâmpada."]
   ],
   "dialogo1.8G1_v2": [
     [0.0, 5.64, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]

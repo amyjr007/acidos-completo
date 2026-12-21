@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.395.0</div>
+<div id="versao">v1.396.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3320,6 +3320,7 @@
 <!-- Rótulos do dialogo1.8D projetados na cena -->
 <div id="c18dAlfa" class="proj18 alfa">&#945; = 92%</div>
 <div id="c18dForte" class="proj18 forte">Forte!</div>
+<div id="c18gRot" class="proj18"></div>
 <div id="c18dLabHNCO" class="proj18 sol">solução de HNCO</div>
 <div id="c18dLabHCl" class="proj18 sol">Solução de HCl</div>
 <div id="c18dA3" class="proj18 alfa">&#945; = 3%</div>
@@ -5116,7 +5117,7 @@ let botao18Ele = null, eletrodos18Grp = null, eletrodos18Baixo = false, eletrodo
 let fio18eA = null, fio18eB = null, beq18e = null, beq18sel = null, luzPower18 = null;
 let power18Bloqueado = true, ele18Bloqueado = true;   // as interações são liberadas pelos diálogos 1.8G/1.8G2
 let c18g1Disparado = false, c18g2Tocado = false, c18g3Armado = false;
-let aguaLiberada = false;   // água só fica selecionável depois que a lâmpada acende a 1ª vez
+let aguaLiberada = false, hfLiberado = false;   // (v1.396) o HF (moderado) só fica selecionável depois do 1.8G3   // água só fica selecionável depois que a lâmpada acende a 1ª vez
 let c18gTravado = false;    // trava toda interação da cena (ex.: enquanto toca dialogo1.8h2o)
 let c18gAguaAtual = false;  // a solução atual do béquer é a água (H2O)
 let h2oJaTocou = false;     // dialogo1.8h2o só 1x por sessão do app (NÃO reseta na navegação; só num reload)
@@ -5368,14 +5369,15 @@ function atualizarLampada18e() {   // circuito fechado (fonte ligada + eletrodos
   if (!aguaLiberada && lamp18Forca > 0) { aguaLiberada = true; if (typeof c18gRender === 'function') c18gRender(); }   // 1ª vez que a lâmpada acende -> libera a água
   if (c18g3Armado) {   // primeira vez que a lâmpada acende após a escolha -> 1.8G3 (1s de respiro)
     c18g3Armado = false;
-    setTimeout(() => { if (typeof tocarFaixaSuave === 'function') tocarFaixaSuave('dialogo1.8G3'); }, 1000);
+    const g3 = lamp18Forca >= 0.75 ? 'dialogo1.8G3forte' : 'dialogo1.8G3fraco';   // (v1.396) a fala depende da força do 1º ácido aceso
+    setTimeout(() => { if (typeof tocarFaixaSuave === 'function') tocarFaixaSuave(g3); }, 1000);
   }
 }
 function resetAparelho18e() {
   if (fonte18Ligada && typeof focoExperimento === 'function') focoExperimento(false, 0);   // desligou na marra: o fundo volta
   fonte18Ligada = false; eletrodos18Baixo = false; eletrodos18Anim = false; lamp18Acesa = false;
   power18Bloqueado = true; ele18Bloqueado = true; c18g1Disparado = false; c18g2Tocado = false; c18g3Armado = false; lamp18Forca = 1;
-  aguaLiberada = false; c18gAguaAtual = false; c18gTravado = false; c18gEscolherUsado = false; eleUsado = false;
+  aguaLiberada = false; hfLiberado = false; c18gAguaAtual = false; c18gTravado = false; c18gEscolherUsado = false; eleUsado = false; c18gRotTxt(null);
   if (typeof maoTutParar === 'function') maoTutParar(); if (typeof setaTutSair === 'function') setaTutSair();
   try { audioH2O18.pause(); } catch (e) {}
   if (beq18sel) { scene.remove(beq18sel); beq18sel = null; }   // béquer escolhido no carrossel fora
@@ -6306,6 +6308,7 @@ function animate() {
   // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
   projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
   projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
+  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { _nomeVec.set(1.67, 7.5, 0.6).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
   projNomeAc(document.getElementById('c18dLabHCl'), 3.8, 3.9);
   projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
   projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
@@ -6510,7 +6513,9 @@ const FAIXAS = [
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v3.mp3',  titulo: 'Diálogo 1.8G' },
   { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1_v3.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
-  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3_v5.mp3', titulo: 'Diálogo 1.8G3' },
+  { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte.mp3', titulo: 'Diálogo 1.8G3 (ácido forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
+  { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco.mp3', titulo: 'Diálogo 1.8G3 (ácido fraco)', toque: true },   // 1º ácido aceso fraco
+  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo.mp3', titulo: 'Diálogo 1.8G3' },   // fala fixa, depois de qualquer um dos dois
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H' },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I' },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
@@ -7233,6 +7238,26 @@ const EVENTOS = {
   'dialogo1.8G2': () => rodarStory([
     { t: 1.68, fn: () => maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado) },   // "aqui"   // mão -> botão que sobe/baixa os eletrodos
   ]),
+  'dialogo1.8G3forte': () => rodarStory([
+    { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },   // trava tudo até o toque
+    { t: 7.2,   fn: () => c18gRotTxt('Forte!') },              // "é bem forte!"
+    { t: 20.24, fn: () => c18gDemoAbrir(3) },                  // "Olha esse outro": a mãozinha abre a lista e aponta o HNCO (fraco)
+    { t: 21.04, fn: () => c18gDemoEscolher(3) },               // "ácido": escolhe; o "Forte!" sai
+    { t: 22.11, fn: c18gDemoEspera },                          // fim de "em comparação": espera a lâmpada + 0,5 s
+    { t: 28.84, fn: () => c18gRotTxt('Fraco!') },             // "ácido fraco!"
+  ]),
+  'dialogo1.8G3fraco': () => rodarStory([
+    { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },
+    { t: 6.32,  fn: () => c18gRotTxt('Fraco!') },              // "é fraco!"
+    { t: 18.4,  fn: () => c18gDemoAbrir(0) },                  // "Olha esse outro": aponta o HCl (forte)
+    { t: 19.2,  fn: () => c18gDemoEscolher(0) },               // "ácido": escolhe; o "Fraco!" sai
+    { t: 20.56, fn: c18gDemoEspera },                          // fim de "em comparação"
+    { t: 27.12, fn: () => c18gRotTxt('Forte!') },             // "ácido forte!"
+  ]),
+  'dialogo1.8G3': () => rodarStory([
+    { t: 0.0,   fn: () => { c18gRotTxt(null); c18gTravado = false; } },   // fala fixa: o aluno volta a mexer
+    { t: 19.9,  fn: () => { hfLiberado = true; c18gRender(); } },          // "brilho da lâmpada" (fim): o HF (moderado) é liberado na lista
+  ]),
   'dialogo1.8H':  () => rodarStory([
     { t: 0.0,  fn: maoTutParar },                                      // limpa qualquer mãozinha-tutorial pendente
     { t: 5.0,  fn: c18hCameraESai },                                   // câmera vira pra posição 1; ao terminar, o aparelho some em fade out
@@ -7678,6 +7703,7 @@ function c18hCameraESai() {
     if (aparelho18e && aparelho18e.visible) fade3D(aparelho18e, 0, 700);
     if (beq18sel && beq18sel.visible) fade3D(beq18sel, 0, 700);
     escurecerCena18g(false);   // iluminação da cena volta ao padrão
+    c18gRotTxt(null);
     focoExperimento(false, 700);   // o fundo volta
   }, 1850);
 }
@@ -7737,7 +7763,7 @@ function c18gIniciar() {
   if (eletrodos18Baixo && !eletrodos18Anim) toggleEletrodos18();      // eletrodos em cima
   if (fonte18Ligada) togglePower18();                                 // fonte desligada
   lamp18Forca = 1; c18g1Disparado = false; c18g2Tocado = false; c18g3Armado = false;
-  aguaLiberada = false; c18gAguaAtual = false; c18gTravado = false; c18gEscolherUsado = false; eleUsado = false;
+  aguaLiberada = false; hfLiberado = false; c18gAguaAtual = false; c18gTravado = false; c18gEscolherUsado = false; eleUsado = false; c18gRotTxt(null);
   power18Bloqueado = false; ele18Bloqueado = true;                    // SÓ o interruptor liberado
   c18gEsconderEscolha();                                              // UI de escolha zerada
   if (beq18sel) { scene.remove(beq18sel); beq18sel = null; }          // béquer escolhido fora (replay)
@@ -7872,9 +7898,9 @@ function tocarFaixa(i) {
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
   if (f.id !== 'dialogo1.8') { const al = $id('c18Alerta'); if (al) al.classList.remove('show'); const fc = $id('c18Forcas'); if (fc) fc.innerHTML = ''; }   // (v1.395) pulando pelo Sumário no meio do 1.8: o alerta e as palavras de força não ficam na tela
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
-  if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
@@ -8028,6 +8054,7 @@ $id('toqueTela').addEventListener('click', () => {
   toqueEstourar();
   if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; const p = player.play(); if (p && p.catch) p.catch(() => {}); return; }
   toqueEsconder();
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
 });
 player.addEventListener('ended', () => {
@@ -8232,6 +8259,26 @@ SUMARIO.forEach(item => {
 
 // wiring da lista "Béquer" (1.8G1) — botão abre um menu vertical com todos os líquidos empilhados; escolher fecha (encolhe)
 const c18gLista = $id('c18gLista');
+function c18gModerado(i) { const f = C18G_ACIDOS[i].f; return f > 0.1 && f < 0.75; }
+// (v1.396) 1.8G3 forte/fraco: a mãozinha abre a lista e escolhe o ácido de força oposta; a fala espera a lâmpada acender (+0,5 s)
+let _c18gDemoT = 0;
+function c18gDemoAbrir(i) { c18gAbrirLista(); setTimeout(() => maoApontarEl(c18gLista.children[i]), 250); }
+function c18gDemoEscolher(i) {
+  const ac = C18G_ACIDOS[i], b = c18gLista.children[i];
+  if (b) b.classList.add('sel'); maoTutParar(); c18gRotTxt(null);
+  setTimeout(() => { c18gFecharLista(); if (b) b.classList.remove('sel'); }, 320);
+  c18gTrocarLiquido(ac); _c18gDemoT = performance.now();
+}
+function c18gDemoEspera() {   // fim de "em comparação": pausa até a lâmpada acender com o ácido novo (~820 ms após a troca) + 0,5 s
+  if (player.paused) return;
+  const falta = _c18gDemoT + 820 + 500 - performance.now();
+  if (falta > 0) pausarAudio(falta);
+}
+function c18gRotTxt(t) {   // "Forte!" / "Fraco!" em cima da lâmpada (um por vez)
+  const el = $id('c18gRot'); if (!el) return;
+  if (!t) { el.classList.remove('show'); return; }
+  el.textContent = t; el.classList.remove('forte', 'fraco'); el.classList.add(t.startsWith('Forte') ? 'forte' : 'fraco', 'show');
+}
 function c18gRender() {   // (re)constrói a lista 1x e atualiza o estado da água (travada antes da 1ª acesa)
   if (!c18gLista.children.length) {
     C18G_ACIDOS.forEach((ac, i) => {
@@ -8241,7 +8288,7 @@ function c18gRender() {   // (re)constrói a lista 1x e atualiza o estado da ág
       c18gLista.appendChild(b);
     });
   }
-  [...c18gLista.children].forEach((b, i) => b.classList.toggle('agua', !!C18G_ACIDOS[i].agua && !aguaLiberada));
+  [...c18gLista.children].forEach((b, i) => b.classList.toggle('agua', (!!C18G_ACIDOS[i].agua && !aguaLiberada) || (c18gModerado(i) && !hfLiberado)));
 }
 function c18gAbrirLista() { c18gRender(); c18gLista.classList.add('show'); $id('c18gEscolher').classList.add('aberto'); }
 function c18gFecharLista() { c18gLista.classList.remove('show'); $id('c18gEscolher').classList.remove('aberto'); }
@@ -8249,6 +8296,7 @@ function c18gSelecionar(i) {
   if (c18gTravado) return;
   const ac = C18G_ACIDOS[i];
   if (ac.agua && !aguaLiberada) return;             // água só selecionável depois da 1ª acesa
+  if (c18gModerado(i) && !hfLiberado) return;       // (v1.396) HF só depois do 1.8G3
   vib18(30);
   const b = c18gLista.children[i]; if (b) b.classList.add('sel');   // fica verde...
   setTimeout(() => { c18gFecharLista(); if (b) b.classList.remove('sel'); }, 320);   // ...e a lista encolhe
