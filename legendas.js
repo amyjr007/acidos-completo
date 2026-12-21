@@ -1914,6 +1914,23 @@ var LEGENDAS = {
     [16.32, 18.29, "É isso que vou te mostrar agora."],
     [18.29, 19.88, "Toca no play aí!"]
   ],
+  "dialogo1.8I_v3": [
+    [0.0, 4.16, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
+    [4.4, 6.6, "Vamos começar pelos hidrácidos."],
+    [7.2, 9.6, "Os fortes primeiro. São três:"],
+    [9.68, 12.24, "ácido clorídrico, HCl;"],
+    [12.32, 14.88, "ácido bromídrico, HBr;"],
+    [14.92, 17.12, "e ácido iodídrico, HI."],
+    [17.52, 21.25, "Pronto! Esses são os hidrácidos fortes que conhecemos."],
+    [21.95, 24.4, "Agora, os moderados…"],
+    [24.44, 27.2, "Na verdade, tem só um hidrácido moderado:"],
+    [27.28, 30.72, "o ácido fluorídrico, HF. Só esse mesmo!"],
+    [31.59, 37.36, "E olha que curioso: mesmo sem ser forte, ele é tão perigoso que corrói até o vidro!"],
+    [37.48, 41.0, "Mais uma prova de que força não tem nada a ver com corrosão."],
+    [41.65, 44.48, "Por fim, os hidrácidos fracos:"],
+    [44.55, 47.6, "Tirando esses quatro, todos os outros são fracos."],
+    [47.68, 49.11, "Veja alguns exemplos aqui…"]
+  ],
   "dialogo1.8I_v2": [
     [0.0, 4.4, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
     [4.4, 6.76, "Vamos começar pelos hidrácidos."],

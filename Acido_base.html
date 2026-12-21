@@ -1883,11 +1883,22 @@
   #cena18 .c18i-lista .f { font-family: "Cambria Math", Georgia, serif; }
   #cena18 .c18i-lista .f sub { font-size: .62em; }
   /* 1.8I: lista maior + hierarquia (Hidrácidos / Fortes: / Moderado: / Fracos: maiores que os nomes) e mais respiro antes de Moderado/Fracos */
-  #cena18 #c18iLista { font-size: clamp(19px, 5.4vw, 30px); gap: .16em; }
+  #cena18 #c18iLista { font-size: clamp(14px, min(5.4vw, 2.6vh), 30px); gap: .16em; }
   #cena18 #c18iLista .c18i-tit,
   #cena18 #c18iLista .c18i-sub { font-size: 1.3em; }
   #cena18 #c18iLista #c18iMod,
   #cena18 #c18iLista #c18iFracos { margin-top: .78em; }
+  /* (v1.403) tela larga: fortes e moderado à esquerda, fracos à direita (numa coluna só, os últimos saíam da tela) */
+  @media (orientation: landscape) {
+    #cena18 #c18iLista { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; column-gap: 3.4em; font-size: clamp(13px, 3.7vh, 30px); }
+    #cena18 #c18iLista > * { grid-column: 1; }
+    #cena18 #c18iLista > #c18iTit { grid-column: 1 / -1; }
+    #cena18 #c18iLista > #c18iFracos, #cena18 #c18iLista > #c18iFracos ~ * { grid-column: 2; }
+    #cena18 #c18iLista #c18iFortes, #cena18 #c18iLista #c18iFracos { grid-row: 2; margin-top: .22em; }
+    #c18iFracos + * { grid-row: 3; } #c18iFracos + * + * { grid-row: 4; } #c18iFracos + * + * + * { grid-row: 5; } #c18iFracos + * + * + * + * { grid-row: 6; }
+    #cena18 #c18iLista #c18iMod { grid-row: 7; margin-top: 0; } #c18iMod + * { grid-row: 8; }
+  }
+  body:has(#c18iFracos.show) #toqueTela span { bottom: calc(62px + env(safe-area-inset-bottom)); }   /* a lista cheia desce até perto do convite */
   /* 1.8J (oxiácidos): mesma escala do 1.8I */
   #cena18 #c18jLista { font-size: clamp(19px, 5.4vw, 30px); gap: .16em; }
   #cena18 #c18jLista .c18i-tit { font-size: 1.3em; }
@@ -2699,7 +2710,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.402.0</div>
+<div id="versao">v1.403.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6554,7 +6565,7 @@ const FAIXAS = [
   { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco.mp3', titulo: 'Diálogo 1.8G3 (ácido fraco)', toque: true },   // 1º ácido aceso fraco
   { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo_v2.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H_v3.mp3',  titulo: 'Diálogo 1.8H', toque: true },
-  { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I' },
+  { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J.mp3',  titulo: 'Diálogo 1.8J' },
   { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
@@ -7303,21 +7314,23 @@ const EVENTOS = {
     { t: 0.0,  fn: () => { maoTutParar(); c18gTravado = true; c18gRotTxt(null); c18gEsconderEscolha(); } },   // (v1.402) a experiência acabou: a lista e o aparelho não respondem mais
     { t: 15.76, fn: c18hCameraESai },                                  // fim de "fórmula do ácido!": a câmera vira pro quadro; ao terminar, o aparelho some
   ]),
-  'dialogo1.8I':  () => rodarStory([
-    { t: 0.0,  fn: c18iPreparar },                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
-    { t: 4.7,  fn: () => c18eTabShow('c18iTit') },      // "Hidrácidos" (amarelo) embaixo do "c)"
-    { t: 6.0,  fn: () => c18eTabShow('c18iFortes') },   // Fortes:
-    { t: 8.0,  fn: () => c18eTabShow('c18iN1') },       // Ácido Clorídrico (verde da capa)
-    { t: 9.3,  fn: () => c18eTabShow('c18iF1') },       // HCl ao lado
-    { t: 11.0, fn: () => c18eTabShow('c18iN2') },       // Ácido Bromídrico
-    { t: 12.4, fn: () => c18eTabShow('c18iF2') },       // HBr
-    { t: 14.0, fn: () => c18eTabShow('c18iN3') },       // Ácido Iodídrico
-    { t: 15.0, fn: () => c18eTabShow('c18iF3') },       // HI
-    { t: 20.0, fn: () => c18eTabShow('c18iMod') },      // Moderado:
-    { t: 26.0, fn: () => c18eTabShow('c18iN4') },       // Ácido Fluorídrico
-    { t: 27.0, fn: () => c18eTabShow('c18iF4') },       // HF ao lado
-    { t: 30.7, fn: () => c18eTabShow('c18iFracos') },   // Fracos
-    { t: 38.0, fn: () => ['c18iN5', 'c18iF5', 'c18iN6', 'c18iF6', 'c18iN7', 'c18iF7', 'c18iN8', 'c18iF8'].forEach(c18eTabShow) },   // hidrácidos fracos (H2S, HCN, H2Se, H2Te)
+  'dialogo1.8I':  () => rodarStory([   // (v1.403) regravado
+    { t: 0.0,   fn: c18iPreparar },                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
+    { t: 5.36,  fn: () => c18eTabShow('c18iTit') },      // "hidrácidos": título amarelo embaixo do "c)"
+    { t: 7.36,  fn: () => c18eTabShow('c18iFortes') },   // "Os fortes primeiro"
+    { t: 9.68,  fn: () => c18eTabShow('c18iN1') },       // "ácido clorídrico"
+    { t: 11.08, fn: () => c18eTabShow('c18iF1') },       // "agá cê éli"
+    { t: 12.32, fn: () => c18eTabShow('c18iN2') },       // "ácido bromídrico"
+    { t: 13.68, fn: () => c18eTabShow('c18iF2') },       // "agá bê érri"
+    { t: 15.04, fn: () => c18eTabShow('c18iN3') },       // "ácido iodídrico"
+    { t: 16.6,  fn: () => c18eTabShow('c18iF3') },       // "agá í"
+    { t: 21.3,  fn: () => toqueNoMeio(21.85) },          // silêncio depois de "que conhecemos": espera o toque na tela
+    { t: 22.96, fn: () => c18eTabShow('c18iMod') },      // "moderados"
+    { t: 27.44, fn: () => c18eTabShow('c18iN4') },       // "ácido fluorídrico"
+    { t: 28.92, fn: () => c18eTabShow('c18iF4') },       // "agá éfi"
+    { t: 41.05, fn: () => toqueNoMeio(41.55) },          // silêncio depois de "corrosão": espera o toque na tela
+    { t: 43.12, fn: () => c18eTabShow('c18iFracos') },   // "fracos"
+    { t: 47.68, fn: () => ['c18iN5', 'c18iF5', 'c18iN6', 'c18iF6', 'c18iN7', 'c18iF7', 'c18iN8', 'c18iF8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
   ]),
   'dialogo1.8J':  () => rodarStory([
     { t: 0.0,  fn: c18jPreparar },                                    // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
