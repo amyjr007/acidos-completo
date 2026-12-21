@@ -2498,6 +2498,8 @@
   #lupa .lab3d.na { color: #fff; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); }   /* (v1.309) cátion que não é H⁺ (Na⁺), na questão 2 do quiz */
   #lupa .brilha .ion:not(.cl) { color: #f6ffe0; scale: 1.22; text-shadow: 0 0 .18em #e6ffb0, 0 0 .45em #b8ff3c, 0 0 .9em #a6e534; }
   #lupa .brilha .ion.nco { color: #fff; scale: 1; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); }   /* 1.8B: só os H⁺ brilham */
+  #lupa.c18 .ion.cl, #lupa.c18 .ion.nco { transition: filter .4s ease; }
+  #lupa.c18 .brilha .ion.cl, #lupa.c18 .brilha .ion.nco { filter: brightness(.45) opacity(.3); }   /* (v1.369) 1.8B: enquanto os H⁺ brilham, as moléculas e os NCO⁻ ficam escurecidos */
   #lupa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5)); }
   #lupa .estrela { transform-box: fill-box; transform-origin: center; animation: lupaBrilho 1.6s ease-in-out infinite; }
   #lupa .estrela:nth-of-type(2) { animation-delay: .5s; }
@@ -2628,7 +2630,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.368.0</div>
+<div id="versao">v1.369.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6412,7 +6414,7 @@ const FAIXAS = [
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8_v3.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
   { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81_v3.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
-  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v5.mp3',  titulo: 'Diálogo 1.8B', toque: true },
+  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v6.mp3',  titulo: 'Diálogo 1.8B', toque: true },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
@@ -7056,24 +7058,24 @@ const EVENTOS = {
     { t: 0.0,  fn: () => c18Retomar('A') },                        // (v1.368) recarregou a página aqui: remonta a bancada (pipeta cheia de HNCO)
     { t: 5.1,  fn: () => stShow('center', 'Pega só<br>100 moléculas', 'st-menor3 st-sobe1 st-fade') },   // "pega só 100 moléculas": fica até a pipeta ser liberada, no fim da fala
   ]),
-  'dialogo1.8B':  () => rodarStory([   // (v1.365) regravado (dialogo1.8B_v5); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
+  'dialogo1.8B':  () => rodarStory([   // (v1.369) regravado (dialogo1.8B_v6); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
     { t: 0.0,  fn: () => { c18Retomar('B'); c18Alfa('&#945;', true); } },   // (v1.368) recarregou a página aqui: remonta a bancada
     { t: 0.2,  fn: () => { if (pipette.visible) fade3D(pipette, 0, 300); } },                    // a pipeta some rápido (0,3s)
     { t: 0.3,  fn: () => { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); } },   // zoom na água
     { t: 2.24, fn: c18LupaEntrar },                                    // "a lupa mágica aqui": a lupa entra em fade, vazia
     { t: 3.24, fn: c18LupaIons },                                      // 1 s depois (no "eeee…"): as moléculas e os íons, todos de uma vez
-    { t: 6.36, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
-    { t: 9.92, fn: () => { lupaBrilho(true); stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1'); } },   // "só 3 se ionizaram": os 3 H⁺ brilham
-    { t: 13.24, fn: () => lupaBrilho(false) },                         // "Ou seja"
+    { t: 6.4,  fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
+    { t: 10.0, fn: () => { lupaBrilho(true); stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1'); } },   // "só 3 se ionizaram": os 3 H⁺ brilham; as moléculas e os NCO⁻ escurecem
+    { t: 13.4, fn: () => lupaBrilho(false) },                         // "Ou seja"
     { t: 15.6, fn: () => { stSair(); lupaSair(); } },                  // "desse ácido": os dois textos e a lupa saem pouco antes do α
-    { t: 17.68, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
+    { t: 17.76, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
     { t: 19.28, fn: () => c18Alfa(c18Fracao(false)) },                 // "três": α = 3
-    { t: 20.08, fn: () => c18Alfa(c18Fracao(true)) },                  // "cem": o 100 entra embaixo do 3
-    { t: 22.08, fn: () => c18Alfa(c18Fracao(true) + ' = 3%') },        // "apenas três por cento"
+    { t: 20.0, fn: () => c18Alfa(c18Fracao(true)) },                  // "cem": o 100 entra embaixo do 3
+    { t: 22.16, fn: () => c18Alfa(c18Fracao(true) + ' = 3%') },        // "apenas três por cento"
     { t: 30.16, fn: () => $id('c18bFraco').classList.add('show') },    // "classificado como fraco"
-    { t: 31.44, fn: () => { c18Alfa('&#945; = 3%'); irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500); } },   // "Agora, olha que curioso": câmera volta pra bancada
-    { t: 36.36, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
-    { t: 41.62, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
+    { t: 31.58, fn: () => { c18Alfa('&#945; = 3%'); irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500); } },   // "Agora, olha que curioso": câmera volta pra bancada
+    { t: 36.28, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
+    { t: 41.6, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
   ]),
   'dialogo1.8C':  () => rodarStory([
     { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
