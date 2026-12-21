@@ -1875,11 +1875,13 @@ var LEGENDAS = {
     [23.26, 25.76, "É porque esse ácido ioniza muito."],
     [25.92, 27.76, "Logo, é um ácido forte!"]
   ],
-  "dialogo1.8G3fixo": [
-    [0.0, 6.12, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
-    [6.4, 12.88, "Teste outras substâncias aí pra você ter uma ideia da força delas a partir da condutibilidade elétrica!"],
-    [13.0, 18.32, "Você vai ver que, pra mesma concentração, cada ácido produz mais ou menos íons,"],
-    [18.4, 20.56, "como pode ser visto no brilho da lâmpada."]
+  "dialogo1.8G3fixo_v2": [
+    [0.0, 6.2, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
+    [6.48, 10.4, "Teste outras substâncias aí pra você ter uma ideia da força delas"],
+    [10.48, 12.64, "a partir da condutibilidade elétrica!"],
+    [13.04, 18.48, "Você vai ver que, pra mesma concentração, cada ácido produz mais ou menos íons,"],
+    [18.56, 20.8, "como pode ser visto no brilho da lâmpada."],
+    [21.04, 23.82, "Testa a água também pra ver uma coisa interessante."]
   ],
   "dialogo1.8G1_v2": [
     [0.0, 5.64, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
