@@ -2631,7 +2631,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.371.0</div>
+<div id="versao">v1.372.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3236,7 +3236,7 @@
 
 <!-- Rótulos do dialogo1.8D projetados na cena -->
 <div id="c18dAlfa" class="proj18 alfa">&#945; = 92%</div>
-<div id="c18dForte" class="proj18 forte">Extremamente forte!</div>
+<div id="c18dForte" class="proj18 forte">Forte!</div>
 <div id="c18dLabHNCO" class="proj18 sol">solução de HNCO</div>
 <div id="c18dLabHCl" class="proj18 sol">Solução de HCl</div>
 <div id="c18dA3" class="proj18 alfa">&#945; = 3%</div>
@@ -6417,7 +6417,7 @@ const FAIXAS = [
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
   { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v8.mp3',  titulo: 'Diálogo 1.8B', toque: true },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
-  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D' },
+  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v3.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
   { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
@@ -7085,15 +7085,19 @@ const EVENTOS = {
     { t: 12.0, fn: c18cMontar },                                  // aparato (HCl -> água) em fade in + arma a válvula
     { t: 15.9, fn: c18cDica },                                    // dedinho apertando o botão (válvula) — fica 2s e some
   ]),
-  'dialogo1.8D':  () => rodarStory([
-    { t: 6.7,  fn: () => irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // câmera afasta (mostra o aparato + as duas soluções)
-    { t: 8.5,  fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
-    { t: 10.7, fn: () => stShow('center', '92 ionizaram', 'st-menor2 st-sobe1') },   // embaixo do anterior
-    { t: 15.6, fn: () => { stSair(); $id('c18dAlfa').classList.add('show'); } },     // some os 2 textos e entra o α = 92%
-    { t: 19.0, fn: () => $id('c18dForte').classList.add('show') },    // "Extremamente forte!"
-    { t: 22.0, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
-                           $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); } },   // somem os textos/vidrarias; entram os α em cima de cada becker
-    { t: 23.0, fn: c18dBeakerHNCO },                              // becker da solução de HNCO (3 H+) + rótulos das duas soluções
+  'dialogo1.8D':  () => rodarStory([   // (v1.372) regravado (dialogo1.8D_v3): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
+    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18LupaEntrar('HCl'); } },   // a lupa entra em fade, vazia
+    { t: 1.0,  fn: c18LupaIons },                                      // 1 s depois: as moléculas e os íons, todos de uma vez
+    { t: 2.04, fn: () => lupaBrilho(true) },                           // "a quantidade de H⁺": os H⁺ brilham e os outros escurecem
+    { t: 8.8,  fn: () => lupaBrilho(false) },                          // "Vamos aos números"
+    { t: 10.16, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },   // "das cem moléculas"
+    { t: 12.72, fn: () => stShow('center', '92 se ionizaram', 'st-menor2 st-sobe1') },     // "noventa e duas se ionizaram": embaixo do anterior
+    { t: 14.92, fn: () => { stSair(); lupaSair(); irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500); } },   // "Ou seja": somem os textos e a lupa; a câmera afasta
+    { t: 17.92, fn: () => $id('c18dAlfa').classList.add('show') },     // "noventa e dois por cento": α = 92%
+    { t: 21.44, fn: () => $id('c18dForte').classList.add('show') },    // "ácido forte": "Forte!"
+    { t: 22.87, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
+                           $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
+    { t: 23.87, fn: c18dBeakerHNCO },                                  // béquer da solução de HNCO + rótulos das duas soluções
   ]),
   // (o teste de condutividade — c18eIniciar/montarAparelho18e — está GUARDADO pra um diálogo futuro)
   'dialogo1.8E':  () => rodarStory([
@@ -7683,7 +7687,6 @@ function c18fPreparar() {
   c18EsconderBancada(); c18LimparTextos();                                     // zera balão/HNCO/aparato/aparelho/timers/overlays do 1.8
   if (typeof limparHmais === 'function') limparHmais();                        // H+ de qualquer cena anterior fora
   if (ag) fade3D(ag.beaker, 1, 400);         // solução de HCl (direita)
-  mostrarHmais(64, 3.8);                     // com os 64 H+ do fim do 1.8D
   c18dBeakerHNCO();                          // becker da solução de HNCO (3 H+) + rótulos das duas soluções
   $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show');   // e os α em cima de cada becker
   $id('c18eTab').querySelectorAll('span').forEach(s => s.classList.add('show'));   // tabela do grau de ionização (como no fim do 1.8E; sai em fade no 1s)
@@ -12251,9 +12254,10 @@ function c18cValvulaPress() {
   c18cAcender();        // botão acende por 3s
   c18Borbulhas(4000);   // o gás flui do HCl pra água por ~4s
   const wx = bench18.find(it => it.water).beaker.position.x;
-  setTimeout(() => { limparHmais(); mostrarHmais(64, wx); }, 4000);   // após 4s: tira os 3 H+ antigos e mostra 64 H+ (HCl, forte)
+  setTimeout(() => { limparHmais(); c18ZoomAgua(); }, 4000);   // (v1.372) os H⁺ não aparecem mais na água: no 1.8D eles são vistos pela lupa; a câmera já se aproxima da água (como no 1.8B)
   setTimeout(() => c18Dialogo18D(), 6000);                            // 1.8D atrasado +2s (2s depois dos H+)
 }
+function c18ZoomAgua() { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); }   // o mesmo zoom do 1.8B
 function c18Dialogo18D() { tocarFaixaSuave('dialogo1.8D'); }
 // 1.8D t22: somem as vidrarias dos ácidos (balão de HCl + béquer de HNCO) e o aparato
 function c18dSomemAcidos() {
@@ -12270,7 +12274,6 @@ function c18dBeakerHNCO() {
   }
   beaker18d.position.set(-0.5, 0.3, 1.5);   // sempre reposiciona (o 1.8G1 o move pra debaixo dos eletrodos)
   fade3D(beaker18d, 1, 700);
-  mostrarHmais(3, -0.5);   // 3 H+ na solução de HNCO (fraco)
   $id('c18dLabHNCO').classList.add('show');   // "solução de HNCO" (becker novo, esq)
   $id('c18dLabHCl').classList.add('show');    // "Solução de HCl" (água da direita, com 92 H+)
 }
@@ -13137,24 +13140,30 @@ function lupaFora() { LUPA.ancora = LUPA.copo = null; LUPA.dx = LUPA.dy = LUPA.c
 const C18_HNCO = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.26, 0.06], [-0.76, 0.23], [0.58, 0.36], [0.5, 0.68], [0, 0.84],
   [1.25, -0.9], [-1.2, -0.95], [1.3, -0.2], [1.25, 0.5], [-1.15, 0.95], [0.6, 1.25], [-0.5, 1.25]];
 const C18_IONS = [[-0.46, -0.42, 0.03, -0.38], [0.28, 0.02, 0.74, 0.06], [-0.42, 0.5, 0.06, 0.54]];   // onde ficam o H⁺ e o NCO⁻ de cada uma
-function c18LupaEntrar() {
+// (v1.372) a lupa do 1.8D (HCl, 92 %): quase tudo ionizado, só uma molécula de HCl inteira
+const C18D_HCL = [[0.62, 0.2]];
+const C18D_IONS = [[-0.45, -0.72], [0.22, -0.72], [-0.82, -0.28], [-0.12, -0.28], [0.52, -0.28], [-0.5, 0.18], [0.12, 0.18], [-0.82, 0.62], [-0.12, 0.62], [0.5, 0.62]].map(([x, y]) => [x, y, x + 0.36, y + 0.04]);
+let c18LupaTipo = 'HNCO';
+function c18LupaEntrar(tipo = 'HNCO') {
+  c18LupaTipo = tipo;
   const ag = bench18.find(it => it.water).beaker;
   lupaEl.style.transition = 'none'; lupaEl.classList.add('c18');   // (v1.367) já no tamanho final: sem encolher enquanto aparece
-  lupaEntrar(); LUPA.ancora = [ag.position.x, 1.5, PLANE_Z]; LUPA.copo = ag;
+  lupaEntrar(); LUPA.ancora = [ag.position.x, tipo === 'HCl' ? 1.0 : 1.5, PLANE_Z]; LUPA.copo = ag;   // no 1.8D um pouco mais baixa: os dois textos cabem em cima
   c18LupaPecas();   // (v1.371) os íons já nascem aqui, invisíveis: no 1 s depois só acendem (sem criar 22 elementos na hora)
   void lupaEl.offsetWidth; requestAnimationFrame(() => { lupaEl.style.transition = ''; });
 }
 // (v1.365) 1 s depois de a lupa entrar, aparecem todos de uma vez
 function c18LupaPecas() {
   if (LUPA.ions.length) return;
-  C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75, Infinity));
-  C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, Infinity); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, Infinity); });
+  const hcl = c18LupaTipo === 'HCl';
+  (hcl ? C18D_HCL : C18_HNCO).forEach(([x, y]) => _c18Peca(hcl ? 'HCl' : 'HNCO', 'cl', x, y, .07, 0.75, Infinity));
+  (hcl ? C18D_IONS : C18_IONS).forEach(([x, y, x2, y2]) => { _c18Peca(hcl ? 'Cl<sup>−</sup>' : 'NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, Infinity); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, Infinity); });
   LUPA.ions.forEach(o => { o.dur = 800; });
 }
 function c18LupaIons() {
   if (!LUPA.on) return;
   c18LupaPecas();
-  const t = player.paused || player.currentTime > 3.7 ? -1e9 : animNow();   // todos juntos, num fade suave; retomando depois disso, já prontos
+  const t = player.paused || player.currentTime > (c18LupaTipo === 'HCl' ? 1.6 : 3.7) ? -1e9 : animNow();   // todos juntos, num fade suave; retomando depois disso, já prontos
   LUPA.ions.forEach(o => { if (o.nasce === Infinity) o.nasce = t; });
 }
 function _c18Peca(html, cls, x, y, k, op, nasce = -1e9) {
