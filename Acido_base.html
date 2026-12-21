@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.396.0</div>
+<div id="versao">v1.397.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6295,6 +6295,10 @@ function animate() {
   }
 
   // ponteiros-tutorial (1.8G) acompanham o alvo 3D enquanto a câmera anima (null-check: seguro no load)
+  if (focoPano.visible) {   // (v1.397) folha do pano que ficou entre a câmera e a mesa (câmera de lado, como no 1.8G do celular) some: escurece só o fundo
+    const c = camera.position, f = focoPano.children;
+    f[0].visible = c.z > -7.1; f[1].visible = c.x > -13.5; f[2].visible = c.x < 13.5; f[3].visible = c.y > -6.6;
+  }
   if (maoTutAlvo) posMaoTut();
   if (setaTutAlvo) posSetaTut();
 
