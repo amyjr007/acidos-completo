@@ -1854,13 +1854,13 @@ var LEGENDAS = {
   "dialogo1.8G2_v3": [
     [0.0, 4.88, "Pronto! Agora, toque aqui no suporte pra descer os eletrodos até o líquido."]
   ],
-  "dialogo1.8G3_v4": [
-    [0.0, 6.96, "Perfeito! A lâmpada acendeu porque tem íons livres na solução, e são eles que conduzem a corrente elétrica."],
-    [7.36, 11.76, "Quanto mais íons, mais corrente passa e mais forte a lâmpada brilha."],
-    [12.16, 16.16, "Ou seja, o brilho dá uma ideia visual da força do ácido!"],
-    [17.19, 22.88, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
-    [23.6, 28.32, "Agora é com você: teste os outros ácidos e compare o brilho da lâmpada."],
-    [28.4, 32.8, "E testa a água também, pra ver o que acontece quando quase não tem íons!"]
+  "dialogo1.8G3_v5": [
+    [0.0, 4.84, "Muito bem! A lâmpada acendeu porque esse ácido produz íons em solução."],
+    [5.04, 11.92, "E quanto mais íons um ácido produz na solução, mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
+    [12.32, 16.0, "Então, o brilho dá uma ideia visual da força do ácido."],
+    [16.88, 22.72, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
+    [23.04, 29.28, "Teste as outras substâncias pra você ter uma ideia da força dos ácidos a partir da condutibilidade elétrica!"],
+    [29.36, 34.48, "Você vai ver que, na mesma concentração, uns ácidos produzem mais íons que outros."]
   ],
   "dialogo1.8G1_v2": [
     [0.0, 5.64, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
