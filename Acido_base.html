@@ -837,7 +837,7 @@
   @keyframes piscaOuvir { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   body:has(#dicaErro.show) #repete { display: none !important; }   /* o ↺ da narração sai enquanto a dica está à vista */
   /* o frasco errado balança; no 2º erro, o certo pulsa em âmbar */
-  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme, #quizMini2 .qm2-opt.treme { animation: q1Treme .42s ease; }
+  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme, #quiz4 .q4slot.treme, #quizMini2 .qm2-opt.treme { animation: q1Treme .42s ease; }
   @keyframes q1Treme { 0%, 100% { translate: 0; } 20% { translate: -9px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 4px; } }
   #quiz1 .q1opt.pista, #quiz2 .q2opt.pista, #quiz3 .q3opt.pista, #quizAcido .q2opt.pista, #quiz4 .q4chip.pista, #quizMini2 .qm2-opt.pista { animation: q1Pista 1.1s ease-in-out infinite; }
   @keyframes q1Pista { 0%, 100% { box-shadow: 0 0 0 rgba(245, 179, 1, 0); border-color: rgba(245, 179, 1, .5); } 50% { box-shadow: 0 0 26px rgba(245, 179, 1, .85); border-color: #f5b301; } }
@@ -2708,7 +2708,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.406.0</div>
+<div id="versao">v1.407.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10448,8 +10448,10 @@ function q4Responder(ok, chip) {
   if (q4Resp || chip.disabled) return;
   vib18(10);
   const q = $id('quiz4'), slot = $id('q4slot');
-  if (!ok) {   // (v1.308) erro: a ficha aparece em vermelho no lugar e volta; a dica da reação guia até a resposta; só o acerto passa adiante
+  chip.style.visibility = 'hidden';   // (v1.407) o card solto no slot sai das opções (o lugar dele fica vazio, sem mexer nos outros)
+  if (!ok) {   // (v1.308) erro: a ficha aparece em vermelho no lugar e some; a dica da reação guia até a resposta; só o acerto passa adiante
     slot.innerHTML = chip.innerHTML; slot.classList.add('errado');
+    slot.classList.remove('treme'); void slot.offsetWidth; slot.classList.add('treme');
     setTimeout(() => { if (!q4Resp && slot.isConnected) { slot.innerHTML = ''; slot.classList.remove('errado'); } }, 700);
     chip.style.pointerEvents = 'none';
     quizErro(q, chip, '.q4chip[data-ok="1"]', dicaQ5Audios[q4Idx], () => !q4Resp && q.classList.contains('show'));
