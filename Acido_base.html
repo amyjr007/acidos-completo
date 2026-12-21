@@ -2268,6 +2268,11 @@
   #quizForca .qf-item.errado { background: rgba(230, 50, 50, .22); box-shadow: 0 0 0 3px #ff5a5a; }
   #quizForca .qf-item svg.fr { display: block; width: 100%; height: auto; flex: 0 1 auto; min-height: 0; max-height: 100%; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
   #quizForca .qf-alfa { font-weight: 900; color: #fff; white-space: nowrap; font-size: clamp(16px, 4.6vw, 28px); text-shadow: 0 2px 8px rgba(0, 0, 0, .85); margin-top: .1em; }
+  @media (orientation: landscape) {   /* (v1.382) no PC o α fica do lado direito do frasco */
+    #quizForca .qf-item.lado { flex-direction: row; align-items: center; justify-content: center; width: auto; max-width: none; }
+    #quizForca .qf-item.lado svg.fr { width: calc(var(--iw) * .8); }
+    #quizForca .qf-item.lado .qf-alfa { margin: 0 0 0 .25em; }
+  }
   #quizForca .qf-item.so .qf-alfa { font-size: clamp(26px, 7vw, 40px); color: #ffe14d; }
   #quizForca .qf-lupa { position: relative; width: var(--w); aspect-ratio: 1; flex: none; margin-bottom: -8%; z-index: 1; translate: none; opacity: 1; }
   #quizForca .qf-badge { position: absolute; top: 2%; left: 50%; translate: -50% 0; z-index: 2; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: clamp(16px, 4.4vw, 22px); color: #0a1a06; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 4px 12px rgba(0, 0, 0, .5); animation: qzEntra .35s ease both; }
@@ -2684,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.381.0</div>
+<div id="versao">v1.382.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12746,7 +12751,7 @@ function qzMostrar(i) {
   const palco = $id('qzPalco'); palco.innerHTML = '';
   const iw = n === 1 ? Math.min(innerWidth * 0.56, 300) : Math.min(innerWidth * (n === 2 ? 0.4 : 0.3), 230);
   it.ac.forEach((k, j) => {
-    const el = document.createElement('div'); el.className = 'qf-item entra' + (n === 1 ? ' so' : ' toca'); el.dataset.j = j;
+    const el = document.createElement('div'); el.className = 'qf-item entra' + (n === 1 ? ' so' : ' toca') + (it.modo[j] === 'a' && innerWidth > innerHeight ? ' lado' : ''); el.dataset.j = j;
     el.style.setProperty('--iw', iw + 'px'); el.style.animationDelay = (j * 0.12) + 's';
     el.innerHTML = (it.modo[j] === 'l' ? qzLupa(k, Math.round(iw * 0.92)) : '') + qzFrasco(k) + (it.modo[j] === 'a' ? '<div class="qf-alfa">&#945; = ' + QZ_AC[k].a + '</div>' : '');
     if (n > 1) { const h = e => { e.preventDefault(); qzTocarItem(j); }; el.addEventListener('pointerup', h); }
