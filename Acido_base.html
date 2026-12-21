@@ -2708,7 +2708,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.405.0</div>
+<div id="versao">v1.406.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10242,6 +10242,7 @@ function mostrarLabelsABC(xs = AC_X, y = 3.75, z = 1.5, sc = 1.15) {   // xs: po
   });
 }
 // monta a cena da questão 2: 3 béqueres (sem fórmula), câmera afastada, papel de tornassol azul
+const CAM_Q2CEL = { theta: -0.012, phi: 1.534, dist: 23.83, target: [3.11, 4.62, 0.78] };   // (v1.406) celular, pedido do professor
 const CAM_Q2 = { theta: -0.012, phi: 1.534, dist: 14.95, target: [3.77, 3.09, 0.84] };   // (v1.310) mais perto, pedido do professor   // enquadra os 3 béqueres + o bloco de tiras
 function montarCenaQuiz2() {
   esconderEquacao(); esconderEqTitulo(); limparHmais();
@@ -10254,7 +10255,7 @@ function montarCenaQuiz2() {
   });
   fade3D(waterBeaker, 0, 400);              // some a água: só os 3 béqueres, como na imagem
   pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
-  irParaCamera(CAM_Q2, true, 1200);
+  irParaCamera(innerWidth >= innerHeight ? CAM_Q2 : CAM_Q2CEL, true, 1200);
   mostrarLabelsABC();
   quiz2Litmus = true;
   // (v1.313) o fundo escurece também aqui. Vindo da questão da pipeta (já escuro) continua escuro; senão, escurece quando a câmera chega
