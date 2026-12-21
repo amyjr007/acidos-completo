@@ -1975,6 +1975,15 @@
   .proj18.corr  { display: flex; flex-direction: column; align-items: center; gap: .05em; font-size: clamp(16px, 4.6vw, 26px); color: #ff5252; text-shadow: 0 2px 10px rgba(0, 0, 0, .85); line-height: 1.05; text-align: center; }
   .proj18.corr .ic { font-size: 1.6em; }
   .proj18.forte { font-size: clamp(20px, 5.8vw, 36px); color: #ff5252; text-shadow: 0 2px 10px rgba(0, 0, 0, .9); }   /* HCl: extremamente forte */
+  .lupaPar { position: fixed; z-index: 30; pointer-events: none; width: var(--w, 200px); aspect-ratio: 1; translate: -50% -50%; opacity: 0; transition: opacity .7s ease; }
+  .lupaPar.show { opacity: 1; }
+  .lupaPar .vidro { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 35% 27%, #8fd3f5 5%, #3f93cf 55%, #14507f 100%); }
+  .lupaPar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
+  .lupaPar .lab3d { position: absolute; opacity: 1; font-size: calc(var(--w, 200px) * var(--k)); }
+  .lupaPar .lab3d sup { font-size: .62em; vertical-align: super; }
+  .lupaPar .lab3d.cl { color: #0b3350; text-shadow: none; filter: brightness(.45) opacity(.3); }
+  .lupaPar .lab3d.nco { color: #fff; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); filter: brightness(.45) opacity(.3); }
+  .lupaPar .lab3d.hp { color: #f6ffe0; scale: 1.22; text-shadow: 0 0 .18em #e6ffb0, 0 0 .45em #b8ff3c, 0 0 .9em #a6e534; }
   #c18dA3, #c18dA92 { font-size: clamp(18px, 4.6vw, 26px); }   /* (v1.374) os dois α lado a lado, sem se encostar no PC */
   .proj18.sol   { font-size: clamp(14px, 3.8vw, 22px); color: #cdeaff; text-shadow: 0 2px 8px rgba(0, 0, 0, .85); }   /* rótulo "solução de ..." */
   /* 1.8G1: botão "Béquer" + lista vertical de líquidos (sobe/encolhe) */
@@ -2632,7 +2641,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.376.0</div>
+<div id="versao">v1.377.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6226,6 +6235,7 @@ function animate() {
   projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
   projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
   projNomeAc(document.getElementById('c18dA92'), 3.8, 4.7);        // α = 92% em cima do becker de HCl
+  if (typeof _c18dLupas !== 'undefined' && _c18dLupas.length) c18dLupasPos();
 
   // borbulhas do gás (1.8C) subindo na água
   for (let i = borbulhas18.length - 1; i >= 0; i--) {
@@ -6418,7 +6428,7 @@ const FAIXAS = [
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
   { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v8.mp3',  titulo: 'Diálogo 1.8B', toque: true },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C_v3.mp3',  titulo: 'Diálogo 1.8C' },
-  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v3.mp3',  titulo: 'Diálogo 1.8D' },
+  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v4.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
   { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
@@ -7086,22 +7096,24 @@ const EVENTOS = {
     { t: 11.2, fn: montarAparato },                               // (v1.376) "tipo este aqui": aparato (HCl -> água) em fade in
     { t: 14.88, fn: () => { c18cArmado = true; $id('playBtn').style.display = 'none'; c18cDica(); } },   // "aquele botão": a válvula já pode ser apertada (corta o áudio) + dedinho
   ]),
-  'dialogo1.8D':  () => rodarStory([   // (v1.372) regravado (dialogo1.8D_v3): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
-    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18Retomar('D'); c18LupaEntrar('HCl'); } },   // (v1.373) recarregou a página aqui: remonta a bancada   // a lupa entra em fade, vazia
+  'dialogo1.8D':  () => rodarStory([   // (v1.377) regravado (dialogo1.8D_v4): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
+    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18dLupasPar(false); c18Retomar('D'); c18LupaEntrar('HCl'); } },   // (v1.373) recarregou a página aqui: remonta a bancada   // a lupa entra em fade, vazia
     { t: 1.0,  fn: c18LupaIons },                                      // 1 s depois: as moléculas e os íons, todos de uma vez
-    { t: 2.04, fn: () => lupaBrilho(true) },                           // "a quantidade de H⁺": os H⁺ brilham e os outros escurecem
-    { t: 8.8,  fn: () => lupaBrilho(false) },                          // "Vamos aos números"
-    { t: 10.16, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },   // "das cem moléculas"
-    { t: 12.72, fn: () => stShow('center', '92 se ionizaram', 'st-menor2 st-sobe1') },     // "noventa e duas se ionizaram": embaixo do anterior
-    { t: 14.92, fn: () => { stSair(); lupaSair(); irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500); } },   // "Ou seja": somem os textos e a lupa; a câmera afasta
-    { t: 17.92, fn: () => $id('c18dAlfa').classList.add('show') },     // "noventa e dois por cento": α = 92%
-    { t: 21.44, fn: () => $id('c18dForte').classList.add('show') },    // "ácido forte": "Forte!"
-    { t: 22.87, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
+    { t: 1.76, fn: () => lupaBrilho(true) },                           // "a quantidade de H⁺": os H⁺ brilham e os outros escurecem
+    { t: 7.92, fn: () => lupaBrilho(false) },                          // "Vamos aos números"
+    { t: 9.28, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },   // "das cem moléculas"
+    { t: 11.84, fn: () => stShow('center', '92 se ionizaram', 'st-menor2 st-sobe1') },     // "noventa e duas se ionizaram": embaixo do anterior
+    { t: 14.08, fn: () => { stSair(); lupaSair(); irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500); } },   // "Ou seja": somem os textos e a lupa; a câmera afasta
+    { t: 17.2, fn: () => $id('c18dAlfa').classList.add('show') },     // "noventa e dois por cento": α = 92%
+    { t: 20.88, fn: () => $id('c18dForte').classList.add('show') },    // "ácido forte": "Forte!"
+    { t: 22.23, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
                            $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); if (innerWidth >= innerHeight) irParaCamera(CAM_18DFIM, true, 1500); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
-    { t: 23.87, fn: c18dBeakerHNCO },                                  // béquer da solução de HNCO + rótulos das duas soluções
+    { t: 23.23, fn: c18dBeakerHNCO },                                  // béquer da solução de HNCO + rótulos das duas soluções
+    { t: 30.04, fn: () => c18dLupasPar(true) },                        // "o HCl ioniza mais": uma lupa em cada béquer, com os H⁺ em destaque
   ]),
   // (o teste de condutividade — c18eIniciar/montarAparelho18e — está GUARDADO pra um diálogo futuro)
   'dialogo1.8E':  () => rodarStory([
+    { t: 0.0,  fn: () => c18dLupasPar(false) },          // (v1.377) as duas lupas do fim do 1.8D saem
     { t: 5.0,  fn: () => c18eTabShow('c18eGrau') },     // "Grau de ionização" embaixo do "c)"
     { t: 10.5, fn: () => c18eTabShow('c18eAlfaEq') },   // "= α" do lado
     { t: 11.5, fn: () => c18eTabShow('c18eC1') },       // α ≤ 5%
@@ -12020,7 +12032,7 @@ function c18Pronto() {
 }
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {
-  if (typeof c18dRotulos === 'function') c18dRotulos(false);
+  if (typeof c18dRotulos === 'function') { c18dRotulos(false); c18dLupasPar(false); }
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
   ['nomeHCl', 'nomeHNCO', 'c18bAlfa', 'c18bFraco', 'c18bCorr', 'c18dAlfa', 'c18dForte', 'c18dLabHNCO', 'c18dLabHCl', 'c18dA3', 'c18dA92'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
@@ -12286,6 +12298,32 @@ function c18dBeakerHNCO() {
   fade3D(beaker18d, 1, 700);
   c18dRotulos(true);   // (v1.374) rótulo de cada ácido colado no béquer (no lugar dos textos "solução de ..." soltos, que se sobrepunham no PC)
 }
+// (v1.377) fim do 1.8D: uma lupa em cada béquer (HNCO à esq., HCl à dir.), paradas, com os H⁺ em destaque e o resto escurecido
+var _c18dLupas = [];   // var: o animate já lê antes de chegar aqui
+function c18dLupasPar(sim) {
+  _c18dLupas.forEach(o => { o.el.classList.remove('show'); setTimeout(() => o.el.remove(), 600); }); _c18dLupas = [];
+  if (!sim) return;
+  const svg = lupaEl.querySelector('svg');
+  [[-0.5, C18_HNCO, C18_IONS, 'HNCO', 'NCO<sup>−</sup>'], [3.8, C18D_HCL, C18D_IONS, 'HCl', 'Cl<sup>−</sup>']].forEach(([x, mol, ions, nm, an]) => {
+    const el = document.createElement('div'); el.className = 'lupaPar';
+    let h = '<div class="vidro">';
+    const peca = (txt, cls, px, py, k) => { if (Math.hypot(px, py) < 1.02) h += '<div class="lab3d ion ' + cls + '" style="--k:' + k + ';left:' + (50 + 50 * px) + '%;top:' + (50 + 50 * py) + '%">' + txt + '</div>'; };
+    mol.forEach(([px, py]) => peca(nm, 'cl', px, py, .07));
+    ions.forEach(([px, py, x2, y2]) => { peca(an, 'nco', x2, y2, .075); peca('H<sup>+</sup>', 'hp', px, py, .15); });
+    el.innerHTML = h + '</div>'; el.appendChild(svg.cloneNode(true)); document.body.appendChild(el);
+    _c18dLupas.push({ el, x });
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+  });
+  c18dLupasPos();
+}
+const _lpV = new THREE.Vector3();
+function c18dLupasPos() {   // presas no meio de cada béquer; o tamanho acompanha o béquer na tela
+  _c18dLupas.forEach(o => {
+    _lpV.set(o.x, 2.0, 1.5).project(camera); const cx = (_lpV.x * 0.5 + 0.5) * innerWidth, cy = (-_lpV.y * 0.5 + 0.5) * innerHeight;
+    _lpV.set(o.x + 1.6, 2.0, 1.5).project(camera); const r = Math.abs((_lpV.x * 0.5 + 0.5) * innerWidth - cx);
+    o.el.style.left = cx + 'px'; o.el.style.top = cy + 'px'; o.el.style.setProperty('--w', Math.round(r * 2.3) + 'px');
+  });
+}
 // (v1.374) rótulos dos dois béqueres do fim do 1.8D: HNCO (esq) e HCl (a água que recebeu o gás)
 let _c18dRot = [];
 function c18dRotulos(sim) {
@@ -12302,7 +12340,7 @@ function c18dRotulos(sim) {
 // ---- dialogo1.8E (play após o 1.8D): somem os béqueres/H+ em fade; câmera lateral; entra o teste de condutividade ----
 function c18eIniciar() {
   ['c18dLabHNCO', 'c18dLabHCl'].forEach(id => { const el = $id(id); if (el) el.classList.remove('show'); });
-  setTimeout(() => c18dRotulos(false), 750);   // (v1.374) os rótulos saem junto com os béqueres
+  setTimeout(() => c18dRotulos(false), 750); c18dLupasPar(false);   // (v1.374) os rótulos saem junto com os béqueres
   hmaisSprites.forEach(s => s.userData.fadeOut = true);            // H+ somem em fade
   const ag = bench18.find(it => it.water);
   if (ag && ag.beaker.visible) fade3D(ag.beaker, 0, 700);          // somem os dois béqueres de solução
@@ -13165,8 +13203,8 @@ const C18_HNCO = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.2
   [1.25, -0.9], [-1.2, -0.95], [1.3, -0.2], [1.25, 0.5], [-1.15, 0.95], [0.6, 1.25], [-0.5, 1.25]];
 const C18_IONS = [[-0.46, -0.42, 0.03, -0.38], [0.28, 0.02, 0.74, 0.06], [-0.42, 0.5, 0.06, 0.54]];   // onde ficam o H⁺ e o NCO⁻ de cada uma
 // (v1.372) a lupa do 1.8D (HCl, 92 %): quase tudo ionizado, só uma molécula de HCl inteira
-const C18D_HCL = [[0.62, 0.2]];
-const C18D_IONS = [[-0.45, -0.72], [0.22, -0.72], [-0.82, -0.28], [-0.12, -0.28], [0.52, -0.28], [-0.5, 0.18], [0.12, 0.18], [-0.82, 0.62], [-0.12, 0.62], [0.5, 0.62]].map(([x, y]) => [x, y, x + 0.36, y + 0.04]);
+const C18D_HCL = [[0.5, -0.02]];   // (v1.377) 13 H⁺ para 1 molécula inteira (≈ 92 %)
+const C18D_IONS = [[-0.5, -0.78], [0.12, -0.78], [-0.85, -0.4], [-0.22, -0.4], [0.4, -0.4], [-0.92, -0.02], [-0.3, -0.02], [-0.85, 0.36], [-0.22, 0.36], [0.4, 0.36], [-0.5, 0.74], [0.12, 0.74], [0.62, 0.74]].map(([x, y]) => [x, y, x + 0.36, y + 0.04]);
 let c18LupaTipo = 'HNCO';
 function c18LupaEntrar(tipo = 'HNCO') {
   c18LupaTipo = tipo;

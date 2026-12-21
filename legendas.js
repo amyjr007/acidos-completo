@@ -660,16 +660,16 @@ var LEGENDAS = {
     [14.66, 19.26, "Pronto, basta apertar aquele botão bem ali para abrir a tubulação e borbulhar as"],
     [19.26, 24.6, "exatas 100 moléculas de HCl na água, só para a gente ver quantas vão ionizar."]
   ],
-  "dialogo1.8D_v3": [
-    [0, 4.64, "Olha que legal a quantidade de H⁺ que esse ácido libera na água,"],
-    [4.72, 7.76, "com a mesma quantidade de moléculas misturadas!"],
-    [8.8, 12.64, "Vamos aos números: das 100 moléculas borbulhadas na água,"],
-    [12.72, 14.88, "92 se ionizaram."],
-    [14.92, 19.92, "Ou seja, o grau de ionização desse ácido é de 92%!"],
-    [20.0, 21.92, "Por isso, ele é um ácido forte!"],
-    [22.87, 26.8, "E aí, deu pra sacar por que esse ácido é mais forte que o outro?"],
-    [26.92, 32.88, "Ambos ionizam, mas, pra mesma quantidade de moléculas, o HCl ioniza mais."],
-    [32.96, 34.48, "Por isso, é mais forte."]
+  "dialogo1.8D_v4": [
+    [0, 4.24, "Olha que legal a quantidade de H⁺ que esse ácido libera na água,"],
+    [4.32, 6.96, "com a mesma quantidade de moléculas misturadas!"],
+    [7.92, 11.76, "Vamos aos números: das 100 moléculas borbulhadas na água,"],
+    [11.84, 13.92, "92 se ionizaram."],
+    [14.08, 19.36, "Ou seja, o grau de ionização desse ácido é de 92%!"],
+    [19.44, 21.36, "Por isso, ele é um ácido forte!"],
+    [22.23, 26.32, "E aí, deu pra sacar por que esse ácido é mais forte que o outro?"],
+    [26.44, 32.32, "Ambos ionizam, mas, pra mesma quantidade de moléculas, o HCl ioniza mais."],
+    [32.4, 33.92, "Por isso, é mais forte."]
   ],
   "dialogo1.8E": [
     [0.0, 4.96, "Tá, agora deixe -me te mostrar a convenção química que decide a força dos ácidos com"],
