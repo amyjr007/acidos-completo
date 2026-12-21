@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.394.0</div>
+<div id="versao">v1.395.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7871,6 +7871,7 @@ function tocarFaixa(i) {
   if (f.id !== 'dialogo1.8MR' && f.id !== 'dialogo1.8MW' && typeof fecharQuizF === 'function') fecharQuizF();   // some a Questão 4 de classificação (frascos) e para seus áudios
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
+  if (f.id !== 'dialogo1.8') { const al = $id('c18Alerta'); if (al) al.classList.remove('show'); const fc = $id('c18Forcas'); if (fc) fc.innerHTML = ''; }   // (v1.395) pulando pelo Sumário no meio do 1.8: o alerta e as palavras de força não ficam na tela
   if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
   if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
@@ -12100,6 +12101,7 @@ function c18Iniciar() {
   cena18El.setAttribute('aria-hidden', 'false');
   const subC = cena18El.querySelector('.c18-sub');
   subC.classList.remove('show'); subC.style.transition = 'none'; subC.style.transform = 'translateX(-130vw)'; subC.style.opacity = '1';
+  c18CabGiz(FAIXAS[faixaAtual].id !== 'dialogo1.8');   // do 1.81 em diante, o título e o "c)" já estão no quadro
 }
 // "b)" desliza pra direita (sai) e "c)" entra pela esquerda (transição de 1s: começa em 2s, termina em 3s)
 function c18Deslizar() {
@@ -12109,6 +12111,7 @@ function c18Deslizar() {
   void subC.offsetWidth;
   subC.style.transition = 'transform 1s ease'; subC.style.transform = 'translateX(0)';
   subC.classList.add('show');
+  setTimeout(() => { if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8') c18CabGiz(true); }, 1050);   // o "c)" chegou: passa pro quadro, em giz
 }
 // (v1.353) começo do 1.81: o quadro como o 1.8 deixou
 function c18Pronto() {
@@ -12134,7 +12137,43 @@ function c18LimparTextos() {
   const ko = $id('c18kOpcoes'); if (ko) ko.classList.remove('show');
   if (typeof tutorHand !== 'undefined' && tutorHand) tutorHand.classList.remove('show', 'tap', 'tapLoop');   // some o dedinho do 1.8C
 }
+// (v1.395) no 1.8, o título e o "c)" ficam no quadro, em giz (como o cabeçalho do 1.6): a câmera vira e eles ficam lá
+let cab18 = null, cab18Tela = '';
+// na câmera do quadro (CAM_2), 1 unidade do quadro = 0,055642·altura da tela em px, e a altura 6 do quadro fica a 16,294% do topo.
+// Com isso o giz é desenhado no mesmo lugar e tamanho do título e do "c)" da tela: a troca não se percebe.
+function c18CabDesenha() {
+  const tela = innerWidth + 'x' + innerHeight; if (tela === cab18Tela) return; cab18Tela = tela;
+  const Hs = innerHeight, ppu = 0.055642 * Hs, y6 = 0.16294 * Hs;
+  const tit = cena16El.querySelector('.c16-titulo'), sub = cena18El.querySelector('.c18-sub');
+  const f1 = parseFloat(getComputedStyle(tit).fontSize) || 40, f2 = parseFloat(getComputedStyle(sub).fontSize) || 25;
+  const tY = 6 + (y6 - (0.055 * Hs + 1.125 * f1)) / ppu, sY = 6 + (y6 - (0.16 * Hs + 0.66 * f2)) / ppu;   // centros das linhas, como no CSS
+  const m = cab18.userData, c = m.cv.getContext('2d'), W = m.cv.width, H = m.cv.height, P = Q16_CPX, topo = Q16_CY + Q16_CH / 2;
+  c.clearRect(0, 0, W, H); c.textBaseline = 'middle'; c.textAlign = 'center';
+  const linha = (txt, peso, alt, cor, y) => { c.font = peso + ' ' + (alt * P) + 'px system-ui, Segoe UI, sans-serif'; c.fillStyle = cor; c.fillText(txt, W / 2, (topo - y) * P); };
+  linha('Classificação dos ácidos', '900', f1 / ppu, '#a6e534', tY);
+  linha('c) Quanto à força dos ácidos', '800', f2 / ppu, '#ffffff', sY);
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, H);   // o grão do giz
+  c.globalCompositeOperation = 'source-over'; m.tex.needsUpdate = true;
+}
+function c18CabGiz(on) {
+  if (on && !cab18) {
+    const cv = _cv(Math.round(Q16_CW * Q16_CPX), Math.round(Q16_CH * Q16_CPX));
+    const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_CW, Q16_CH), mat);
+    const g = new THREE.Group(); g.position.set(LOUSA.x, LOUSA.y, LOUSA.z); g.rotation.y = -Math.PI / 2;
+    m.position.set(0, Q16_CY, 0.06); m.renderOrder = 2; g.add(m); scene.add(g);
+    cab18 = g; cab18.userData = { cv, tex, mat };
+    addEventListener('resize', () => { if (cab18.visible) c18CabDesenha(); });   // girou o aparelho: redesenha no tamanho certo
+  }
+  if (on) c18CabDesenha();
+  if (cab18) cab18.visible = !!on;
+  const tit = cena16El.querySelector('.c16-titulo'), sub = cena18El.querySelector('.c18-sub');
+  if (tit) tit.style.visibility = on ? 'hidden' : '';   // o título e o "c)" da tela saem: ficam só os do quadro
+  if (sub) sub.style.visibility = on ? 'hidden' : '';
+}
 function esconderCena18() {
+  c18CabGiz(false);   // o giz do título sai do quadro e o título da tela volta a valer
   cena18El.setAttribute('aria-hidden', 'true');
   const subC = cena18El.querySelector('.c18-sub'); subC.classList.remove('show'); subC.style.cssText = '';
   c18LimparTextos();
@@ -12745,6 +12784,7 @@ function iniciarQuizForca() {
   qzToken++; qzItens = qzSortear(); qzIdx = 0; qzAcertos = 0;
   quizForcaEl.setAttribute('aria-hidden', 'false'); quizForcaEl.classList.remove('show'); $id('qzFim').classList.remove('show');
   const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(e => e.classList.remove('show'));   // a tabela do 1.8E sai
+  c18CabGiz(true);   // o título e o "c)" ficam no quadro (a câmera vira pra parede escura e eles não aparecem no quiz)
 }
 const QZ_ENUN = { 1: 'Esse ácido aqui é?', 2: 'Qual é o ácido mais forte?', 3: 'Toque nos frascos em ordem crescente de força' };
 function qzMostrar(i) {
