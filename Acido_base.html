@@ -2490,6 +2490,7 @@
   #lupa.on.c18:not(.sai) { animation: lupaFade .8s ease both; }   /* (v1.365) no 1.8B a lupa entra em fade in */
   @keyframes lupaFade { from { opacity: 0; } to { opacity: 1; } }
   #lupa .boia { position: absolute; inset: 0; animation: lupaBoia 4.5s ease-in-out .95s infinite alternate; }
+  #lupa.c18 .boia { animation-delay: 0s; }   /* (v1.371) 1.8B: o balanço começa junto com o fade (antes dava um pulo 0,95 s depois, bem na hora dos íons) */
   #lupa canvas { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; border-radius: 50%; }
   #lupa .ions { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; border-radius: 50%; overflow: hidden; }
   #lupa .lab3d { position: absolute; font-size: calc(min(62vw, 44vh, 360px) * var(--k)); transition: color .5s ease, text-shadow .5s ease, scale .5s ease; }   /* o mesmo H⁺ das outras cenas */
@@ -2630,7 +2631,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.370.0</div>
+<div id="versao">v1.371.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6414,7 +6415,7 @@ const FAIXAS = [
   { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8_v3.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
   { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81_v3.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
-  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v7.mp3',  titulo: 'Diálogo 1.8B', toque: true },
+  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v8.mp3',  titulo: 'Diálogo 1.8B', toque: true },
   { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
@@ -7058,24 +7059,24 @@ const EVENTOS = {
     { t: 0.0,  fn: () => c18Retomar('A') },                        // (v1.368) recarregou a página aqui: remonta a bancada (pipeta cheia de HNCO)
     { t: 5.1,  fn: () => stShow('center', 'Pega só<br>100 moléculas', 'st-menor3 st-sobe1 st-fade') },   // "pega só 100 moléculas": fica até a pipeta ser liberada, no fim da fala
   ]),
-  'dialogo1.8B':  () => rodarStory([   // (v1.370) regravado (dialogo1.8B_v7); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
+  'dialogo1.8B':  () => rodarStory([   // (v1.371) regravado (dialogo1.8B_v8); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
     { t: 0.0,  fn: () => { c18Retomar('B'); c18Alfa('&#945;', true); } },   // (v1.368) recarregou a página aqui: remonta a bancada
     { t: 0.2,  fn: () => { if (pipette.visible) fade3D(pipette, 0, 300); } },                    // a pipeta some rápido (0,3s)
     { t: 0.3,  fn: () => { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); } },   // zoom na água
-    { t: 2.48, fn: c18LupaEntrar },                                    // "a lupa mágica aqui": a lupa entra em fade, vazia
-    { t: 3.48, fn: c18LupaIons },                                      // 1 s depois (no "eeee…"): as moléculas e os íons, todos de uma vez
-    { t: 6.92, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
-    { t: 10.56, fn: () => { lupaBrilho(true); stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1'); } },   // "só 3 se ionizaram": os 3 H⁺ brilham; as moléculas e os NCO⁻ escurecem
-    { t: 13.91, fn: () => lupaBrilho(false) },                         // "Ou seja"
-    { t: 16.3, fn: () => { stSair(); lupaSair(); } },                  // "desse ácido": os dois textos e a lupa saem pouco antes do α
-    { t: 18.4, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
-    { t: 19.92, fn: () => c18Alfa(c18Fracao(false)) },                 // "três": α = 3
-    { t: 20.76, fn: () => c18Alfa(c18Fracao(true)) },                  // "cem": o 100 entra embaixo do 3
-    { t: 22.72, fn: () => c18Alfa(c18Fracao(true) + ' = 3%') },        // "apenas três por cento"
-    { t: 30.88, fn: () => $id('c18bFraco').classList.add('show') },    // "classificado como fraco"
-    { t: 32.3, fn: () => { c18Alfa('&#945; = 3%'); irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500); } },   // "Agora, olha que curioso": câmera volta pra bancada
-    { t: 37.08, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
-    { t: 42.36, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
+    { t: 2.08, fn: c18LupaEntrar },                                    // "a lupa mágica aqui": a lupa entra em fade, vazia
+    { t: 3.08, fn: c18LupaIons },                                      // 1 s depois (no "eeee…"): as moléculas e os íons, todos de uma vez
+    { t: 6.2, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
+    { t: 9.84, fn: () => { lupaBrilho(true); stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1'); } },   // "só 3 se ionizaram": os 3 H⁺ brilham; as moléculas e os NCO⁻ escurecem
+    { t: 13.27, fn: () => lupaBrilho(false) },                         // "Ou seja"
+    { t: 15.52, fn: () => { stSair(); lupaSair(); } },                  // "desse ácido": os dois textos e a lupa saem pouco antes do α
+    { t: 17.68, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
+    { t: 19.28, fn: () => c18Alfa(c18Fracao(false)) },                 // "três": α = 3
+    { t: 20.0, fn: () => c18Alfa(c18Fracao(true)) },                  // "cem": o 100 entra embaixo do 3
+    { t: 22.08, fn: () => c18Alfa(c18Fracao(true) + ' = 3%') },        // "apenas três por cento"
+    { t: 30.32, fn: () => $id('c18bFraco').classList.add('show') },    // "classificado como fraco"
+    { t: 31.74, fn: () => { c18Alfa('&#945; = 3%'); irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500); } },   // "Agora, olha que curioso": câmera volta pra bancada
+    { t: 36.48, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
+    { t: 41.96, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
   ]),
   'dialogo1.8C':  () => rodarStory([
     { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
@@ -13053,7 +13054,8 @@ function lupaEntrar() {
     LUPA.ions.forEach(o => {   // flutuam devagar, como nas outras cenas
       o.el.style.left = (50 + 50 * (lupaVolta(o.x - LUPA.cx) + Math.sin(agora / 1500 + o.f) * 0.035)) + '%';
       o.el.style.top = (50 + 50 * (lupaVolta(o.y - LUPA.cy) + Math.sin(agora / 1000 + o.f * 1.7) * 0.06)) + '%';
-      o.el.style.opacity = o.op * Math.min(1, Math.max(0, (agora - o.nasce) / 450));
+      const fz = Math.min(1, Math.max(0, (agora - o.nasce) / (o.dur || 450)));   // (v1.371) o.dur: fade mais longo e suave no 1.8B
+      o.el.style.opacity = o.op * (o.dur ? fz * fz * (3 - 2 * fz) : fz);
     });
     requestAnimationFrame(passo);
   };
@@ -13139,14 +13141,21 @@ function c18LupaEntrar() {
   const ag = bench18.find(it => it.water).beaker;
   lupaEl.style.transition = 'none'; lupaEl.classList.add('c18');   // (v1.367) já no tamanho final: sem encolher enquanto aparece
   lupaEntrar(); LUPA.ancora = [ag.position.x, 1.5, PLANE_Z]; LUPA.copo = ag;
+  c18LupaPecas();   // (v1.371) os íons já nascem aqui, invisíveis: no 1 s depois só acendem (sem criar 22 elementos na hora)
   void lupaEl.offsetWidth; requestAnimationFrame(() => { lupaEl.style.transition = ''; });
 }
 // (v1.365) 1 s depois de a lupa entrar, aparecem todos de uma vez
+function c18LupaPecas() {
+  if (LUPA.ions.length) return;
+  C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75, Infinity));
+  C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, Infinity); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, Infinity); });
+  LUPA.ions.forEach(o => { o.dur = 800; });
+}
 function c18LupaIons() {
-  if (!LUPA.on || LUPA.ions.length) return;
-  const t = player.paused || player.currentTime > 4.1 ? -1e9 : animNow();   // (v1.367) todos juntos, num fade curto (sem estalo); retomando depois disso, já prontos
-  C18_HNCO.forEach(([x, y]) => _c18Peca('HNCO', 'cl', x, y, .07, 0.75, t));
-  C18_IONS.forEach(([x, y, x2, y2]) => { _c18Peca('NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, t); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, t); });
+  if (!LUPA.on) return;
+  c18LupaPecas();
+  const t = player.paused || player.currentTime > 3.7 ? -1e9 : animNow();   // todos juntos, num fade suave; retomando depois disso, já prontos
+  LUPA.ions.forEach(o => { if (o.nasce === Infinity) o.nasce = t; });
 }
 function _c18Peca(html, cls, x, y, k, op, nasce = -1e9) {
   const el = document.createElement('div'); el.className = 'lab3d ion ' + cls; el.innerHTML = html; el.style.setProperty('--k', k); lupaIonsEl.appendChild(el);
