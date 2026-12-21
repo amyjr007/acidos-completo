@@ -2632,7 +2632,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.374.0</div>
+<div id="versao">v1.375.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7097,7 +7097,7 @@ const EVENTOS = {
     { t: 17.92, fn: () => $id('c18dAlfa').classList.add('show') },     // "noventa e dois por cento": α = 92%
     { t: 21.44, fn: () => $id('c18dForte').classList.add('show') },    // "ácido forte": "Forte!"
     { t: 22.87, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
-                           $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
+                           $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); if (innerWidth >= innerHeight) irParaCamera(CAM_18DFIM, true, 1500); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
     { t: 23.87, fn: c18dBeakerHNCO },                                  // béquer da solução de HNCO + rótulos das duas soluções
   ]),
   // (o teste de condutividade — c18eIniciar/montarAparelho18e — está GUARDADO pra um diálogo futuro)
@@ -7691,7 +7691,7 @@ function c18fPreparar() {
   c18dBeakerHNCO();                          // becker da solução de HNCO (3 H+) + rótulos das duas soluções
   $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show');   // e os α em cima de cada becker
   $id('c18eTab').querySelectorAll('span').forEach(s => s.classList.add('show'));   // tabela do grau de ionização (como no fim do 1.8E; sai em fade no 1s)
-  irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, false);   // câmera do fim do 1.8D, instantânea
+  irParaCamera(innerWidth >= innerHeight ? CAM_18DFIM : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, false);   // câmera do fim do 1.8D, instantânea
 }
 
 const player = new Audio();
@@ -13158,6 +13158,7 @@ function lupaFora() { LUPA.ancora = LUPA.copo = null; LUPA.dx = LUPA.dy = LUPA.c
 
 // (v1.358) a lupa no 1.8B, em cima da água da bancada: entra já com tudo dentro, moléculas de HNCO inteiras e só três H⁺ e três NCO⁻.
 // O campo se repete quando a lupa anda; por isso, não há íons "de fora": são sempre três.
+const CAM_18DFIM = { theta: -0.002, phi: 1.534, dist: 21.41, target: [1.05, 4.57, 0.79] };   // (v1.375) PC: fim do 1.8D, os dois béqueres (posição do professor)
 const C18_HNCO = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.26, 0.06], [-0.76, 0.23], [0.58, 0.36], [0.5, 0.68], [0, 0.84],
   [1.25, -0.9], [-1.2, -0.95], [1.3, -0.2], [1.25, 0.5], [-1.15, 0.95], [0.6, 1.25], [-0.5, 1.25]];
 const C18_IONS = [[-0.46, -0.42, 0.03, -0.38], [0.28, 0.02, 0.74, 0.06], [-0.42, 0.5, 0.06, 0.54]];   // onde ficam o H⁺ e o NCO⁻ de cada uma
