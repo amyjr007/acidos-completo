@@ -671,6 +671,15 @@ var LEGENDAS = {
     [26.44, 32.32, "Ambos ionizam, mas, pra mesma quantidade de moléculas, o HCl ioniza mais."],
     [32.4, 33.92, "Por isso, é mais forte."]
   ],
+  "dialogo1.8E_v3": [
+    [0, 4.64, "Tá, agora, deixa eu te mostrar a convenção que os químicos usam pra classificar"],
+    [4.68, 7.63, "a força dos ácidos pelo grau de ionização."],
+    [8.96, 13.28, "Como você já deve ter reparado, ele é representado pela letra grega α."],
+    [14.38, 18.0, "Se o α for menor que 5%, o ácido é fraco."],
+    [18.8, 23.04, "Se ficar entre 5% e 50%, ele é moderado."],
+    [23.68, 28.4, "E, se o α for maior que 50%, o ácido é forte."],
+    [28.8, 29.52, "É isso!"]
+  ],
   "dialogo1.8E": [
     [0.0, 4.96, "Tá, agora deixe -me te mostrar a convenção química que decide a força dos ácidos com"],
     [4.96, 8.74, "base no grau de ionização, que, como você já deve ter notado,"],
