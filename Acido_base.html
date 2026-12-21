@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.387.0</div>
+<div id="versao">v1.388.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5418,7 +5418,7 @@ function c18gTrocarLiquido(ac) {
   const b = makeBeaker(1.5, 3.2, 0x4aa8e8, 0.62);
   b.position.set(1.67, 0.3, 3.4);
   b.rotation.y = -Math.PI / 2;             // etiqueta de frente pra câmera (que olha de -X)
-  addLabel(b, ac.parts, 1.5, 3.2);         // etiqueta com a fórmula do ácido escolhido
+  addLabel(b, ac.parts, 1.5, 3.2, ac.nome);   // etiqueta com a fórmula e o nome (como no 1.8D)
   b.traverse(o => { if (o.isMesh) o.castShadow = true; });
   b.scale.setScalar(0.001); scene.add(b);
   beq18sel = b;
@@ -7748,12 +7748,12 @@ function c18gEsconderEscolha() {
 }
 // carrossel de líquidos do 1.8G1 — f = fator de brilho: fortes 100%, moderados 40%, fracos 1%
 const C18G_ACIDOS = [
-  { html: 'HCl', parts: [{ t: 'HCl' }], f: 1 },                                                                                    // forte
-  { html: 'H<sub>2</sub>SO<sub>4</sub>', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'SO' }, { t: '4', sub: true }], f: 1 },    // forte
-  { html: 'HF', parts: [{ t: 'HF' }], f: 0.4 },                                                                                    // moderado
-  { html: 'HNCO', parts: [{ t: 'HNCO' }], f: 0.01 },                                                                               // fraco
-  { html: 'H<sub>2</sub>S', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'S' }], f: 0.01 },                                     // fraco
-  { html: 'H<sub>2</sub>O', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'O' }], f: 0, agua: true },   // H2O: só libera após a 1ª acesa; não conduz (f=0)
+  { html: 'HCl', parts: [{ t: 'HCl' }], f: 1, nome: 'ác. clorídrico' },                                                                                    // forte
+  { html: 'H<sub>2</sub>SO<sub>4</sub>', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'SO' }, { t: '4', sub: true }], f: 1, nome: 'ác. sulfúrico' },    // forte
+  { html: 'HF', parts: [{ t: 'HF' }], f: 0.4, nome: 'ác. fluorídrico' },                                                                                    // moderado
+  { html: 'HNCO', parts: [{ t: 'HNCO' }], f: 0.01, nome: 'ác. isociânico' },                                                                               // fraco
+  { html: 'H<sub>2</sub>S', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'S' }], f: 0.01, nome: 'ác. sulfídrico' },                                     // fraco
+  { html: 'H<sub>2</sub>O', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'O' }], f: 0, agua: true, nome: 'água' },   // H2O: só libera após a 1ª acesa; não conduz (f=0)
 ];
 // (o wiring dos cliques do carrossel fica mais abaixo, depois da definição do $id)
 // 28s do 1.8F (junto com a virada de câmera): os béqueres, os nomes das soluções e os α saem em fade out
