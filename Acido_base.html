@@ -2710,7 +2710,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.403.0</div>
+<div id="versao">v1.404.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3812,6 +3812,11 @@ portas(4, 24.8, -12.4, -3.4, -6.7, -1);
 // os mesmos do armário e da bancada do fundo, que não podem mudar junto.
 const mesaPecas = scene.children.slice(_iMesa), mesaMats = new Map();
 mesaPecas.forEach(m => { if (!mesaMats.has(m.material)) mesaMats.set(m.material, m.material.clone()); m.material = mesaMats.get(m.material); });
+// (v1.404) a mesa dos experimentos é cinza (o tampo é escuro na cor porque a luz da sala o clareia), corpo e portas num cinza mais fechado (sem a textura de madeira)
+[[matTampo, 0x4b4f52], [matMadeiraLab, 0x6e7377], [matMadeiraEsc, 0x565b5f], [matRodape, 0x34383b]].forEach(([orig, cor]) => {
+  const m = mesaMats.get(orig); if (m) { m.map = null; m.color.setHex(cor); m.needsUpdate = true; }
+});
+mesaMats.get(matTampo).userData.foco = 0.32;   // com o fundo escuro, o tampo mantém o brilho que tinha quando era branco
 let mesaOp = 1, mesaFade = 0;
 function mesaTransparente(on, ms = 700) {
   const alvo = on ? 0.1 : 1, de = mesaOp, id = ++mesaFade, t0 = performance.now();
@@ -3847,8 +3852,7 @@ function focoExperimento(on, ms = 1200) {
     focoK = k < 1 ? de + (alvo - de) * k : alvo;
     focoPano.visible = focoK > 0; focoMat.opacity = FOCO_PANO * focoK;
     if (folhaLarga) folhaLarga.material.opacity = 1 - FOCO_PANO * focoK;   // o giz do quadro também escurece (1.8, tela larga)
-    const luz = 1 - (1 - FOCO_MESA) * focoK;
-    mesaMats.forEach(m => { m.color.copy(m.userData.cor).multiplyScalar(luz); if (m.userData.env !== undefined) m.envMapIntensity = m.userData.env * luz; });
+    mesaMats.forEach(m => { const luz = 1 - (1 - (m.userData.foco || FOCO_MESA)) * focoK; m.color.copy(m.userData.cor).multiplyScalar(luz); if (m.userData.env !== undefined) m.envMapIntensity = m.userData.env * luz; });
     if (k < 1) requestAnimationFrame(passo);
   })();
 }
@@ -6356,7 +6360,8 @@ function animate() {
   // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
   projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
   projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
-  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 1.53, 5.93) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); r.style.left = ((_nomeVec.x * 0.5 + 0.5) * innerWidth) + 'px'; r.style.top = ((-_nomeVec.y * 0.5 + 0.5) * innerHeight) + 'px'; } }   // (v1.396) Forte!/Fraco! em cima da lâmpada
+  { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 1.53, 5.93) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); const pe = innerWidth < innerHeight, y = (-_nomeVec.y * 0.5 + 0.5) * innerHeight;   // (v1.404) celular: ao lado do béquer (posição do professor), sem descer até o "Toque na tela"
+    r.style.left = ((_nomeVec.x * 0.5 + 0.5 + (pe ? 0.01 : 0)) * innerWidth) + 'px'; r.style.top = (pe ? Math.min(y + 0.31 * innerHeight, innerHeight - 178) : y) + 'px'; } }   // (v1.396) Forte!/Fraco!
   projNomeAc(document.getElementById('c18dLabHCl'), 3.8, 3.9);
   projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
   projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
@@ -7823,7 +7828,7 @@ function c18gIniciar() {
   if (beq18sel) { scene.remove(beq18sel); beq18sel = null; }          // béquer escolhido fora (replay)
   if (beq18e && !beq18e.visible) { if (beaker18d && beaker18d.visible) fade3D(beaker18d, 0, 300); fade3D(beq18e, 1, 300); }   // béquer original de volta (replay pós-troca)
   escurecerCena18g(true);                                             // -30% na iluminação durante toda a interação do 1.8G
-  irParaCamera(innerWidth >= innerHeight ? { theta: -1.633, phi: 1.551, dist: 15.82, target: [1.77, 5.68, -0.03] } : { theta: -1.633, phi: 1.551, dist: 22.06, target: [1.7, 4.2, 0.54] }, true, 1500);   // PC: mais perto do aparelho
+  irParaCamera(innerWidth >= innerHeight ? { theta: -1.633, phi: 1.551, dist: 15.82, target: [1.77, 5.68, -0.03] } : { theta: -1.638, phi: 1.547, dist: 20.42, target: [1.73, 6.75, 0.84] }, true, 1500);   // PC: mais perto do aparelho; (v1.404) celular: posição do professor
 }
 function c18gEsconderEscolha() {
   const b = $id('c18gEscolher'), c = $id('c18gLista');
