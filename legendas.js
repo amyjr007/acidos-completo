@@ -1848,6 +1848,19 @@ var LEGENDAS = {
     [4.24, 6.44, "e aqui tem dois eletrodos."],
     [6.44, 10.92, "A lógica é simples: primeiro, você liga o circuito ali."]
   ],
+  "dialogo1.8G1_v3": [
+    [0.0, 4.8, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
+  ],
+  "dialogo1.8G2_v3": [
+    [0.0, 4.88, "Pronto! Agora, toque aqui no suporte pra descer os eletrodos até o líquido."]
+  ],
+  "dialogo1.8G3_v3": [
+    [0.0, 7.12, "Perfeito! Quanto mais íons na solução, mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
+    [7.36, 11.04, "Então, o brilho dá uma ideia visual da força do ácido."],
+    [12.08, 18.08, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
+    [18.2, 20.64, "Teste os outros ácidos pra você ter uma ideia"],
+    [20.64, 24.4, "da força de outros ácidos a partir da condutibilidade elétrica!"]
+  ],
   "dialogo1.8G1_v2": [
     [0.0, 5.64, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
   ],

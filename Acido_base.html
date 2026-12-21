@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.386.0</div>
+<div id="versao">v1.387.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6505,9 +6505,9 @@ const FAIXAS = [
   { id: 'quizForca', arquivo: 'audios/quizf-0.mp3', titulo: 'Quiz da força dos ácidos', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
   { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F_v3.mp3',  titulo: 'Diálogo 1.8F' },
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v3.mp3',  titulo: 'Diálogo 1.8G' },
-  { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
-  { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2.mp3', titulo: 'Diálogo 1.8G2' },
-  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3.mp3', titulo: 'Diálogo 1.8G3' },
+  { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1_v3.mp3', titulo: 'Diálogo 1.8G1' },
+  { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
+  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3_v3.mp3', titulo: 'Diálogo 1.8G3' },
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H' },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I' },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
@@ -7225,10 +7225,10 @@ const EVENTOS = {
     { t: 13.84, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // mão -> interruptor (3s, repete de 10 em 10s até ligar)
   ]),
   'dialogo1.8G1': () => rodarStory([
-    { t: 1.6,  fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // botão "Escolha o líquido" + mão apontando
+    { t: 1.68, fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // botão "Escolha o líquido" + mão apontando
   ]),
   'dialogo1.8G2': () => rodarStory([
-    { t: 1.0,  fn: () => maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado) },   // mão -> botão que sobe/baixa os eletrodos
+    { t: 1.68, fn: () => maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado) },   // "aqui"   // mão -> botão que sobe/baixa os eletrodos
   ]),
   'dialogo1.8H':  () => rodarStory([
     { t: 0.0,  fn: maoTutParar },                                      // limpa qualquer mãozinha-tutorial pendente
