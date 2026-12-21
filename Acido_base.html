@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.382.0</div>
+<div id="versao">v1.383.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6503,7 +6503,7 @@ const FAIXAS = [
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v4.mp3',  titulo: 'Diálogo 1.8D', toque: true },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E_v3.mp3',  titulo: 'Diálogo 1.8E', toque: true },
   { id: 'quizForca', arquivo: 'audios/quizf-0.mp3', titulo: 'Quiz da força dos ácidos', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
-  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
+  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F_v3.mp3',  titulo: 'Diálogo 1.8F' },
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
   { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2.mp3', titulo: 'Diálogo 1.8G2' },
@@ -7202,18 +7202,19 @@ const EVENTOS = {
     { t: 1.64, fn: () => { veuQuiz(true); irParaCamera(CAM_QZ, true, 1500); } },   // "entendeu": câmera pra parede escura + fundo escurece
     { t: 3.31, fn: () => qzMostrar(0) },                                             // "Questão um": entra o item a)
   ]),
-  'dialogo1.8F':  () => rodarStory([
+  'dialogo1.8F':  () => rodarStory([   // (v1.383) regravado (dialogo1.8F_v3)
     { t: 0.0,  fn: c18fPreparar },                                     // pulo direto pelo sumário: monta o estado pós-1.8D (no fluxo normal não faz nada)
     { t: 1.0,  fn: c18fSomeTabela },                                   // a tabela do grau de ionização sai em fade out
-    { t: 2.0,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 16.0, target: [1.65, 3.2, 0.8] }, true, 1500) },   // zoom in: os 2 béqueres centralizados
-    { t: 6.0,  fn: () => hmaisSprites.forEach(s => s.userData.fadeOut = true) },   // H+ das duas soluções somem em fade
-    { t: 11.0, fn: () => stShow('center', 'Como os químicos sabem se liberam mais ou menos H<sup>+</sup> em solução?', 'st-menor3 st-sobe3') },   // bem menor + sobe 3 linhas
-    { t: 18.8, fn: () => stShow('center', 'Um indicador ácido-base faz isso?', 'st-menor2 st-amarelo') },   // embaixo, em amarelo
-    { t: 27.3, fn: stSair },                                           // os dois textos saem (animação padrão)
-    { t: 28.0, fn: () => { focoExperimento(false, 1500); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 5000); c18fSomeBancada(); } },   // câmera vira (chega em 33s); béqueres/nomes/α saem em fade out
-    { t: 34.0, fn: () => stShow('center', 'Vamos medir a condutibilidade elétrica da solução.', 'st-menor3 st-sobe25') },   // bem menor + sobe 2,5 linhas
-    { t: 38.0, fn: stSair },
-    { t: 43.4, fn: montarAparelho18e },                                // o aparelho todo em fade in (lâmpada apagada, botões travados; o 1.8G guia a interação)
+    { t: 2.64, fn: () => irParaCamera(innerWidth >= innerHeight ? { theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] } : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // "o alfa": a câmera volta pra onde estava antes do quiz
+    { t: 5.76, fn: () => c18dLupasPar(true) },                         // "a lupa aqui": uma lupa em cada béquer
+    { t: 15.6, fn: () => c18dLupasPar(false) },                        // "invisíveis": as lupas saem
+    { t: 17.73, fn: () => stShow('center', 'Como os químicos sabem se um ácido liberou mais ou menos íons?', 'st-menor3 st-sobe3') },
+    { t: 24.61, fn: () => stShow('center', 'Um indicador ácido-base resolve?', 'st-menor2 st-amarelo') },   // embaixo, em amarelo
+    { t: 27.84, fn: stSair },                                          // "Até dá pra ter uma ideia": os dois textos saem
+    { t: 30.72, fn: () => { focoExperimento(false, 1500); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 5000); c18fSomeBancada(); } },   // "mas tem um jeito": a câmera vira; os béqueres saem
+    { t: 35.68, fn: () => stShow('center', 'Medir a condutibilidade elétrica da solução', 'st-menor3 st-sobe25') },   // "é só medir a condutibilidade elétrica"
+    { t: 39.27, fn: stSair },                                          // "E sabe o que é mais legal?"
+    { t: 52.8, fn: montarAparelho18e },                                // "um aparelho como este aqui": o aparelho em fade in
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável

@@ -690,6 +690,22 @@ var LEGENDAS = {
     [24.44, 30.74, "E se o grau de ionização for maior que 50%, dizemos que o ácido é forte."],
     [30.94, 33.0, "É isso. Simples assim."]
   ],
+  "dialogo1.8F_v3": [
+    [0, 5.32, "Muito bem! Matematicamente, usamos o α pra determinar a força dos ácidos."],
+    [5.52, 9.28, "E a lupa aqui é uma forma lúdica de estimar a força deles,"],
+    [9.4, 14.04, "mas não esqueça que mostrar os íons na solução é só um recurso didático."],
+    [14.24, 16.64, "Na prática, eles são invisíveis!"],
+    [17.73, 23.6, "Então, como os químicos sabem se um ácido liberou mais ou menos íons pra classificar a força dele?"],
+    [24.61, 27.32, "Será que um indicador ácido-base resolve?"],
+    [27.84, 30.64, "Até dá pra ter uma ideia usando indicadores,"],
+    [30.72, 35.2, "mas tem um jeito bem mais direto e visual de comparar a força dos ácidos:"],
+    [35.32, 39.2, "é só medir a condutibilidade elétrica deles em solução!"],
+    [39.27, 40.88, "E sabe o que é mais legal?"],
+    [40.96, 44.64, "Foi justamente estudando a condutibilidade elétrica das soluções"],
+    [44.72, 48.0, "que o próprio Arrhenius chegou à ideia dos íons!"],
+    [48.14, 50.48, "Tá, mas como a gente faz isso?"],
+    [50.56, 54.4, "É bem simples: a gente vai precisar de um aparelho como este aqui."]
+  ],
   "dialogo1.8F": [
     [0.0, 5.1, "Muito bem, mas você lembra que mostrar os íons em solução é só um recurso didático,"],
     [5.1, 10.22, "né? Na prática, eles são invisíveis, do tamanho de átomos."],
