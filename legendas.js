@@ -2216,6 +2216,37 @@ var LEGENDAS = {
     [0.0, 6.08, "Pronto… Agora, arraste a pipeta até a água e aperte de novo a ponta pra soltar o"],
     [6.08, 7.8, "líquido no béquer."]
   ],
+  "quizf-0": [
+    [0.0, 2.24, "Certo, vamos ver se você entendeu."],
+    [3.31, 5.92, "Questão 1: esse ácido aqui é?"]
+  ],
+  "quizf-2": [
+    [0.0, 3.36, "Questão 2: qual é o ácido mais forte?"]
+  ],
+  "quizf-3": [
+    [0.0, 4.56, "Questão 3: toque nos frascos em ordem crescente de força."]
+  ],
+  "dicaf-1": [
+    [0.0, 3.76, "Hum, não é bem isso. Lembra da convenção:"],
+    [3.84, 7.84, "se o α for menor que 5%, o ácido é fraco;"],
+    [7.92, 11.12, "entre 5% e 50%, é moderado;"],
+    [11.2, 14.08, "e maior que 50%, é forte."],
+    [14.16, 15.44, "Olha o α de novo!"]
+  ],
+  "dicaf-2a": [
+    [0.0, 6.32, "Quase! Compara os alfas: quanto maior o grau de ionização, mais forte é o ácido."]
+  ],
+  "dicaf-2b": [
+    [0.0, 6.4, "Quase! Repara nas lupas: o ácido mais forte é o que libera mais H⁺ na água."]
+  ],
+  "dicaf-3": [
+    [0.0, 3.76, "Opa, a ordem não tá certa. Começa pelo mais fraco,"],
+    [3.8, 7.28, "o que tem o menor α ou menos H⁺ na lupa,"],
+    [7.32, 8.88, "e termina no mais forte."]
+  ],
+  "dicaf-certa": [
+    [0.0, 2.88, "Olha, a resposta certa é essa aqui."]
+  ],
   "dialogo1.8n": [
     [0.0, 3.84, "Não, calma. Tem que despejar na água. Tenta de novo."]
   ],
