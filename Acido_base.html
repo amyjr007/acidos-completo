@@ -2632,7 +2632,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.375.0</div>
+<div id="versao">v1.376.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6417,7 +6417,7 @@ const FAIXAS = [
   { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81_v3.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
   { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
   { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v8.mp3',  titulo: 'Diálogo 1.8B', toque: true },
-  { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
+  { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C_v3.mp3',  titulo: 'Diálogo 1.8C' },
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v3.mp3',  titulo: 'Diálogo 1.8D' },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E' },
   { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
@@ -7079,12 +7079,12 @@ const EVENTOS = {
     { t: 36.48, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
     { t: 41.96, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
   ]),
-  'dialogo1.8C':  () => rodarStory([
+  'dialogo1.8C':  () => rodarStory([   // (v1.376) regravado (dialogo1.8C_v3)
     { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
     { t: 0.0,  fn: () => { c18Retomar('C'); c18cCena(); } },   // (v1.373) recarregou a página aqui: remonta a bancada                                    // câmera + escurece o vidro de HNCO em fade
     { t: 1.0,  fn: c18cPiscaAgua },                               // a água pisca (fade out/in) e reaparece sem os 3 H+
-    { t: 12.0, fn: c18cMontar },                                  // aparato (HCl -> água) em fade in + arma a válvula
-    { t: 15.9, fn: c18cDica },                                    // dedinho apertando o botão (válvula) — fica 2s e some
+    { t: 11.2, fn: montarAparato },                               // (v1.376) "tipo este aqui": aparato (HCl -> água) em fade in
+    { t: 14.88, fn: () => { c18cArmado = true; $id('playBtn').style.display = 'none'; c18cDica(); } },   // "aquele botão": a válvula já pode ser apertada (corta o áudio) + dedinho
   ]),
   'dialogo1.8D':  () => rodarStory([   // (v1.372) regravado (dialogo1.8D_v3): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
     { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18Retomar('D'); c18LupaEntrar('HCl'); } },   // (v1.373) recarregou a página aqui: remonta a bancada   // a lupa entra em fade, vazia
@@ -12256,6 +12256,8 @@ function c18Borbulhas(dur) {   // gás borbulhando no fundo da água por 'dur' m
 function c18cValvulaPress() {
   if (!c18cArmado) { toggleValvula(); return; }   // fora do 1.8C: comportamento antigo (abre/fecha)
   c18cArmado = false;
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8C' && !player.paused) player.pause();   // (v1.376) apertou durante a fala: corta o áudio e segue
+  $id('playBtn').style.display = 'none';
   clearTimeout(_dicaTimer); clearTimeout(_dicaLoop); tutorHand.classList.remove('show', 'tap', 'tapLoop');   // some o dedinho e para o loop de lembrete
   if (typeof playSfx === 'function') playSfx('click');
   c18cAcender();        // botão acende por 3s

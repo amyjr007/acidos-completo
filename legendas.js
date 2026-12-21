@@ -644,6 +644,14 @@ var LEGENDAS = {
     [36.92, 39.16, "e não com seu poder de corrosão."],
     [39.16, 40.46, "Lembre -se disso."]
   ],
+  "dialogo1.8C_v3": [
+    [0, 3.08, "Muito bem, agora vamos pro ácido clorídrico."],
+    [3.28, 7.84, "Repare que, puro, ele é um gás, ou seja, não dá pra usar a pipeta."],
+    [8.24, 12.36, "Vamos precisar de um aparelho mais sofisticado, tipo este aqui."],
+    [13.26, 17.52, "Pronto, basta apertar aquele botão ali pra abrir a tubulação e borbulhar"],
+    [17.68, 20.96, "exatamente 100 moléculas de HCl na água."],
+    [21.2, 23.2, "Vamos ver quantas se ionizam."]
+  ],
   "dialogo1.8C": [
     [0.0, 4.88, "Muito bem, vamos trocar a água, e agora vamos para o ácido clorídrico aqui."],
     [5.02, 9.22, "Repare que puro ele é gasoso, ou seja, não dá para usar uma pipeta para misturá -lo"],
