@@ -2120,6 +2120,7 @@
   #cena17 .c17-eh.brilha { color: #fff3b0; text-shadow: 0 0 .14em #ffd21e, 0 0 .5em #ffd21e; animation: c17Brilho 1s ease-in-out infinite alternate; }
   #cena17 .c17-eplus { justify-self: center; }
   #cena17 .c17-ean { justify-self: start; display: inline-block; transform-origin: 0 60%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
+  @media (orientation: portrait) { #cena17 .c17-exc-eqs { translate: .3vw 4.3vh; scale: 1.56; } }   /* (v1.408) celular: posição e tamanho do professor */
   #cena17 .c17-exc-eqs sup { font-size: .58em; vertical-align: super; position: relative; top: -.28em; }
   #cena17 .c17-exc-eqs sub { font-size: .58em; vertical-align: sub; }
   #cena17 .c17-eagua { position: absolute; left: 50%; top: -.72em; transform: translateX(-50%); font-size: .4em; font-weight: 700; color: #cdeaff; white-space: nowrap; }
@@ -2277,6 +2278,7 @@
   #quizForca .qf-enun { position: absolute; top: calc(19% + 1.7em); left: 4%; right: 4%; text-align: center; font-weight: 800; color: #eaf7d9; font-size: clamp(16px, 4.6vw, 24px); text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
   #quizForca .qf-palco { position: absolute; top: 31%; bottom: calc(8% + 6.2rem + env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 4vw, 44px); pointer-events: auto; }
   #quizForca .qf-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: var(--iw, 30vw); max-width: 230px; border-radius: 16px; padding: 4px; box-sizing: border-box; transition: transform .15s ease, box-shadow .25s ease, background .25s ease; -webkit-tap-highlight-color: transparent; }
+  @media (orientation: portrait) { #quizForca .qf-palco:has(.qf-item.so) { translate: .3vw -12.8vh; scale: 1.31; } }   /* (v1.408) celular, questão 1 (α): posição e tamanho do professor */
   #quizForca .qf-item.so { width: min(56vw, 300px); max-width: 300px; }
   #quizForca .qf-item.entra { animation: qzEntra .6s cubic-bezier(.2, .9, .25, 1.4) both; }
   @keyframes qzEntra { 0% { opacity: 0; transform: scale(.3) translateY(-50px) rotate(-10deg); } 65% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
@@ -2708,7 +2710,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.407.0</div>
+<div id="versao">v1.408.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
