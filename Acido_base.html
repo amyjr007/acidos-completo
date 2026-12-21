@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.385.0</div>
+<div id="versao">v1.386.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7218,9 +7218,9 @@ const EVENTOS = {
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável
-    { t: 2.64, fn: () => setaTutApontar(1.67, 5.65, 0.65) },           // "lâmpada": seta -> lâmpada (fade in)
+    { t: 1.84, fn: () => setaTutApontar(1.67, 5.65, 0.65) },           // "aqui" (bem aqui tem uma lâmpada): seta -> lâmpada (fade in)
     { t: 5.2,  fn: setaTutSair },                                      // fim de "energia": seta some
-    { t: 7.04, fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "eletrodos": seta -> eletrodos
+    { t: 5.92, fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "aqui" (E aqui estão os dois eletrodos): seta -> eletrodos
     { t: 10.5, fn: setaTutSair },                                      // fim de "solução": seta some
     { t: 13.84, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // mão -> interruptor (3s, repete de 10 em 10s até ligar)
   ]),
@@ -7739,7 +7739,7 @@ function c18gIniciar() {
   if (beq18sel) { scene.remove(beq18sel); beq18sel = null; }          // béquer escolhido fora (replay)
   if (beq18e && !beq18e.visible) { if (beaker18d && beaker18d.visible) fade3D(beaker18d, 0, 300); fade3D(beq18e, 1, 300); }   // béquer original de volta (replay pós-troca)
   escurecerCena18g(true);                                             // -30% na iluminação durante toda a interação do 1.8G
-  irParaCamera({ theta: -1.633, phi: 1.551, dist: 22.06, target: [1.7, 4.2, 0.54] }, true, 1500);
+  irParaCamera(innerWidth >= innerHeight ? { theta: -1.633, phi: 1.551, dist: 15.82, target: [1.77, 5.68, -0.03] } : { theta: -1.633, phi: 1.551, dist: 22.06, target: [1.7, 4.2, 0.54] }, true, 1500);   // PC: mais perto do aparelho
 }
 function c18gEsconderEscolha() {
   const b = $id('c18gEscolher'), c = $id('c18gLista');
