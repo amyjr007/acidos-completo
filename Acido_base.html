@@ -2261,8 +2261,8 @@
   #quizForca .qf-item.so { width: min(56vw, 300px); max-width: 300px; }
   #quizForca .qf-item.entra { animation: qzEntra .6s cubic-bezier(.2, .9, .25, 1.4) both; }
   @keyframes qzEntra { 0% { opacity: 0; transform: scale(.3) translateY(-50px) rotate(-10deg); } 65% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
-  #quizForca .qf-item.toca { cursor: pointer; }
-  #quizForca .qf-item.toca:hover { background: rgba(166, 229, 52, .08); }
+  #quizForca .qf-item.toca { cursor: pointer; padding: 10px 8px; background: rgba(255, 255, 255, .05); box-shadow: 0 0 0 2px rgba(166, 229, 52, .38); }   /* card de marcar */
+  #quizForca .qf-item.toca:hover { background: rgba(166, 229, 52, .1); box-shadow: 0 0 0 2px rgba(166, 229, 52, .65); }
   #quizForca .qf-item.sel { background: rgba(166, 229, 52, .16); box-shadow: 0 0 0 2px rgba(166, 229, 52, .7); }
   #quizForca .qf-item.certo { background: rgba(120, 220, 60, .25); box-shadow: 0 0 0 3px #a6e534, 0 0 24px rgba(166, 229, 52, .5); }
   #quizForca .qf-item.errado { background: rgba(230, 50, 50, .22); box-shadow: 0 0 0 3px #ff5a5a; }
@@ -2283,7 +2283,7 @@
   #quizForca .qf-opt:disabled { cursor: default; opacity: .55; }
   #quizForca .qf-opt.certo { background: rgba(120, 220, 60, .35); border-color: #a6e534; color: #fff; opacity: 1; box-shadow: 0 0 20px rgba(166, 229, 52, .5); }
   #quizForca .qf-opt.errado { background: rgba(230, 50, 50, .32); border-color: #ff5a5a; color: #fff; opacity: 1; }
-  #quizForca .qf-conf { position: absolute; left: 50%; translate: -50% 0; bottom: calc(8% + 2.6rem + env(safe-area-inset-bottom)); pointer-events: auto; display: none; color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); padding: .7em 2em; border-radius: 999px; }
+  #quizForca .qf-conf { position: absolute; left: 50%; translate: -50% 0; bottom: calc(8% + .4rem + env(safe-area-inset-bottom)); pointer-events: auto; display: none; color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); padding: .7em 2em; border-radius: 999px; }
   #quizForca .qf-conf.show { display: block; animation: qzEntra .4s ease both; }
   @keyframes hPulsa {
     0%, 100% { fill: #2c2013; transform: scale(1); }
@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.383.0</div>
+<div id="versao">v1.384.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
