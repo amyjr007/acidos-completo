@@ -1745,22 +1745,22 @@ var LEGENDAS = {
     [12.7, 17.55, "mas, como isso é uma simulação, a gente pode fazer essa consideração, certo?!"],
     [17.58, 21.04, "Enfim… Vai lá! Coloca essas 100 moléculas na água!"]
   ],
-  "dialogo1.8B_v6": [
-    [0, 4.4, "Tá, deixa eu colocar a lupa mágica aqui eeee…"],
-    [4.48, 6.32, "Olha só que legal…"],
-    [6.4, 9.92, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
-    [10.0, 12.74, "só 3 se ionizaram e liberaram H⁺!"],
-    [13.4, 18.68, "Ou seja, o grau de ionização desse ácido, representado pela letra grega “alfa” aqui,"],
-    [18.88, 20.64, "é de 3 em 100."],
-    [20.68, 23.36, "Ou seja, é de apenas 3%."],
-    [23.4, 24.88, "Isso é pouquíssimo!"],
-    [24.95, 31.44, "Pelo critério químico, um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
-    [31.58, 34.56, "Agora, olha que curioso: apesar de fraco,"],
-    [34.6, 39.12, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
-    [39.2, 41.52, "Isso reforça o que eu falei lá no início:"],
-    [41.64, 46.08, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
-    [46.2, 48.96, "e não com o grau de periculosidade dele!"],
-    [49.0, 50.0, "Lembre-se disso."]
+  "dialogo1.8B_v7": [
+    [0, 4.32, "Tá, deixa eu colocar a lupa mágica aqui eeee…"],
+    [4.96, 6.8, "Olha só que legal…"],
+    [6.92, 10.48, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
+    [10.56, 13.56, "só 3 se ionizaram e liberaram H⁺!"],
+    [13.91, 19.44, "Ou seja, o grau de ionização desse ácido, representado pela letra grega “alfa” aqui,"],
+    [19.52, 21.28, "é de 3 em 100."],
+    [21.32, 23.92, "Ou seja, é de apenas 3%."],
+    [23.96, 25.32, "Isso é pouquíssimo!"],
+    [25.67, 32.16, "Pelo critério químico, um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
+    [32.3, 35.36, "Agora, olha que curioso: apesar de fraco,"],
+    [35.4, 40.0, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
+    [40.08, 42.32, "Isso reforça o que eu falei lá no início:"],
+    [42.36, 47.12, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
+    [47.24, 50.0, "e não com o grau de periculosidade dele!"],
+    [50.04, 51.04, "Lembre-se disso."]
   ],
   "dialogo1.8C_v2": [
     [0.0, 3.44, "Muito bem, agora vamos pro ácido clorídrico."],
