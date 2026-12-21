@@ -1837,6 +1837,12 @@ var LEGENDAS = {
     [39.2, 41.68, "Tá, mas como a gente faz isso?"],
     [41.68, 45.91, "É bem simples: a gente vai precisar de um aparelho como este aqui."]
   ],
+  "dialogo1.8G_v3": [
+    [0.0, 5.07, "O aparelho é simples: bem aqui tem uma lâmpada que tá ligada numa fonte de energia."],
+    [5.87, 10.4, "E aqui estão os dois eletrodos que a gente vai usar pra atrair os íons em solução."],
+    [11.12, 13.76, "Antes de prosseguir, vamos ligar o aparelho."],
+    [13.84, 15.76, "Clique aqui pra ativar o circuito."]
+  ],
   "dialogo1.8G_v2": [
     [0.0, 4.24, "Repare que tem uma lâmpada aqui, ligada numa fonte de energia,"],
     [4.24, 6.44, "e aqui tem dois eletrodos."],

@@ -2689,7 +2689,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.384.0</div>
+<div id="versao">v1.385.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6504,7 +6504,7 @@ const FAIXAS = [
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E_v3.mp3',  titulo: 'Diálogo 1.8E', toque: true },
   { id: 'quizForca', arquivo: 'audios/quizf-0.mp3', titulo: 'Quiz da força dos ácidos', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
   { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F_v3.mp3',  titulo: 'Diálogo 1.8F' },
-  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
+  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v3.mp3',  titulo: 'Diálogo 1.8G' },
   { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2.mp3', titulo: 'Diálogo 1.8G2' },
   { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3.mp3', titulo: 'Diálogo 1.8G3' },
@@ -7218,11 +7218,11 @@ const EVENTOS = {
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável
-    { t: 0.8,  fn: () => setaTutApontar(1.67, 5.65, 0.65) },           // seta -> lâmpada (fade in)
-    { t: 3.0,  fn: setaTutSair },                                      // seta some
-    { t: 4.0,  fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // seta -> eletrodos
-    { t: 7.0,  fn: setaTutSair },                                      // seta some
-    { t: 10.0, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // mão -> interruptor (3s, repete de 10 em 10s até ligar)
+    { t: 2.64, fn: () => setaTutApontar(1.67, 5.65, 0.65) },           // "lâmpada": seta -> lâmpada (fade in)
+    { t: 5.2,  fn: setaTutSair },                                      // fim de "energia": seta some
+    { t: 7.04, fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "eletrodos": seta -> eletrodos
+    { t: 10.5, fn: setaTutSair },                                      // fim de "solução": seta some
+    { t: 13.84, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // mão -> interruptor (3s, repete de 10 em 10s até ligar)
   ]),
   'dialogo1.8G1': () => rodarStory([
     { t: 1.6,  fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // botão "Escolha o líquido" + mão apontando
