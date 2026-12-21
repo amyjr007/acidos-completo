@@ -359,6 +359,15 @@
     color: #f2fbe4; font: 800 clamp(17px, 4.8vw, 23px)/1.3 system-ui, sans-serif; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .5s ease, transform .5s ease; }
   #avisoTorn.on { opacity: 1; transform: translate(-50%, 0); }
   /* (v1.237) botão OK: fim do 1.1A, no lugar do play */
+  /* (v1.401) fim do 1.8G3: "Próximo tópico" no lugar do play, sem piscar; no celular o ↻ desce para o canto */
+  #proxTopico { position: fixed; right: 16px; bottom: calc(62px + env(safe-area-inset-bottom)); z-index: 60; cursor: pointer;
+    padding: 13px 18px; border-radius: 999px; border: 1.5px solid #d6f58a; background: linear-gradient(180deg, #b4e85a, #86c232); color: #10200a;
+    font: 800 15px/1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .4);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s ease, visibility .3s, transform .15s ease; }
+  #proxTopico.show { opacity: 1; visibility: visible; pointer-events: auto; }
+  #proxTopico:active { transform: scale(.95); }
+  body:has(#proxTopico.show) #repete { right: 16px; }
+  @media (orientation: landscape) { #proxTopico { bottom: calc(6px + env(safe-area-inset-bottom)); } body:has(#proxTopico.show) #repete { right: 174px; } }
   #okBtn { position: fixed; left: 50%; bottom: calc(120px + env(safe-area-inset-bottom)); z-index: 60;
     transform: translateX(-50%) scale(.8); padding: 13px 44px; border: none; border-radius: 999px; cursor: pointer;
     font: 900 19px/1 system-ui, sans-serif; letter-spacing: 1px; color: #0a1a06;
@@ -2690,7 +2699,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.400.0</div>
+<div id="versao">v1.401.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3227,6 +3236,7 @@
 <div id="veuTut" aria-hidden="true"></div>
 <div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela para continuar</span></div>
 <button id="okBtn" type="button">OK</button>
+<button id="proxTopico" type="button">Próximo tópico</button>
 <!-- Quiz dos grupos (depois do 1.1D): frascos clicáveis + Confirmar -->
 <div id="quizG">
   <div class="qg-tit">Quiz</div>
@@ -5453,7 +5463,7 @@ function c18gAguaTocar(atraso) {
   aguaFalando = true; c18gTravado = true;   // trava já; o áudio começa 0,5 s depois de a lâmpada apagar
   if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a fala sem congelar a cena
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3') { faixaTerminou = true; hfLiberado = true; c18gRender(); }   // a fala cortada conta como terminada
-  $id('playBtn').style.display = 'none';
+  okEsconder(); $id('playBtn').style.display = 'none';
   _aguaT = setTimeout(() => {
     try { audioH2O18.currentTime = 0; } catch (e) {}
     const pr = audioH2O18.play(); if (pr && pr.catch) pr.catch(() => { if (aguaFalando && audioH2O18.paused) c18gAguaFim(); });   // destrava se não conseguir tocar
@@ -5462,7 +5472,7 @@ function c18gAguaTocar(atraso) {
 function c18gAguaFim() {
   if (!aguaFalando) return;
   aguaFalando = false; c18gTravado = false; animRetomar();
-  $id('playBtn').style.display = '';
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].prox) okMostrar(); else $id('playBtn').style.display = '';
 }
 function c18gAguaParar() {   // outra faixa ou o ↻ entrou: a fala da água sai
   clearTimeout(_aguaT); audioH2O18.pause();
@@ -6542,7 +6552,7 @@ const FAIXAS = [
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
   { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte.mp3', titulo: 'Diálogo 1.8G3 (ácido forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
   { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco.mp3', titulo: 'Diálogo 1.8G3 (ácido fraco)', toque: true },   // 1º ácido aceso fraco
-  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo_v2.mp3', titulo: 'Diálogo 1.8G3' },   // fala fixa, depois de qualquer um dos dois
+  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo_v2.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H' },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I' },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
@@ -8056,8 +8066,9 @@ function toqueNoMeio(ate, cenaAnda = false) {
 function toqueEsconder() { toqueMeio = cenaSegue = false; $id('toqueTela').classList.remove('on'); toqueClarearBequer(); }
 // botão OK no fim da faixa (FAIXAS com ok: true): entra no lugar do play e leva à próxima (regra 7)
 // (com quiz: true, quem entra é o botão redondo "Quiz")
-function okMostrar() { $id('playBtn').style.display = 'none'; if (FAIXAS[faixaAtual].quiz) $id('quiz3Btn').classList.add('show'); else $id('okBtn').classList.add('on'); }
-function okEsconder() { $id('okBtn').classList.remove('on'); $id('quiz3Btn').classList.remove('show'); }
+function okMostrar() { $id('playBtn').style.display = 'none'; if (FAIXAS[faixaAtual].prox) $id('proxTopico').classList.add('show'); else if (FAIXAS[faixaAtual].quiz) $id('quiz3Btn').classList.add('show'); else $id('okBtn').classList.add('on'); }
+function okEsconder() { $id('okBtn').classList.remove('on'); $id('quiz3Btn').classList.remove('show'); $id('proxTopico').classList.remove('show'); }
+$id('proxTopico').addEventListener('click', () => { vib18(20); okEsconder(); tocarFaixa(faixaAtual + 1); });
 $id('quiz3Btn').addEventListener('click', () => {
   vib18(20); okEsconder(); tocarFaixa(idxFaixa('dialogo1.7B'));
   player.addEventListener('loadedmetadata', () => { player.currentTime = 2.6; }, { once: true });   // o 1.7A4 já disse "vamos ver se você entendeu": o quiz começa no "Questão 1"
@@ -8232,7 +8243,7 @@ $id('btnComecar').addEventListener('click', () => {
   irParaCamera(CAM_COMECO, true, 1600, true);   // …e vira para a parede da frente já no clique
 });
 $id('homeBtn').addEventListener('click', () => {
-  player.pause(); calarAvisoAgua(); c18gAguaParar();
+  player.pause(); calarAvisoAgua(); c18gAguaParar(); okEsconder();
   limparStory();
   prateleira(null);
   mesaTransparente(false);
@@ -8300,7 +8311,7 @@ SUMARIO.forEach(item => {
 // wiring da lista "Béquer" (1.8G1) — botão abre um menu vertical com todos os líquidos empilhados; escolher fecha (encolhe)
 const c18gLista = $id('c18gLista');
 function c18gRefazerComparacao() {   // (v1.399) ↻ no 1.8G3: volta o 1º ácido escolhido e refaz a fala forte/fraco com a mãozinha
-  c18gAguaParar(); c18gRotTxt(null); c18gFecharLista(); maoTutParar(); c18gTravado = true;
+  okEsconder(); c18gAguaParar(); c18gRotTxt(null); c18gFecharLista(); maoTutParar(); c18gTravado = true;
   if (!fonte18Ligada) togglePower18();
   if (!eletrodos18Baixo) toggleEletrodos18();
   if (c18gG3Ac && c18gAcAtual !== c18gG3Ac) c18gTrocarLiquido(c18gG3Ac);
@@ -13949,8 +13960,8 @@ const REPETE = {
 };
 {
   const _tf = tocarFaixa, _tfs = tocarFaixaSuave;
-  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); calarAvisoAgua(); c18gAguaParar(); tut0Limpar(); toqueEsconder(); return _tf.apply(this, arguments); };
-  tocarFaixaSuave = function () { REPETE.suave = true; REPETE.calaVoz(); c18gAguaParar(); return _tfs.apply(this, arguments); };
+  tocarFaixa = function () { REPETE.suave = false; REPETE.calaVoz(); calarAvisoAgua(); c18gAguaParar(); okEsconder(); tut0Limpar(); toqueEsconder(); return _tf.apply(this, arguments); };
+  tocarFaixaSuave = function () { REPETE.suave = true; REPETE.calaVoz(); c18gAguaParar(); okEsconder(); return _tfs.apply(this, arguments); };
 }
 REPETE.el.addEventListener('click', e => { e.stopPropagation(); REPETE.clique(); });
 setInterval(() => { REPETE.tique(); $id('playBtn').classList.toggle('pronto', faixaTerminou && player.paused); }, 200);
