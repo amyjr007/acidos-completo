@@ -1975,6 +1975,7 @@
   .proj18.corr  { display: flex; flex-direction: column; align-items: center; gap: .05em; font-size: clamp(16px, 4.6vw, 26px); color: #ff5252; text-shadow: 0 2px 10px rgba(0, 0, 0, .85); line-height: 1.05; text-align: center; }
   .proj18.corr .ic { font-size: 1.6em; }
   .proj18.forte { font-size: clamp(20px, 5.8vw, 36px); color: #ff5252; text-shadow: 0 2px 10px rgba(0, 0, 0, .9); }   /* HCl: extremamente forte */
+  #c18dA3, #c18dA92 { font-size: clamp(18px, 4.6vw, 26px); }   /* (v1.374) os dois α lado a lado, sem se encostar no PC */
   .proj18.sol   { font-size: clamp(14px, 3.8vw, 22px); color: #cdeaff; text-shadow: 0 2px 8px rgba(0, 0, 0, .85); }   /* rótulo "solução de ..." */
   /* 1.8G1: botão "Béquer" + lista vertical de líquidos (sobe/encolhe) */
   #c18gEscolher {
@@ -2631,7 +2632,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.373.0</div>
+<div id="versao">v1.374.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12019,6 +12020,7 @@ function c18Pronto() {
 }
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {
+  if (typeof c18dRotulos === 'function') c18dRotulos(false);
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
   ['nomeHCl', 'nomeHNCO', 'c18bAlfa', 'c18bFraco', 'c18bCorr', 'c18dAlfa', 'c18dForte', 'c18dLabHNCO', 'c18dLabHCl', 'c18dA3', 'c18dA92'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
@@ -12280,12 +12282,25 @@ function c18dBeakerHNCO() {
   }
   beaker18d.position.set(-0.5, 0.3, 1.5);   // sempre reposiciona (o 1.8G1 o move pra debaixo dos eletrodos)
   fade3D(beaker18d, 1, 700);
-  $id('c18dLabHNCO').classList.add('show');   // "solução de HNCO" (becker novo, esq)
-  $id('c18dLabHCl').classList.add('show');    // "Solução de HCl" (água da direita, com 92 H+)
+  c18dRotulos(true);   // (v1.374) rótulo de cada ácido colado no béquer (no lugar dos textos "solução de ..." soltos, que se sobrepunham no PC)
+}
+// (v1.374) rótulos dos dois béqueres do fim do 1.8D: HNCO (esq) e HCl (a água que recebeu o gás)
+let _c18dRot = [];
+function c18dRotulos(sim) {
+  if (!sim) { _c18dRot.forEach(r => r.parent && r.parent.remove(r)); _c18dRot = []; return; }
+  if (_c18dRot.length) return;
+  const ag = bench18.find(it => it.water);
+  [[beaker18d, [{ t: 'HNCO' }], 'ác. isociânico'], [ag && ag.beaker, [{ t: 'HCl' }], 'ác. clorídrico']].forEach(([b, parts, nome]) => {
+    if (!b) return;
+    const r = addLabel(b, parts, 1.6, 3.4, nome); r.material.opacity = 0; _c18dRot.push(r);
+    const t0 = performance.now();
+    (function sobe() { const k = Math.min(1, (performance.now() - t0) / 600); r.material.opacity = k; if (k < 1 && r.parent) requestAnimationFrame(sobe); })();
+  });
 }
 // ---- dialogo1.8E (play após o 1.8D): somem os béqueres/H+ em fade; câmera lateral; entra o teste de condutividade ----
 function c18eIniciar() {
   ['c18dLabHNCO', 'c18dLabHCl'].forEach(id => { const el = $id(id); if (el) el.classList.remove('show'); });
+  setTimeout(() => c18dRotulos(false), 750);   // (v1.374) os rótulos saem junto com os béqueres
   hmaisSprites.forEach(s => s.userData.fadeOut = true);            // H+ somem em fade
   const ag = bench18.find(it => it.water);
   if (ag && ag.beaker.visible) fade3D(ag.beaker, 0, 700);          // somem os dois béqueres de solução
