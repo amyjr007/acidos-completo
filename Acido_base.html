@@ -1994,6 +1994,7 @@
     padding: 10px 24px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
     opacity: 0; pointer-events: none; transition: opacity .5s ease, border-color .2s ease, background .2s ease;
   }
+  @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } }   /* PC: à direita, perto do aparelho */
   #c18gEscolher.show { opacity: 1; pointer-events: auto; }
   #c18gEscolher.aberto { border-color: #a6e534; background: rgba(30, 46, 16, .9); }
   #c18gLista {
@@ -2689,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.388.0</div>
+<div id="versao">v1.389.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5303,6 +5304,7 @@ function togglePower18() {   // botão esquerdo da fonte: ligado = luz VERDE; de
     luzPower18.intensity = fonte18Ligada ? 0.8 : 0.3;
   }
   tocar18(snd18Click);
+  if (typeof focoExperimento === 'function') focoExperimento(fonte18Ligada, 900);   // máquina ligada: o fundo todo escurece
   atualizarLampada18e();
 }
 function toggleEletrodos18() {   // botão da haste: eletrodos descem até encostar na solução / sobem
@@ -5370,6 +5372,7 @@ function atualizarLampada18e() {   // circuito fechado (fonte ligada + eletrodos
   }
 }
 function resetAparelho18e() {
+  if (fonte18Ligada && typeof focoExperimento === 'function') focoExperimento(false, 0);   // desligou na marra: o fundo volta
   fonte18Ligada = false; eletrodos18Baixo = false; eletrodos18Anim = false; lamp18Acesa = false;
   power18Bloqueado = true; ele18Bloqueado = true; c18g1Disparado = false; c18g2Tocado = false; c18g3Armado = false; lamp18Forca = 1;
   aguaLiberada = false; c18gAguaAtual = false; c18gTravado = false; c18gEscolherUsado = false; eleUsado = false;
@@ -7675,6 +7678,7 @@ function c18hCameraESai() {
     if (aparelho18e && aparelho18e.visible) fade3D(aparelho18e, 0, 700);
     if (beq18sel && beq18sel.visible) fade3D(beq18sel, 0, 700);
     escurecerCena18g(false);   // iluminação da cena volta ao padrão
+    focoExperimento(false, 700);   // o fundo volta
   }, 1850);
 }
 function c18eTabShow(id) { const el = $id(id); if (el) el.classList.add('show'); }
