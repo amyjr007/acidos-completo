@@ -2690,7 +2690,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.392.0</div>
+<div id="versao">v1.393.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5123,7 +5123,7 @@ let h2oJaTocou = false;     // dialogo1.8h2o só 1x por sessão do app (NÃO res
 let c18gEscolherUsado = false, eleUsado = false;   // já abriu o carrossel / já mexeu no botão dos eletrodos
 let maoTutTimer = null;     // timer da mãozinha-tutorial (reaparece de 10 em 10s até o usuário apertar)
 let setaTutAlvo = null, maoTutAlvo = null;   // alvos dos ponteiros-tutorial (acompanhados no animate); {x,y,z} 3D ou {el} HTML
-const audioH2O18 = new Audio('audios/dialogo1.8h2o_v3.mp3');
+const audioH2O18 = new Audio('audios/dialogo1.8h2o_v4.mp3');
 let lamp18Forca = 1;   // fator de brilho da lâmpada (0..1) conforme o ácido escolhido
 // brilho realista da lâmpada: halos aditivos (núcleo + auréola) que "vazam" do bulbo, com cintilação
 let glow18a = null, glow18b = null, glow18Base = { a: 0, b: 0 };
@@ -5320,7 +5320,7 @@ function toggleEletrodos18() {   // botão da haste: eletrodos descem até encos
     if (k < 1) requestAnimationFrame(step);
     else {
       eletrodos18Baixo = !eletrodos18Baixo; eletrodos18Anim = false; atualizarSeta18(); atualizarLampada18e();
-      if (eletrodos18Baixo && c18gAguaAtual) c18gAguaDialogo();   // baixou os eletrodos na água -> dialogo1.8h2o
+      if (eletrodos18Baixo && c18gAguaAtual) c18gAguaDialogo(500);   // baixou os eletrodos na água (lâmpada segue apagada) -> 0,5 s -> dialogo1.8h2o
     }
   })();
 }
@@ -5432,17 +5432,17 @@ function c18gTrocarLiquido(ac) {
   escurecerCena18g(true);                  // a partir da escolha, a luz da cena fica mais amena
 }
 // água selecionada com os eletrodos mergulhados -> toca dialogo1.8h2o e trava toda a interação até acabar
-function c18gAguaDialogo() {
+function c18gAguaDialogo(atraso = 500) {
   if (c18gTravado || h2oJaTocou) return;   // só 1x por sessão do app (nem pela navegação rápida)
   h2oJaTocou = true;
-  c18gTravado = true;   // trava já; o áudio começa 1s depois
+  c18gTravado = true;   // trava já; o áudio começa 0,5 s depois de a lâmpada apagar
   try { player.pause(); } catch (e) {}
-  setTimeout(() => {   // delay de 1s antes de tocar o dialogo1.8h2o
+  setTimeout(() => {   // espera a lâmpada apagar + 0,5 s antes de tocar o dialogo1.8h2o
     try { audioH2O18.currentTime = 0; } catch (e) {}
     const pr = audioH2O18.play(); if (pr && pr.catch) pr.catch(() => { c18gTravado = false; });   // destrava se não conseguir tocar
     const onEnd = () => { audioH2O18.removeEventListener('ended', onEnd); c18gTravado = false; };
     audioH2O18.addEventListener('ended', onEnd);
-  }, 1000);
+  }, atraso);   // 0,5 s depois de a lâmpada apagar
 }
 
 // gotas
@@ -8253,7 +8253,7 @@ function c18gSelecionar(i) {
   setTimeout(() => { c18gFecharLista(); if (b) b.classList.remove('sel'); }, 320);   // ...e a lista encolhe
   c18gTrocarLiquido(ac);                            // troca o béquer (mantém os eletrodos mergulhados, só muda o brilho)
   if (ac.agua) {
-    if (eletrodos18Baixo) c18gAguaDialogo();         // água com eletrodos mergulhados -> dialogo1.8h2o (delay 1s + trava tudo)
+    if (eletrodos18Baixo) c18gAguaDialogo(820 + 500);   // água com eletrodos mergulhados: a lâmpada apaga quando o béquer termina de crescer (~820 ms); +0,5 s -> dialogo1.8h2o
   } else if (!c18g2Tocado) { c18g2Tocado = true; tocarFaixaSuave('dialogo1.8G2'); }   // 1ª escolha (ácido) -> 1.8G2
 }
 $id('c18gEscolher').addEventListener('click', () => {
