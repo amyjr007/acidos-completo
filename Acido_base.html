@@ -2735,7 +2735,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.431.0</div>
+<div id="versao">v1.432.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7422,8 +7422,7 @@ const EVENTOS = {
     { t: 15.24, fn: () => $id('c18jV3').classList.add('maior') },      // "é zero": destaca o "= 0"
   ]),
   'dialogo1.9':   () => rodarStory([
-    { t: 0.0,  fn: () => { esconderCena19(); mostrarCena19(); irParaCamera(CAM_2, true, 2000); } },   // câmera pra posição 2 (quadro); todo texto some (esconderCena16/17/18 no tocarFaixa)
-    { t: 4.7,  fn: () => c18eTabShow('c19Tit') },       // "Nomenclatura dos ácidos" (efeito dramático, estilo "Classificação dos ácidos")
+    { t: 0.0,  fn: () => { esconderCena19(); mostrarCena19(); c19TitQuadro(true); irParaCamera(CAM_2, true, 2000); } },   // câmera pra posição 2 (quadro); todo texto some; (v1.432) "Nomenclatura dos ácidos" já está chapado no quadro
     { t: 13.0, fn: () => c18eTabShow('c19Sub') },       // a) Regra para os Hidrácidos
     { t: 19.3, fn: () => c18eTabShow('c19Regra') },     // "Regra" grande
     { t: 21.0, fn: () => c18eTabShow('c19fAcido') },    // ácido
@@ -7810,23 +7809,28 @@ function c18jTroca(termId, numId, txt) {
 }
 // (v1.418) "Oxiácidos" chapado na parede escura: um plano 3D no mesmo lugar e tamanho do título da tela vistos da
 // câmera do 1.8J (CAM_8J). Ele já está lá quando a câmera vira; o título da tela (#c18jTit) não aparece.
-let tit8J = null, tit8JTela = '';
-function c18jTitParede(on) {
-  if (!on) { if (tit8J) tit8J.visible = false; return; }
-  const el = $id('c18jTit'); if (!el) return;
+// (v1.432) título "chapado" numa superfície 3D (parede/quadro): o texto do elemento elId, medido como se a câmera estivesse em P,
+// vira um plano 3D no ponto da cena atrás dele -> já está lá quando a câmera chega. chave = um plano por título.
+const TIT3D = {};
+function titChapado(chave, elId, P, on) {
+  const T = TIT3D[chave] || (TIT3D[chave] = { m: null, tela: '', elId, P });
+  if (!on) { if (T.m) T.m.visible = false; return; }
+  const el = $id(elId); if (!el) return;
   const tela = innerWidth + 'x' + innerHeight;
-  if (tit8J && tit8JTela === tela) { tit8J.visible = true; return; }
-  tit8JTela = tela;
-  const P = CAM_8J, cam = camera.clone();
+  if (T.m && T.tela === tela) { T.m.visible = true; return; }
+  T.tela = tela;
+  const cam = camera.clone();
   const dx = Math.sin(P.phi) * Math.sin(P.theta), dy = Math.cos(P.phi), dz = Math.sin(P.phi) * Math.cos(P.theta);
   cam.position.set(P.target[0] + P.dist * dx, P.target[1] + P.dist * dy, P.target[2] + P.dist * dz);
   cam.lookAt(P.target[0], P.target[1], P.target[2]); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const tr0 = el.style.transform, tn0 = el.style.transition; el.style.transition = 'none'; el.style.transform = 'none';   // mede sem o deslocamento da entrada animada
   const rg = document.createRange(); rg.selectNodeContents(el); const R = rg.getBoundingClientRect();   // a caixa do texto (existe mesmo com opacity 0)
+  el.style.transform = tr0; el.style.transition = tn0;
   const C = renderer.domElement.getBoundingClientRect();
   const ndc = (x, y) => new THREE.Vector2((x - C.left) / C.width * 2 - 1, -((y - C.top) / C.height) * 2 + 1);
   const rc = new THREE.Raycaster(); rc.setFromCamera(ndc(R.left + R.width / 2, R.top + R.height / 2), cam);
   const visivel = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-  const hit = rc.intersectObjects(scene.children, true).find(h => h.face && h.object !== tit8J && !h.object.isSprite && visivel(h.object));
+  const hit = rc.intersectObjects(scene.children, true).find(h => h.face && !Object.values(TIT3D).some(t => t.m === h.object) && !h.object.isSprite && visivel(h.object));
   if (!hit) return;
   const nrm = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
   if (nrm.dot(rc.ray.direction) > 0) nrm.negate();
@@ -7841,19 +7845,21 @@ function c18jTitParede(on) {
   c.font = fonte; c.fillStyle = cs.color || '#ffd21e'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   const asc = m.fontBoundingBoxAscent || fpx * K * 0.9, desc = m.fontBoundingBoxDescent || fpx * K * 0.25;
   c.fillText(el.textContent, cv.width / 2, (cv.height - (asc + desc)) / 2 + asc);
-  if (!tit8J) {
+  if (!T.m) {
     const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false });
-    tit8J = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); tit8J.renderOrder = 2; scene.add(tit8J);
-    addEventListener('resize', () => { if (tit8J.visible) c18jTitParede(true); });   // girou o aparelho: refaz no tamanho certo
+    T.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); T.m.renderOrder = 2; scene.add(T.m);
+    addEventListener('resize', () => { if (T.m.visible) titChapado(chave, T.elId, T.P, true); });   // girou o aparelho: refaz no tamanho certo
   }
-  if (tit8J.material.map) tit8J.material.map.dispose();
+  if (T.m.material.map) T.m.material.map.dispose();
   const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
-  tit8J.material.map = tex; tit8J.material.needsUpdate = true;
-  tit8J.scale.set(cv.width / K * upp, cv.height / K * upp, 1);
-  tit8J.position.copy(hit.point).addScaledVector(nrm, 0.03);
-  tit8J.lookAt(hit.point.clone().add(nrm));
-  tit8J.visible = true;
+  T.m.material.map = tex; T.m.material.needsUpdate = true;
+  T.m.scale.set(cv.width / K * upp, cv.height / K * upp, 1);
+  T.m.position.copy(hit.point).addScaledVector(nrm, 0.03);
+  T.m.lookAt(hit.point.clone().add(nrm));
+  T.m.visible = true;
 }
+function c18jTitParede(on) { titChapado('8J', 'c18jTit', CAM_8J, on); }   // (v1.418) "Oxiácidos" na parede escura
+function c19TitQuadro(on) { titChapado('19', 'c19Tit', CAM_2, on); }    // (v1.432) "Nomenclatura dos ácidos" no quadro
 function c18jGrande(id) { ['c18jGa', 'c18jGb'].forEach(k => { const e = $id(k); if (e) e.classList.toggle('grande', k === id); }); }   // (v1.413) só uma letra da fórmula geral aumentada por vez (null = nenhuma)
 function c18jFade(id) { const e = $id(id); if (e) e.classList.remove('show'); }   // termo do slot só some em fade (mantém a largura; o número entra por cima, na mesma posição)
 // reset entre exemplos: a fórmula do exemplo (rot/form) some, destaques desfeitos e o frame VOLTA à fórmula original
@@ -11357,6 +11363,7 @@ function mostrarCena19() { if (cena19El) { cena19El.setAttribute('aria-hidden', 
 function esconderCena19() {
   if (!cena19El) return;
   cena19El.setAttribute('aria-hidden', 'true');
+  if (typeof c19TitQuadro === 'function') c19TitQuadro(false);   // (v1.432) o título chapado no quadro sai junto
   cena19El.querySelectorAll('.show').forEach(s => s.classList.remove('show'));
   cena19El.querySelectorAll('.c19-ex').forEach(e => e.classList.remove('sai'));   // reseta o "some diminuindo" dos exemplos
   cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande'));   // reseta os elementos aumentados (Cl/Br/CN)
@@ -11383,7 +11390,8 @@ let nomen19Anim = 0;
 function montarNomenHidraFim() {
   if (typeof mostrarCena19 === 'function') mostrarCena19();
   cena19El.style.transform = ''; cena19El.style.opacity = ''; cena19El.style.willChange = '';
-  ['c19Tit', 'c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico', 'c19Ex4'].forEach(c18eTabShow);
+  ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico', 'c19Ex4'].forEach(c18eTabShow);
+  c19TitQuadro(true);   // (v1.432) o título fica chapado no quadro (3D), não no overlay
   const w1 = $id('c19w1'), w2 = $id('c19w2'), w3 = $id('c19w3');
   if (w1) { if (w1._raf) cancelAnimationFrame(w1._raf); w1.textContent = 'Ácido'; }
   if (w2) { if (w2._raf) cancelAnimationFrame(w2._raf); w2.textContent = 'Sulfídrico'; }
