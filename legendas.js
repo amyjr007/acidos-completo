@@ -862,6 +862,20 @@ var LEGENDAS = {
     [4.48, 8.42, "Isso ocorre porque ela não tem íons detectáveis pelo aparelho."],
     [8.42, 11.28, "Sem íons, sem condutibilidade."]
   ],
+  "dialogo1.9_v3": [
+    [0.08, 2.68, "Uuufffaa… Chegamos à última parte!"],
+    [3.52, 6.48, "Falta só aprender as regras de nomenclatura dos ácidos,"],
+    [6.56, 8.72, "usando a fórmula química como base."],
+    [8.76, 12.4, "E, claro, vou ser o mais direto possível pra não demorar."],
+    [12.44, 14.4, "Vamos começar pelos hidrácidos!"],
+    [14.71, 17.52, "Pra esses ácidos, a regra é a seguinte:"],
+    [17.6, 21.84, "ácido + o nome do elemento, ou do grupo, como o CN,"],
+    [22.0, 24.56, "ligado ao H + ídrico."],
+    [24.6, 25.68, "Pronto! Só isso!"],
+    [26.08, 29.04, "Vamos fazer um exemplo: o HCl aqui."],
+    [29.09, 33.44, "Pela regra, fica: ácido… cloro… mais ídrico…"],
+    [33.52, 35.44, "Ácido clorídrico! Tá aí!"]
+  ],
   "dialogo1.9": [
     [0.0, 2.78, "Ufff, chegamos ao final."],
     [2.94, 7.1, "A última coisa que falta são as regras de nomenclatura para os ácidos,"],
@@ -2021,19 +2035,6 @@ var LEGENDAS = {
     [1.52, 4.16, "A água pura não acende a lâmpada."],
     [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
     [8.4, 11.32, "Sem íons, sem condutibilidade."]
-  ],
-  "dialogo1.9_v2": [
-    [0.08, 3.4, "Uuufffaa… Chegamos à última parte!"],
-    [3.43, 6.48, "Falta só aprender as regras de nomenclatura dos ácidos,"],
-    [6.48, 8.76, "usando a fórmula química como base."],
-    [8.76, 12.28, "E, claro, vou ser o mais direto possível pra não demorar."],
-    [12.28, 14.55, "Vamos começar pelos hidrácidos!"],
-    [14.55, 20.48, "Pra esses ácidos, a regra é esta: ácido, mais o nome do elemento ligado ao H,"],
-    [20.48, 22.44, "mais ídrico. Pronto!"],
-    [22.44, 26.53, "Só isso! Vamos fazer um exemplo: o HCl aqui."],
-    [26.53, 28.8, "Pela regra, fica: ácido…"],
-    [28.8, 30.88, "cloro… mais ídrico…"],
-    [30.88, 33.32, "Ácido clorídrico! Tá aí!"]
   ],
   "dialogo1.9B_v2": [
     [0.0, 3.92, "Vamos fazer outro exemplo: o H bê érri aqui…"],
