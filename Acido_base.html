@@ -1891,10 +1891,10 @@
   #exc4.on { opacity: 1; }
   #exc4Tit, #exc4Sub, .exc4-it { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
   #exc4Tit.show, #exc4Sub.show, .exc4-it.show { opacity: 1; transform: none; }
-  #exc4Tit { font-weight: 800; color: #ffd21e; font-size: clamp(24px, 6.5vw, 44px); }
-  #exc4Sub { font-weight: 700; color: #f2fbe4; font-size: clamp(15px, 4.2vw, 24px); margin-top: 2px; }
+  #exc4Tit { translate: -1vw -8.7vh; font-weight: 800; color: #ffd21e; font-size: clamp(24px, 6.5vw, 44px); }
+  #exc4Sub { translate: -.7vw -6.6vh; font-weight: 700; color: #f2fbe4; font-size: clamp(15px, 4.2vw, 24px); margin-top: 2px; }
   #exc4Sub b, .exc4-it b { color: #ff5c93; }
-  #exc4Lista { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  #exc4Lista { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; translate: 0 -6.1vh; scale: .92; }   /* (v1.472) ajuste do professor */
   .exc4-it { display: flex; align-items: center; gap: 12px; }
   .exc4-it img { height: clamp(90px, 17vh, 160px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
   .exc4-it span { font-weight: 800; color: #f2fbe4; font-size: clamp(20px, 5.6vw, 34px); white-space: nowrap; }
@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.471.0</div>
+<div id="versao">v1.472.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
