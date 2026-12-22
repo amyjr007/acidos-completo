@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.440.0</div>
+<div id="versao">v1.441.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7475,6 +7475,7 @@ const EVENTOS = {
     { t: 17.8, fn: () => { c19Limpar('c19w2'); $id('c19Nome').classList.add('junto'); c19Digitar('c19w2', 'sulf', 17.8, 18.4); } },   // "sulf…" -> fica só a raiz (amarelo)
     { t: 18.64, fn: () => c19Digitar('c19w3', 'ídrico', 18.64, 19.12) },  // "ídrico." -> junto, em azul
     { t: 19.6, fn: () => { const el = $id('c19ExS'); if (el) el.classList.remove('grande'); c19Final('Sulf', 19.6, 20.88); } },   // "Ácido sulfídrico!" -> S volta ao normal, "Sulf" + "ídrico"
+    { t: 21.9, fn: () => toqueNoMeio(22.31) },         // (v1.441) silêncio entre "É isso!" e "Tá, agora vamos ver a regra pros oxiácidos": "Toque na tela"; o toque continua a fala
   ]),
   'dialogo1.9E':  () => rodarStory([
     { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_1, true, 2600); } },   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1
