@@ -1738,6 +1738,14 @@
   #c19hReta { position: fixed; left: 50%; transform: translateX(-50%) scale(1.035); z-index: 42; pointer-events: none; width: 330px; height: 130px; }   /* +15% e depois -10% em toda a tabela */
   #c19hReta .c19h-eixo { position: absolute; left: 0; top: 46px; width: 330px; height: 26px; opacity: 0; transition: opacity .9s ease; }
   #c19hReta.show .c19h-eixo { opacity: 1; }
+  /* (v1.455) a seta nasce pequena no "mais 1" (.nasce) e cresce até o fim no "mais 7" (.show) */
+  #c19hReta .c19h-linha { transform-box: view-box; transform-origin: 6px 13px; transition: transform .9s cubic-bezier(.4,0,.2,1); }
+  #c19hReta .c19h-ponta { transform-box: view-box; transition: transform .9s cubic-bezier(.4,0,.2,1); }
+  #c19hReta .c19h-div { transition: opacity .5s ease .5s; }
+  #c19hReta.nasce .c19h-eixo { opacity: 1; transition: opacity .35s ease; }
+  #c19hReta.nasce .c19h-linha { transform: scaleX(.12); }
+  #c19hReta.nasce .c19h-ponta { transform: translateX(-259px); }
+  #c19hReta.nasce .c19h-div { opacity: 0; transition: none; }
   #c19hReta .c19h-linha, #c19hReta .c19h-ponta { fill: none; stroke: #e9edd6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   #c19hReta .c19h-div { stroke: rgba(233, 237, 214, .4); stroke-width: 2; }   /* divisória discreta no meio */
   #c19hReta .c19h-num {
@@ -2746,7 +2754,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.454.0</div>
+<div id="versao">v1.455.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7531,9 +7539,9 @@ const EVENTOS = {
   ]),
   'dialogo1.9H':  () => rodarStory([
     { t: 0.0,  fn: c19hInicio },                                    // prepara a reta (some as cargas, mantém HClO + "+1"; aumenta o +1 do Cl)
-    { t: 10.0, fn: () => { posicionarReta(); $id('c19hReta').classList.add('show'); } },   // seta + divisória no meio (fade in)
-    { t: 14.48, fn: () => $id('c19hN1').classList.add('on') },       // +1 (azul) na ponta esquerda
-    { t: 15.36, fn: () => $id('c19hN7').classList.add('on') },       // +7 (rosa) na ponta direita
+    { t: 10.0, fn: () => posicionarReta() },                         // (v1.455) só posiciona; a seta nasce no "mais 1"
+    { t: 14.48, fn: () => { c19hSetaNasce(); $id('c19hN1').classList.add('on'); } },   // "mais 1" -> seta pequena + +1       // +1 (azul) na ponta esquerda
+    { t: 15.36, fn: () => { c19hSetaCresce(); $id('c19hN7').classList.add('on'); } },   // "mais 7" -> a seta cresce até o fim + +7       // +7 (rosa) na ponta direita
     { t: 17.28, fn: () => c19hPulse('c19hN1') },                     // pulsa o +1
     { t: 17.84, fn: () => $id('c19hN4').classList.add('on') },       // +4 (azul)
     { t: 20.8, fn: () => $id('c19hBaixo').classList.add('on') },    // escreve "baixo"
@@ -11549,9 +11557,16 @@ function posicionarReta() {   // ancora a reta abaixo do HClO (uma linha mais ba
 }
 function c19hReset() {
   const r = $id('c19hReta'); if (!r) return;
-  r.classList.remove('show');
+  r.classList.remove('show', 'nasce');
   ['c19hN1', 'c19hN2', 'c19hN4', 'c19hN5', 'c19hN7', 'c19hBaixo', 'c19hAlto', 'c19hOso', 'c19hIco', 'c19hHipo', 'c19hHiper'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on', 'pulse', 'big', 'some'); });
 }
+function c19hSetaNasce() {   // (v1.455) seta pequena, sem animar o encolhimento
+  const r = $id('c19hReta'); if (!r) return;
+  const ps = r.querySelectorAll('.c19h-linha, .c19h-ponta'); ps.forEach(e => e.style.transition = 'none');
+  r.classList.remove('show'); r.classList.add('nasce'); void r.offsetWidth;
+  ps.forEach(e => e.style.transition = '');
+}
+function c19hSetaCresce() { const r = $id('c19hReta'); if (!r) return; r.classList.add('show'); r.classList.remove('nasce'); }   // cresce até o fim (+ divisória)
 function c19hBig(id, on) { const e = $id(id); if (e) e.classList.toggle('big', !!on); }   // aumenta e mantém um número da reta
 function c19hInicio() {   // aumenta o +1 do Cl e some (fade out) o resto das cargas
   c19hAtivo = true; c19hReset(); posicionarReta();
