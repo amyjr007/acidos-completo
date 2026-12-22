@@ -2092,16 +2092,17 @@ var LEGENDAS = {
     [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
     [8.4, 11.32, "Sem íons, sem condutibilidade."]
   ],
-  "dialogo1.9GR_v2": [
-    [0.0, 5.4, "Exatamente! Pronto, você calculou o nox do cloro: mais um!"]
+  "dialogo1.9GR_v3": [
+    [0.0, 4.64, "Exatamente! Pronto, você calculou o NOX do cloro: mais 1!"],
+    [4.96, 5.84, "Muito bem…"]
   ],
-  "dialogo1.9GW_v2": [
-    [0.0, 4.48, "Calma, vamos pensar: o oxigênio aqui é menos dois."],
-    [4.48, 6.77, "O hidrogênio aqui é mais um."],
-    [6.77, 10.12, "Pra soma dar zero, aqui só pode ser mais um."],
-    [10.12, 13.92, "Vamos conferir: mais um com mais um dá mais dois."],
-    [13.92, 16.28, "Com o menos dois daqui, dá zero."],
-    [16.28, 20.04, "Então tá certo: o nox do cloro é mais um."]
+  "dialogo1.9GW_v3": [
+    [0.0, 4.28, "Calma, vamos pensar: o oxigênio aqui é menos 2."],
+    [4.48, 6.88, "O hidrogênio aqui é mais 1."],
+    [6.91, 10.16, "Pra soma dar zero, aqui só pode ser mais 1."],
+    [10.24, 14.0, "Vamos conferir: mais 1 com mais 1 dá mais 2."],
+    [14.08, 16.32, "Com o menos 2 daqui, dá zero."],
+    [16.44, 19.6, "Então tá certo: o NOX do cloro é mais 1."]
   ],
   "dialogo1.9H_v2": [
     [0.0, 5.16, "Muito bem… Com o nox calculado, a gente vai precisar de uma tabela pra dar nome ao"],
