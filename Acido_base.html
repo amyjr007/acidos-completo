@@ -2737,7 +2737,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.429.0</div>
+<div id="versao">v1.430.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10728,6 +10728,14 @@ const QF_ROW_OXI = 950;                // prateleira Oxiácidos (base)
 const QF_POOL_ROWS = [470, 650];       // monte central: 4 frascos em cima, 4 embaixo
 const QF_HID_CUT = (QF_ROW_HID + QF_POOL_ROWS[0]) / 2;   // acima disso -> conta como Hidrácidos
 const QF_OXI_CUT = (QF_POOL_ROWS[1] + QF_ROW_OXI) / 2;   // abaixo disso -> conta como Oxiácidos
+// (v1.430) tela deitada (PC): Hidrácidos à esquerda, os frascos no meio e Oxiácidos à direita (3 blocos de 600 de largura)
+let QFL = null;
+function qfLayout() {
+  if (innerWidth <= innerHeight) return { vb: '0 0 600 1000', dx: [0, 0], poolDx: 0, row: [QF_ROW_HID, QF_ROW_OXI], poolRows: QF_POOL_ROWS,
+    zona: (x, y) => y < QF_HID_CUT ? 0 : (y > QF_OXI_CUT ? 1 : -1) };
+  return { vb: '0 230 1800 430', dx: [0, 1200], poolDx: 600, row: [620, 620], poolRows: [440, 620],
+    zona: (x, y) => x < 600 ? 0 : (x > 1200 ? 1 : -1) };
+}
 
 let qfUid = 0, qfToken = 0, qfBottles = [];
 let qfPoolG = null, qfPlacedG = null;
@@ -10757,15 +10765,16 @@ function qfMontarQ1() {
   qfBottles = [];
   const defs = [];
   const order = embaralhar(QF_ACIDS.slice());   // embaralha qual ácido cai em cada posição
+  QFL = qfLayout(); qfSvg.setAttribute('viewBox', QFL.vb);
   let pool = '';
   order.forEach((a, i) => {
-    const x = QF_COLS[i % 4], y = QF_POOL_ROWS[Math.floor(i / 4)];
+    const x = QF_COLS[i % 4] + QFL.poolDx, y = QFL.poolRows[Math.floor(i / 4)];
     pool += '<g class="qf-bottle" data-i="' + i + '" transform="translate(' + x + ',' + y + ')">' + qfBottleMarkup(a.cfg, defs) + '</g>';
     qfBottles.push({ cat: a.cat, cfg: a.cfg, hx: x, hy: y, placed: false, el: null });
   });
   const shelves = '<g id="qfShelves">' +
-    boardSVG(QF_ROW_HID) + qfShelfLabel(QF_ROW_HID, 'HIDRÁCIDOS') +
-    boardSVG(QF_ROW_OXI) + qfShelfLabel(QF_ROW_OXI, 'OXIÁCIDOS') + '</g>';
+    '<g transform="translate(' + QFL.dx[0] + ',0)">' + boardSVG(QFL.row[0]) + qfShelfLabel(QFL.row[0], 'HIDRÁCIDOS') + '</g>' +
+    '<g transform="translate(' + QFL.dx[1] + ',0)">' + boardSVG(QFL.row[1]) + qfShelfLabel(QFL.row[1], 'OXIÁCIDOS') + '</g></g>';
   qfSvg.innerHTML =
     '<defs>' + SHELF_GRADS + defs.join('') + '</defs>' +
     shelves + '<g id="qfPlaced"></g><g id="qfPool">' + pool + '</g>';
@@ -10821,9 +10830,7 @@ qfSvg.addEventListener('pointercancel', qfUp);
 function qfAvaliar(i) {
   const b = qfBottles[i], y = b.el._y;
   if (!$id('quizF').classList.contains('shelves-on')) { qfVoltar(i); return; }   // prateleiras ainda não entraram: só volta
-  let zona = -1;
-  if (y < QF_HID_CUT) zona = 0;
-  else if (y > QF_OXI_CUT) zona = 1;
+  const zona = (QFL || qfLayout()).zona(b.el._x, y);   // (v1.430) em cima/embaixo no celular; esquerda/direita no PC
   if (zona === -1) { qfVoltar(i); return; }                 // soltou no meio: volta sem punir
   if (zona === b.cat && qfState.placed[zona] < 4) qfAcerto(i, zona);
   else qfErro(i);
@@ -10833,7 +10840,7 @@ function qfAcerto(i, cat) {
   pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A); qfPararDicas();   // encaixou um frasco -> corta a narração
   playSfx('right');
   const slot = Math.min(qfState.placed[cat], 3);
-  const tx = QF_COLS[slot], ty = (cat === 0 ? QF_ROW_HID : QF_ROW_OXI);
+  const L = QFL || qfLayout(), tx = QF_COLS[slot] + L.dx[cat], ty = L.row[cat];
   qfBottles[i].placed = true;
   const g = qfBottles[i].el; g.classList.remove('snap'); void g.getBoundingClientRect(); g.classList.add('snap');
   const sc = qfToScreen(tx, ty - 60); qfConfeteAt(sc.x, sc.y);
