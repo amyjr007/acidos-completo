@@ -2754,7 +2754,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.455.0</div>
+<div id="versao">v1.456.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6642,13 +6642,13 @@ const FAIXAS = [
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR_v3.mp3', titulo: 'Diálogo 1.9G (acerto)', toque: true },   // (v1.451) o toque leva ao 1.9H (pula o 1.9GW)
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW_v3.mp3', titulo: 'Diálogo 1.9G (erro)', toque: true },    // (v1.451) o toque leva ao 1.9H
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H_v4.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox', toque: true },   // (v1.452) termina com Toque na tela -> 1.9H1
-  { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
-  { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R.mp3', titulo: 'Diálogo 1.9H1 (acerto)' },
-  { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W.mp3', titulo: 'Diálogo 1.9H1 (erro)' },
-  { id: 'dialogo1.9H2',  arquivo: 'audios/dialogo1.9H2.mp3',  titulo: 'Diálogo 1.9H2 — sim/não?' },
-  { id: 'dialogo1.9H2R', arquivo: 'audios/dialogo1.9H2R.mp3', titulo: 'Diálogo 1.9H2 (acerto)' },
-  { id: 'dialogo1.9H2W', arquivo: 'audios/dialogo1.9H2W.mp3', titulo: 'Diálogo 1.9H2 (erro)' },
-  { id: 'dialogo1.9H3',  arquivo: 'audios/dialogo1.9H3.mp3',  titulo: 'Diálogo 1.9H3 — Ácido Hipocloroso' },
+  { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1_v3.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
+  { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R_v3.mp3', titulo: 'Diálogo 1.9H1 (acerto)' },
+  { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W_v3.mp3', titulo: 'Diálogo 1.9H1 (erro)' },
+  { id: 'dialogo1.9H2',  arquivo: 'audios/dialogo1.9H2_v3.mp3',  titulo: 'Diálogo 1.9H2 — sim/não?' },
+  { id: 'dialogo1.9H2R', arquivo: 'audios/dialogo1.9H2R_v3.mp3', titulo: 'Diálogo 1.9H2 (acerto)' },
+  { id: 'dialogo1.9H2W', arquivo: 'audios/dialogo1.9H2W_v3.mp3', titulo: 'Diálogo 1.9H2 (erro)' },
+  { id: 'dialogo1.9H3',  arquivo: 'audios/dialogo1.9H3_v3.mp3',  titulo: 'Diálogo 1.9H3 — Ácido Hipocloroso' },
   { id: 'dialogo2',      arquivo: 'audios/dialogo2.mp3',      titulo: 'Diálogo 2 — Ex.02 H3PO4 (carga total)' },
   { id: 'dialogo2R',     arquivo: 'audios/dialogo2R.mp3',     titulo: 'Diálogo 2 (acerto)' },
   { id: 'dialogo2W',     arquivo: 'audios/dialogo2W.mp3',     titulo: 'Diálogo 2 (erro)' },
@@ -7561,40 +7561,42 @@ const EVENTOS = {
     { t: 47.36, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
     { t: 49.84, fn: () => $id('c19hHiper').classList.add('on') },    // escreve "hiper" (acima-direita do +7)
   ]),
-  'dialogo1.9H1':  () => rodarStory([
-    { t: 5.6, fn: () => cgPulsaLento(true) },   // +1 do Cl pulsa devagar até o usuário escolher baixo/alto
+  'dialogo1.9H1':  () => rodarStory([       // v3
+    { t: 5.92, fn: () => cgPulsaLento(true) },   // "é mais um" -> +1 do Cl pulsa devagar até o usuário escolher baixo/alto
   ]),
-  'dialogo1.9H1R': () => rodarStory([       // acerto: "baixo"
-    { t: 0.9, fn: () => c19hBig('c19hBaixo', true) },              // aumenta "baixo" (fica até depois)
-    { t: 2.2, fn: () => { c19hBig('c19hOso', true); c19hFadeOut(['c19hBaixo']); } },   // aumenta "oso" e some "baixo"
+  'dialogo1.9H1R': () => rodarStory([       // acerto: "baixo" — v3
+    { t: 1.24, fn: () => c19hBig('c19hBaixo', true) },             // "baixo" -> aumenta "baixo"
+    { t: 3.04, fn: () => { c19hBig('c19hOso', true); c19hFadeOut(['c19hBaixo']); } },   // "oso" -> aumenta "oso" e some "baixo"
   ]),
-  'dialogo1.9H1W': () => rodarStory([       // erro
-    { t: 3.8,  fn: () => cgPulsa('cgCl') },                        // pulsa o +1 em cima do Cl
-    { t: 7.7,  fn: () => c19hBig('c19hBaixo', true) },             // aumenta "baixo"
-    { t: 10.0, fn: () => { c19hBig('c19hOso', true); c19hFadeOut(['c19hBaixo']); } },   // aumenta "oso" e some "baixo"
+  'dialogo1.9H1W': () => rodarStory([       // erro — v3
+    { t: 2.16, fn: () => cgPulsa('cgCl') },                        // "até mais quatro" -> pulsa o +1 em cima do Cl
+    { t: 4.4,  fn: () => c19hBig('c19hBaixo', true) },             // "considerado baixo" -> aumenta "baixo"
+    { t: 7.44, fn: () => { c19hBig('c19hOso', true); c19hFadeOut(['c19hBaixo']); } },   // "oso" -> aumenta "oso" e some "baixo"
   ]),
-  'dialogo1.9H2':  () => rodarStory([
-    { t: 0.0, fn: () => cgPulsaLento(true) },   // volta a pulsar o +1 do Cl até o usuário escolher Sim/Não
+  'dialogo1.9H2':  () => rodarStory([       // v3
+    { t: 0.0,  fn: () => cgPulsaLento(true) },   // volta a pulsar o +1 do Cl até o usuário escolher Sim/Não
+    { t: 5.68, fn: () => c19hPulse('c19hN1') },  // "mais um" -> pulsa +1 (reta)
+    { t: 6.72, fn: () => c19hPulse('c19hN2') },  // "mais dois" -> pulsa +2 (reta)
   ]),
-  'dialogo1.9H2R': () => rodarStory([       // acerto: "Sim"
-    { t: 1.0, fn: () => c19hPulse('c19hN1') },                     // pulsa +1 (reta)
-    { t: 1.9, fn: () => c19hPulse('c19hN2') },                     // pulsa +2 (reta)
-    { t: 7.0, fn: () => c19hBig('c19hHipo', true) },              // aumenta "hipo"
+  'dialogo1.9H2R': () => rodarStory([       // acerto: "Sim" — v3
+    { t: 1.2,  fn: () => c19hPulse('c19hN1') },                    // "um dos menores" -> pulsa +1 (reta)
+    { t: 1.52, fn: () => c19hPulse('c19hN2') },                    // "menores" -> pulsa +2 (reta)
+    { t: 3.84, fn: () => c19hBig('c19hHipo', true) },             // "hipo" -> aumenta "hipo"
   ]),
-  'dialogo1.9H2W': () => rodarStory([       // erro
-    { t: 3.0, fn: () => c19hPulse('c19hN1') },                     // pulsa +1 (reta)
-    { t: 3.9, fn: () => c19hPulse('c19hN2') },                     // pulsa +2 (reta)
-    { t: 5.9, fn: () => cgPulsa('cgCl') },                         // pulsa o +1 em cima do Cl...
-    { t: 6.6, fn: () => cgPulsa('cgCl') },                         // ...2x
-    { t: 9.0, fn: () => c19hBig('c19hHipo', true) },              // aumenta "hipo"
+  'dialogo1.9H2W': () => rodarStory([       // erro — v3
+    { t: 4.4,  fn: () => c19hPulse('c19hN1') },                    // "mais um" -> pulsa +1 (reta)
+    { t: 5.36, fn: () => c19hPulse('c19hN2') },                    // "mais dois" -> pulsa +2 (reta)
+    { t: 6.88, fn: () => cgPulsa('cgCl') },                        // "do cloro" -> pulsa o +1 em cima do Cl...
+    { t: 7.5,  fn: () => cgPulsa('cgCl') },                        // "deu mais um" -> ...2x
+    { t: 10.4, fn: () => c19hBig('c19hHipo', true) },             // "hipo" -> aumenta "hipo"
   ]),
   'dialogo1.9H3':  () => rodarStory([       // monta o nome "Ácido Hipocloroso"
-    { t: 4.9,  fn: () => { $id('c19h3Nome').classList.add('show'); c19Digitar('c19h3Acido', 'Ácido', 4.9, 5.9); } },   // "Ácido" (digitação)
-    { t: 6.5,  fn: () => c19Digitar('c19h3Cloro', 'cloro', 6.5, 7.5) },   // "cloro"
-    { t: 8.5,  fn: () => c19Digitar('c19h3Hipo', 'hipo', 8.5, 9.3) },     // "hipo" antes de "cloro"
-    { t: 9.9,  fn: () => c19Digitar('c19h3Oso', 'oso', 9.9, 10.6) },      // "oso" à direita de "cloro" (hipo/oso azuis)
+    { t: 5.88, fn: () => { $id('c19h3Nome').classList.add('show'); c19Digitar('c19h3Acido', 'Ácido', 5.88, 6.96); } },   // "Ácido" (digitação)
+    { t: 7.08, fn: () => c19Digitar('c19h3Cloro', 'cloro', 7.08, 8.16) },   // "cloro"
+    { t: 9.2,  fn: () => c19Digitar('c19h3Hipo', 'hipo', 9.2, 9.92) },     // "hipo" antes de "cloro"
+    { t: 11.04, fn: () => c19Digitar('c19h3Oso', 'oso', 11.04, 11.92) },      // "oso" à direita de "cloro" (hipo/oso azuis)
     { t: 12.0, fn: () => { c19Limpar('c19h3Hipo'); c19Limpar('c19h3Oso'); c19Digitar('c19h3Cloro', 'Hipocloroso', 12.0, 13.6); } },   // apaga tudo (menos "Ácido") e escreve "Hipocloroso" (branco)
-    { t: 14.2, fn: () => { const n = $id('c19h3Nome'); if (n) { n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); } playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // pulsa o nome + comemoração
+    { t: 14.0, fn: () => { const n = $id('c19h3Nome'); if (n) { n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); } playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // pulsa o nome + comemoração
   ]),
   'dialogo2':  () => rodarStory([       // Ex.02: H3PO4 (carga total; incógnita no P = +5)
     { t: 0.0,  fn: c2Inicio },                            // HClO/reta deslizam pra direita; H3PO4 entra pela esquerda

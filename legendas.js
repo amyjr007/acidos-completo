@@ -2121,38 +2121,32 @@ var LEGENDAS = {
     [54.55, 57.84, "Agora, vamos usar a tabela aí pra dar nome pro ácido."],
     [57.92, 59.68, "Toque na tela pra gente continuar."]
   ],
-  "dialogo1.9H1_v2": [
-    [0.0, 4.52, "Pronto… Agora, vamos usar a tabela pra dar nome ao ácido."],
-    [4.52, 6.8, "O nox do cloro é mais um."],
-    [6.8, 9.64, "Esse nox é alto ou baixo?"]
+  "dialogo1.9H1_v3": [
+    [0, 4.08, "Pronto… Agora, vamos usar a tabela pra dar nome ao ácido."],
+    [4.56, 9.2, "O NOX do cloro é mais 1. Esse NOX é alto ou baixo?"]
   ],
-  "dialogo1.9H1R_v2": [
-    [0.0, 4.28, "Certo! Se é baixo, a terminação é oso."]
+  "dialogo1.9H1R_v3": [
+    [0, 3.52, "Certo! Se é baixo, a terminação é OSO."]
   ],
-  "dialogo1.9H1W_v2": [
-    [0.0, 5.32, "Calma, olhe a tabela: até mais quatro, o nox é considerado baixo."],
-    [5.32, 8.76, "E, se é baixo, a terminação é oso, né?"]
+  "dialogo1.9H1W_v3": [
+    [0, 5.2, "Calma, olhe a tabela: até mais 4, o NOX é considerado baixo."],
+    [5.32, 8.24, "E, se é baixo, a terminação é OSO, né?"]
   ],
-  "dialogo1.9H2_v2": [
-    [0.0, 5.44, "Tá… E, além de baixo, ele é um dos menores nox possíveis,"],
-    [5.44, 7.8, "mais um ou mais dois?"]
+  "dialogo1.9H2_v3": [
+    [0, 7.6, "Tá… E, além de baixo, ele é um dos menores NOX possíveis, mais 1 ou mais 2?"]
   ],
-  "dialogo1.9H2R_v2": [
-    [0.0, 4.92, "Isso! Se é um dos menores, a gente coloca o prefixo hipo."]
+  "dialogo1.9H2R_v3": [
+    [0, 4.48, "Isso! Se é um dos menores, a gente coloca o prefixo HIPO."]
   ],
-  "dialogo1.9H2W_v2": [
-    [0.0, 2.72, "Pera aí… Olhe a tabela…"],
-    [2.72, 6.36, "Os menores nox são mais um e mais dois."],
-    [6.36, 8.08, "O do cloro deu mais um!"],
-    [8.08, 11.4, "Então, nesse caso, tem o prefixo hipo."]
+  "dialogo1.9H2W_v3": [
+    [0, 6.36, "Pera aí… Olhe a tabela… Os menores NOX são mais 1 e mais 2."],
+    [6.56, 11.52, "O do cloro deu mais 1! Então, nesse caso, tem o prefixo HIPO. Né?"]
   ],
-  "dialogo1.9H3_v2": [
-    [0.0, 3.96, "Então pronto! Agora, vamos dar nome à substância…"],
-    [3.96, 6.96, "O nome dela é… ácido…"],
-    [6.96, 9.88, "cloro… Tem o prefixo hipo…"],
-    [9.88, 12.12, "e a terminação oso…"],
-    [12.12, 14.0, "Ácido hipocloroso!"],
-    [14.0, 16.36, "É isso! Conseguimos!"]
+  "dialogo1.9H3_v3": [
+    [0, 3.92, "Então pronto! Agora, vamos dar nome à substância…"],
+    [3.96, 8.16, "O nome dela é… ácido… cloro…"],
+    [8.3, 13.6, "Tem o prefixo HIPO… e a terminação OSO… Ácido hipocloroso!"],
+    [14, 15.68, "É isso! Conseguimos!"]
   ],
   "dialogo1_v2": [
     [0.0, 4.23, "Parte 1. O que são substâncias inorgânicas?"],
