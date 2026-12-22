@@ -808,22 +808,18 @@ var LEGENDAS = {
     [9.0, 14.08, "Ou seja: 1… menos 1… dá… zero! Pronto…"],
     [14.15, 16.96, "Quando a diferença é zero, o ácido é…"]
   ],
-  "dialogo1.8MR": [
-    [0.0, 3.2, "Perfeito! Fraco! Parabéns!"],
-    [3.2, 7.5, "Você entendeu! Sobre classificação de ácidos, basicamente é isso."],
-    [7.5, 11.22, "No tópico a seguir, vamos aprender a dar nomes para esses ácidos,"],
-    [11.22, 13.44, "que é a última parte desse aplicativo."],
-    [13.44, 18.36, "Mas antes, clique no quiz ali para a gente ver o quanto você aprendeu nesse tópico."]
+  "dialogo1.8MR_v2": [
+    [0.0, 3.76, "Perfeito: fraco! Parabéns, você entendeu!"],
+    [4.76, 8.6, "Sobre classificação de ácidos, é basicamente isso…"],
+    [8.68, 14.92, "No próximo tópico, vamos aprender a dar nome a esses ácidos, que é a última parte deste aplicativo."],
+    [15.48, 20.28, "Mas, antes, toque no quiz ali pra gente ver o quanto você aprendeu neste tópico."]
   ],
-  "dialogo1.8MW": [
-    [0.0, 1.92, "Olha para a tabela de novo ali."],
-    [1.92, 5.06, "Quando a diferença é zero, o ácido é fraco."],
-    [5.06, 9.68, "Lembre -se disso. Se ficou alguma dúvida, pode rever esse tópico quantas vezes"],
-    [9.68, 14.18, "quiser, tá bom? Basta usar a barra de navegação rápida ali embaixo."],
-    [14.72, 18.1, "Sobre classificação de ácidos, basicamente é isso."],
-    [18.1, 21.82, "No tópico a seguir, vamos aprender a dar nomes para esses ácidos,"],
-    [21.82, 24.18, "que é a última parte desse aplicativo."],
-    [24.3, 27.24, "Mas antes, precisamos fazer nosso quiz, né?"]
+  "dialogo1.8MW_v2": [
+    [0.0, 1.76, "Hmm, quase!"],
+    [2.22, 4.72, "Olha de novo pra nossa tabela ali em cima:"],
+    [4.8, 8.24, "a gente já fez a conta, e a diferença deu zero."],
+    [8.38, 14.16, "Agora procura na tabela a linha em que a diferença é zero, e vê qual força tá do lado dela."],
+    [14.23, 15.12, "Tenta de novo!"]
   ],
   "dialogo1.8h2o": [
     [0.0, 1.64, "Olha que interessante!"],
@@ -1976,60 +1972,6 @@ var LEGENDAS = {
     [23.76, 27.89, "Só fica de olho numa exceção famosa: o ácido carbônico."],
     [27.89, 31.76, "Pela conta, ele seria moderado, mas, na verdade, é fraco,"],
     [31.76, 33.96, "tá? Facinho, né?!"]
-  ],
-  "dialogo1.8K_v2": [
-    [0.0, 3.6, "Vamos treinar com um exemplo: o ácido sulfúrico."],
-    [3.6, 8.04, "Repare que ele tem quatro oxigênios e dois hidrogênios ionizáveis."],
-    [8.04, 11.36, "Ou seja, quatro menos dois dáááá…"],
-    [11.36, 13.0, "dois! Pronto!"],
-    [13.36, 18.36, "E, quando a diferença é três ou dois, o ácido é…"]
-  ],
-  "dialogo1.8KR_v2": [
-    [0.0, 3.68, "Forte! Isso. três ou dois é forte!"],
-    [3.68, 5.0, "Pegou?!"]
-  ],
-  "dialogo1.8KW_v2": [
-    [0.0, 3.24, "Opa, olha de novo pra nossa tabela ali em cima."],
-    [3.24, 6.32, "Se a diferença é dois, o ácido é forte."],
-    [6.32, 7.56, "Olha aqui."]
-  ],
-  "dialogo1.8L_v2": [
-    [0.0, 4.24, "Agora, veja este outro exemplo: o ácido fosfórico."],
-    [4.24, 8.56, "Agora são quatro oxigênios e três hidrogênios ionizáveis."],
-    [8.56, 11.6, "Ou seja: quatro… menos três…"],
-    [11.6, 16.88, "dá… um! E, quando a diferença dá um, o ácido é o quê,"],
-    [16.88, 18.12, "mesmo?"]
-  ],
-  "dialogo1.8LR_v2": [
-    [0.0, 2.44, "Isso, moderado!"]
-  ],
-  "dialogo1.8LW_v2": [
-    [0.0, 2.4, "Calma aí. Olha pra tabela ali."],
-    [2.4, 6.68, "Quando a diferença é um, o ácido é moderado, tá bom?!"]
-  ],
-  "dialogo1.8M_v2": [
-    [0.0, 4.56, "Agora, vamos pro último exemplo: o ácido hipocloroso aqui."],
-    [4.56, 8.92, "Repare que ele tem só um oxigênio e um hidrogênio ionizável."],
-    [8.92, 11.64, "Ou seja: um… menos um…"],
-    [11.64, 17.72, "dá… zero! Pronto… Quando a diferença é zero, o ácido é…"]
-  ],
-  "dialogo1.8MR_v2": [
-    [0.0, 4.12, "Perfeito: fraco! Parabéns, você entendeu!"],
-    [4.24, 8.24, "Sobre classificação de ácidos, é basicamente isso…"],
-    [8.24, 11.88, "No próximo tópico, vamos aprender a dar nome a esses ácidos,"],
-    [11.88, 14.32, "que é a última parte deste aplicativo."],
-    [14.32, 19.88, "Mas, antes, toque no quiz ali pra gente ver o quanto você aprendeu neste tópico."]
-  ],
-  "dialogo1.8MW_v2": [
-    [0.0, 1.76, "Olha a tabela de novo ali."],
-    [1.76, 4.96, "Quando a diferença é zero, o ácido é fraco."],
-    [4.96, 6.52, "Lembre-se disso…"],
-    [6.94, 10.8, "Se ficou alguma dúvida, pode rever este tópico quantas vezes quiser,"],
-    [10.8, 14.84, "tá bom? É só usar a barra de navegação rápida aqui embaixo."],
-    [14.96, 18.64, "Sobre classificação de ácidos, é basicamente isso…"],
-    [18.64, 22.32, "No próximo tópico, vamos aprender a dar nome a esses ácidos,"],
-    [22.32, 24.84, "que é a última parte deste aplicativo."],
-    [24.84, 28.44, "Mas, antes, precisamos fazer o nosso quiz, né?!"]
   ],
   "dialogo1.8h2o_v5": [
     [0.0, 4.16, "Olha que interessante. Com a água pura, a lâmpada não acende!"],
