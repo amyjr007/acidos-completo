@@ -682,6 +682,20 @@
     opacity: 0; transform: translateY(-6px); transition: opacity .4s ease, transform .4s ease; pointer-events: none;
   }
   #q5atalho.show { opacity: 1; transform: none; }
+  #q5atalho:not(.show) { display: none; }
+  /* (v1.470) Questão 4: tabela do NOX (aparece com a dica de erro) e o NOX já calculado ao lado do frasco */
+  #q5tabela { display: none; margin: 10px auto 0; gap: 6px; justify-content: center; font-family: system-ui, sans-serif; }
+  #q5tabela.show { display: flex; animation: q5tabIn .4s ease; }
+  @keyframes q5tabIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  #q5tabela > div { display: flex; flex-direction: column; align-items: center; padding: 5px 7px; border-radius: 9px; border: 2px solid; background: rgba(0, 0, 0, .45); min-width: 54px; white-space: nowrap; }
+  #q5tabela i { font-style: normal; font-weight: 700; color: #f2fbe4; font-size: clamp(12px, 3.3vw, 16px); }
+  #q5tabela b { font-weight: 800; font-size: clamp(13px, 3.5vw, 17px); }
+  #q5tabela .b { border-color: #6fb7ff; } #q5tabela .b b { color: #6fb7ff; }
+  #q5tabela .a { border-color: #d81b60; } #q5tabela .a b { color: #ff5c93; }
+  #q5nox { display: none; flex-direction: column; align-items: center; margin-left: 4px; font-family: system-ui, sans-serif; color: #ffd21e; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
+  #q5nox.show { display: flex; }
+  #q5nox span { font-size: clamp(12px, 3.3vw, 16px); font-weight: 700; }
+  #q5nox b { font-size: clamp(30px, 9vw, 46px); font-weight: 800; line-height: 1.05; }
   #q5num {   /* mesmo estilo do Quiz 1 (.q1num): verde, caixa-alta */
     font-family: system-ui, sans-serif; font-weight: 800; color: #a6e534; letter-spacing: .06em;
     font-size: clamp(12px, 3.4vw, 15px); text-transform: uppercase;
@@ -2769,7 +2783,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.469.0</div>
+<div id="versao">v1.470.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2815,9 +2829,11 @@
 <div id="quiz5" aria-hidden="true">
   <div id="q5inner">
     <div id="q5letra"></div>
-    <div id="q5titulo"><div id="q5num"></div><div id="q5perg"></div><div id="q5atalho">Atalho: “número de O × 2 − número de H”</div></div>
+    <div id="q5titulo"><div id="q5num"></div><div id="q5perg"></div><div id="q5atalho">Atalho: “número de O × 2 − número de H”</div>
+      <div id="q5tabela"><div class="b"><i>+1, +2</i><b>hipo…oso</b></div><div class="b"><i>+3, +4</i><b>…oso</b></div><div class="a"><i>+5, +6</i><b>…ico</b></div><div class="a"><i>+7</i><b>per…ico</b></div></div></div>
     <div id="q5frasco">
       <div id="q5svg"></div>
+      <div id="q5nox"></div>
     </div>
     <div id="q5alts">
       <button class="q5alt" data-i="0"></button>
@@ -6687,6 +6703,7 @@ const FAIXAS = [
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2_v4.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
   { id: 'quiz5-4',       arquivo: 'audios/quiz5-4_v3.mp3',       titulo: 'Quiz 5 — Q02 item c (Ácido Cianídrico)' },
   { id: 'quiz5-5',       arquivo: 'audios/quiz5-5_v4.mp3',       titulo: 'Quiz 5 — Questão 03 (nox central)' },
+  { id: 'quiz5-6',       arquivo: 'audios/quiz5-6.mp3',          titulo: 'Quiz 5 — Questão 04 (nome dos oxiácidos)' },   // (v1.470)
 ];
 
 // EVENTOS: cada função roda quando a faixa correspondente COMEÇA a tocar.
@@ -11937,11 +11954,23 @@ const QUIZ5 = [
       { disp: 'H2CO3', alts: ['+3', '+2', '+4'], correta: 2 },   // (v1.468) eram duas alternativas "+3"   // C = +4
       { disp: 'H2SO4', alts: ['+4', '+6', '+2'], correta: 1 },   // S = +6
       { disp: 'HClO',  alts: ['+1', '+3', '+5'], correta: 0 },   // Cl = +1
+      { disp: 'HNO3',  alts: ['+3', '+6', '+5'], correta: 2 },   // (v1.470) N = +5
+      { disp: 'HClO4', alts: ['+5', '+7', '+3'], correta: 1 },   // (v1.470) Cl = +7
+    ] },
+  // (v1.470) Questão 4: nome dos 5 oxiácidos da Questão 3, com o NOX já calculado ao lado do frasco; a pergunta é digitada durante a fala
+  { faixa: 'quiz5-6', titulo: 'Questão 04: Observando o nox do elemento central, qual o nome desses oxiácidos?', modo: 'frasco', revelarEm: 10.48, digitar: [0.0, 9.28],   // "Lá vai o primeiro" do quiz5-6
+    itens: [
+      { disp: 'H2CO3', el: 'C',  nox: '+4', alts: ['ácido carbonoso', 'ácido carbônico', 'ácido hipocarbonoso'], correta: 1 },   // exceção: C forma um único oxiácido
+      { disp: 'H2SO4', el: 'S',  nox: '+6', alts: ['ácido sulfuroso', 'ácido persulfúrico', 'ácido sulfúrico'],  correta: 2 },
+      { disp: 'HClO',  el: 'Cl', nox: '+1', alts: ['ácido hipocloroso', 'ácido cloroso', 'ácido clórico'],      correta: 0 },
+      { disp: 'HNO3',  el: 'N',  nox: '+5', alts: ['ácido nitroso', 'ácido nítrico', 'ácido pernítrico'],      correta: 1 },
+      { disp: 'HClO4', el: 'Cl', nox: '+7', alts: ['ácido clórico', 'ácido hipocloroso', 'ácido perclórico'],  correta: 2 },
     ] },
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
-const q5Dicas = [new Audio('audios/quiz5-1E.mp3'), new Audio('audios/quiz5-2E.mp3'), new Audio('audios/quiz5-3E.mp3')];
+const q5Dicas = [new Audio('audios/quiz5-1E.mp3'), new Audio('audios/quiz5-2E.mp3'), new Audio('audios/quiz5-3E.mp3'), new Audio('audios/quiz5-4E.mp3')];   // (v1.470) + Questão 4 (tabela)
+const q5MaisEsse = new Audio('audios/maisesse_v2.mp3'), q5SoMaisEsse = new Audio('audios/sómaisesse_v2.mp3');   // (v1.470) transições d) e e)
 let q5DicaTimer = 0;
 // (v1.469) o atalho é digitado conforme a fala do quiz5-3E: "Usa o atalho:" (0,88–2,08) e "número de oxigênios… hidrogênios" (2,12–6,80)
 const Q5_ATALHO = [[0.88, 2.08, 'Atalho: '], [2.12, 6.80, '“número de O × 2 − número de H”']];
@@ -11985,6 +12014,9 @@ function q5AplicarConteudo() {   // preenche letra + frasco/etiqueta + alternati
   });
   q5.resp = false;
   $id('q5atalho').classList.remove('show');   // (v1.468) o atalho some no item seguinte
+  $id('q5tabela').classList.remove('show');   // (v1.470) a tabela também
+  const nx = $id('q5nox');   // (v1.470) Questão 4: NOX já calculado ao lado do frasco
+  if (it.nox) { nx.innerHTML = '<span>NOX do ' + it.el + '</span><b>' + it.nox + '</b>'; nx.classList.add('show'); } else nx.classList.remove('show');
   requestAnimationFrame(q5PosicionarLetra);
 }
 function q5PosicionarLetra() {   // a) b) c) na esquerda, na altura do rótulo da garrafa
@@ -12008,7 +12040,7 @@ function q5MontarQuestao(qi) {
   q5.qi = qi; q5.ii = 0;
   const t = QUIZ5[qi].titulo, k = t.indexOf(': ');
   $id('q5num').textContent = k >= 0 ? t.slice(0, k) : t;        // "Questão 01" (em cima)
-  $id('q5perg').textContent = k >= 0 ? t.slice(k + 2) : '';     // "Qual o nome..." (embaixo)
+  $id('q5perg').textContent = (k >= 0 && !QUIZ5[qi].digitar) ? t.slice(k + 2) : '';     // "Qual o nome..." (embaixo); (v1.470) a Questão 4 é digitada durante a fala
   q5AplicarConteudo();
   if (QUIZ5[qi].revelarEm != null) q5OcultarItem();   // espera o cue do áudio (ex.: 5s do quiz5-2)
   else q5RevelarItem(true);
@@ -12016,7 +12048,10 @@ function q5MontarQuestao(qi) {
 // toca a faixa (da questão ou de um item) e revela o item atual no tempo certo do áudio (cue dinâmico)
 function q5TocarFaixaRevelar(faixa, tempo) {
   if (!faixa) return;
-  if (tempo != null) EVENTOS[faixa] = () => rodarStory([{ t: tempo, fn: () => q5RevelarItem(true) }]);
+  const Q = QUIZ5[q5.qi], dg = Q && Q.faixa === faixa && Q.digitar;
+  if (tempo != null) EVENTOS[faixa] = () => rodarStory([
+    ...(dg ? [{ t: dg[0], fn: () => { const tt = Q.titulo, k = tt.indexOf(': '); c19Digitar('q5perg', tt.slice(k + 2), dg[0], dg[1]); } }] : []),
+    { t: tempo, fn: () => { if (dg) { const tt = Q.titulo; $id('q5perg').textContent = tt.slice(tt.indexOf(': ') + 2); } q5RevelarItem(true); } }]);
   const f = idxFaixa(faixa); if (f >= 0) tocarFaixa(f);
 }
 function abrirQuiz5() {
@@ -12037,7 +12072,7 @@ function q5Responder(i, btn) {
     btn.classList.add('errado'); btn.disabled = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
-    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); if (qi === 3) $id('q5tabela').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;
@@ -12060,6 +12095,8 @@ function q5Avancar() {
     } else {          // transição só com efeito sonoro
       if (q5.ii === 1 && typeof proximaAudio !== 'undefined') q5Som(proximaAudio);       // a) -> b): "próxima"
       else if (q5.ii === 2 && typeof maisumaAudio !== 'undefined') q5Som(maisumaAudio);  // b) -> c): "mais uma"
+      else if (q5.ii === Q.itens.length - 1) q5Som(q5SoMaisEsse);                           // (v1.470) último: "só mais esse"
+      else if (q5.ii === 3) q5Som(q5MaisEsse);                                              // (v1.470) c) -> d): "mais esse"
       q5ProximoItem();
     }
     return;

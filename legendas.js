@@ -2,6 +2,18 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-6": [
+    [0.00, 6.00, "Aproveitando que você calculou o NOX do elemento central em alguns oxiácidos, vamos dar nome a eles?"],
+    [6.32, 9.28, "Vou deixar o NOX que você já calculou pra te ajudar."],
+    [10.48, 11.60, "Lá vai o primeiro."],
+  ],
+  "quiz5-4E": [
+    [0.00, 2.76, "Calma, olha a tabela aí embaixo da pergunta."],
+    [3.04, 8.76, "Se o NOX vai de +1 a +4, ele é baixo, e a terminação é OSO."],
+    [9.04, 13.20, "Se for +1 ou +2, ainda tem o prefixo HIPO."],
+    [13.52, 18.64, "Se vai de +5 a +7, ele é alto, e a terminação é ICO."],
+    [18.72, 22.80, "E, se for +7, tem o prefixo PER. Tenta de novo."],
+  ],
   "quiz5-1E": [
     [0.00, 7.44, "Quase! Lembra da regra dos hidrácidos: ácido, mais o nome do elemento ligado ao H, mais ídrico."],
     [7.48, 10.96, "E alguns elementos usam o nome em latim. Tenta de novo."],
