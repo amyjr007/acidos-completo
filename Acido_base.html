@@ -1606,20 +1606,19 @@
     font-family: system-ui, sans-serif; font-weight: 700; color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
   }
   body.treme { animation: gameShake .5s ease; }   /* "a tela treme" no erro (dialogo1.9G) */
-  #c19gCarga #cgTotal { font-size: 14.4px; color: #ffd21e; }   /* "carga total" amarelo, +15% (era 12.5px) */
-  #c19gCarga .cg-nox, #c19gCarga .cg-eq { font-size: 15.5px; }   /* +15% (era 13.5px) */
-  #c19gCarga #cgO { font-size: 20.46px; }   /* (v1.446) −2 do O: ×1,32 (pedido do professor) */
-  #c19gCarga #cgH { font-size: 19.69px; }   /* (v1.446) +1 do H: ×1,27 */
+  /* (v1.447) todos os textos da linha das cargas no mesmo tamanho (o do −2) e centralizados na mesma linha (translateY(-50%) no _cgTx) */
+  #c19gCarga span { font-size: 20.46px; line-height: 1; }
+  #c19gCarga #cgTotal { color: #ffd21e; }   /* "carga total" amarelo */
   #c19gCarga.amarelo span { color: #ffd21e; }
   #c19gCarga span.on { opacity: 1; }
   /* pulsada do +1 do Cl (mantém o tamanho aumentado, scale 1.4, entre as pulsadas) */
   #c19gCarga #cgCl.cg-pulsa { animation: cgPulsa .7s ease; }
-  @keyframes cgPulsa { 0%, 100% { transform: translateX(-50%) scale(1.4); } 50% { transform: translateX(-50%) scale(1.9); } }
+  @keyframes cgPulsa { 0%, 100% { transform: translate(-50%, -50%) scale(1.4); } 50% { transform: translate(-50%, -50%) scale(1.9); } }
   #c19gCarga #cgCl.cg-pulsaLento { animation: cgPulsaLento 1.4s ease-in-out infinite; }   /* pulso lento do +1 do Cl até o usuário responder (1.9H1/1.9H2) */
-  @keyframes cgPulsaLento { 0%, 100% { transform: translateX(-50%) scale(1.4); } 50% { transform: translateX(-50%) scale(1.72); } }
+  @keyframes cgPulsaLento { 0%, 100% { transform: translate(-50%, -50%) scale(1.4); } 50% { transform: translate(-50%, -50%) scale(1.72); } }
   /* incógnita da carga do Cl: em vez do "x", um retângulo pontilhado de cantos arredondados */
   #c19gCarga #cgCl.cg-incognita {
-    color: transparent; width: 30px; height: 21px; box-sizing: border-box;   /* +15% */
+    color: transparent; width: 40px; height: 27px; box-sizing: border-box;   /* (v1.447) acompanha o tamanho novo dos números (era 30×21) */
     border: 2px dashed #ffd21e; border-radius: 6px; text-shadow: none;
   }
   /* opções da carga do Cl (fim do dialogo1.9G) */
@@ -2747,7 +2746,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.446.0</div>
+<div id="versao">v1.447.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11457,6 +11456,8 @@ function nomen1_9Finicio() {
   const n = $id('c19fNox'); if (n) n.classList.remove('show');
 }
 // fim (1.9F, t33): somem os oxiácidos (título + HClO2/3/4); o HClO cresce 50% e vai pro centro da tela
+// (v1.447) no celular (tela em pé) o HClO do centro fica maior, pra caber a linha das cargas (+1, □, −2) sem sobrepor
+function c19HClOEscala() { return innerWidth < innerHeight ? 2.4 : 1.9; }   // (era 1.5 nos dois)
 function c19fFimOxi() {
   const tit = document.querySelector('#c19cloro .c19cl-tit');
   if (tit) { tit.style.transition = 'opacity .6s ease'; tit.style.opacity = '0'; }
@@ -11467,9 +11468,9 @@ function c19fFimOxi() {
   if (el) {
     const r = el.getBoundingClientRect();
     const dx = innerWidth / 2 - (r.left + r.width / 2);
-    const dy = innerHeight / 2 - (r.top + r.height / 2) - 2.25 * r.height;   // 1,5 linhas do HClO ampliado (scale 1.5) acima do centro
+    const k = c19HClOEscala(), dy = innerHeight / 2 - (r.top + r.height / 2) - 1.6 * r.height;   // (v1.447) centro do HClO ampliado um pouco acima do meio da tela (fixo: não sobe quando a escala cresce)
     el.style.transition = 'transform .7s cubic-bezier(.2, .9, .3, 1.4)';
-    el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(1.5)';
+    el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + k + ')';
     el.style.zIndex = '43';
   }
 }
@@ -11486,7 +11487,7 @@ function esconderNomenTransicao() {
 }
 // ---- Carga total do HClO (dialogo1.9G): cada carga acima do seu átomo ----
 let c19gAtivo = false, c19gResp = false;
-const _cgTx = { cgH: 'translateX(-50%)', cgCl: 'translateX(-50%)', cgO: 'translateX(-50%)', cgSoma: 'translateX(-50%)', cgTotal: 'translateX(-100%)', cgEq: 'translateX(0)' };
+const _cgTx = { cgH: 'translate(-50%, -50%)', cgCl: 'translate(-50%, -50%)', cgO: 'translate(-50%, -50%)', cgSoma: 'translate(-50%, -50%)', cgTotal: 'translate(-100%, -50%)', cgEq: 'translate(0, -50%)' };   // (v1.447) centralizados verticalmente na linha y
 function atBig(id, on) { const e = $id(id); if (e) e.classList.toggle('at-big', !!on); }
 function atPulsa3(id) { const e = $id(id); if (!e) return; e.classList.remove('at-pulsa'); void e.offsetWidth; e.classList.add('at-pulsa'); setTimeout(() => { if (e) e.classList.remove('at-pulsa'); }, 2100); }
 function cgBig(id, on) { const e = $id(id); if (e) e.style.transform = (_cgTx[id] || '') + (on ? ' scale(1.28)' : ''); }   // aumenta a própria carga (mantendo o translate)
@@ -11497,15 +11498,16 @@ function posicionarCargas() {
   const H = $id('c19gH'), Cl = $id('c19gCl'), O = $id('c19gO');
   if (!H || !Cl || !O) return;
   const rH = H.getBoundingClientRect(), rCl = Cl.getBoundingClientRect(), rO = O.getBoundingClientRect();
-  const y = Math.round(rH.top - 30);   // linha das cargas, logo acima do HClO
+  const y = Math.round(rH.top - 18);   // (v1.447) CENTRO da linha das cargas, logo acima do HClO (os spans são centralizados nela)
   const cH = rH.left + rH.width / 2, cCl = rCl.left + rCl.width / 2, cO = rO.left + rO.width / 2;
   const put = (id, left, top) => { const e = $id(id); if (!e) return; e.style.top = Math.round(top) + 'px'; e.style.left = Math.round(left) + 'px'; e.style.transform = _cgTx[id]; };
   put('cgH', cH, y);
   put('cgCl', cCl, y);
   put('cgO', cO, y);
-  put('cgTotal', rH.left - 14, y);   // "Carga total" à esquerda do +1 (H)
+  const tot = $id('cgTotal'), wTot = tot ? tot.getBoundingClientRect().width : 0;
+  put('cgTotal', Math.min(rH.left - 14, Math.max(rH.left - 50, wTot + 8)), y);   // "Carga total" à esquerda do +1 (H); (v1.447) 50 px de afastamento (era 14), sem sair da tela no celular
   put('cgEq', rO.right + 14, y);      // "= 0" à direita do -2 (O)
-  put('cgSoma', (cH + cCl) / 2, y - 26);   // "+2" acima e entre os dois +1 (H e Cl)
+  put('cgSoma', (cH + cCl) / 2, y - 30);   // "+2" acima e entre os dois +1 (H e Cl)
 }
 function cgMostrar(id) { const e = $id(id); if (e) e.classList.add('on'); }   // posições fixadas no t=0 (átomos normais); não recalcula (evita ler átomo ampliado)
 function _cgReset() {
@@ -13366,8 +13368,8 @@ function montarCargaHClO() {
       el.style.transition = 'none'; el.style.opacity = ''; el.style.transform = 'none';
       const r = el.getBoundingClientRect();
       const dx = innerWidth / 2 - (r.left + r.width / 2);
-      const dy = innerHeight / 2 - (r.top + r.height / 2) - 2.25 * r.height;   // 1,5 linhas acima (igual ao 1.9F)
-      el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(1.5)';
+      const k = c19HClOEscala(), dy = innerHeight / 2 - (r.top + r.height / 2) - 1.6 * r.height;   // igual ao 1.9F
+      el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + k + ')';
       el.style.zIndex = '43';
     }
   }
