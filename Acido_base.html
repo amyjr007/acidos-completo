@@ -2754,7 +2754,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.459.0</div>
+<div id="versao">v1.460.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7579,14 +7579,14 @@ const EVENTOS = {
   'dialogo1.9H2R': () => rodarStory([       // acerto: "Sim" — v3
     { t: 1.2,  fn: () => c19hPulse('c19hN1') },                    // "um dos menores" -> pulsa +1 (reta)
     { t: 1.52, fn: () => c19hPulse('c19hN2') },                    // "menores" -> pulsa +2 (reta)
-    { t: 3.84, fn: () => c19hBig('c19hHipo', true) },             // "hipo" -> aumenta "hipo"
+    { t: 3.84, fn: () => { c19hBig('c19hHipo', true); c19hFadeOut(['c19hN1', 'c19hN2']); } },   // "hipo" -> aumenta "hipo"; (v1.460) somem +1 e +2
   ]),
   'dialogo1.9H2W': () => rodarStory([       // erro — v3
     { t: 4.4,  fn: () => c19hPulse('c19hN1') },                    // "mais um" -> pulsa +1 (reta)
     { t: 5.36, fn: () => c19hPulse('c19hN2') },                    // "mais dois" -> pulsa +2 (reta)
     { t: 6.88, fn: () => cgPulsa('cgCl') },                        // "do cloro" -> pulsa o +1 em cima do Cl...
     { t: 7.5,  fn: () => cgPulsa('cgCl') },                        // "deu mais um" -> ...2x
-    { t: 10.4, fn: () => c19hBig('c19hHipo', true) },             // "hipo" -> aumenta "hipo"
+    { t: 10.4, fn: () => { c19hBig('c19hHipo', true); c19hFadeOut(['c19hN1', 'c19hN2']); } },   // "hipo" -> aumenta "hipo"; (v1.460) somem +1 e +2
   ]),
   'dialogo1.9H3':  () => rodarStory([       // monta o nome "Ácido Hipocloroso"
     { t: 0.0,  fn: () => { const n = $id('c19h3Nome'); if (n) n.classList.remove('show', 'pulse'); ['c19h3Acido', 'c19h3Hipo', 'c19h3Cloro', 'c19h3Oso'].forEach(c19Limpar); } },   // (v1.458) ouvir de novo: começa sem o nome antigo (evita "Hipoclorooso")
