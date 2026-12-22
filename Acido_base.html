@@ -2746,7 +2746,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.449.0</div>
+<div id="versao">v1.450.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6629,8 +6629,8 @@ const FAIXAS = [
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v4.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
-  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v5.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
-  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v6.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
+  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v6.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
+  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v7.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR.mp3', titulo: 'Diálogo 1.9G (acerto)' },
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW.mp3', titulo: 'Diálogo 1.9G (erro)' },
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox' },
@@ -7490,25 +7490,25 @@ const EVENTOS = {
   ]),
   'dialogo1.9F':  () => rodarStory([
     { t: 0.0,  fn: nomen1_9Finicio },                               // mantém "Oxiácidos do cloro" + exemplos visíveis e limpos; "Nox..." escondido
-    { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.449 dialogo1.9F_v5) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
+    { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.450 dialogo1.9F_v6) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
     { t: 18.48, fn: () => $id('c19fNox').classList.remove('show') }, // fim de "bem facinho." -> some
-    { t: 31.12, fn: c19fFimOxi },                                   // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
+    { t: 31.04, fn: c19fFimOxi },                                   // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
   ]),
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
-    { t: 0.72, fn: () => atPulsa3('c19gCl') },                      // (v1.449 dialogo1.9G_v6) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
-    { t: 8.56, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
-    { t: 9.44, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
-    { t: 10.36, fn: () => atBig('c19gO', false) },                  // fim de "oxigênio." -> o O volta ao normal
-    { t: 13.76, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
-    { t: 16.72, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; os nox ficam amarelos
-    { t: 20.16, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
-    { t: 22.48, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
-    { t: 26.16, fn: () => atBig('c19gCl', true) },                  // "o nox do cloro" -> aumenta o Cl
-    { t: 27.16, fn: () => atBig('c19gCl', false) },                 // Cl normal
-    { t: 27.6, fn: () => cgMostrar('cgTotal') },                    // "a soma das cargas totais" -> "carga total"
-    { t: 30.08, fn: () => cgMostrar('cgEq') },                      // "é sempre zero!" -> = 0
-    { t: 33.44, fn: () => cgMostrar('cgCl') },                      // "aqui em cima do cloro" -> caixa pontilhada acima do Cl
+    { t: 0.76, fn: () => atPulsa3('c19gCl') },                      // (v1.450 dialogo1.9G_v7) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
+    { t: 8.64, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
+    { t: 9.6, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
+    { t: 10.32, fn: () => atBig('c19gO', false) },                  // fim de "oxigênio." -> o O volta ao normal
+    { t: 13.96, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
+    { t: 16.88, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; os nox ficam amarelos
+    { t: 20.24, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
+    { t: 22.4, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
+    { t: 25.92, fn: () => atBig('c19gCl', true) },                  // "o nox do cloro" -> aumenta o Cl
+    { t: 26.92, fn: () => atBig('c19gCl', false) },                 // Cl normal
+    { t: 27.36, fn: () => cgMostrar('cgTotal') },                    // "a soma das cargas totais" -> "carga total"
+    { t: 29.84, fn: () => cgMostrar('cgEq') },                      // "é sempre zero!" -> = 0
+    { t: 33.2, fn: () => cgMostrar('cgCl') },                      // "aqui em cima do cloro" -> caixa pontilhada acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — comemoração já entra no responderCargaCl; aqui o recap das cargas
     { t: 1.0, fn: () => cgBig('cgH', true) },     // aumenta o +1 do H
