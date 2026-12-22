@@ -2732,7 +2732,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.420.0</div>
+<div id="versao">v1.421.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10633,7 +10633,9 @@ const quizF41A = new Audio('audios/quiz4-1A_v3.mp3');
 const quizF41Eh = new Audio('audios/quiz4-1Eh.mp3');   // (v1.420) errou um hidrácido: "Pera. Lembra que hidrácido não tem oxigênio…"
 const quizF41Eo = new Audio('audios/quiz4-1Eo.mp3');   // (v1.420) errou um oxiácido: "Não, calma. Oxiácido tem oxigênio…"
 let qfDicaTimer = 0;
-const qfPararDicas = () => { clearTimeout(qfDicaTimer); pararAudioQuiz(quizF41Eh); pararAudioQuiz(quizF41Eo); };   // pede pra classificar (traz as prateleiras)
+const quizF42Ea = new Audio('audios/quiz4-2Ea.mp3');   // (v1.421) Questão 2, errou um ácido comum: "Quase! Conta quantos hidrogênios ionizáveis…"
+const quizF42Eb = new Audio('audios/quiz4-2Eb.mp3');   // (v1.421) Questão 2, errou uma exceção (H3PO2, H3PO3, H3BO3): "Opa, cuidado: esse ácido é uma exceção!…"
+const qfPararDicas = () => { clearTimeout(qfDicaTimer); [quizF41Eh, quizF41Eo, quizF42Ea, quizF42Eb].forEach(pararAudioQuiz); };   // pede pra classificar (traz as prateleiras)
 const quizF42 = new Audio('audios/quiz4-2_v4.mp3');     // enunciado da questão 2
 const quizF43 = new Audio('audios/quiz4-3_v4.mp3');     // enunciado da questão 3
 const quizF44 = new Audio('audios/quiz4-4_v4.mp3');     // enunciado da questão 4
@@ -10875,7 +10877,7 @@ function qf2BoxUnder(x, y) {
 }
 function qf2Down(e) {
   if (!qf2State.interativo || qf2Drag) return;
-  pararAudioQuiz(quizF42); vib18(8);   // (v1.307) regra 9
+  pararAudioQuiz(quizF42); qfPararDicas(); vib18(8);   // (v1.307) regra 9 (v1.421: e a dica do erro)
   const chip = $id('qf2chip');
   e.preventDefault();
   try { chip.setPointerCapture(e.pointerId); } catch (_) {}
@@ -10913,6 +10915,7 @@ function qf2VoltarChip() {
   setTimeout(() => { chip.style.transition = ''; }, 320);
 }
 function qf2Acerto(box) {
+  qfPararDicas();   // (v1.421)
   qf2State.interativo = false;
   playSfx('right');
   box.classList.remove('pulse'); void box.getBoundingClientRect(); box.classList.add('pulse');
@@ -10938,6 +10941,10 @@ function qf2Acerto(box) {
 }
 function qf2Erro() {
   playSfx('error');
+  pararAudioQuiz(quizF42); qfPararDicas();   // (v1.421) dica curta do erro (corta o enunciado e a dica anterior)
+  const exc = qf2Atual && ['H3PO2', 'H3PO3', 'H3BO3'].includes(qf2Atual.f);
+  const dica = exc ? quizF42Eb : quizF42Ea;
+  qfDicaTimer = setTimeout(() => { if (qfState.questao === 2) tocarAudioQuiz(dica); }, 350);
   const qf = $id('quizF'); qf.classList.remove('shake'); void qf.getBoundingClientRect(); qf.classList.add('shake');
   qf2VoltarChip();
 }

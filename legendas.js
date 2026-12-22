@@ -216,6 +216,12 @@ var LEGENDAS = {
   "dialogo1.6W_v3": [
     [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
   ],
+  "quiz4-2Ea": [
+    [0.0, 5.84, "Quase! Conta quantos hidrogênios ionizáveis tem na fórmula. Tenta de novo."]
+  ],
+  "quiz4-2Eb": [
+    [0.0, 7.12, "Opa, cuidado: esse ácido é uma exceção! Nem todo hidrogênio dele é ionizável. Tenta de novo."]
+  ],
   "quiz4-1Eh": [
     [0.0, 5.28, "Pera. Lembra que hidrácido não tem oxigênio na fórmula. Tenta de novo."]
   ],
