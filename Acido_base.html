@@ -2746,7 +2746,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.447.0</div>
+<div id="versao">v1.448.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6630,7 +6630,7 @@ const FAIXAS = [
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
   { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v4.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
-  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v4.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
+  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v5.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR.mp3', titulo: 'Diálogo 1.9G (acerto)' },
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW.mp3', titulo: 'Diálogo 1.9G (erro)' },
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox' },
@@ -7496,19 +7496,19 @@ const EVENTOS = {
   ]),
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
-    { t: 0.72, fn: () => atPulsa3('c19gCl') },                      // (v1.445 dialogo1.9G_v4) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
-    { t: 4.56, fn: () => cgMostrar('cgTotal') },                    // "os elementos das pontas" -> "Carga total" (letras pequenas)
-    { t: 9.04, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
-    { t: 10.0, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
-    { t: 10.72, fn: () => atBig('c19gO', false) },                   // fim de "oxigênio." -> o O volta ao normal
-    { t: 14.24, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
-    { t: 17.2, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; "Carga total" e os nox ficam amarelos
-    { t: 20.64, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
-    { t: 23.04, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
-    { t: 26.56, fn: () => atBig('c19gCl', true) },                   // "o nox do cloro" -> aumenta o Cl
-    { t: 27.56, fn: () => atBig('c19gCl', false) },                  // Cl normal
-    { t: 30.0, fn: () => cgMostrar('cgEq') },                       // "é sempre zero!" -> = 0
-    { t: 33.44, fn: () => cgMostrar('cgCl') },                       // "aqui em cima do cloro" -> "x" (amarelo) acima do Cl
+    { t: 0.72, fn: () => atPulsa3('c19gCl') },                      // (v1.448 dialogo1.9G_v5) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
+    { t: 8.72, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
+    { t: 9.68, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
+    { t: 10.4, fn: () => atBig('c19gO', false) },                   // fim de "oxigênio." -> o O volta ao normal
+    { t: 14.0, fn: () => atBig('c19gO', true) },                    // "O nox do oxigênio" -> aumenta o O de novo
+    { t: 16.88, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; os nox ficam amarelos
+    { t: 20.32, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
+    { t: 22.72, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
+    { t: 26.4, fn: () => atBig('c19gCl', true) },                   // "o nox do cloro" -> aumenta o Cl
+    { t: 27.4, fn: () => atBig('c19gCl', false) },                  // Cl normal
+    { t: 27.92, fn: () => cgMostrar('cgTotal') },                   // "a soma das cargas totais" -> "carga total"
+    { t: 30.4, fn: () => cgMostrar('cgEq') },                       // "é sempre zero!" -> = 0
+    { t: 33.68, fn: () => cgMostrar('cgCl') },                      // "aqui em cima do cloro" -> caixa pontilhada acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — comemoração já entra no responderCargaCl; aqui o recap das cargas
     { t: 1.0, fn: () => cgBig('cgH', true) },     // aumenta o +1 do H

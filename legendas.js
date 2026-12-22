@@ -980,17 +980,17 @@ var LEGENDAS = {
     [28.39, 31.84, "Tá, vamos lá! Vamos começar por este exemplo aqui:"],
     [31.88, 33.44, "o HClO."]
   ],
-  "dialogo1.9G_v4": [
+  "dialogo1.9G_v5": [
     [0.0, 3.76, "Pra calcular o NOX do elemento central, que aqui é o cloro,"],
-    [3.8, 8.88, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
-    [8.92, 10.72, "o hidrogênio e o oxigênio."],
-    [11.28, 13.52, "Agora vem a parte importante:"],
-    [13.6, 18.08, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
-    [18.56, 19.76, "Guarde essa informação."],
-    [20.4, 23.63, "Já o hidrogênio aqui na frente é sempre +1."],
-    [24.2, 27.04, "Pronto! Agora dá pra calcular o NOX do cloro,"],
-    [27.12, 30.4, "porque a soma dos NOX numa molécula é sempre zero!"],
-    [30.96, 36.32, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
+    [3.8, 8.56, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
+    [8.6, 10.4, "o hidrogênio e o oxigênio."],
+    [10.88, 12.72, "Agora vem a parte importante:"],
+    [13.36, 17.76, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
+    [18.24, 19.36, "Guarde essa informação."],
+    [20.08, 23.36, "Já o hidrogênio aqui na frente é sempre +1."],
+    [23.98, 26.96, "Pronto! Agora dá pra calcular o NOX do cloro,"],
+    [27.04, 31.28, "porque a soma das cargas totais numa molécula é sempre zero!"],
+    [31.56, 36.56, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
   ],
   "dialogo1.9G": [
     [0.0, 3.78, "Para calcular o NOX do elemento central, que aqui é o cloro,"],
