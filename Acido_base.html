@@ -1584,7 +1584,7 @@
   #c19cloro.show .c19cl-tit, #c19cloro.show .c19cl-ex { opacity: 1; }
   #c19cloro .c19cl-ex sub { font-size: .5em; }
   #c19cloro .c19cl-ex .c19el { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
-  #c19cloro .c19cl-ex .c19el.grande { transform: scale(1.5); }
+  #c19cloro .c19cl-ex .c19el.grande { transform: scale(1.35); }   /* (v1.445) destaque 30% menor (era 1.5) */
   #c19cloro #c19clHClO { will-change: transform; }   /* HClO se desloca/aumenta no 1.9F */
   /* "Precisamos do Nox do átomo central" (dialogo1.9F) */
   #c19fNox {
@@ -1596,9 +1596,9 @@
   #c19fNox.show { opacity: 1; }
   /* átomos do HClO destacáveis individualmente (dialogo1.9G) */
   #c19clHClO .cga-at { display: inline-block; transition: transform .4s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
-  #c19clHClO .cga-at.at-big { transform: scale(1.4); }
+  #c19clHClO .cga-at.at-big { transform: scale(1.28); }   /* (v1.445) era 1.4 */
   #c19clHClO .cga-at.at-pulsa { animation: atPulsa .66s ease 3 both; }
-  @keyframes atPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+  @keyframes atPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.245); } }   /* (v1.445) era 1.35 */
   /* Carga total (dialogo1.9G): cada span é posicionado por JS acima do seu átomo */
   #c19gCarga span {
     position: fixed; z-index: 42; opacity: 0; pointer-events: none; white-space: nowrap; transform-origin: center center;
@@ -1745,9 +1745,9 @@
     transition: opacity .45s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5);
   }
   #c19hReta .c19h-num.on { opacity: 1; transform: translate(-50%, 0); }
-  #c19hReta .c19h-num.big { transform: translate(-50%, 0) scale(1.5); }   /* aumenta e mantém (dialogo1.9H) */
+  #c19hReta .c19h-num.big { transform: translate(-50%, 0) scale(1.35); }   /* aumenta e mantém (dialogo1.9H) */
   #c19hReta .c19h-num.pulse { animation: c19hPulse .8s ease; }
-  @keyframes c19hPulse { 0%, 100% { transform: translate(-50%, 0) scale(1); } 50% { transform: translate(-50%, 0) scale(1.6); } }
+  @keyframes c19hPulse { 0%, 100% { transform: translate(-50%, 0) scale(1); } 50% { transform: translate(-50%, 0) scale(1.42); } }
   #c19hReta #c19hN1 { left: 16px; color: #6fb7ff; }    /* +1 e +4 azuis (mesma cor de "baixo") */
   #c19hReta #c19hN4 { left: 130px; color: #6fb7ff; }
   #c19hReta #c19hN5 { left: 175px; color: #d81b60; }   /* +5 e +7 rosa carmim (mesma cor de "alto"/"ico") */
@@ -1761,9 +1761,9 @@
   #c19hReta .c19h-cima { top: -8px; transform: translateX(-50%) translateY(-22px) scale(.4); }   /* uma linha acima dos números; entra de cima */
   #c19hReta .c19h-suf  { top: 74px; transform: translateX(-50%) translateY(22px) scale(.4); }     /* abaixo da reta; entra de baixo */
   #c19hReta .c19h-cima.on, #c19hReta .c19h-suf.on { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-  #c19hReta .c19h-cima.big, #c19hReta .c19h-suf.big { transform: translateX(-50%) scale(1.45); }   /* aumenta e mantém (dialogo1.9H1/H2) */
+  #c19hReta .c19h-cima.big, #c19hReta .c19h-suf.big { transform: translateX(-50%) scale(1.315); }   /* aumenta e mantém (dialogo1.9H1/H2) */
   #c19hReta .c19h-cima.pulse, #c19hReta .c19h-suf.pulse { animation: c19hPulseWord .8s ease; }
-  @keyframes c19hPulseWord { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.5); } }
+  @keyframes c19hPulseWord { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.35); } }
   #c19hReta #c19hAlto { left: 234px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }   /* "alto"/"ico" rosa carmim, à direita, entre +5 e +7 */
   #c19hReta #c19hIco  { left: 234px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }
   #c19hReta #c19hN2 { left: 54px; color: #6fb7ff; }   /* "+2" (azul) que aparece ao lado do +1 (dialogo1.9H, t33.7) */
@@ -1794,7 +1794,7 @@
   #cena19 .c19-ex.sai { opacity: 0; }   /* ao trocar de exemplo, o anterior some em fade out (sem encolher) */
   #cena19 .c19-ex sub { font-size: .5em; }
   #cena19 .c19-ex .c19el { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
-  #cena19 .c19-ex .c19el.grande { transform: scale(1.4); }
+  #cena19 .c19-ex .c19el.grande { transform: scale(1.28); }   /* (v1.445) era 1.4 */
   #cena19 .c19-nome {
     position: absolute; top: 60%; left: 7%; font-family: system-ui, sans-serif; font-weight: 800;
     font-size: clamp(20px, 5.6vw, 32px); color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); white-space: nowrap;
@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.444.0</div>
+<div id="versao">v1.445.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6628,8 +6628,8 @@ const FAIXAS = [
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v4.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
-  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v3.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
-  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v3.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
+  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v4.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
+  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v4.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR.mp3', titulo: 'Diálogo 1.9G (acerto)' },
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW.mp3', titulo: 'Diálogo 1.9G (erro)' },
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox' },
@@ -7489,25 +7489,25 @@ const EVENTOS = {
   ]),
   'dialogo1.9F':  () => rodarStory([
     { t: 0.0,  fn: nomen1_9Finicio },                               // mantém "Oxiácidos do cloro" + exemplos visíveis e limpos; "Nox..." escondido
-    { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.442 dialogo1.9F_v3) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
-    { t: 18.48, fn: () => $id('c19fNox').classList.remove('show') }, // fim de "bem facinho." -> some
-    { t: 30.72, fn: c19fFimOxi },                                   // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
+    { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.445 dialogo1.9F_v4) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
+    { t: 18.32, fn: () => $id('c19fNox').classList.remove('show') }, // fim de "bem facinho." -> some
+    { t: 30.8, fn: c19fFimOxi },                                    // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
   ]),
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
-    { t: 0.8,  fn: () => atPulsa3('c19gCl') },                      // (v1.444 dialogo1.9G_v3) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
-    { t: 4.4,  fn: () => cgMostrar('cgTotal') },                    // "os elementos das pontas" -> "Carga total" (letras pequenas)
-    { t: 8.72, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
-    { t: 9.72, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
-    { t: 10.4, fn: () => atBig('c19gO', false) },                   // fim de "oxigênio." -> o O volta ao normal
-    { t: 13.96, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
-    { t: 16.88, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; "Carga total" e os nox ficam amarelos
-    { t: 20.24, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
-    { t: 22.56, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
-    { t: 26.4, fn: () => atBig('c19gCl', true) },                   // "o nox do cloro" -> aumenta o Cl
-    { t: 27.4, fn: () => atBig('c19gCl', false) },                  // Cl normal
-    { t: 30.08, fn: () => cgMostrar('cgEq') },                      // "é sempre zero!" -> = 0
-    { t: 33.6, fn: () => cgMostrar('cgCl') },                       // "aqui em cima do cloro" -> "x" (amarelo) acima do Cl
+    { t: 0.72, fn: () => atPulsa3('c19gCl') },                      // (v1.445 dialogo1.9G_v4) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
+    { t: 4.56, fn: () => cgMostrar('cgTotal') },                    // "os elementos das pontas" -> "Carga total" (letras pequenas)
+    { t: 9.04, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
+    { t: 10.0, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
+    { t: 10.72, fn: () => atBig('c19gO', false) },                   // fim de "oxigênio." -> o O volta ao normal
+    { t: 14.24, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
+    { t: 17.2, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; "Carga total" e os nox ficam amarelos
+    { t: 20.64, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
+    { t: 23.04, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
+    { t: 26.56, fn: () => atBig('c19gCl', true) },                   // "o nox do cloro" -> aumenta o Cl
+    { t: 27.56, fn: () => atBig('c19gCl', false) },                  // Cl normal
+    { t: 30.0, fn: () => cgMostrar('cgEq') },                       // "é sempre zero!" -> = 0
+    { t: 33.44, fn: () => cgMostrar('cgCl') },                       // "aqui em cima do cloro" -> "x" (amarelo) acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — comemoração já entra no responderCargaCl; aqui o recap das cargas
     { t: 1.0, fn: () => cgBig('cgH', true) },     // aumenta o +1 do H
@@ -11487,7 +11487,7 @@ let c19gAtivo = false, c19gResp = false;
 const _cgTx = { cgH: 'translateX(-50%)', cgCl: 'translateX(-50%)', cgO: 'translateX(-50%)', cgSoma: 'translateX(-50%)', cgTotal: 'translateX(-100%)', cgEq: 'translateX(0)' };
 function atBig(id, on) { const e = $id(id); if (e) e.classList.toggle('at-big', !!on); }
 function atPulsa3(id) { const e = $id(id); if (!e) return; e.classList.remove('at-pulsa'); void e.offsetWidth; e.classList.add('at-pulsa'); setTimeout(() => { if (e) e.classList.remove('at-pulsa'); }, 2100); }
-function cgBig(id, on) { const e = $id(id); if (e) e.style.transform = (_cgTx[id] || '') + (on ? ' scale(1.4)' : ''); }   // aumenta a própria carga (mantendo o translate)
+function cgBig(id, on) { const e = $id(id); if (e) e.style.transform = (_cgTx[id] || '') + (on ? ' scale(1.28)' : ''); }   // aumenta a própria carga (mantendo o translate)
 function cgPulsa(id) { const e = $id(id); if (!e) return; e.classList.remove('cg-pulsa'); void e.offsetWidth; e.classList.add('cg-pulsa'); setTimeout(() => { if (e) e.classList.remove('cg-pulsa'); }, 720); }   // pulsada mantendo o scale 1.4
 function tremerTela() { document.body.classList.remove('treme'); void document.body.offsetWidth; document.body.classList.add('treme'); setTimeout(() => document.body.classList.remove('treme'), 560); }
 // posiciona cada carga (fixed) acima do átomo correspondente do HClO (que está centralizado/ampliado desde o 1.9F)
@@ -11615,7 +11615,7 @@ function posicionarC2() {
   const wx2 = $id('c2wX2'); if (wx2) { wx2.style.top = Math.round((rO.top + rO.bottom) / 2) + 'px'; wx2.style.left = Math.round(rO.right + 6) + 'px'; wx2.style.transform = 'translateY(-50%)'; }
 }
 function c2Big(id, on) { const e = $id(id); if (e) e.classList.toggle('cbig', !!on); }   // aumenta e mantém um subscrito/átomo da fórmula
-function c2cgBig(id, on) { const e = $id(id); if (e) e.style.transform = 'translateX(-50%)' + (on ? ' scale(1.4)' : ''); }   // idem, pra uma carga (mantém o translate)
+function c2cgBig(id, on) { const e = $id(id); if (e) e.style.transform = 'translateX(-50%)' + (on ? ' scale(1.28)' : ''); }   // idem, pra uma carga (mantém o translate)
 function c2Inicio() {
   // desliza o HClO e a reta pra direita (empurrados) e some o +1 do Cl
   const hclo = $id('c19clHClO'); if (hclo) { hclo.style.transition = 'transform 1s cubic-bezier(.4,0,.2,1)'; hclo.style.transform = 'translateX(125vw) ' + (hclo.style.transform || ''); }

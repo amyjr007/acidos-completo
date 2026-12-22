@@ -947,18 +947,6 @@ var LEGENDAS = {
     [20.16, 25.04, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes!"],
     [25.43, 29.36, "E agora? Como fica a regra de nomenclatura pra casos como esse?"]
   ],
-  "dialogo1.9F_v3": [
-    [0.0, 2.0, "Bom, pra resolver esse problema,"],
-    [2.04, 6.8, "a gente vai usar o número de oxidação, o NOX, do átomo central…"],
-    [6.96, 9.92, "Sim… é isso mesmo que você ouviu…"],
-    [9.96, 14.0, "a gente vai precisar calcular o NOX pra dar nome aos oxiácidos."],
-    [14.96, 18.48, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
-    [18.56, 22.8, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
-    [22.88, 25.6, "Vamos usar um jeito de calcular bem objetivo,"],
-    [25.68, 28.24, "só pra aprender a dar nome mesmo, tá bom?!"],
-    [28.31, 31.68, "Tá, vamos lá! Vamos começar por este exemplo aqui:"],
-    [31.72, 33.44, "o HClO."]
-  ],
   "dialogo1.9E": [
     [0.0, 4.06, "Muito bem, a regra para os oxiácidos é um pouco mais complicada,"],
     [4.06, 8.46, "porque não dá para usar a mesma para todos, como a gente faz com os hidrácidos."],
@@ -980,17 +968,29 @@ var LEGENDAS = {
     [30.76, 34.9, "Tá, vamos lá. Vamos começar com esse exemplo aqui, o HCl,"],
     [34.9, 35.5, "ó."]
   ],
-  "dialogo1.9G_v3": [
-    [0.0, 3.6, "Pra calcular o NOX do elemento central, que aqui é o cloro,"],
-    [3.64, 8.56, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
-    [8.6, 10.32, "o hidrogênio e o oxigênio."],
-    [10.88, 12.72, "Agora vem a parte importante:"],
-    [13.35, 17.92, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
-    [18.16, 19.56, "Guarde essa informação."],
-    [20.0, 23.12, "Já o hidrogênio aqui na frente é sempre +1."],
-    [23.74, 26.8, "Pronto! Agora dá pra calcular o NOX do cloro,"],
-    [26.88, 30.96, "porque a soma dos NOX numa molécula é sempre zero!"],
-    [31.31, 36.56, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
+  "dialogo1.9F_v4": [
+    [0.0, 2.0, "Bom, pra resolver esse problema,"],
+    [2.04, 7.12, "a gente vai usar o número de oxidação, o NOX, do átomo central…"],
+    [7.2, 9.84, "Sim… é isso mesmo que você ouviu…"],
+    [9.88, 13.84, "a gente vai precisar calcular o NOX pra dar nome aos oxiácidos."],
+    [14.79, 18.32, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
+    [18.4, 22.8, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
+    [22.84, 25.6, "Vamos usar um jeito de calcular bem objetivo,"],
+    [25.68, 28.32, "só pra aprender a dar nome mesmo, tá bom?!"],
+    [28.39, 31.84, "Tá, vamos lá! Vamos começar por este exemplo aqui:"],
+    [31.88, 33.44, "o HClO."]
+  ],
+  "dialogo1.9G_v4": [
+    [0.0, 3.76, "Pra calcular o NOX do elemento central, que aqui é o cloro,"],
+    [3.8, 8.88, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
+    [8.92, 10.72, "o hidrogênio e o oxigênio."],
+    [11.28, 13.52, "Agora vem a parte importante:"],
+    [13.6, 18.08, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
+    [18.56, 19.76, "Guarde essa informação."],
+    [20.4, 23.63, "Já o hidrogênio aqui na frente é sempre +1."],
+    [24.2, 27.04, "Pronto! Agora dá pra calcular o NOX do cloro,"],
+    [27.12, 30.4, "porque a soma dos NOX numa molécula é sempre zero!"],
+    [30.96, 36.32, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
   ],
   "dialogo1.9G": [
     [0.0, 3.78, "Para calcular o NOX do elemento central, que aqui é o cloro,"],
