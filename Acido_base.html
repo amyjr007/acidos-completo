@@ -1905,7 +1905,7 @@
   #cena18 #c18jLista { font-size: clamp(19px, 5.4vw, 30px); gap: .16em; }
   #cena18 #c18jLista .c18i-tit { font-size: 1.3em; }
   /* (v1.412) a fórmula geral HₐXO_b, centralizada e em amarelo */
-  #cena18 #c18jLista .c18j-geral { color: #ffd21e; font-family: "Cambria Math", Georgia, serif; font-size: 1.6em; text-align: center; margin: .15em 0 .1em; opacity: 0; transition: opacity .6s ease; }
+  #cena18 #c18jLista .c18j-geral { color: #f2fbe4; font-family: "Cambria Math", Georgia, serif; font-size: 1.6em; text-align: center; margin: .15em 0 .1em; opacity: 0; transition: opacity .6s ease; }
   #cena18 #c18jLista .c18j-geral.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
   #cena18 #c18jLista .c18j-geral sub { font-size: .56em; display: inline-block; transition: transform .35s ease; transform-origin: 50% 30%; }
   #cena18 #c18jLista .c18j-geral sub.grande { transform: scale(1.9); }   /* (v1.413) o "a" ou o "b" em destaque (um de cada vez) */
@@ -2732,7 +2732,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.419.0</div>
+<div id="versao">v1.420.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3126,7 +3126,7 @@
   <!-- 1.8J: regra dos oxiácidos (entra no lugar dos hidrácidos) -->
   <div class="c18i-lista" id="c18jLista">
     <div class="c18i-tit" id="c18jTit">Oxiácidos</div>
-    <div class="c18j-geral" id="c18jGeral">H<sub id="c18jGa"><i>a</i></sub>XO<sub id="c18jGb"><i>b</i></sub></div>   <!-- (v1.412) a fórmula geral, em amarelo; (v1.413) o a e o b aumentam -->
+    <div class="c18j-geral" id="c18jGeral">H<sub id="c18jGa"><i>a</i></sub>XO<sub id="c18jGb"><i>b</i></sub></div>   <!-- (v1.412) a fórmula geral (v1.420: branca); (v1.413) o a e o b aumentam -->
     <div class="c18j-frame" id="c18jFrame"><span id="c18jOx"><i>b</i></span><span id="c18jH">&minus; <i>a</i></span></div>
     <div class="c18j-forcas">
       <span id="c18jForte">Forte</span><span class="v" id="c18jV1">= 2 ou 3</span>
@@ -7864,8 +7864,7 @@ function c18ExResponder(op) {
     if (typeof playSfx === 'function') playSfx('funfare');
     setTimeout(() => tocarFaixaSuave(cfg.R), 1300);
   } else {                        // errou: error + lowscore -> faixa de erro
-    tocar18(sndErro18);
-    setTimeout(() => tocar18(sndLow18), 450);
+    tocar18(sndErro18);   // (v1.420) sem a vaia (lowscore)
     setTimeout(() => tocarFaixaSuave(cfg.W), 1400);
   }
 }
@@ -10630,7 +10629,11 @@ $id('qfContinuar').addEventListener('click', () => {
 // minigame do 1.1E (arraste + sons de acerto/erro), mas SEM card de nota.
 // =================================================================================
 const quizF41  = new Audio('audios/quiz4-1_v4.mp3');    // enunciado (toca ao entrar no quiz)
-const quizF41A = new Audio('audios/quiz4-1A_v3.mp3');   // pede pra classificar (traz as prateleiras)
+const quizF41A = new Audio('audios/quiz4-1A_v3.mp3');
+const quizF41Eh = new Audio('audios/quiz4-1Eh.mp3');   // (v1.420) errou um hidrácido: "Pera. Lembra que hidrácido não tem oxigênio…"
+const quizF41Eo = new Audio('audios/quiz4-1Eo.mp3');   // (v1.420) errou um oxiácido: "Não, calma. Oxiácido tem oxigênio…"
+let qfDicaTimer = 0;
+const qfPararDicas = () => { clearTimeout(qfDicaTimer); pararAudioQuiz(quizF41Eh); pararAudioQuiz(quizF41Eo); };   // pede pra classificar (traz as prateleiras)
 const quizF42 = new Audio('audios/quiz4-2_v4.mp3');     // enunciado da questão 2
 const quizF43 = new Audio('audios/quiz4-3_v4.mp3');     // enunciado da questão 3
 const quizF44 = new Audio('audios/quiz4-4_v4.mp3');     // enunciado da questão 4
@@ -10739,6 +10742,7 @@ function qfTween(i, x, y, ms, done) {
 }
 function qfDown(e, i) {
   if (!qfState.interativo || qfState.drag || qfBottles[i].placed) return;
+  qfPararDicas();   // (v1.420) regra 9: pegou outro frasco -> a dica do erro para
   if (!qfState.pulou41) {   // (v1.307) regra 9: pegou um frasco durante o 4-1/4-1A -> corta, e as prateleiras entram já
     qfState.pulou41 = true; pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A);
     $id('quizF').classList.add('shelves-on'); vib18(8);
@@ -10778,7 +10782,7 @@ function qfAvaliar(i) {
 }
 function qfVoltar(i) { qfTween(i, qfBottles[i].hx, qfBottles[i].hy, 340); }
 function qfAcerto(i, cat) {
-  pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A);   // encaixou um frasco -> corta a narração
+  pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A); qfPararDicas();   // encaixou um frasco -> corta a narração
   playSfx('right');
   const slot = Math.min(qfState.placed[cat], 3);
   const tx = QF_COLS[slot], ty = (cat === 0 ? QF_ROW_HID : QF_ROW_OXI);
@@ -10793,6 +10797,9 @@ function qfAcerto(i, cat) {
 }
 function qfErro(i) {
   playSfx('error');
+  pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A); qfPararDicas();   // (v1.420) a dica do erro corta a narração (e a dica anterior)
+  const dica = qfBottles[i].cat === 0 ? quizF41Eh : quizF41Eo;         // hidrácido na prateleira errada / oxiácido na prateleira errada
+  qfDicaTimer = setTimeout(() => { if (qfState.questao === 1) tocarAudioQuiz(dica); }, 350);
   const qf = $id('quizF'); qf.classList.remove('shake'); void qf.getBoundingClientRect(); qf.classList.add('shake');
   qfVoltar(i);
 }
@@ -11266,6 +11273,7 @@ function mostrarQuizFBtn() { $id('quizFBtn').classList.add('show'); }
 function fecharQuizF() {
   qfToken++;   // invalida qualquer timer/listener pendente
   qfState.interativo = false; qfState.drag = null;
+  if (typeof qfPararDicas === 'function') qfPararDicas();   // (v1.420) dica de erro da Questão 1 para
   qf2State.interativo = false; qf2Drag = null;
   $id('quizF').classList.remove('show', 'bottles-on', 'shelves-on', 'trocando', 'shake', 'q2', 'q2-boxes', 'q2-chip', 'q3', 'q4', 'q5', 'qforca', 'fim');
   $id('quizFParabens').classList.remove('show');

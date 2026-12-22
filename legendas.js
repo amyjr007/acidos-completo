@@ -216,6 +216,12 @@ var LEGENDAS = {
   "dialogo1.6W_v3": [
     [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
   ],
+  "quiz4-1Eh": [
+    [0.0, 5.28, "Pera. Lembra que hidrácido não tem oxigênio na fórmula. Tenta de novo."]
+  ],
+  "quiz4-1Eo": [
+    [0.0, 4.8, "Não, calma. Oxiácido tem oxigênio na fórmula. Tenta de novo."]
+  ],
   "quiz4-1A_v3": [
     [0, 2.92, "Certo, e a primeira organização é essa."],
     [2.92, 8.64, "Arraste um a um os frascos com os hidrácidos e oxiácidos nas prateleiras corretamente."]
