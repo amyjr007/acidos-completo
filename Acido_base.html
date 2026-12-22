@@ -2763,7 +2763,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.465.0</div>
+<div id="versao">v1.466.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7716,6 +7716,7 @@ const EVENTOS = {
     { t: 15.48, fn: () => c19Digitar('c3cIco', 'ico', 15.48, 16.16) },       // "ico…"
     { t: 16.24, fn: () => c3cFinal(16.24, 17.8) },   // "Ácido hiperiódico!" -> Hiper (carmim) + iód (branco) + ico (carmim)
     { t: 17.92, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // "Tá aí!"
+    { t: 18.4, fn: () => pausarAudio(1000) },   // (v1.466) silêncio depois de "Tá aí!": pausa de 1 s antes de "Só um detalhe"
     { t: 22.96, fn: () => c3PrefTrocar('per') },                    // "usar per" -> "hiper" sai e "per" entra no lugar (fade)
     { t: 25.52, fn: () => { $id('c3cNome2').classList.add('show'); c19Digitar('c3c2Nome', 'Ácido Periódico', 25.52, 27.12); } },   // "ácido periódico" -> 2ª linha
   ]),
