@@ -777,9 +777,8 @@ var LEGENDAS = {
     [9.36, 14.72, "Ou seja, 4... menos 2… é igual a... 2! Pronto!"],
     [15.44, 19.76, "E, quando a diferença é 3 ou 2, o ácido é…"]
   ],
-  "dialogo1.8KR": [
-    [0.76, 3.88, "Forte! Isso! 3 ou 2 é forte."],
-    [3.88, 4.7, "Pegou?"]
+  "dialogo1.8KR_v2": [
+    [0.0, 2.8, "Forte, isso mesmo. Parabéns!"]
   ],
   "dialogo1.8KW_v2": [
     [0.0, 2.16, "Opa, calma aí..."],
@@ -787,24 +786,27 @@ var LEGENDAS = {
     [6.08, 7.2, "Olha aqui na nossa tabela!"],
     [7.92, 12.72, "No ácido sulfúrico, a diferença deu 2, então ele é um ácido forte!"]
   ],
-  "dialogo1.8L": [
-    [0.0, 4.4, "Agora veja esse outro exemplo aqui, o ácido fosfórico."],
-    [4.4, 9.9, "Vejamos, agora são 4 oxigênios aqui e 3 hidrogênios ionizáveis,"],
-    [9.9, 15.88, "ou seja, 4 menos 3, isso dá 1."],
-    [16.04, 20.42, "Isso! E quando a diferença dá 1, o ácido é o quê mesmo?"]
+  "dialogo1.8L_v2": [
+    [0.0, 3.92, "Agora, veja este outro exemplo: o ácido fosfórico."],
+    [4.0, 8.32, "Agora são 4 oxigênios e 3 hidrogênios ionizáveis."],
+    [8.36, 12.92, "Ou seja: 4… menos 3… dá… 1!"],
+    [13.57, 17.44, "E, quando a diferença dá 1, o ácido é o quê, mesmo?"]
   ],
-  "dialogo1.8LR": [
-    [0.0, 2.16, "Isso! Moderado!"]
+  "dialogo1.8LR_v2": [
+    [0.0, 1.12, "É isso mesmo!"]
   ],
-  "dialogo1.8LW": [
-    [0.0, 2.44, "Calma aí, olha para a tabela ali."],
-    [2.44, 5.88, "Quando a diferença é 1, o ácido é moderado, tá bom?"]
+  "dialogo1.8LW_v2": [
+    [0.0, 2.16, "Hmm, não é bem isso."],
+    [2.56, 4.88, "Olha de novo pra nossa tabela ali em cima:"],
+    [5.27, 8.4, "a gente já fez a conta, e a diferença deu 1."],
+    [8.86, 14.8, "Agora é só procurar na tabela a linha em que a diferença é 1, e ver qual força tá do lado dela."],
+    [15.11, 16.0, "Tenta de novo!"]
   ],
-  "dialogo1.8M": [
-    [0.0, 4.98, "Agora vamos para o último exemplo, ácido hipocloroso aqui,"],
-    [4.98, 10.24, "certo? Repare que ele tem só um oxigênio aqui e só um hidrogênio ionizável,"],
-    [10.24, 16.22, "ou seja, 1 menos 1, isso dá zero."],
-    [16.34, 20.06, "Pronto, quando a diferença é zero, o ácido é..."]
+  "dialogo1.8M_v2": [
+    [0.0, 4.32, "Agora, vamos pro último exemplo: o ácido hipocloroso aqui."],
+    [4.56, 8.96, "Repare que ele tem só 1 oxigênio e 1 hidrogênio ionizável."],
+    [9.0, 14.08, "Ou seja: 1… menos 1… dá… zero! Pronto…"],
+    [14.15, 16.96, "Quando a diferença é zero, o ácido é…"]
   ],
   "dialogo1.8MR": [
     [0.0, 3.2, "Perfeito! Fraco! Parabéns!"],
