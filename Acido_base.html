@@ -2746,7 +2746,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.452.0</div>
+<div id="versao">v1.453.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6633,7 +6633,7 @@ const FAIXAS = [
   { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v7.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR_v3.mp3', titulo: 'Diálogo 1.9G (acerto)', toque: true },   // (v1.451) o toque leva ao 1.9H (pula o 1.9GW)
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW_v3.mp3', titulo: 'Diálogo 1.9G (erro)', toque: true },    // (v1.451) o toque leva ao 1.9H
-  { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H_v3.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox', toque: true },   // (v1.452) termina com Toque na tela -> 1.9H1
+  { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H_v4.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox', toque: true },   // (v1.452) termina com Toque na tela -> 1.9H1
   { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
   { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R.mp3', titulo: 'Diálogo 1.9H1 (acerto)' },
   { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W.mp3', titulo: 'Diálogo 1.9H1 (erro)' },
@@ -7511,7 +7511,7 @@ const EVENTOS = {
     { t: 33.2, fn: () => cgMostrar('cgCl') },                      // "aqui em cima do cloro" -> caixa pontilhada acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — v3
-    { t: 1.44, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // "Pronto" -> comemoração (como no quiz)
+    { t: 0.0, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // (v1.453) "Exatamente!" -> comemoração junto com o início da fala
     { t: 4.16, fn: () => cgPulsa('cgCl') },                         // "mais um!" -> pulsa o +1 do Cl
   ]),
   'dialogo1.9GW': () => rodarStory([       // erro: re-deduz as cargas passo a passo — v3
@@ -7531,27 +7531,27 @@ const EVENTOS = {
   ]),
   'dialogo1.9H':  () => rodarStory([
     { t: 0.0,  fn: c19hInicio },                                    // prepara a reta (some as cargas, mantém HClO + "+1"; aumenta o +1 do Cl)
-    { t: 10.24, fn: () => { posicionarReta(); $id('c19hReta').classList.add('show'); } },   // seta + divisória no meio (fade in)
-    { t: 14.72, fn: () => $id('c19hN1').classList.add('on') },       // +1 (azul) na ponta esquerda
-    { t: 15.6, fn: () => $id('c19hN7').classList.add('on') },       // +7 (rosa) na ponta direita
-    { t: 17.44, fn: () => c19hPulse('c19hN1') },                     // pulsa o +1
-    { t: 18.0, fn: () => $id('c19hN4').classList.add('on') },       // +4 (azul)
-    { t: 21.12, fn: () => $id('c19hBaixo').classList.add('on') },    // escreve "baixo"
-    { t: 25.84, fn: () => $id('c19hOso').classList.add('on') },      // coloca "oso"
-    { t: 26.4, fn: () => pausarAudio(1000) },                       // pausa de 1s
-    { t: 28.8, fn: () => c19hPulse('c19hBaixo') },                  // pulsa "baixo"
-    { t: 30.72, fn: () => c19hBig('c19hN1', true) },                 // aumenta o +1
-    { t: 31.44, fn: () => { c19hBig('c19hN1', false); $id('c19hN2').classList.add('on'); } },   // +1 normal + aparece o "+2" do lado
-    { t: 33.92, fn: () => $id('c19hHipo').classList.add('on') },     // escreve "hipo" (acima-esquerda do +1)
-    { t: 36.72, fn: () => $id('c19hN5').classList.add('on') },       // +5 (rosa) entra antes de ser pulsado
-    { t: 37.28, fn: () => c19hPulse('c19hN5') },                     // pulsa o +5
-    { t: 37.76, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
-    { t: 39.92, fn: () => $id('c19hAlto').classList.add('on') },     // escreve "alto" (rosa)
-    { t: 41.68, fn: () => c19hPulse('c19hAlto') },                   // pulsa "alto"
+    { t: 10.0, fn: () => { posicionarReta(); $id('c19hReta').classList.add('show'); } },   // seta + divisória no meio (fade in)
+    { t: 14.48, fn: () => $id('c19hN1').classList.add('on') },       // +1 (azul) na ponta esquerda
+    { t: 15.36, fn: () => $id('c19hN7').classList.add('on') },       // +7 (rosa) na ponta direita
+    { t: 17.28, fn: () => c19hPulse('c19hN1') },                     // pulsa o +1
+    { t: 17.84, fn: () => $id('c19hN4').classList.add('on') },       // +4 (azul)
+    { t: 20.8, fn: () => $id('c19hBaixo').classList.add('on') },    // escreve "baixo"
+    { t: 25.68, fn: () => $id('c19hOso').classList.add('on') },      // coloca "oso"
+    { t: 26.24, fn: () => pausarAudio(1000) },                       // pausa de 1s
+    { t: 28.56, fn: () => c19hPulse('c19hBaixo') },                  // pulsa "baixo"
+    { t: 30.56, fn: () => c19hBig('c19hN1', true) },                 // aumenta o +1
+    { t: 31.28, fn: () => { c19hBig('c19hN1', false); $id('c19hN2').classList.add('on'); } },   // +1 normal + aparece o "+2" do lado
+    { t: 33.76, fn: () => $id('c19hHipo').classList.add('on') },     // escreve "hipo" (acima-esquerda do +1)
+    { t: 36.64, fn: () => $id('c19hN5').classList.add('on') },       // +5 (rosa) entra antes de ser pulsado
+    { t: 37.2, fn: () => c19hPulse('c19hN5') },                     // pulsa o +5
+    { t: 37.64, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
+    { t: 40.0, fn: () => $id('c19hAlto').classList.add('on') },     // escreve "alto" (rosa)
+    { t: 41.6, fn: () => c19hPulse('c19hAlto') },                   // pulsa "alto"
     { t: 43.76, fn: () => $id('c19hIco').classList.add('on') },      // escreve "ico"
-    { t: 46.0, fn: () => c19hPulse('c19hAlto') },                   // pulsa "alto"
-    { t: 47.48, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
-    { t: 49.92, fn: () => $id('c19hHiper').classList.add('on') },    // escreve "hiper" (acima-direita do +7)
+    { t: 45.92, fn: () => c19hPulse('c19hAlto') },                   // pulsa "alto"
+    { t: 47.36, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
+    { t: 49.84, fn: () => $id('c19hHiper').classList.add('on') },    // escreve "hiper" (acima-direita do +7)
   ]),
   'dialogo1.9H1':  () => rodarStory([
     { t: 5.6, fn: () => cgPulsaLento(true) },   // +1 do Cl pulsa devagar até o usuário escolher baixo/alto
@@ -11527,7 +11527,7 @@ function responderCargaCl(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     const cl = $id('cgCl'); if (cl) { cl.classList.remove('cg-incognita'); cl.textContent = '+1'; }   // revela a carga (some o retângulo pontilhado)
-    setTimeout(() => { if (o) o.classList.remove('show'); }, 800);   // (v1.451) a comemoração entra no "Pronto" do 1.9GR
+    setTimeout(() => { if (o) o.classList.remove('show'); }, 800);   // (v1.453) a comemoração entra no início do 1.9GR ("Exatamente!")
     const i = idxFaixa('dialogo1.9GR'); if (i >= 0) setTimeout(() => tocarFaixa(i), 1000);
   } else {
     playSfx('error'); tremerTela();
