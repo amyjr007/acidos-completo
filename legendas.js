@@ -771,21 +771,21 @@ var LEGENDAS = {
     [25.06, 28.58, "Já se a subtração der zero, dizemos que o ácido é fraco."],
     [28.58, 31.0, "É isso, facinho, né?"]
   ],
-  "dialogo1.8K": [
-    [0.0, 2.62, "Vamos pegar um exemplo aqui para treinar."],
-    [2.62, 4.48, "O ácido sulfúrico."],
-    [4.54, 9.62, "Repare na fórmula que ele tem 4 oxigênios e só 2 hidrogênios ionizáveis."],
-    [9.62, 14.74, "Ou seja, 4 menos 2 dá 2."],
-    [14.94, 19.98, "Pronto. E quando essa diferença é 3 ou 2, dizemos que o ácido é..."]
+  "dialogo1.8K_v2": [
+    [0.0, 3.92, "Certo, vamo treinar com um exemplo: o ácido sulfúrico aqui."],
+    [4.88, 9.24, "Repare que ele tem 4 oxigênios e 2 hidrogênios ionizáveis."],
+    [9.36, 14.72, "Ou seja, 4... menos 2… é igual a... 2! Pronto!"],
+    [15.44, 19.76, "E, quando a diferença é 3 ou 2, o ácido é…"]
   ],
   "dialogo1.8KR": [
     [0.76, 3.88, "Forte! Isso! 3 ou 2 é forte."],
     [3.88, 4.7, "Pegou?"]
   ],
-  "dialogo1.8KW": [
-    [0.0, 3.42, "Opa! Olha de novo para a nossa tabela ali em cima."],
-    [3.42, 6.18, "Se a diferença é 2, o ácido é forte."],
-    [6.18, 7.18, "Olha aqui!"]
+  "dialogo1.8KW_v2": [
+    [0.0, 2.16, "Opa, calma aí..."],
+    [2.23, 6.0, "Quando a diferença dá 3 ou 2, o ácido é forte."],
+    [6.08, 7.2, "Olha aqui na nossa tabela!"],
+    [7.92, 12.72, "No ácido sulfúrico, a diferença deu 2, então ele é um ácido forte!"]
   ],
   "dialogo1.8L": [
     [0.0, 4.4, "Agora veja esse outro exemplo aqui, o ácido fosfórico."],

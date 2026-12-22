@@ -2723,7 +2723,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.413.0</div>
+<div id="versao">v1.414.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6592,9 +6592,9 @@ const FAIXAS = [
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v5.mp3',  titulo: 'Diálogo 1.8J', toque: true },
-  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
+  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K_v2.mp3',  titulo: 'Diálogo 1.8K' },
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
-  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
+  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW_v2.mp3', titulo: 'Diálogo 1.8K (erro)' },
   { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L.mp3',  titulo: 'Diálogo 1.8L' },
   { id: 'dialogo1.8LR', arquivo: 'audios/dialogo1.8LR.mp3', titulo: 'Diálogo 1.8L (acerto)' },
   { id: 'dialogo1.8LW', arquivo: 'audios/dialogo1.8LW.mp3', titulo: 'Diálogo 1.8L (erro)' },
@@ -7371,18 +7371,21 @@ const EVENTOS = {
     { t: 40.32, fn: () => c18eTabShow('c18jCarbF') },                   // "carbônico": H₂CO₃
     { t: 48.16, fn: () => c18eTabShow('c18jCarbA') },                   // "grau de ionização aqui": α = 0,18% (no fim: "Toque na tela" → 1.8K)
   ]),
-  'dialogo1.8K':  () => rodarStory([
-    { t: 0.0,  fn: () => ['c18jCarbF', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
-    { t: 1.0,  fn: () => c18eTabShow('c18kRot1') },     // "Ex:" embaixo, à esquerda
-    { t: 2.2,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
-    { t: 5.7,  fn: () => $id('c18kO4').classList.add('grande') },   // cresce o O4
-    { t: 7.2,  fn: () => $id('c18kH2').classList.add('grande') },   // cresce o H2
-    { t: 10.0, fn: () => { c18jFade('c18jOxb'); c18jNum('c18jOxNb', '4'); } },   // na cópia: "Nº de Oxigênio" sai e entra o 4
-    { t: 10.8, fn: () => { c18jFade('c18jHb'); c18jNum('c18jHNb', '&minus; 2'); } },   // na cópia: "− Nº H" sai e entra o "− 2"
-    { t: 12.7, fn: () => c18jNum('c18jIgb', '=') },     // =
-    { t: 13.6, fn: () => c18jNum('c18jResb', '2') },    // 2
-    { t: 14.0, fn: () => ['c18kO4', 'c18kH2'].forEach(id => $id(id).classList.remove('grande')) },   // o que estava aumentado volta ao normal
-    { t: 16.7, fn: () => $id('c18jV1').classList.add('maior') },    // destaca o "= 2 ou 3"
+  'dialogo1.8K':  () => rodarStory([   // (v1.414) regravado (v2)
+    { t: 0.0,   fn: () => ['c18jCarbF', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
+    { t: 1.52,  fn: () => c18eTabShow('c18kRot1') },     // "exemplo": "Ex:" embaixo, à esquerda
+    { t: 2.96,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // "sulfúrico": H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
+    { t: 5.96,  fn: () => $id('c18kO4').classList.add('grande') },   // "quatro oxigênios": cresce o O4
+    { t: 7.36,  fn: () => { $id('c18kO4').classList.remove('grande'); $id('c18kH2').classList.add('grande'); } },   // "dois hidrogênios": o O4 volta e cresce o H2 (um de cada vez)
+    { t: 10.32, fn: () => { c18jFade('c18jOxb'); c18jNum('c18jOxNb', '4'); } },   // "quatro...": na cópia, "Nº de Oxigênio" sai e entra o 4
+    { t: 11.28, fn: () => { c18jFade('c18jHb'); c18jNum('c18jHNb', '&minus; 2'); } },   // "menos dois": entra o "− 2"
+    { t: 12.48, fn: () => c18jNum('c18jIgb', '=') },     // "igual": =
+    { t: 13.68, fn: () => c18jNum('c18jResb', '2') },    // "dois!": 2
+    { t: 14.36, fn: () => ['c18kO4', 'c18kH2'].forEach(id => $id(id).classList.remove('grande')) },   // "Pronto!": o que estava aumentado volta ao normal
+    { t: 17.0,  fn: () => $id('c18jV1').classList.add('maior') },    // "três ou dois": destaca o "= 2 ou 3"
+  ]),
+  'dialogo1.8KW': () => rodarStory([   // (v1.414) regravado (v2): "Opa, calma aí..." mostra o certo
+    { t: 3.28,  fn: () => $id('c18jV1').classList.add('maior') },   // "três ou dois": o "= 2 ou 3" em destaque (garante, se veio de outro caminho)
   ]),
   'dialogo1.8L':  () => rodarStory([
     { t: 1.0,  fn: () => c18ExReset('c18kRot1', 'c18kForm1', ['c18kH2', 'c18kO4']) },   // Ex1 some; frame volta ao original
