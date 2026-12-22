@@ -2769,7 +2769,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.468.0</div>
+<div id="versao">v1.469.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11943,6 +11943,24 @@ let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
 const q5Dicas = [new Audio('audios/quiz5-1E.mp3'), new Audio('audios/quiz5-2E.mp3'), new Audio('audios/quiz5-3E.mp3')];
 let q5DicaTimer = 0;
+// (v1.469) o atalho é digitado conforme a fala do quiz5-3E: "Usa o atalho:" (0,88–2,08) e "número de oxigênios… hidrogênios" (2,12–6,80)
+const Q5_ATALHO = [[0.88, 2.08, 'Atalho: '], [2.12, 6.80, '“número de O × 2 − número de H”']];
+let q5AtalhoRaf = 0;
+function q5AtalhoDigitar(a) {
+  const el = $id('q5atalho'), cheio = Q5_ATALHO.map(x => x[2]).join('');
+  cancelAnimationFrame(q5AtalhoRaf);
+  el.textContent = ''; el.classList.add('show');
+  let comecou = false; const t0 = performance.now();
+  (function passo() {
+    if (!el.classList.contains('show')) return;
+    if (!a.paused) comecou = true;
+    else if (!comecou && performance.now() - t0 < 1500) { q5AtalhoRaf = requestAnimationFrame(passo); return; }   // espera o play começar
+    if (a.paused || a.ended) { el.textContent = cheio; return; }   // dica cortada ou terminada: o atalho fica inteiro (regra 9)
+    const t = a.currentTime;
+    el.textContent = Q5_ATALHO.map(([t0, t1, txt]) => txt.slice(0, Math.round(txt.length * Math.max(0, Math.min(1, (t - t0) / (t1 - t0)))))).join('');
+    q5AtalhoRaf = requestAnimationFrame(passo);
+  })();
+}
 function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); }
 function q5RenderFrasco(disp, modo) {
   if (modo === 'nome') {   // Questão 2: só o nome numa etiqueta larga (sem frasco)
@@ -12019,7 +12037,7 @@ function q5Responder(i, btn) {
     btn.classList.add('errado'); btn.disabled = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
-    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) $id('q5atalho').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;
