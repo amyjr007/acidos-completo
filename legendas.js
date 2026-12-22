@@ -2132,8 +2132,8 @@ var LEGENDAS = {
     [0, 5.2, "Calma, olhe a tabela: até mais 4, o NOX é considerado baixo."],
     [5.32, 8.24, "E, se é baixo, a terminação é OSO, né?"]
   ],
-  "dialogo1.9H2_v3": [
-    [0, 7.6, "Tá… E, além de baixo, ele é um dos menores NOX possíveis, mais 1 ou mais 2?"]
+  "dialogo1.9H2_v4": [
+    [0, 5.68, "Tá… E, além de baixo, ele é um dos menores NOX possíveis?"]
   ],
   "dialogo1.9H2R_v3": [
     [0, 4.48, "Isso! Se é um dos menores, a gente coloca o prefixo HIPO."]

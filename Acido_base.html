@@ -1662,7 +1662,7 @@
     opacity: 0; transition: opacity .5s ease;
   }
   #c19h3Nome.show { opacity: 1; }
-  #c19h3Nome .az { color: #6fb7ff; }   /* "hipo"/"oso" azuis durante a montagem */
+  #c19h3Nome .az { color: #6fb7ff; }   /* "hipo"/"oso" azuis (mesma cor da reta), também no nome final */
   #c19h3Nome .caret { color: #fff; font-weight: 400; animation: caretBlink .8s steps(1) infinite; }
   #c19h3Nome.pulse { animation: nomePulsa .7s ease; }
   @keyframes nomePulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
@@ -2754,7 +2754,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.456.0</div>
+<div id="versao">v1.457.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6645,7 +6645,7 @@ const FAIXAS = [
   { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1_v3.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
   { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R_v3.mp3', titulo: 'Diálogo 1.9H1 (acerto)' },
   { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W_v3.mp3', titulo: 'Diálogo 1.9H1 (erro)' },
-  { id: 'dialogo1.9H2',  arquivo: 'audios/dialogo1.9H2_v3.mp3',  titulo: 'Diálogo 1.9H2 — sim/não?' },
+  { id: 'dialogo1.9H2',  arquivo: 'audios/dialogo1.9H2_v4.mp3',  titulo: 'Diálogo 1.9H2 — sim/não?' },
   { id: 'dialogo1.9H2R', arquivo: 'audios/dialogo1.9H2R_v3.mp3', titulo: 'Diálogo 1.9H2 (acerto)' },
   { id: 'dialogo1.9H2W', arquivo: 'audios/dialogo1.9H2W_v3.mp3', titulo: 'Diálogo 1.9H2 (erro)' },
   { id: 'dialogo1.9H3',  arquivo: 'audios/dialogo1.9H3_v3.mp3',  titulo: 'Diálogo 1.9H3 — Ácido Hipocloroso' },
@@ -7573,10 +7573,8 @@ const EVENTOS = {
     { t: 4.4,  fn: () => c19hBig('c19hBaixo', true) },             // "considerado baixo" -> aumenta "baixo"
     { t: 7.44, fn: () => { c19hBig('c19hOso', true); c19hFadeOut(['c19hBaixo']); } },   // "oso" -> aumenta "oso" e some "baixo"
   ]),
-  'dialogo1.9H2':  () => rodarStory([       // v3
+  'dialogo1.9H2':  () => rodarStory([       // v4 (sem "mais um ou mais dois": sem os pulsos do +1/+2)
     { t: 0.0,  fn: () => cgPulsaLento(true) },   // volta a pulsar o +1 do Cl até o usuário escolher Sim/Não
-    { t: 5.68, fn: () => c19hPulse('c19hN1') },  // "mais um" -> pulsa +1 (reta)
-    { t: 6.72, fn: () => c19hPulse('c19hN2') },  // "mais dois" -> pulsa +2 (reta)
   ]),
   'dialogo1.9H2R': () => rodarStory([       // acerto: "Sim" — v3
     { t: 1.2,  fn: () => c19hPulse('c19hN1') },                    // "um dos menores" -> pulsa +1 (reta)
@@ -7595,7 +7593,7 @@ const EVENTOS = {
     { t: 7.08, fn: () => c19Digitar('c19h3Cloro', 'cloro', 7.08, 8.16) },   // "cloro"
     { t: 9.2,  fn: () => c19Digitar('c19h3Hipo', 'hipo', 9.2, 9.92) },     // "hipo" antes de "cloro"
     { t: 11.04, fn: () => c19Digitar('c19h3Oso', 'oso', 11.04, 11.92) },      // "oso" à direita de "cloro" (hipo/oso azuis)
-    { t: 12.0, fn: () => { c19Limpar('c19h3Hipo'); c19Limpar('c19h3Oso'); c19Digitar('c19h3Cloro', 'Hipocloroso', 12.0, 13.6); } },   // apaga tudo (menos "Ácido") e escreve "Hipocloroso" (branco)
+    { t: 12.0, fn: () => c19h3Final(12.0, 13.6) },   // (v1.457) "Ácido hipocloroso": reescreve Hipo (azul) + clor (branco) + oso (azul), juntos
     { t: 14.0, fn: () => { const n = $id('c19h3Nome'); if (n) { n.classList.remove('pulse'); void n.offsetWidth; n.classList.add('pulse'); } playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // pulsa o nome + comemoração
   ]),
   'dialogo2':  () => rodarStory([       // Ex.02: H3PO4 (carga total; incógnita no P = +5)
@@ -11420,6 +11418,14 @@ function c19Final(raiz, t0, t1) {
   const tm = t0 + (t1 - t0) * raiz.length / (raiz.length + 6);
   c19Digitar('c19w2', raiz, t0, tm);
   setTimeout(() => c19Digitar('c19w3', 'ídrico', tm, t1), Math.max(0, (tm - player.currentTime) * 1000));
+}
+// (v1.457) nome final do 1.9H3 em cores: "Hipo" e "oso" azuis (como na reta), "clor" branco, sem espaço
+function c19h3Final(t0, t1) {
+  ['c19h3Hipo', 'c19h3Cloro', 'c19h3Oso'].forEach(c19Limpar);
+  const d = (t1 - t0) / 11, ta = t0 + 4 * d, tb = t0 + 8 * d;
+  c19Digitar('c19h3Hipo', 'Hipo', t0, ta);
+  setTimeout(() => c19Digitar('c19h3Cloro', 'clor', ta, tb), Math.max(0, (ta - player.currentTime) * 1000));
+  setTimeout(() => c19Digitar('c19h3Oso', 'oso', tb, t1), Math.max(0, (tb - player.currentTime) * 1000));
 }
 function c19Limpar(id) { const e = $id(id); if (!e) return; if (id === 'c19w2') { const n = $id('c19Nome'); if (n) n.classList.remove('junto'); } if (e._raf) cancelAnimationFrame(e._raf); e._raf = null; e.innerHTML = ''; }   // cancela o typewriter e apaga (não deixa sobra)
 
