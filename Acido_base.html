@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.435.0</div>
+<div id="versao">v1.436.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7438,6 +7438,7 @@ const EVENTOS = {
     { t: 17.52, fn: () => c18eTabShow('c19fAcido') },   // "ácido"
     { t: 18.16, fn: () => c18eTabShow('c19fNome') },    // "mais o nome do elemento" -> + nome do elemento ligado ao H (amarelo)
     { t: 21.76, fn: () => c18eTabShow('c19fIdrico') },  // "mais ídrico" -> + ÍDRICO (azul)
+    { t: 24.4, fn: () => toqueNoMeio(24.64) },        // (v1.436) pausa entre "Só isso!" e "Vamos fazer um exemplo": "Toque na tela"; o toque continua a fala
     { t: 25.96, fn: () => c18eTabShow('c19Ex') },       // "o HCl aqui" -> Ex01: HCl (Cl amarelo)
     { t: 29.12, fn: () => c19Digitar('c19w1', 'Ácido', 29.12, 29.92) },   // "ácido…" -> digita "Ácido"
     { t: 30.0, fn: () => { $id('c19ExCl').classList.add('grande'); c19Digitar('c19w2', 'cloro', 30.0, 30.72); } },   // "cloro…" -> aumenta o Cl da fórmula + digita "cloro"
