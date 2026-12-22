@@ -1937,7 +1937,7 @@
   #cena18 #c18jFrameb { position: absolute; left: 0; right: 0; top: 60%; margin-block: 0; margin-inline: auto; width: fit-content; color: #f2fbe4; font-size: clamp(20px, 5.6vw, 32px); display: none; }   /* centralizada, fonte branca */
   #cena18 #c18jFrameb.show { display: flex; }
   /* cada termo tem seu número por cima (mesma posição): a largura do slot é a do termo, então o número não empurra nada */
-  #cena18 #c18jFrameb .c18j-slot { position: relative; display: inline-flex; align-items: baseline; }
+  #cena18 #c18jFrameb .c18j-slot { position: relative; display: inline-flex; align-items: baseline; opacity: 1; }   /* (v1.419) o slot em si fica visível (antes herdava o opacity 0 dos spans do frame e escondia o 4 e o − 2) */
   #cena18 #c18jFrameb .c18j-slot .num { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
   #cena18 .c18j-frame sub { font-size: .56em; }
   #cena18 .c18j-frame .off { display: none; }              /* termo substituído sai do layout */
@@ -1954,6 +1954,13 @@
   #cena18 .c18k-ex sub { font-size: .58em; }
   #cena18 .c18k-ex .p { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
   #cena18 .c18k-ex .p.grande { transform: scale(1.35); }
+  /* (v1.419) com índice, aumenta só o número (O₄ → o 4); sem índice (HClO), o símbolo */
+  #cena18 .c18k-ex .p sub { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: left 35%; }
+  #cena18 .c18k-ex .p.grande:has(sub) { transform: none; }
+  #cena18 .c18k-ex .p.grande sub { transform: scale(1.9); }
+  /* (v1.419) a lista dos oxiácidos cresceu (fórmula geral): o exemplo e a conta descem */
+  #cena18 #c18jFrameb { top: 66%; }
+  @media (orientation: portrait) { #cena18 .c18k-ex { top: 57%; } #cena18 #c18jFrameb { top: 67%; } }
   #cena18 .c18k-ex .rot, #cena18 .c18k-ex .f { opacity: 0; transition: opacity .6s ease; }
   #cena18 .c18k-ex .rot.show, #cena18 .c18k-ex .f.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
   /* opções de resposta do 1.8K */
@@ -2725,7 +2732,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.418.0</div>
+<div id="versao">v1.419.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
