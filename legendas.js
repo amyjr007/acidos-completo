@@ -938,6 +938,27 @@ var LEGENDAS = {
     [17.44, 22.5, "sulfur, ídrico, ácido sulfídrico, é isso."],
     [23.44, 27.76, "Tá, agora vamos ver a regra para os oxiácidos, dá o play ali."]
   ],
+  "dialogo1.9E_v3": [
+    [0.0, 4.56, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
+    [4.64, 9.12, "porque não dá pra usar a mesma pra todos, como a gente faz com os hidrácidos."],
+    [9.74, 14.32, "Isso porque o mesmo elemento pode formar vários oxiácidos diferentes,"],
+    [14.48, 16.88, "dependendo do número de oxigênios na molécula."],
+    [17.66, 19.64, "Olha o caso do cloro, por exemplo."],
+    [20.16, 25.04, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes!"],
+    [25.43, 29.36, "E agora? Como fica a regra de nomenclatura pra casos como esse?"]
+  ],
+  "dialogo1.9F_v3": [
+    [0.0, 2.0, "Bom, pra resolver esse problema,"],
+    [2.04, 6.8, "a gente vai usar o número de oxidação, o NOX, do átomo central…"],
+    [6.96, 9.92, "Sim… é isso mesmo que você ouviu…"],
+    [9.96, 14.0, "a gente vai precisar calcular o NOX pra dar nome aos oxiácidos."],
+    [14.96, 18.48, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
+    [18.56, 22.8, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
+    [22.88, 25.6, "Vamos usar um jeito de calcular bem objetivo,"],
+    [25.68, 28.24, "só pra aprender a dar nome mesmo, tá bom?!"],
+    [28.31, 31.68, "Tá, vamos lá! Vamos começar por este exemplo aqui:"],
+    [31.72, 33.44, "o HClO."]
+  ],
   "dialogo1.9E": [
     [0.0, 4.06, "Muito bem, a regra para os oxiácidos é um pouco mais complicada,"],
     [4.06, 8.46, "porque não dá para usar a mesma para todos, como a gente faz com os hidrácidos."],
@@ -2058,26 +2079,6 @@ var LEGENDAS = {
     [1.52, 4.16, "A água pura não acende a lâmpada."],
     [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
     [8.4, 11.32, "Sem íons, sem condutibilidade."]
-  ],
-  "dialogo1.9E_v2": [
-    [0.0, 4.8, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
-    [4.8, 9.74, "porque não dá pra usar a mesma pra todos, como a gente faz com os hidrácidos."],
-    [9.74, 14.16, "Isso porque o mesmo elemento pode formar vários oxiácidos diferentes,"],
-    [14.16, 17.2, "dependendo do número de oxigênios na molécula."],
-    [17.2, 19.44, "Olha o caso do cloro, por exemplo."],
-    [19.44, 24.47, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes!"],
-    [24.52, 27.96, "E agora? Como fica a regra de nomenclatura?"]
-  ],
-  "dialogo1.9F_v2": [
-    [0.0, 4.56, "Bom, pra resolver esse problema, a gente pode usar o número de oxidação,"],
-    [4.56, 7.04, "o nox, do átomo central…"],
-    [7.04, 10.04, "Sim… é isso mesmo que você ouviu…"],
-    [10.04, 14.6, "a gente vai precisar calcular o nox pra dar nome aos oxiácidos."],
-    [14.95, 18.8, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
-    [18.8, 23.01, "E, como o assunto aqui não é nox, não vamos aprofundar o conceito."],
-    [23.01, 27.31, "Vamos usar um jeito de calcular bem objetivo, só pra aprender a dar nome mesmo,"],
-    [27.31, 29.57, "tá bom?! Tá, vamos lá!"],
-    [29.57, 33.96, "Vamos começar por este exemplo aqui: o HCl ó."]
   ],
   "dialogo1.9G_v2": [
     [0.0, 3.64, "Pra calcular o nox do elemento central, que aqui é o cloro,"],

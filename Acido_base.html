@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.441.0</div>
+<div id="versao">v1.442.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6627,8 +6627,8 @@ const FAIXAS = [
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B_v3.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (HBr)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v4.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
-  { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos' },
-  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)' },
+  { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
+  { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v3.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
   { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR.mp3', titulo: 'Diálogo 1.9G (acerto)' },
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW.mp3', titulo: 'Diálogo 1.9G (erro)' },
@@ -7479,18 +7479,19 @@ const EVENTOS = {
   ]),
   'dialogo1.9E':  () => rodarStory([
     { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_1, true, 2600); } },   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1
-    { t: 17.0, fn: () => $id('c19cloro').classList.add('show') },   // "Oxiácidos do cloro" (amarelo) + HClO/HClO2/HClO3/HClO4 em fade in
-    { t: 19.2, fn: () => c19clGrande(0) },                          // destaca o Cl do HClO
-    { t: 20.3, fn: () => c19clGrande(1) },                          // HClO2 (o anterior volta ao normal)
-    { t: 21.4, fn: () => c19clGrande(2) },                          // HClO3
-    { t: 22.5, fn: () => c19clGrande(3) },                          // HClO4
-    { t: 24.0, fn: () => c19clGrande(-1) },                         // o último Cl volta ao normal
+    { t: 18.24, fn: () => $id('c19cloro').classList.add('show') },  // (v1.442 dialogo1.9E_v3) "cloro" -> "Oxiácidos do cloro" (amarelo) + HClO/HClO2/HClO3/HClO4 em fade in
+    { t: 19.9, fn: () => pausarAudio(1000) },                       // depois de "por exemplo.": pausa de 1 s
+    { t: 20.16, fn: () => c19clGrande(0) },                         // "Repare" -> destaca o Cl do HClO
+    { t: 21.2, fn: () => c19clGrande(1) },                          // "elemento" -> HClO2 (o anterior volta ao normal)
+    { t: 22.24, fn: () => c19clGrande(2) },                         // "forma" -> HClO3
+    { t: 23.2, fn: () => c19clGrande(3) },                          // "oxiácidos" -> HClO4
+    { t: 25.04, fn: () => c19clGrande(-1) },                        // fim de "diferentes!" -> o último Cl volta ao normal
   ]),
   'dialogo1.9F':  () => rodarStory([
     { t: 0.0,  fn: nomen1_9Finicio },                               // mantém "Oxiácidos do cloro" + exemplos visíveis e limpos; "Nox..." escondido
-    { t: 5.0,  fn: () => $id('c19fNox').classList.add('show') },    // "Precisamos do Nox do átomo central" (fade in)
-    { t: 18.0, fn: () => $id('c19fNox').classList.remove('show') }, // some
-    { t: 33.0, fn: c19fFimOxi },                                    // somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
+    { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.442 dialogo1.9F_v3) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
+    { t: 18.48, fn: () => $id('c19fNox').classList.remove('show') }, // fim de "bem facinho." -> some
+    { t: 30.72, fn: c19fFimOxi },                                   // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
   ]),
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
