@@ -163,22 +163,6 @@ var LEGENDAS = {
   "dicag-ac1_v3": [
     [0.0, 5.04, "Não, calma. Os ácidos começam com H na frente da fórmula, lembra?"]
   ],
-  "dialogo3BW_v3": [
-    [0, 5.92, "Não, pensa bem. O NOX do iodo é +7, e esse é o maior NOX possível."],
-    [5.92, 7.84, "Então tem o prefixo hiper, né?"],
-    [8.84, 12.92, "Muito bem. Já temos tudo o que precisamos para dar nome para o ácido."],
-    [13.24, 16.72, "Ele tem prefixo hiper e a terminação é ICO."],
-    [16.92, 22.2, "Então o nome dele é ácido… hiper… iodo… ico."],
-    [22.84, 24.72, "Ácido hiperiódico."],
-    [25.13, 26.76, "Ácido hiperiódico, tá aí!"],
-    [27.38, 33.32, "Só um detalhe: quando o ácido tem o prefixo hiper, é comum usar o termo per no lugar."],
-    [33.36, 36.84, "Nesse caso aí, podemos chamá-lo de ácido periódico."],
-    [36.92, 37.64, "Legal, né?"]
-  ],
-  "dialogo3AW_v3": [
-    [0, 5.48, "Calma, vamos lembrar que de +5 em diante, o NOX é considerado alto."],
-    [5.48, 8.8, "E se o NOX for alto, a terminação é ICO, não é?"]
-  ],
   "quiz5-4_v3": [
     [0, 2.64, "Mais um: ácido cianídrico."]
   ],
@@ -1185,6 +1169,50 @@ var LEGENDAS = {
     [4.4, 8.08, "Pega o número de oxigênios na molécula e multiplica por 2."],
     [8.24, 15.32, "Ou seja, 4… vezes 2… dá… 8! Depois, subtrai o número de hidrogênios."],
     [15.52, 22.56, "8 menos 3 dá… 5! Pronto, tá aí o NOX do fósforo: mais 5! Legal, né?"]
+  ],
+  "dialogo3_v2": [
+    [0, 4, "Ok, vamos pra mais um exemplo: o HIO₄."],
+    [4.72, 6.96, "Vamos começar pelo NOX do iodo!"],
+    [7.58, 10.12, "Mas ó, deixa eu te dar um atalho pro NOX."],
+    [10.32, 15.76, "É útil e muito prático, mas só funciona pra oxiácidos com um único átomo central"],
+    [16, 18, "e é beeeeemmm fácil:"],
+    [18.07, 22.8, "É assim: Pega o número de oxigênios na molécula e multiplica por 2…"],
+    [22.88, 27.36, "depois, subtrai o número de hidrogênios. Só isso! Bora testar?"]
+  ],
+  "dialogo3N": [
+    [0, 5.92, "Aqui tem 4 oxigênios. 4… vezes 2… dá… 8!"],
+    [6.7, 10.32, "Agora, subtrai o número de hidrogênios: aqui só tem um."],
+    [10.8, 16.88, "8… menos 1… dá… 7! Pronto, tá aí o NOX do iodo: mais 7."],
+    [17.2, 18.32, "Rápido e prático!"],
+    [19.1, 23.12, "Agora, vamos pro nome, mas, desta vez, sem a tabela, tá bom?"]
+  ],
+  "dialogo3A_v2": [
+    [0, 5.04, "O NOX do iodo é mais 7. Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo3AR_v2": [
+    [0, 4.72, "Certo! Se é alto, lembre-se: a terminação é ICO."]
+  ],
+  "dialogo3AW_v4": [
+    [0, 5.68, "Calma, vamos lembrar: de mais 5 em diante, o NOX é considerado alto."],
+    [5.84, 9.52, "E, se o NOX é alto, a terminação é ICO, não é?"]
+  ],
+  "dialogo3B_v2": [
+    [0, 3.6, "E, além de alto, é o maior NOX possível?"]
+  ],
+  "dialogo3BR_v2": [
+    [0, 5.12, "Perfeito! Se é o maior NOX possível, usamos o prefixo HIPER, né?"],
+    [5.71, 11.12, "Prooonto… Já temos tudo pra dar nome ao ácido: prefixo HIPER e terminação ICO!"],
+    [11.75, 18.32, "O nome dele é ácido… hiper… iodo… ico… Ácido hiperiódico! Tá aí!"],
+    [19.03, 23.6, "Só um detalhe: no lugar de HIPER, é muito mais comum usar PER."],
+    [23.68, 28.08, "Por isso, ele é mais conhecido como ácido periódico. Legal, né?"]
+  ],
+  "dialogo3BW_v4": [
+    [0.24, 6.72, "Não, pensa bem: o NOX do iodo é mais 7, e esse é o maior NOX possível!"],
+    [6.84, 10.08, "Então tem o prefixo HIPER, né? Muito bem…"],
+    [10.12, 14.56, "Já temos tudo pra dar nome ao ácido: prefixo HIPER e terminação ICO!"],
+    [15.19, 21.44, "O nome dele é ácido… hiper… iodo… ico… Ácido hiperiódico! Tá aí!"],
+    [22.16, 26.64, "Só um detalhe: no lugar de HIPER, é muito mais comum usar PER."],
+    [26.72, 30.08, "Por isso, ele é mais conhecido como ácido periódico."]
   ],
   "dialogo3": [
     [0.0, 4.22, "Ok, vamos para mais um exemplo, o H e O₄."],
