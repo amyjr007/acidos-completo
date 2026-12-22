@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.437.0</div>
+<div id="versao">v1.438.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3000,7 +3000,7 @@
   <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Ácido</span><span id="c19fNome">+ nome do elemento ligado ao H</span><span id="c19fIdrico">+ ÍDRICO</span></div>
   <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCl">Cl</span></span></div>
   <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f">H<span class="c19el" id="c19ExBr">Br</span></span></div>
-  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCN">CN</span></span></div>
+  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f">H<span class="c19el" id="c19ExI">I</span></span></div>
   <div class="c19-ex" id="c19Ex4">Ex<sub>04</sub>: <span class="c19-f">H<sub>2</sub><span class="c19el" id="c19ExS">S</span></span></div>
   <div class="c19-nome" id="c19Nome"><span id="c19w1"></span> <span id="c19w2"></span><span id="c19sp"> </span><span id="c19w3"></span></div>
 </div>
@@ -6624,9 +6624,9 @@ const FAIXAS = [
   { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR_v2.mp3', titulo: 'Diálogo 1.8M (acerto)' },
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW_v2.mp3', titulo: 'Diálogo 1.8M (erro)' },
   { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v4.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
-  { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (HBr)' },
-  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)' },
-  { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)' },
+  { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B_v3.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (HBr)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
+  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v3.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HI)' },   // (v1.438) o exemplo 3 virou HI
+  { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos' },
   { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)' },
   { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
@@ -7448,34 +7448,32 @@ const EVENTOS = {
   ]),
   'dialogo1.9B':  () => rodarStory([
     { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); const e1 = $id('c19Ex'); if (e1) { e1.classList.remove('show'); e1.classList.add('sai'); } const cl = $id('c19ExCl'); if (cl) cl.classList.remove('grande'); } },   // mantém título/regra; o Ex01 some diminuindo + limpa o nome antigo (o resto fica)
-    { t: 2.0,  fn: () => c18eTabShow('c19Ex2') },        // Ex02: HBr
-    { t: 8.0,  fn: () => c19Digitar('c19w1', 'Ácido', 8.0, 9.0) },      // digita "Ácido"
-    { t: 9.5,  fn: () => c19Digitar('c19w2', 'Bromo', 9.5, 10.8) },     // digita "Bromo"
-    { t: 11.0, fn: () => c19Digitar('c19w3', 'Ídrico', 11.0, 12.0) },   // digita "Ídrico"
-    { t: 12.8, fn: () => { c19Limpar('c19w2'); c19Limpar('c19w3'); } }, // apaga "Bromo Ídrico"
-    { t: 13.0, fn: () => c19Final('Brom', 13.0, 13.8) },  // digita rápido "Bromídrico" -> "Ácido Bromídrico"
+    { t: 2.48, fn: () => c18eTabShow('c19Ex2') },       // (v1.438 dialogo1.9B_v3) "o agá bê érri aqui" -> Ex02: HBr (Br amarelo)
+    { t: 8.32, fn: () => c19Digitar('c19w1', 'Ácido', 8.32, 9.36) },    // "ácido…" -> digita "Ácido"
+    { t: 9.4,  fn: () => { $id('c19ExBr').classList.add('grande'); c19Digitar('c19w2', 'Bromo', 9.4, 10.24); } },   // "bromo…" -> aumenta o Br da fórmula + digita "Bromo"
+    { t: 10.72, fn: () => c19Digitar('c19w3', 'ídrico', 10.72, 11.52) },  // "ídrico…" -> digita "ídrico"
+    { t: 11.56, fn: () => { const br = $id('c19ExBr'); if (br) br.classList.remove('grande'); c19Final('Brom', 11.56, 12.72); } },   // "bromídrico." -> Br volta ao normal, "Brom" (amarelo) + "ídrico" (azul) juntos
   ]),
   'dialogo1.9C':  () => rodarStory([
     { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); const e2 = $id('c19Ex2'); if (e2) { e2.classList.remove('show'); e2.classList.add('sai'); } cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; o Ex02 some diminuindo + limpa o nome
-    { t: 1.2,  fn: () => c18eTabShow('c19Ex3') },        // Ex03: HCN
-    { t: 6.8,  fn: () => c19Digitar('c19w1', 'Ácido', 6.8, 7.8) },      // digita "Ácido"
-    { t: 8.2,  fn: () => $id('c19ExCN').classList.add('grande') },      // aumenta o CN da fórmula
-    { t: 9.0,  fn: () => c19Digitar('c19w2', 'ciano', 9.0, 10.4) },     // digita "ciano"
-    { t: 11.0, fn: () => c19Digitar('c19w3', 'Ídrico', 11.0, 12.2) },   // digita "Ídrico"
-    { t: 12.4, fn: () => { c19Limpar('c19w2'); c19Limpar('c19w3'); } }, // apaga "Ciano Ídrico"
-    { t: 12.5, fn: () => { const cn = $id('c19ExCN'); if (cn) cn.classList.remove('grande'); c19Final('Cian', 12.5, 13.5); } },   // CN volta ao normal + digita "Cianídrico" -> "Ácido Cianídrico"
+    { t: 1.64, fn: () => c18eTabShow('c19Ex3') },       // (v1.438 dialogo1.9C_v3) "o agá í agora" -> Ex03: HI (I amarelo)
+    { t: 4.0,  fn: () => c19Digitar('c19w1', 'Ácido', 4.0, 4.96) },     // "Ácido…" -> digita "Ácido"
+    { t: 5.04, fn: () => { $id('c19ExI').classList.add('grande'); c19Digitar('c19w2', 'Iodo', 5.04, 5.92); } },   // "iodo…" -> aumenta o I da fórmula + digita "Iodo"
+    { t: 6.32, fn: () => c19Digitar('c19w3', 'ídrico', 6.32, 7.2) },    // "ídrico…" -> digita "ídrico"
+    { t: 7.28, fn: () => { const el = $id('c19ExI'); if (el) el.classList.remove('grande'); c19Final('Iod', 7.28, 8.48); } },   // "iodídrico." -> I volta ao normal, "Iod" (amarelo) + "ídrico" (azul) juntos
   ]),
   'dialogo1.9D':  () => rodarStory([
     { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; limpa o nome antigo
     { t: 1.0,  fn: () => { const e3 = $id('c19Ex3'); if (e3) { e3.classList.remove('show'); e3.classList.add('sai'); } } },   // Ex03 some diminuindo
-    { t: 3.0,  fn: () => c18eTabShow('c19Ex4') },        // Ex04: H2S
-    { t: 8.0,  fn: () => c19Digitar('c19w1', 'Ácido', 8.0, 9.0) },      // digita "Ácido"
-    { t: 9.0,  fn: () => $id('c19ExS').classList.add('grande') },       // aumenta o S da fórmula
-    { t: 10.0, fn: () => c19Digitar('c19w2', 'enxofre', 10.0, 11.5) },  // digita "enxofre"
-    { t: 12.0, fn: () => c19Limpar('c19w2') },           // apaga "enxofre"
-    { t: 14.4, fn: () => c19Digitar('c19w2', 'sulfur', 14.4, 15.6) },   // escreve "sulfur"
-    { t: 18.2, fn: () => c19Digitar('c19w3', 'Ídrico', 18.2, 19.2) },   // digita "Ídrico"
-    { t: 19.2, fn: () => { const s = $id('c19ExS'); if (s) s.classList.remove('grande'); c19Final('Sulf', 19.2, 20.2); } },   // apaga "sulfur ídrico", S volta ao normal + digita "Sulfídrico" -> "Ácido Sulfídrico"
+    { t: 3.44, fn: () => c18eTabShow('c19Ex4') },       // (v1.438 dialogo1.9D_v3) "agá dois éssi" -> Ex04: H2S (S amarelo)
+    { t: 7.12, fn: () => c19Digitar('c19w1', 'Ácido', 7.12, 8.04) },    // "ácido…" -> digita "Ácido"
+    { t: 8.32, fn: () => $id('c19ExS').classList.add('grande') },       // "O éssi aqui" -> aumenta o S da fórmula
+    { t: 9.48, fn: () => c19Digitar('c19w2', 'enxofre', 9.48, 10.24) }, // "enxofre" -> digita "enxofre"
+    { t: 13.04, fn: () => c19Limpar('c19w2') },          // "latim" -> apaga "enxofre"
+    { t: 14.88, fn: () => c19Digitar('c19w2', 'sulfur', 14.88, 15.44) },  // "sulfur" -> escreve "sulfur"
+    { t: 17.8, fn: () => { c19Limpar('c19w2'); $id('c19Nome').classList.add('junto'); c19Digitar('c19w2', 'sulf', 17.8, 18.4); } },   // "sulf…" -> fica só a raiz (amarelo)
+    { t: 18.64, fn: () => c19Digitar('c19w3', 'ídrico', 18.64, 19.12) },  // "ídrico." -> junto, em azul
+    { t: 19.6, fn: () => { const el = $id('c19ExS'); if (el) el.classList.remove('grande'); c19Final('Sulf', 19.6, 20.88); } },   // "Ácido sulfídrico!" -> S volta ao normal, "Sulf" + "ídrico"
   ]),
   'dialogo1.9E':  () => rodarStory([
     { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_1, true, 2600); } },   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1

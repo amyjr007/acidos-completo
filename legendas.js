@@ -888,6 +888,13 @@ var LEGENDAS = {
     [30.42, 37.3, "O HCl aqui. Pela regra fica ácido, cloro, mais ídrico."],
     [37.3, 39.6, "Ácido clorídrico. Tá aí!"]
   ],
+  "dialogo1.9B_v3": [
+    [0.0, 2.4, "Certo, vamo fazer outro exemplo:"],
+    [2.48, 4.96, "o HBr aqui…"],
+    [5.08, 6.72, "Como fica o nome dele pela regra?"],
+    [7.43, 11.52, "Vamos lá: ácido… bromo… mais ídrico…"],
+    [11.56, 14.88, "bromídrico. Ácido bromídrico! Pegou?!"]
+  ],
   "dialogo1.9B": [
     [0.0, 1.92, "Vamos fazer outro exemplo."],
     [2.02, 6.94, "O HBr aqui. Como fica o nome dele pela regra?"],
@@ -895,6 +902,22 @@ var LEGENDAS = {
     [9.84, 14.78, "bromo, mais ídrico, bromídrico."],
     [14.8, 16.38, "Ácido -bromídrico."],
     [16.38, 17.24, "Pegou?"]
+  ],
+  "dialogo1.9C_v3": [
+    [0.0, 3.28, "Vamos pra mais um exemplo: o HI agora…"],
+    [4.0, 8.48, "Ácido… iodo… mais ídrico… iodídrico."],
+    [8.6, 11.2, "Ácido iodídrico! Legal, né?"]
+  ],
+  "dialogo1.9D_v3": [
+    [0.0, 1.36, "Por enquanto tá fácil, né?"],
+    [1.84, 5.2, "Vamos pro último exemplo: H₂S."],
+    [5.75, 8.04, "Pela regra… ácido…"],
+    [8.32, 13.68, "O S aqui é o enxofre, mas, na nomenclatura, a gente usa o nome dele em latim, tá?"],
+    [14.08, 15.44, "O nome é sulfur."],
+    [15.76, 19.12, "Então fica: ácido… sulf… ídrico."],
+    [19.6, 21.6, "Ácido sulfídrico! É isso!"],
+    [22.31, 25.04, "Tá, agora vamos ver a regra pros oxiácidos."],
+    [25.36, 27.2, "Toque na tela aí pra gente continuar."]
   ],
   "dialogo1.9C": [
     [0.0, 1.74, "Vamos para mais um exemplo?"],
@@ -2034,30 +2057,6 @@ var LEGENDAS = {
     [1.52, 4.16, "A água pura não acende a lâmpada."],
     [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
     [8.4, 11.32, "Sem íons, sem condutibilidade."]
-  ],
-  "dialogo1.9B_v2": [
-    [0.0, 3.92, "Vamos fazer outro exemplo: o H bê érri aqui…"],
-    [3.92, 6.2, "Como fica o nome dele pela regra?"],
-    [6.32, 9.24, "Vamos lá: ácido… bromo…"],
-    [9.24, 11.92, "mais ídrico… bromídrico."],
-    [11.92, 14.76, "Ácido bromídrico! Pegou?!"]
-  ],
-  "dialogo1.9C_v2": [
-    [0.0, 3.72, "Vamos pra mais um exemplo: o H í agora…"],
-    [3.84, 7.12, "Ácido… iodo… mais ídrico…"],
-    [7.12, 9.92, "iodídrico. Ácido iodídrico!"],
-    [9.92, 11.4, "Legal, né?"]
-  ],
-  "dialogo1.9D_v2": [
-    [0.0, 1.76, "Por enquanto tá fácil, né?"],
-    [1.76, 5.48, "Vamos pro último exemplo: H₂ éssi."],
-    [5.59, 8.16, "Pela regra… ácido…"],
-    [8.16, 13.36, "O éssi aqui é o enxofre, mas, na nomenclatura, a gente usa o nome dele em latim,"],
-    [13.36, 15.6, "tá? O nome é sulfur."],
-    [15.6, 17.84, "Então fica: ácido…"],
-    [17.84, 21.28, "sulf… ídrico. Ácido sulfídrico!"],
-    [21.28, 25.68, "É isso! Tá, agora vamos ver a regra pros oxiácidos."],
-    [25.68, 27.16, "Dá o play ali."]
   ],
   "dialogo1.9E_v2": [
     [0.0, 4.8, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
