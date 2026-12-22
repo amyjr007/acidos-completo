@@ -816,11 +816,13 @@ var LEGENDAS = {
   "dialogo1.8KR_v2": [
     [0.0, 2.8, "Forte, isso mesmo. Parabéns!"]
   ],
-  "dialogo1.8KW_v2": [
+  "dialogo1.8KW_v3": [
     [0.0, 2.16, "Opa, calma aí..."],
-    [2.23, 6.0, "Quando a diferença dá 3 ou 2, o ácido é forte."],
-    [6.08, 7.2, "Olha aqui na nossa tabela!"],
-    [7.92, 12.72, "No ácido sulfúrico, a diferença deu 2, então ele é um ácido forte!"]
+    [2.3, 4.88, "Olha de novo pra nossa tabela ali em cima:"],
+    [4.96, 8.48, "a gente já fez a conta, e a diferença deu 2."],
+    [8.62, 12.16, "Agora é só procurar na tabela a linha em que a diferença é 2,"],
+    [12.2, 14.56, "e ver qual força tá do lado dela."],
+    [14.63, 15.52, "Tenta de novo!"]
   ],
   "dialogo1.8L_v2": [
     [0.0, 3.92, "Agora, veja este outro exemplo: o ácido fosfórico."],
@@ -835,7 +837,8 @@ var LEGENDAS = {
     [0.0, 2.16, "Hmm, não é bem isso."],
     [2.56, 4.88, "Olha de novo pra nossa tabela ali em cima:"],
     [5.27, 8.4, "a gente já fez a conta, e a diferença deu 1."],
-    [8.86, 14.8, "Agora é só procurar na tabela a linha em que a diferença é 1, e ver qual força tá do lado dela."],
+    [8.86, 12.48, "Agora é só procurar na tabela a linha em que a diferença é 1,"],
+    [12.56, 14.8, "e ver qual força tá do lado dela."],
     [15.11, 16.0, "Tenta de novo!"]
   ],
   "dialogo1.8M_v2": [
@@ -854,7 +857,8 @@ var LEGENDAS = {
     [0.0, 1.76, "Hmm, quase!"],
     [2.22, 4.72, "Olha de novo pra nossa tabela ali em cima:"],
     [4.8, 8.24, "a gente já fez a conta, e a diferença deu zero."],
-    [8.38, 14.16, "Agora procura na tabela a linha em que a diferença é zero, e vê qual força tá do lado dela."],
+    [8.38, 11.76, "Agora procura na tabela a linha em que a diferença é zero,"],
+    [11.8, 14.16, "e vê qual força tá do lado dela."],
     [14.23, 15.12, "Tenta de novo!"]
   ],
   "dialogo1.8h2o": [

@@ -1978,6 +1978,7 @@
     border-radius: 12px; padding: 10px 14px; cursor: pointer; white-space: nowrap;
   }
   #c18kOpcoes button:active { background: rgba(166, 229, 52, .3); }
+  #c18kOpcoes button.errado { opacity: .38; border-color: #e0574f; text-decoration: line-through; pointer-events: none; }   /* (v1.425) opção já errada */
   /* alerta chamativo (força x corrosão) — mesmo estilo/keyframes do 1.7A */
   #cena18 .c18-alerta {
     position: absolute; top: 29%; left: 0; right: 0; text-align: center; padding: 0 20px;
@@ -2735,7 +2736,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.424.0</div>
+<div id="versao">v1.425.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6606,7 +6607,7 @@ const FAIXAS = [
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v5.mp3',  titulo: 'Diálogo 1.8J', toque: true },
   { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K_v2.mp3',  titulo: 'Diálogo 1.8K' },
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR_v2.mp3', titulo: 'Diálogo 1.8K (acerto)' },
-  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW_v2.mp3', titulo: 'Diálogo 1.8K (erro)' },
+  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW_v3.mp3', titulo: 'Diálogo 1.8K (erro)' },
   { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L_v2.mp3',  titulo: 'Diálogo 1.8L' },
   { id: 'dialogo1.8LR', arquivo: 'audios/dialogo1.8LR_v2.mp3', titulo: 'Diálogo 1.8L (acerto)' },
   { id: 'dialogo1.8LW', arquivo: 'audios/dialogo1.8LW_v2.mp3', titulo: 'Diálogo 1.8L (erro)' },
@@ -7397,9 +7398,6 @@ const EVENTOS = {
     { t: 14.36, fn: () => ['c18kO4', 'c18kH2'].forEach(id => $id(id).classList.remove('grande')) },   // "Pronto!": o que estava aumentado volta ao normal
     { t: 17.0,  fn: () => $id('c18jV1').classList.add('maior') },    // "três ou dois": destaca o "= 2 ou 3"
   ]),
-  'dialogo1.8KW': () => rodarStory([   // (v1.414) regravado (v2): "Opa, calma aí..." mostra o certo
-    { t: 3.28,  fn: () => $id('c18jV1').classList.add('maior') },   // "três ou dois": o "= 2 ou 3" em destaque (garante, se veio de outro caminho)
-  ]),
   'dialogo1.8L':  () => rodarStory([   // (v1.415) regravado (v2); o "Forte, isso mesmo. Parabéns!" foi pro 1.8KR (só no acerto)
     { t: 0.4,   fn: () => c18ExReset('c18kRot1', 'c18kForm1', ['c18kH2', 'c18kO4']) },   // "Agora": Ex1 some; frame volta ao original
     { t: 2.8,   fn: () => { c18eTabShow('c18kRot2'); c18eTabShow('c18kForm2'); } },   // "fosfórico": Ex2: H3PO4
@@ -7877,18 +7875,29 @@ const C18EX = {
   M: { certa: 'fraco',    R: 'dialogo1.8MR', W: 'dialogo1.8MW' },   // HClO:  1−1=0 -> fraco
 };
 let c18ExAtual = 'K';
+// (v1.425) errou: a opção errada fica marcada e desativada e as outras seguem na tela (ele marca de novo).
+// No 1º erro toca a dica (ensina, sem dar a resposta); no 2º, só o som de erro. Só passa pro próximo exemplo no acerto.
+const c18ExErros = {};
+let c18ExDicaT = 0;
+function c18ExOpcoesReset() { $id('c18kOpcoes').querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('errado'); }); }
 function c18ExResponder(op) {
-  cortarAudiosQuiz();
+  cortarAudiosQuiz(); clearTimeout(c18ExDicaT);
   const cfg = C18EX[c18ExAtual];
+  if (op !== cfg.certa) {
+    const btn = $id('c18kOpcoes').querySelector('button[data-op="' + op + '"]');
+    if (btn) { btn.disabled = true; btn.classList.add('errado'); }
+    tocar18(sndErro18);
+    c18ExErros[c18ExAtual] = (c18ExErros[c18ExAtual] || 0) + 1;
+    if (c18ExErros[c18ExAtual] === 1) c18ExDicaT = setTimeout(() => tocarFaixaSuave(cfg.W), 1400);   // 1º erro: a dica
+    $id('playBtn').style.display = 'none';
+    return;
+  }
   $id('c18kOpcoes').classList.remove('show');
   if (op === cfg.certa) {         // acertou: applause + confetes + funfare -> faixa de acerto
     festaConfete();
     tocar18(qmApplause);
     if (typeof playSfx === 'function') playSfx('funfare');
     setTimeout(() => tocarFaixaSuave(cfg.R), 1300);
-  } else {                        // errou: error + lowscore -> faixa de erro
-    tocar18(sndErro18);   // (v1.420) sem a vaia (lowscore)
-    setTimeout(() => tocarFaixaSuave(cfg.W), 1400);
   }
 }
 const sndErro18 = new Audio('audios/error.mp3');
@@ -8340,12 +8349,12 @@ player.addEventListener('ended', () => {
   // fim do 1.8K/1.8L/1.8M: entram as 3 opções (Forte/Fraco/Moderado) pro usuário responder (sem play)
   const _exFim = { 'dialogo1.8K': 'K', 'dialogo1.8L': 'L', 'dialogo1.8M': 'M' };
   if (FAIXAS[faixaAtual] && _exFim[FAIXAS[faixaAtual].id]) {
-    c18ExAtual = _exFim[FAIXAS[faixaAtual].id];
+    c18ExAtual = _exFim[FAIXAS[faixaAtual].id]; c18ExErros[c18ExAtual] = 0; c18ExOpcoesReset();   // (v1.425) opções novas a cada exemplo
     $id('c18kOpcoes').classList.add('show'); $id('playBtn').style.display = 'none'; return;
   }
   // fim das faixas de acerto/erro: KR/KW -> 1.8L, LR/LW -> 1.8M (1s "próximo", +1s a próxima). MR/MW -> fim (play aparece)
-  const _proxEx = { 'dialogo1.8KR': 'dialogo1.8L', 'dialogo1.8KW': 'dialogo1.8L', 'dialogo1.8LR': 'dialogo1.8M' };
-  const _tentaDeNovo = { 'dialogo1.8LW': 'L', 'dialogo1.8MW': 'M' };   // (v1.415/1.416) errou o 1.8L/1.8M: depois da explicação, as opções voltam pra ele tentar de novo
+  const _proxEx = { 'dialogo1.8KR': 'dialogo1.8L', 'dialogo1.8LR': 'dialogo1.8M' };
+  const _tentaDeNovo = { 'dialogo1.8KW': 'K', 'dialogo1.8LW': 'L', 'dialogo1.8MW': 'M' };   // (v1.415/1.416) errou o 1.8L/1.8M: depois da explicação, as opções voltam pra ele tentar de novo
   if (FAIXAS[faixaAtual] && _tentaDeNovo[FAIXAS[faixaAtual].id]) {
     c18ExAtual = _tentaDeNovo[FAIXAS[faixaAtual].id]; $id('c18kOpcoes').classList.add('show'); $id('playBtn').style.display = 'none'; return;
   }
