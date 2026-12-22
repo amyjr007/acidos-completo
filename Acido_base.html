@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.438.0</div>
+<div id="versao">v1.439.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3000,7 +3000,7 @@
   <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Ácido</span><span id="c19fNome">+ nome do elemento ligado ao H</span><span id="c19fIdrico">+ ÍDRICO</span></div>
   <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCl">Cl</span></span></div>
   <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f">H<span class="c19el" id="c19ExBr">Br</span></span></div>
-  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f">H<span class="c19el" id="c19ExI">I</span></span></div>
+  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCN">CN</span></span></div>
   <div class="c19-ex" id="c19Ex4">Ex<sub>04</sub>: <span class="c19-f">H<sub>2</sub><span class="c19el" id="c19ExS">S</span></span></div>
   <div class="c19-nome" id="c19Nome"><span id="c19w1"></span> <span id="c19w2"></span><span id="c19sp"> </span><span id="c19w3"></span></div>
 </div>
@@ -6625,7 +6625,7 @@ const FAIXAS = [
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW_v2.mp3', titulo: 'Diálogo 1.8M (erro)' },
   { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v4.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B_v3.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (HBr)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
-  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v3.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HI)' },   // (v1.438) o exemplo 3 virou HI
+  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v4.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)' },   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos' },
   { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)' },
@@ -7456,11 +7456,12 @@ const EVENTOS = {
   ]),
   'dialogo1.9C':  () => rodarStory([
     { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); const e2 = $id('c19Ex2'); if (e2) { e2.classList.remove('show'); e2.classList.add('sai'); } cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; o Ex02 some diminuindo + limpa o nome
-    { t: 1.64, fn: () => c18eTabShow('c19Ex3') },       // (v1.438 dialogo1.9C_v3) "o agá í agora" -> Ex03: HI (I amarelo)
-    { t: 4.0,  fn: () => c19Digitar('c19w1', 'Ácido', 4.0, 4.96) },     // "Ácido…" -> digita "Ácido"
-    { t: 5.04, fn: () => { $id('c19ExI').classList.add('grande'); c19Digitar('c19w2', 'Iodo', 5.04, 5.92); } },   // "iodo…" -> aumenta o I da fórmula + digita "Iodo"
-    { t: 6.32, fn: () => c19Digitar('c19w3', 'ídrico', 6.32, 7.2) },    // "ídrico…" -> digita "ídrico"
-    { t: 7.28, fn: () => { const el = $id('c19ExI'); if (el) el.classList.remove('grande'); c19Final('Iod', 7.28, 8.48); } },   // "iodídrico." -> I volta ao normal, "Iod" (amarelo) + "ídrico" (azul) juntos
+    { t: 1.76, fn: () => c18eTabShow('c19Ex3') },       // (v1.439 dialogo1.9C_v4) "o agá cê éne agora" -> Ex03: HCN (CN amarelo)
+    { t: 6.4,  fn: () => $id('c19ExCN').classList.add('grande') },      // "um grupo, o cê éne" -> aumenta o CN da fórmula
+    { t: 10.32, fn: () => c19Digitar('c19w1', 'Ácido', 10.32, 10.96) }, // "ácido…" -> digita "Ácido"
+    { t: 11.04, fn: () => c19Digitar('c19w2', 'Ciano', 11.04, 11.92) }, // "ciano…" -> digita "Ciano"
+    { t: 12.48, fn: () => c19Digitar('c19w3', 'ídrico', 12.48, 13.24) },  // "ídrico…" -> digita "ídrico"
+    { t: 13.28, fn: () => { const el = $id('c19ExCN'); if (el) el.classList.remove('grande'); c19Final('Cian', 13.28, 14.44); } },   // "cianídrico." -> CN volta ao normal, "Cian" (amarelo) + "ídrico" (azul) juntos
   ]),
   'dialogo1.9D':  () => rodarStory([
     { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; limpa o nome antigo

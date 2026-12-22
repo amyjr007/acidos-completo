@@ -903,10 +903,11 @@ var LEGENDAS = {
     [14.8, 16.38, "Ácido -bromídrico."],
     [16.38, 17.24, "Pegou?"]
   ],
-  "dialogo1.9C_v3": [
-    [0.0, 3.28, "Vamos pra mais um exemplo: o HI agora…"],
-    [4.0, 8.48, "Ácido… iodo… mais ídrico… iodídrico."],
-    [8.6, 11.2, "Ácido iodídrico! Legal, né?"]
+  "dialogo1.9C_v4": [
+    [0.0, 3.2, "Vamos pra mais um exemplo: o HCN agora…"],
+    [4.0, 9.0, "Aqui, o H tá ligado a um grupo, o CN, que se chama ciano."],
+    [9.12, 14.44, "Então fica: ácido… ciano… mais ídrico… cianídrico."],
+    [14.56, 16.88, "Ácido cianídrico! Legal, né?"]
   ],
   "dialogo1.9D_v3": [
     [0.0, 1.36, "Por enquanto tá fácil, né?"],
