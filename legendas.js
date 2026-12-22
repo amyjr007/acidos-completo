@@ -862,19 +862,18 @@ var LEGENDAS = {
     [4.48, 8.42, "Isso ocorre porque ela não tem íons detectáveis pelo aparelho."],
     [8.42, 11.28, "Sem íons, sem condutibilidade."]
   ],
-  "dialogo1.9_v3": [
-    [0.08, 2.68, "Uuufffaa… Chegamos à última parte!"],
-    [3.52, 6.48, "Falta só aprender as regras de nomenclatura dos ácidos,"],
-    [6.56, 8.72, "usando a fórmula química como base."],
-    [8.76, 12.4, "E, claro, vou ser o mais direto possível pra não demorar."],
-    [12.44, 14.4, "Vamos começar pelos hidrácidos!"],
-    [14.71, 17.52, "Pra esses ácidos, a regra é a seguinte:"],
-    [17.6, 21.84, "ácido + o nome do elemento, ou do grupo, como o CN,"],
-    [22.0, 24.56, "ligado ao H + ídrico."],
-    [24.6, 25.68, "Pronto! Só isso!"],
-    [26.08, 29.04, "Vamos fazer um exemplo: o HCl aqui."],
-    [29.09, 33.44, "Pela regra, fica: ácido… cloro… mais ídrico…"],
-    [33.52, 35.44, "Ácido clorídrico! Tá aí!"]
+  "dialogo1.9_v4": [
+    [0.14, 2.8, "Uuufffaa… Chegamos à última parte!"],
+    [3.51, 6.56, "Falta só aprender as regras de nomenclatura dos ácidos,"],
+    [6.64, 8.8, "usando a fórmula química como base."],
+    [8.88, 12.4, "E, claro, vou ser o mais direto possível pra não demorar."],
+    [12.48, 14.32, "Vamos começar pelos hidrácidos!"],
+    [14.71, 17.36, "Pra esses ácidos, a regra é a seguinte:"],
+    [17.52, 23.04, "ácido + o nome do elemento, ou do grupo, ligado ao H + ídrico."],
+    [23.12, 24.16, "Pronto! Só isso!"],
+    [24.64, 27.48, "Vamos fazer um exemplo: o HCl aqui."],
+    [27.68, 32.08, "Pela regra, fica: ácido… cloro… mais ídrico…"],
+    [32.16, 34.0, "Ácido clorídrico! Tá aí!"]
   ],
   "dialogo1.9": [
     [0.0, 2.78, "Ufff, chegamos ao final."],
