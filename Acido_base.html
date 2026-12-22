@@ -986,7 +986,7 @@
     background: radial-gradient(circle at 50% 38%, rgba(10, 26, 8, .95), rgba(3, 9, 3, .99));
   }
   #quizF.show { opacity: 1; pointer-events: auto; touch-action: none; }
-  #qfSvg { width: 100%; height: 100%; display: block;
+  #qfSvg { width: 100%; height: calc(100% - 50px - env(safe-area-inset-top)); margin-top: calc(50px + env(safe-area-inset-top)); display: block;   /* (v1.428) começa abaixo do título "Questão N" (no PC a placa HIDRÁCIDOS ficava por baixo dele) */
     filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .5));
     transition: opacity .45s ease, transform .45s ease; }
   #quizF.trocando #qfSvg { opacity: 0; transform: scale(.94); }
@@ -2737,7 +2737,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.427.0</div>
+<div id="versao">v1.428.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
