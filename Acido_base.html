@@ -2718,7 +2718,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.410.0</div>
+<div id="versao">v1.411.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6586,7 +6586,7 @@ const FAIXAS = [
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v3.mp3',  titulo: 'Diálogo 1.8J' },
-  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
+  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K', auto: true, autoDelay: 500 },   // (v1.411) começa sozinho 0,5 s depois do 1.8J
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
   { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
   { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L.mp3',  titulo: 'Diálogo 1.8L' },
@@ -7352,7 +7352,6 @@ const EVENTOS = {
     { t: 2.9,   fn: () => c18eTabShow('c18jTit') },                     // fim de "agora": "Oxiácidos"
     { t: 17.16, fn: () => { c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // "número de oxigênios": frame + "Nº de Oxigênio"
     { t: 18.8,  fn: () => c18eTabShow('c18jH') },                       // "subtrai": "− Nº H(ionizáveis)"
-    { t: 24.95, fn: () => toqueNoMeio(25.3) },                          // silêncio depois de "é só isso mesmo": espera o toque na tela
     { t: 26.72, fn: () => c18eTabShow('c18jV1') },                      // "três ou dois": = 2 ou 3
     { t: 28.96, fn: () => c18eTabShow('c18jForte') },                   // "forte"
     { t: 31.12, fn: () => c18eTabShow('c18jV2') },                      // "um": = 1
