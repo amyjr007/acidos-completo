@@ -1941,6 +1941,7 @@
   #cena18 #c18jFrameb .c18j-slot .num { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
   #cena18 #c18jFrameb .c18j-slot .num.fixo { position: static; }   /* (v1.424) o termo saiu: o número ocupa o lugar e o retângulo encolhe */
   #cena18 #c18jFrameb { overflow: hidden; }
+  #cena18 #c18jFrameb.fora { opacity: 0 !important; animation: none; transition: opacity .5s ease; }   /* (v1.426) sai em fade quando ele acerta */
   #cena18 .c18j-frame sub { font-size: .56em; }
   #cena18 .c18j-frame .off { display: none; }              /* termo substituído sai do layout */
   #cena18 .c18j-frame .num { color: #ffd21e; }             /* números da conta (4 − 2 = 2) */
@@ -2736,7 +2737,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.425.0</div>
+<div id="versao">v1.426.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7400,7 +7401,7 @@ const EVENTOS = {
   ]),
   'dialogo1.8L':  () => rodarStory([   // (v1.415) regravado (v2); o "Forte, isso mesmo. Parabéns!" foi pro 1.8KR (só no acerto)
     { t: 0.4,   fn: () => c18ExReset('c18kRot1', 'c18kForm1', ['c18kH2', 'c18kO4']) },   // "Agora": Ex1 some; frame volta ao original
-    { t: 2.8,   fn: () => { c18eTabShow('c18kRot2'); c18eTabShow('c18kForm2'); } },   // "fosfórico": Ex2: H3PO4
+    { t: 2.8,   fn: () => { c18eTabShow('c18kRot2'); c18eTabShow('c18kForm2'); c18eTabShow('c18jFrameb'); } },   // (v1.426) o retângulo da conta volta com o exemplo   // "fosfórico": Ex2: H3PO4
     { t: 4.8,   fn: () => $id('c18kO4b').classList.add('grande') },   // "quatro oxigênios": cresce o O4
     { t: 6.32,  fn: () => { $id('c18kO4b').classList.remove('grande'); $id('c18kH3').classList.add('grande'); } },   // "três hidrogênios": o O4 volta e cresce o H3
     { t: 9.32,  fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '4'); } },   // "quatro…": na cópia, Nº de Oxigênio -> 4
@@ -7412,7 +7413,7 @@ const EVENTOS = {
   ]),
   'dialogo1.8M':  () => rodarStory([   // (v1.415) regravado (v2); o "É isso mesmo!" foi pro 1.8LR (só no acerto)
     { t: 0.4,   fn: () => c18ExReset('c18kRot2', 'c18kForm2', ['c18kH3', 'c18kO4b']) },   // "Agora": some tudo da fórmula pra baixo (Ex2 + números; frame volta ao original)
-    { t: 2.96,  fn: () => { c18eTabShow('c18kRot3'); c18eTabShow('c18kForm3'); } },   // "hipocloroso": Ex3: HClO
+    { t: 2.96,  fn: () => { c18eTabShow('c18kRot3'); c18eTabShow('c18kForm3'); c18eTabShow('c18jFrameb'); } },   // (v1.426) o retângulo da conta volta com o exemplo   // "hipocloroso": Ex3: HClO
     { t: 5.92,  fn: () => $id('c18kOm').classList.add('grande') },   // "um oxigênio": cresce o O
     { t: 7.2,   fn: () => { $id('c18kOm').classList.remove('grande'); $id('c18kHm').classList.add('grande'); } },   // "um hidrogênio": o O volta e cresce o H
     { t: 10.08, fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '1'); } },   // "um…": na cópia, Nº de Oxigênio -> 1
@@ -7879,6 +7880,11 @@ let c18ExAtual = 'K';
 // No 1º erro toca a dica (ensina, sem dar a resposta); no 2º, só o som de erro. Só passa pro próximo exemplo no acerto.
 const c18ExErros = {};
 let c18ExDicaT = 0;
+function c18jFramebSai() {
+  const f = $id('c18jFrameb'); if (!f || !f.classList.contains('show')) return;
+  f.classList.add('fora');
+  setTimeout(() => { f.classList.remove('show', 'fora'); f.style.width = ''; }, 520);
+}
 function c18ExOpcoesReset() { $id('c18kOpcoes').querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('errado'); }); }
 function c18ExResponder(op) {
   cortarAudiosQuiz(); clearTimeout(c18ExDicaT);
@@ -7893,6 +7899,7 @@ function c18ExResponder(op) {
     return;
   }
   $id('c18kOpcoes').classList.remove('show');
+  c18jFramebSai();   // (v1.426) acertou: o retângulo da conta sai junto (volta com o exemplo seguinte)
   if (op === cfg.certa) {         // acertou: applause + confetes + funfare -> faixa de acerto
     festaConfete();
     tocar18(qmApplause);
