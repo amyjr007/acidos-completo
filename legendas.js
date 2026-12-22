@@ -1109,24 +1109,45 @@ var LEGENDAS = {
     [5.5, 8.48, "O NOX do fósforo calculado é mais 5."],
     [8.48, 10.98, "Esse NOX é alto ou baixo?"]
   ],
+  "dialogo2A_v2": [
+    [0, 3.84, "Muito bem, agora vamos usar a tabela pra dar nome ao ácido."],
+    [4.79, 9.84, "O NOX do fósforo é mais 5. Esse NOX é alto ou baixo?"]
+  ],
   "dialogo2AR": [
     [0.0, 4.52, "Certo, se é alto pela tabela, a terminação é ICO."]
+  ],
+  "dialogo2AR_v2": [
+    [0, 4.48, "Certo! Se é alto, pela tabela, a terminação é ICO."]
   ],
   "dialogo2AW": [
     [0.0, 1.86, "Calma, olhe para a tabela."],
     [1.86, 5.1, "De mais 5 em diante, o NOX é considerado alto."],
     [5.1, 7.72, "E se é alto, a terminação é ícone, não é?"]
   ],
+  "dialogo2AW_v2": [
+    [0, 5.52, "Calma, olhe a tabela: de mais 5 em diante, o NOX é considerado alto."],
+    [5.64, 8.8, "E, se é alto, a terminação é ICO, não é?"]
+  ],
   "dialogo2B": [
     [0.0, 3.1, "Além de alto, é o maior NOX possível?"]
   ],
+  "dialogo2B_v2": [
+    [0, 3.6, "E, além de alto, é o maior NOX possível?"]
+  ],
   "dialogo2BR": [
     [0.0, 5.08, "Perfeito! E se não é o maior NOX possível, então não tem prefixo."]
+  ],
+  "dialogo2BR_v2": [
+    [0, 4.88, "Perfeito! Se não é o maior NOX possível, não tem prefixo!"]
   ],
   "dialogo2BW": [
     [0.0, 1.9, "Não, olha direito!"],
     [1.9, 7.0, "O NOX do fósforo é mais 5 e o maior NOX é mais 7."],
     [7.0, 9.56, "Logo, não tem o prefixo hiper."]
+  ],
+  "dialogo2BW_v2": [
+    [0, 6.32, "Não, olha direito: o NOX do fósforo é mais 5, e o maior é mais 7."],
+    [6.44, 8.32, "Então não tem o prefixo HIPER."]
   ],
   "dialogo2C": [
     [0.0, 5.0, "Então, pronto! Pela tabela, descobrimos que não tem prefixos ipo nem hiper,"],
@@ -1134,6 +1155,13 @@ var LEGENDAS = {
     [7.94, 15.42, "Agora o nome é ácido fósforo icu."],
     [15.42, 18.22, "Fosfórico. Ácido fosfórico."],
     [18.22, 21.66, "É isso! Está aí mais um nome de oxiácido."]
+  ],
+  "dialogo2C_v2": [
+    [0, 3.84, "Então pronto! Pela tabela, descobrimos que não tem prefixo,"],
+    [3.92, 7.2, "nem HIPO nem HIPER, e a terminação é ICO."],
+    [7.98, 15.52, "Agora, o nome… ééééé… ácido… fósforo… ico… fosfórico!"],
+    [15.84, 17.04, "Ácido fosfórico!"],
+    [17.52, 20.48, "É isso! Tá aí mais um nome de oxiácido."]
   ],
   "dialogo2R": [
     [0.0, 2.42, "Exatamente! Pronto!"],
