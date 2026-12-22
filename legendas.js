@@ -216,6 +216,30 @@ var LEGENDAS = {
   "dialogo1.6W_v3": [
     [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
   ],
+  "quiz4-3E": [
+    [0.0, 2.16, "Hmm, não é bem isso."],
+    [2.48, 7.28, "Lembra o que acontece com um ácido quando ele ioniza na água… Tenta de novo."]
+  ],
+  "quiz4-4E": [
+    [0.0, 5.92, "Quase! Lembra: quanto mais íons H⁺ na solução, mais forte é o ácido."],
+    [6.32, 8.96, "Começa pelo mais fraco e tenta de novo."]
+  ],
+  "quiz4-5E": [
+    [0.0, 5.6, "Calma. Um ácido fraco produz poucos íons, e aí passa pouca corrente elétrica."],
+    [6.08, 8.8, "Olha o brilho das lâmpadas e tenta de novo."]
+  ],
+  "quiz4-6E": [
+    [0.0, 2.96, "Calma. Lembra da lista dos hidrácidos:"],
+    [3.0, 8.64, "quais eram os fortes, qual era o moderado e quais eram os fracos? Tenta de novo."]
+  ],
+  "quiz4-7E": [
+    [0.0, 6.44, "Usa o macete dos oxiácidos: número de oxigênios menos número de hidrogênios ionizáveis."],
+    [6.64, 8.8, "Faz a conta e tenta de novo."]
+  ],
+  "quiz4-8E": [
+    [0.0, 4.64, "Faz a conta de novo: oxigênios menos hidrogênios ionizáveis."],
+    [5.12, 9.76, "Depois, vê na tabela o que esse resultado quer dizer. Tenta de novo."]
+  ],
   "quiz4-2Ea": [
     [0.0, 5.84, "Quase! Conta quantos hidrogênios ionizáveis tem na fórmula. Tenta de novo."]
   ],
