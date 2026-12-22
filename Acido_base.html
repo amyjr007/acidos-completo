@@ -2725,7 +2725,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.417.0</div>
+<div id="versao">v1.418.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7355,8 +7355,8 @@ const EVENTOS = {
     { t: 47.68, fn: () => ['c18iN5', 'c18iN6', 'c18iN7', 'c18iN8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
   ]),
   'dialogo1.8J':  () => rodarStory([   // (v1.413) regravado (v5): HₐXO_b com o a e o b em destaque, a regra "b − a" e a exceção do H₂CO₃; termina com "Toque na tela"
-    { t: 0.0,   fn: c18jPreparar },                                     // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
-    { t: 1.32,  fn: () => { c18iSome(); c18eTabShow('c18jTit'); irParaCamera(CAM_8J, true, 1800); } },   // "ókissiácidos": a lista dos hidrácidos sai, "Oxiácidos" já está na parede e a câmera vira pra ela
+    { t: 0.0,   fn: () => { c18jPreparar(); c18jTitParede(true); } },   // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; (v1.418) "Oxiácidos" já fica chapado na parede escura
+    { t: 1.32,  fn: () => { c18iSome(); irParaCamera(CAM_8J, true, 1800); } },   // "ókissiácidos": a lista dos hidrácidos sai, "Oxiácidos" já está na parede e a câmera vira pra ela
     { t: 15.68, fn: () => c18eTabShow('c18jGeral') },                   // "essa fórmula aqui": HₐXO_b em amarelo
     { t: 17.2,  fn: () => c18jGrande('c18jGa') },                       // "a": aumenta o a
     { t: 19.92, fn: () => c18jGrande('c18jGb') },                       // "bê": o a volta e o b aumenta…
@@ -7781,6 +7781,52 @@ function c18jPreparar() {
 // ---- 1.8K: substituições no frame da regra + quiz do exemplo ----
 function c18jSome(id) { const e = $id(id); if (!e) return; e.classList.remove('show'); setTimeout(() => e.classList.add('off'), 620); }   // termo sai em fade e colapsa
 function c18jNum(id, txt) { const e = $id(id); if (!e) return; if (txt != null) e.innerHTML = txt; e.classList.remove('off'); e.classList.add('show'); }   // número entra no lugar
+// (v1.418) "Oxiácidos" chapado na parede escura: um plano 3D no mesmo lugar e tamanho do título da tela vistos da
+// câmera do 1.8J (CAM_8J). Ele já está lá quando a câmera vira; o título da tela (#c18jTit) não aparece.
+let tit8J = null, tit8JTela = '';
+function c18jTitParede(on) {
+  if (!on) { if (tit8J) tit8J.visible = false; return; }
+  const el = $id('c18jTit'); if (!el) return;
+  const tela = innerWidth + 'x' + innerHeight;
+  if (tit8J && tit8JTela === tela) { tit8J.visible = true; return; }
+  tit8JTela = tela;
+  const P = CAM_8J, cam = camera.clone();
+  const dx = Math.sin(P.phi) * Math.sin(P.theta), dy = Math.cos(P.phi), dz = Math.sin(P.phi) * Math.cos(P.theta);
+  cam.position.set(P.target[0] + P.dist * dx, P.target[1] + P.dist * dy, P.target[2] + P.dist * dz);
+  cam.lookAt(P.target[0], P.target[1], P.target[2]); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const rg = document.createRange(); rg.selectNodeContents(el); const R = rg.getBoundingClientRect();   // a caixa do texto (existe mesmo com opacity 0)
+  const C = renderer.domElement.getBoundingClientRect();
+  const ndc = (x, y) => new THREE.Vector2((x - C.left) / C.width * 2 - 1, -((y - C.top) / C.height) * 2 + 1);
+  const rc = new THREE.Raycaster(); rc.setFromCamera(ndc(R.left + R.width / 2, R.top + R.height / 2), cam);
+  const visivel = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const hit = rc.intersectObjects(scene.children, true).find(h => h.face && h.object !== tit8J && !h.object.isSprite && visivel(h.object));
+  if (!hit) return;
+  const nrm = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+  if (nrm.dot(rc.ray.direction) > 0) nrm.negate();
+  const dirCam = new THREE.Vector3(); cam.getWorldDirection(dirCam);
+  const prof = hit.point.clone().sub(cam.position).dot(dirCam);
+  const upp = 2 * prof * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / C.height;   // unidades do mundo por px de tela
+  const cs = getComputedStyle(el), fpx = parseFloat(cs.fontSize), K = 4;
+  const fonte = (cs.fontWeight || '800') + ' ' + (fpx * K) + 'px ' + cs.fontFamily;
+  const cv = document.createElement('canvas'), c = cv.getContext('2d');
+  c.font = fonte; const m = c.measureText(el.textContent);
+  cv.width = Math.ceil(R.width * K) + 8; cv.height = Math.ceil(R.height * K);
+  c.font = fonte; c.fillStyle = cs.color || '#ffd21e'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  const asc = m.fontBoundingBoxAscent || fpx * K * 0.9, desc = m.fontBoundingBoxDescent || fpx * K * 0.25;
+  c.fillText(el.textContent, cv.width / 2, (cv.height - (asc + desc)) / 2 + asc);
+  if (!tit8J) {
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false });
+    tit8J = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); tit8J.renderOrder = 2; scene.add(tit8J);
+    addEventListener('resize', () => { if (tit8J.visible) c18jTitParede(true); });   // girou o aparelho: refaz no tamanho certo
+  }
+  if (tit8J.material.map) tit8J.material.map.dispose();
+  const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
+  tit8J.material.map = tex; tit8J.material.needsUpdate = true;
+  tit8J.scale.set(cv.width / K * upp, cv.height / K * upp, 1);
+  tit8J.position.copy(hit.point).addScaledVector(nrm, 0.03);
+  tit8J.lookAt(hit.point.clone().add(nrm));
+  tit8J.visible = true;
+}
 function c18jGrande(id) { ['c18jGa', 'c18jGb'].forEach(k => { const e = $id(k); if (e) e.classList.toggle('grande', k === id); }); }   // (v1.413) só uma letra da fórmula geral aumentada por vez (null = nenhuma)
 function c18jFade(id) { const e = $id(id); if (e) e.classList.remove('show'); }   // termo do slot só some em fade (mantém a largura; o número entra por cima, na mesma posição)
 // reset entre exemplos: a fórmula do exemplo (rot/form) some, destaques desfeitos e o frame VOLTA à fórmula original
@@ -12323,6 +12369,7 @@ function c18Pronto() {
 }
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {
+  if (typeof c18jTitParede === 'function') c18jTitParede(false);   // (v1.418) o "Oxiácidos" da parede sai
   if (typeof c18dRotulos === 'function') { c18dRotulos(false); c18dLupasPar(false); }
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
