@@ -980,6 +980,18 @@ var LEGENDAS = {
     [30.76, 34.9, "Tá, vamos lá. Vamos começar com esse exemplo aqui, o HCl,"],
     [34.9, 35.5, "ó."]
   ],
+  "dialogo1.9G_v3": [
+    [0.0, 3.6, "Pra calcular o NOX do elemento central, que aqui é o cloro,"],
+    [3.64, 8.56, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
+    [8.6, 10.32, "o hidrogênio e o oxigênio."],
+    [10.88, 12.72, "Agora vem a parte importante:"],
+    [13.35, 17.92, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
+    [18.16, 19.56, "Guarde essa informação."],
+    [20.0, 23.12, "Já o hidrogênio aqui na frente é sempre +1."],
+    [23.74, 26.8, "Pronto! Agora dá pra calcular o NOX do cloro,"],
+    [26.88, 30.96, "porque a soma dos NOX numa molécula é sempre zero!"],
+    [31.31, 36.56, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
+  ],
   "dialogo1.9G": [
     [0.0, 3.78, "Para calcular o NOX do elemento central, que aqui é o cloro,"],
     [3.78, 8.38, "precisamos da carga total dos extremos aqui, que nos óxiaácidos são sempre os"],
@@ -2079,18 +2091,6 @@ var LEGENDAS = {
     [1.52, 4.16, "A água pura não acende a lâmpada."],
     [4.16, 8.4, "Isso acontece porque ela não tem íons que o aparelho consiga detectar."],
     [8.4, 11.32, "Sem íons, sem condutibilidade."]
-  ],
-  "dialogo1.9G_v2": [
-    [0.0, 3.64, "Pra calcular o nox do elemento central, que aqui é o cloro,"],
-    [3.64, 8.52, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
-    [8.52, 10.8, "o hidrogênio e o oxigênio."],
-    [10.8, 15.88, "Agora vem a parte importante: O nox do oxigênio nos ácidos é,"],
-    [15.88, 18.24, "via de regra, menos dois."],
-    [18.24, 20.04, "Guarde essa informação."],
-    [20.08, 23.76, "Já o hidrogênio aqui na frente é sempre mais um."],
-    [23.76, 29.84, "Pronto! Agora dá pra calcular o nox do cloro, porque a soma dos nox numa molécula é"],
-    [29.84, 32.24, "sempre zero! Então…"],
-    [32.24, 37.24, "que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
   ],
   "dialogo1.9GR_v2": [
     [0.0, 5.4, "Exatamente! Pronto, você calculou o nox do cloro: mais um!"]

@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.443.0</div>
+<div id="versao">v1.444.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6629,7 +6629,7 @@ const FAIXAS = [
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
   { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v3.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
-  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
+  { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v3.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR.mp3', titulo: 'Diálogo 1.9G (acerto)' },
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW.mp3', titulo: 'Diálogo 1.9G (erro)' },
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox' },
@@ -7495,19 +7495,19 @@ const EVENTOS = {
   ]),
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
-    { t: 1.0,  fn: () => atPulsa3('c19gCl') },                      // 3 pulsadas no Cl (~2s)
-    { t: 4.0,  fn: () => cgMostrar('cgTotal') },                    // "Carga total" (letras pequenas)
-    { t: 9.0,  fn: () => atBig('c19gH', true) },                    // aumenta o H
-    { t: 10.0, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // diminui o H e aumenta o O
-    { t: 11.0, fn: () => atBig('c19gO', false) },                   // o O volta ao normal
-    { t: 15.0, fn: () => atBig('c19gO', true) },                    // aumenta o O de novo
-    { t: 17.0, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // -2 (acima do O) + O normal; "Carga total" e os nox ficam amarelos
-    { t: 20.7, fn: () => atBig('c19gH', true) },                    // aumenta o H
-    { t: 22.6, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // +1 (acima do H) + H normal
-    { t: 25.0, fn: () => atBig('c19gCl', true) },                   // aumenta o Cl
-    { t: 26.0, fn: () => atBig('c19gCl', false) },                  // Cl normal
-    { t: 30.0, fn: () => cgMostrar('cgEq') },                       // = 0
-    { t: 34.0, fn: () => cgMostrar('cgCl') },                       // "x" (amarelo) acima do Cl
+    { t: 0.8,  fn: () => atPulsa3('c19gCl') },                      // (v1.444 dialogo1.9G_v3) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
+    { t: 4.4,  fn: () => cgMostrar('cgTotal') },                    // "os elementos das pontas" -> "Carga total" (letras pequenas)
+    { t: 8.72, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
+    { t: 9.72, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
+    { t: 10.4, fn: () => atBig('c19gO', false) },                   // fim de "oxigênio." -> o O volta ao normal
+    { t: 13.96, fn: () => atBig('c19gO', true) },                   // "O nox do oxigênio" -> aumenta o O de novo
+    { t: 16.88, fn: () => { cgMostrar('cgO'); atBig('c19gO', false); $id('c19gCarga').classList.add('amarelo'); } },   // "menos dois" -> -2 (acima do O) + O normal; "Carga total" e os nox ficam amarelos
+    { t: 20.24, fn: () => atBig('c19gH', true) },                   // "Já o hidrogênio" -> aumenta o H
+    { t: 22.56, fn: () => { cgMostrar('cgH'); atBig('c19gH', false); } },   // "mais um" -> +1 (acima do H) + H normal
+    { t: 26.4, fn: () => atBig('c19gCl', true) },                   // "o nox do cloro" -> aumenta o Cl
+    { t: 27.4, fn: () => atBig('c19gCl', false) },                  // Cl normal
+    { t: 30.08, fn: () => cgMostrar('cgEq') },                      // "é sempre zero!" -> = 0
+    { t: 33.6, fn: () => cgMostrar('cgCl') },                       // "aqui em cima do cloro" -> "x" (amarelo) acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — comemoração já entra no responderCargaCl; aqui o recap das cargas
     { t: 1.0, fn: () => cgBig('cgH', true) },     // aumenta o +1 do H
@@ -13352,7 +13352,7 @@ function irParaNomenOxi() {
 }
 // [TEMPORÁRIO - dev] monta o HClO centralizado (estado do fim do 1.9F) na posição 1 e toca o 1.9G
 function montarCargaHClO() {
-  irParaCamera(CAM_1, false);
+  irParaCamera(CAM_8J, false);   // (v1.444) os oxiácidos agora ficam na parede escura (1.9E)
   const c = $id('c19cloro');
   if (c) {
     c.classList.add('show');
@@ -13406,7 +13406,7 @@ function irParaAplicaTabela() {
 }
 // navegação rápida "A nomenclatura do H3PO4": limpa a cena do HClO e toca o dialogo2 (H3PO4 entra pela esquerda)
 function irParaNomeH3PO4() {
-  irParaCamera(CAM_1, false);
+  irParaCamera(CAM_8J, false);   // (v1.444) os oxiácidos agora ficam na parede escura (1.9E)
   if (typeof esconderNomenH === 'function') esconderNomenH();
   if (typeof c19hReset === 'function') { c19hAtivo = false; c19hReset(); }
   const cloro = $id('c19cloro'); if (cloro) cloro.classList.remove('show');   // HClO não é o foco aqui
@@ -13416,7 +13416,7 @@ function irParaNomeH3PO4() {
 }
 // navegação rápida "A nomenclatura do HIO4": limpa a cena anterior e toca o dialogo3 (HIO4 entra pela esquerda)
 function irParaNomeHIO4() {
-  irParaCamera(CAM_1, false);
+  irParaCamera(CAM_8J, false);   // (v1.444) os oxiácidos agora ficam na parede escura (1.9E)
   if (typeof esconderNomenH === 'function') esconderNomenH();
   if (typeof c19hReset === 'function') { c19hAtivo = false; c19hReset(); }
   const cloro = $id('c19cloro'); if (cloro) cloro.classList.remove('show');
@@ -13428,7 +13428,7 @@ function irParaNomeHIO4() {
 }
 // [PROVISÓRIO - dev] "Nome do HIO4": reconstrói o fim do 3A (HIO4 + "+7" + "ico") e vai direto pro dialogo3B
 function irParaNomeHIO4B() {
-  irParaCamera(CAM_1, false);
+  irParaCamera(CAM_8J, false);   // (v1.444) os oxiácidos agora ficam na parede escura (1.9E)
   if (typeof esconderNomenH === 'function') esconderNomenH();
   if (typeof c19hReset === 'function') { c19hAtivo = false; c19hReset(); }
   const cloro = $id('c19cloro'); if (cloro) cloro.classList.remove('show');
