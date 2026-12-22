@@ -2745,7 +2745,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.442.0</div>
+<div id="versao">v1.443.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7478,7 +7478,7 @@ const EVENTOS = {
     { t: 21.9, fn: () => toqueNoMeio(22.31) },         // (v1.441) silêncio entre "É isso!" e "Tá, agora vamos ver a regra pros oxiácidos": "Toque na tela"; o toque continua a fala
   ]),
   'dialogo1.9E':  () => rodarStory([
-    { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_1, true, 2600); } },   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1
+    { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_8J, true, 2600); } },   // (v1.443) a câmera vai pra parede escura (antes: posição 1)   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1
     { t: 18.24, fn: () => $id('c19cloro').classList.add('show') },  // (v1.442 dialogo1.9E_v3) "cloro" -> "Oxiácidos do cloro" (amarelo) + HClO/HClO2/HClO3/HClO4 em fade in
     { t: 19.9, fn: () => pausarAudio(1000) },                       // depois de "por exemplo.": pausa de 1 s
     { t: 20.16, fn: () => c19clGrande(0) },                         // "Repare" -> destaca o Cl do HClO
