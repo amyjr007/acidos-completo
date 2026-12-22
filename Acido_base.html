@@ -1907,7 +1907,12 @@
   /* (v1.412) a fórmula geral HₐXO_b, centralizada e em amarelo */
   #cena18 #c18jLista .c18j-geral { color: #ffd21e; font-family: "Cambria Math", Georgia, serif; font-size: 1.6em; text-align: center; margin: .15em 0 .1em; opacity: 0; transition: opacity .6s ease; }
   #cena18 #c18jLista .c18j-geral.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  #cena18 #c18jLista .c18j-geral sub { font-size: .56em; }
+  #cena18 #c18jLista .c18j-geral sub { font-size: .56em; display: inline-block; transition: transform .35s ease; transform-origin: 50% 30%; }
+  #cena18 #c18jLista .c18j-geral sub.grande { transform: scale(1.9); }   /* (v1.413) o "a" ou o "b" em destaque (um de cada vez) */
+  /* (v1.413) a exceção do H₂CO₃: a fórmula e o α ao lado */
+  #cena18 #c18jLista .c18j-carb { display: flex; align-items: baseline; justify-content: center; gap: .6em; margin-top: .45em; }
+  #cena18 #c18jLista .c18j-carb sub { font-size: .6em; }
+  #cena18 #c18jLista .c18j-alfa { color: #ffd21e; white-space: nowrap; }
   /* 1.8J: Forte/Moderado/Fraco em 2 colunas — palavras alinhadas à esquerda e os "= …" na mesma coluna */
   #cena18 #c18jLista .c18j-forcas { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: .5em; row-gap: .16em; text-align: left; }
   #cena18 #c18jLista .c18j-forcas span { white-space: nowrap; }
@@ -2718,7 +2723,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.412.0</div>
+<div id="versao">v1.413.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3112,13 +3117,14 @@
   <!-- 1.8J: regra dos oxiácidos (entra no lugar dos hidrácidos) -->
   <div class="c18i-lista" id="c18jLista">
     <div class="c18i-tit" id="c18jTit">Oxiácidos</div>
-    <div class="c18j-geral" id="c18jGeral">H<sub><i>a</i></sub>XO<sub><i>b</i></sub></div>   <!-- (v1.412) a fórmula geral, em amarelo -->
+    <div class="c18j-geral" id="c18jGeral">H<sub id="c18jGa"><i>a</i></sub>XO<sub id="c18jGb"><i>b</i></sub></div>   <!-- (v1.412) a fórmula geral, em amarelo; (v1.413) o a e o b aumentam -->
     <div class="c18j-frame" id="c18jFrame"><span id="c18jOx"><i>b</i></span><span id="c18jH">&minus; <i>a</i></span></div>
     <div class="c18j-forcas">
       <span id="c18jForte">Forte</span><span class="v" id="c18jV1">= 2 ou 3</span>
       <span id="c18jMod">Moderado</span><span class="v" id="c18jV2">= 1</span>
       <span id="c18jFraco">Fraco</span><span class="v" id="c18jV3">= 0</span>
     </div>
+    <div class="c18j-carb"><span id="c18jCarbF">H<sub>2</sub>CO<sub>3</sub></span><span class="c18j-alfa" id="c18jCarbA">&#945; = 0,18%</span></div>   <!-- (v1.413) a exceção do ácido carbônico -->
   </div>
   <!-- 1.8K/1.8L: exemplos aplicando a regra dos oxiácidos (embaixo, lado esquerdo) -->
   <div class="c18k-ex">
@@ -6585,7 +6591,7 @@ const FAIXAS = [
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H_v3.mp3',  titulo: 'Diálogo 1.8H', toque: true },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
-  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v4.mp3',  titulo: 'Diálogo 1.8J', toque: true },
+  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v5.mp3',  titulo: 'Diálogo 1.8J', toque: true },
   { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
   { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
@@ -7346,21 +7352,27 @@ const EVENTOS = {
     { t: 43.12, fn: () => c18eTabShow('c18iFracos') },   // "fracos"
     { t: 47.68, fn: () => ['c18iN5', 'c18iN6', 'c18iN7', 'c18iN8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
   ]),
-  'dialogo1.8J':  () => rodarStory([   // (v1.412) regravado (v4): fórmula geral HₐXO_b e a regra "b − a"; termina com "Toque na tela"
+  'dialogo1.8J':  () => rodarStory([   // (v1.413) regravado (v5): HₐXO_b com o a e o b em destaque, a regra "b − a" e a exceção do H₂CO₃; termina com "Toque na tela"
     { t: 0.0,   fn: c18jPreparar },                                     // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
-    { t: 0.64,  fn: () => { c18iSome(); irParaCamera(CAM_8J, true, 1800); } },   // "vamos": a lista dos hidrácidos sai e a câmera vai pra parede escura
-    { t: 2.16,  fn: () => c18eTabShow('c18jTit') },                     // "agora": "Oxiácidos"
-    { t: 15.44, fn: () => c18eTabShow('c18jGeral') },                   // "essa fórmula geral": HₐXO_b em amarelo
-    { t: 23.36, fn: () => { c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // "subtrair bê": frame + "b"
-    { t: 24.32, fn: () => c18eTabShow('c18jH') },                       // "menos á": "− a"
+    { t: 1.32,  fn: () => { c18iSome(); c18eTabShow('c18jTit'); irParaCamera(CAM_8J, true, 1800); } },   // "ókissiácidos": a lista dos hidrácidos sai, "Oxiácidos" já está na parede e a câmera vira pra ela
+    { t: 15.68, fn: () => c18eTabShow('c18jGeral') },                   // "essa fórmula aqui": HₐXO_b em amarelo
+    { t: 17.2,  fn: () => c18jGrande('c18jGa') },                       // "a": aumenta o a
+    { t: 19.92, fn: () => c18jGrande('c18jGb') },                       // "bê": o a volta e o b aumenta…
+    { t: 20.92, fn: () => c18jGrande(null) },                           // …por 1 s
+    { t: 23.92, fn: () => { c18jGrande('c18jGb'); c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // "subtrair bê": aumenta o b da fórmula + frame "b"
+    { t: 24.56, fn: () => { c18jGrande('c18jGa'); c18eTabShow('c18jH'); } },   // "menos á": o b volta, o a aumenta + "− a"…
+    { t: 25.56, fn: () => c18jGrande(null) },                           // …por 1 s
     { t: 28.32, fn: () => c18eTabShow('c18jV1') },                      // "três ou dois": = 2 ou 3
-    { t: 30.48, fn: () => c18eTabShow('c18jForte') },                   // "forte"
+    { t: 30.32, fn: () => c18eTabShow('c18jForte') },                   // "forte"
     { t: 31.92, fn: () => c18eTabShow('c18jV2') },                      // "um": = 1
-    { t: 33.12, fn: () => c18eTabShow('c18jMod') },                     // "moderado"
-    { t: 34.88, fn: () => c18eTabShow('c18jV3') },                      // "zero": = 0
-    { t: 36.12, fn: () => c18eTabShow('c18jFraco') },                   // "fraco" (no fim: "Toque na tela" → 1.8K)
+    { t: 33.04, fn: () => c18eTabShow('c18jMod') },                     // "moderado"
+    { t: 34.96, fn: () => c18eTabShow('c18jV3') },                      // "zero": = 0
+    { t: 36.0,  fn: () => c18eTabShow('c18jFraco') },                   // "fraco"
+    { t: 40.32, fn: () => c18eTabShow('c18jCarbF') },                   // "carbônico": H₂CO₃
+    { t: 48.16, fn: () => c18eTabShow('c18jCarbA') },                   // "grau de ionização aqui": α = 0,18% (no fim: "Toque na tela" → 1.8K)
   ]),
   'dialogo1.8K':  () => rodarStory([
+    { t: 0.0,  fn: () => ['c18jCarbF', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
     { t: 1.0,  fn: () => c18eTabShow('c18kRot1') },     // "Ex:" embaixo, à esquerda
     { t: 2.2,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
     { t: 5.7,  fn: () => $id('c18kO4').classList.add('grande') },   // cresce o O4
@@ -7759,6 +7771,7 @@ function c18jPreparar() {
 // ---- 1.8K: substituições no frame da regra + quiz do exemplo ----
 function c18jSome(id) { const e = $id(id); if (!e) return; e.classList.remove('show'); setTimeout(() => e.classList.add('off'), 620); }   // termo sai em fade e colapsa
 function c18jNum(id, txt) { const e = $id(id); if (!e) return; if (txt != null) e.innerHTML = txt; e.classList.remove('off'); e.classList.add('show'); }   // número entra no lugar
+function c18jGrande(id) { ['c18jGa', 'c18jGb'].forEach(k => { const e = $id(k); if (e) e.classList.toggle('grande', k === id); }); }   // (v1.413) só uma letra da fórmula geral aumentada por vez (null = nenhuma)
 function c18jFade(id) { const e = $id(id); if (e) e.classList.remove('show'); }   // termo do slot só some em fade (mantém a largura; o número entra por cima, na mesma posição)
 // reset entre exemplos: a fórmula do exemplo (rot/form) some, destaques desfeitos e o frame VOLTA à fórmula original
 function c18ExReset(rotId, formId, growIds) {
@@ -12307,6 +12320,7 @@ function c18LimparTextos() {
   ['c18kRot1', 'c18kForm1', 'c18kRot2', 'c18kForm2', 'c18kRot3', 'c18kForm3'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });   // exemplos (1.8K/L/M)
   ['c18kH2', 'c18kO4', 'c18kH3', 'c18kO4b', 'c18kHm', 'c18kOm'].forEach(id => { const e = $id(id); if (e) e.classList.remove('grande'); });
   const vv = $id('c18jV1'); if (vv) vv.classList.remove('maior');
+  if (typeof c18jGrande === 'function') c18jGrande(null);
   const ko = $id('c18kOpcoes'); if (ko) ko.classList.remove('show');
   if (typeof tutorHand !== 'undefined' && tutorHand) tutorHand.classList.remove('show', 'tap', 'tapLoop');   // some o dedinho do 1.8C
 }

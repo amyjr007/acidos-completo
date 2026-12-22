@@ -1950,16 +1950,19 @@ var LEGENDAS = {
   "dialogo1.8I1_v2": [
     [0.0, 3.48, "É isso. Vamos pros oxiácidos agora!"]
   ],
-  "dialogo1.8J_v4": [
-    [0.0, 2.96, "Tá, vamos pros oxiácidos agora."],
-    [3.04, 7.92, "Nos livros didáticos tem um macete bem legal pra estimar a força desses ácidos."],
-    [7.97, 11.54, "Pra isso, a gente só precisa da fórmula química deles."],
-    [12.6, 16.8, "De forma geral, os oxiácidos têm essa fórmula geral:"],
-    [16.88, 22.03, "onde “a” é o total de hidrogênios do ácido e “b” o total de oxigênios."],
-    [22.72, 26.56, "Aí basta subtrair “b – a” e analisar essa diferença."],
-    [27.12, 30.96, "Se essa diferença der 3 ou 2, o ácido é forte."],
-    [31.44, 33.76, "Se der 1, o ácido é moderado."],
-    [34.16, 36.72, "E, se der zero, o ácido é fraco!"]
+  "dialogo1.8J_v5": [
+    [0.0, 2.8, "Tá, vamos pros oxiácidos agora."],
+    [3.04, 7.72, "Nos livros didáticos tem um macete bem legal pra estimar a força desses ácidos."],
+    [7.92, 11.88, "Pra isso, a gente só precisa da fórmula química deles."],
+    [12.54, 16.0, "De forma geral, os oxiácidos têm essa fórmula aqui:"],
+    [16.8, 22.12, "onde “a” é o total de hidrogênios do ácido e “b” o total de oxigênios."],
+    [22.56, 26.72, "Aí basta subtrair “b – a” e analisar essa diferença."],
+    [27.12, 30.8, "Se essa diferença der 3 ou 2, o ácido é forte."],
+    [31.5, 33.68, "Se der 1, o ácido é moderado."],
+    [34.16, 36.48, "E, se der zero, o ácido é fraco!"],
+    [37.11, 41.12, "Só fica de olho numa exceção famosa: o ácido carbônico."],
+    [41.52, 45.76, "Pela conta, ele seria moderado, mas, na verdade, ele é fraco,"],
+    [45.88, 49.44, "conforme pode ser confirmado pelo seu grau de ionização aqui."]
   ],
   "dialogo1.8J_v2": [
     [0.0, 4.32, "Pros ókissiácidos, tem um macete bem legal pra prever a força:"],
