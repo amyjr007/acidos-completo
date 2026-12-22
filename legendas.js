@@ -1950,6 +1950,22 @@ var LEGENDAS = {
   "dialogo1.8I1_v2": [
     [0.0, 3.48, "É isso. Vamos pros oxiácidos agora!"]
   ],
+  "dialogo1.8J_v3": [
+    [0.0, 2.88, "Tá, vamos pros oxiácidos agora."],
+    [2.96, 7.0, "Nos livros didáticos tem um macete bem legal pra prever a força deles"],
+    [7.04, 11.55, "sem precisar olhar pro alfa ou testar a condutibilidade elétrica em laboratório:"],
+    [12.51, 14.16, "Basta olhar pra fórmula química!"],
+    [14.87, 18.64, "A lógica é a seguinte: a gente pega o número de oxigênios,"],
+    [18.8, 22.8, "subtrai o número de hidrogênios ionizáveis e analisa o resultado!"],
+    [23.2, 24.88, "Sim, é só isso mesmo."],
+    [25.44, 29.28, "Se essa subtração der 3 ou 2, o ácido é forte."],
+    [29.84, 33.32, "Se essa subtração der 1, o ácido é moderado."],
+    [33.6, 36.0, "E, se der zero, o ácido é fraco!"],
+    [36.62, 40.72, "Só fica de olho numa exceção famosa: o ácido carbônico."],
+    [40.76, 45.2, "Pela conta, ele seria moderado, mas, na verdade, ele é fraco."],
+    [45.24, 47.84, "Dá uma olhada aqui no grau de ionização dele."],
+    [47.92, 48.85, "Facinho, né?!"]
+  ],
   "dialogo1.8J_v2": [
     [0.0, 4.32, "Pros ókissiácidos, tem um macete bem legal pra prever a força:"],
     [4.32, 8.96, "basta pegar o número de oxigênios da fórmula e subtrair o número de hidrogênios"],

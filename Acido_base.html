@@ -1904,6 +1904,10 @@
   /* 1.8J (oxiácidos): mesma escala do 1.8I */
   #cena18 #c18jLista { font-size: clamp(19px, 5.4vw, 30px); gap: .16em; }
   #cena18 #c18jLista .c18i-tit { font-size: 1.3em; }
+  /* (v1.410) a exceção do H₂CO₃: o frasco e o α ao lado */
+  #cena18 #c18jLista .c18j-carb { display: flex; align-items: center; justify-content: center; gap: .5em; margin-top: .5em; }
+  #cena18 #c18jLista .c18j-carb .fr img { display: block; height: clamp(70px, min(14vh, 22vw), 160px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+  #cena18 #c18jLista .c18j-alfa { color: #ffd21e; font-size: 1.15em; white-space: nowrap; }
   /* 1.8J: Forte/Moderado/Fraco em 2 colunas — palavras alinhadas à esquerda e os "= …" na mesma coluna */
   #cena18 #c18jLista .c18j-forcas { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: .5em; row-gap: .16em; text-align: left; }
   #cena18 #c18jLista .c18j-forcas span { white-space: nowrap; }
@@ -2714,7 +2718,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.409.0</div>
+<div id="versao">v1.410.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3114,6 +3118,7 @@
       <span id="c18jMod">Moderado</span><span class="v" id="c18jV2">= 1</span>
       <span id="c18jFraco">Fraco</span><span class="v" id="c18jV3">= 0</span>
     </div>
+    <div class="c18j-carb"><span class="fr" id="c18jCarbFr"></span><span class="c18j-alfa" id="c18jCarbA">&#945; = 0,18%</span></div>
   </div>
   <!-- 1.8K/1.8L: exemplos aplicando a regra dos oxiácidos (embaixo, lado esquerdo) -->
   <div class="c18k-ex">
@@ -6580,7 +6585,7 @@ const FAIXAS = [
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H_v3.mp3',  titulo: 'Diálogo 1.8H', toque: true },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
-  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J.mp3',  titulo: 'Diálogo 1.8J' },
+  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v3.mp3',  titulo: 'Diálogo 1.8J' },
   { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
   { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
@@ -7341,19 +7346,25 @@ const EVENTOS = {
     { t: 43.12, fn: () => c18eTabShow('c18iFracos') },   // "fracos"
     { t: 47.68, fn: () => ['c18iN5', 'c18iN6', 'c18iN7', 'c18iN8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
   ]),
-  'dialogo1.8J':  () => rodarStory([
-    { t: 0.0,  fn: c18jPreparar },                                    // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
-    { t: 0.3,  fn: () => { c18iSome(); c18eTabShow('c18jTit'); } },   // some a lista dos hidrácidos; "Oxiácidos" entra no lugar
-    { t: 5.2,  fn: () => { c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // frame de destaque + "Nº de Oxigênio"
-    { t: 7.6,  fn: () => c18eTabShow('c18jH') },        // "− Nº H(ionizáveis)" na mesma linha (subtração)
-    { t: 14.2, fn: () => c18eTabShow('c18jV1') },       // = 2 ou 3
-    { t: 17.7, fn: () => c18eTabShow('c18jForte') },    // Forte
-    { t: 19.8, fn: () => c18eTabShow('c18jV2') },       // = 1
-    { t: 22.5, fn: () => c18eTabShow('c18jMod') },      // Moderado
-    { t: 25.0, fn: () => c18eTabShow('c18jV3') },       // = 0
-    { t: 28.0, fn: () => c18eTabShow('c18jFraco') },    // Fraco
+  'dialogo1.8J':  () => rodarStory([   // (v1.410) regravado: na parede escura da frente
+    { t: 0.0,   fn: c18jPreparar },                                     // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; no fluxo normal não faz nada
+    { t: 1.2,   fn: () => { c18iSome(); irParaCamera(CAM_QZ, true, 1800); } },   // "ókissiácidos": a lista dos hidrácidos sai e a câmera vira pra parede escura
+    { t: 2.9,   fn: () => c18eTabShow('c18jTit') },                     // fim de "agora": "Oxiácidos"
+    { t: 17.16, fn: () => { c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // "número de oxigênios": frame + "Nº de Oxigênio"
+    { t: 18.8,  fn: () => c18eTabShow('c18jH') },                       // "subtrai": "− Nº H(ionizáveis)"
+    { t: 24.95, fn: () => toqueNoMeio(25.3) },                          // silêncio depois de "é só isso mesmo": espera o toque na tela
+    { t: 26.72, fn: () => c18eTabShow('c18jV1') },                      // "três ou dois": = 2 ou 3
+    { t: 28.96, fn: () => c18eTabShow('c18jForte') },                   // "forte"
+    { t: 31.12, fn: () => c18eTabShow('c18jV2') },                      // "um": = 1
+    { t: 32.48, fn: () => c18eTabShow('c18jMod') },                     // "moderado"
+    { t: 34.4,  fn: () => c18eTabShow('c18jV3') },                      // "zero": = 0
+    { t: 35.6,  fn: () => c18eTabShow('c18jFraco') },                   // "fraco"
+    { t: 36.1,  fn: () => toqueNoMeio(36.45) },                         // silêncio depois de "é fraco!": espera o toque na tela
+    { t: 39.12, fn: () => { c18jCarbFoto(); c18eTabShow('c18jCarbFr'); } },   // "ácido carbônico": o frasco do H₂CO₃
+    { t: 46.16, fn: () => c18eTabShow('c18jCarbA') },                   // "grau de ionização": α = 0,18%
   ]),
   'dialogo1.8K':  () => rodarStory([
+    { t: 0.0,  fn: () => ['c18jCarbFr', 'c18jCarbA'].forEach(c18jFade) },   // (v1.410) o H₂CO₃ do 1.8J sai
     { t: 1.0,  fn: () => c18eTabShow('c18kRot1') },     // "Ex:" embaixo, à esquerda
     { t: 2.2,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
     { t: 5.7,  fn: () => $id('c18kO4').classList.add('grande') },   // cresce o O4
@@ -7712,6 +7723,7 @@ function c18iFotos() {
     const img = new Image(); img.alt = el.dataset.f; img.src = fotoFrasco(el.dataset.f, el.dataset.n, el.dataset.f === 'HBr' ? 0xf3e3b5 : 0xf4e6b0); el.appendChild(img);
   });
 }
+function c18jCarbFoto() { const el = $id('c18jCarbFr'); if (el && !el.firstChild) { const img = new Image(); img.alt = 'H2CO3'; img.src = fotoFrasco('H2CO3', 'ác. carbônico', 0xf2f2ee); el.appendChild(img); } }
 function c18iSome() { const li = $id('c18iLista'); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // lista dos hidrácidos sai em fade
 // Pulo direto pro 1.8I pelo sumário (item 19): reconstrói a cena como no fim do 1.8H — título + "c)" na tela,
 // nenhum resíduo 3D (aparelho, béqueres, H+, aparato), iluminação e câmera na posição 1 (vista padrão do lab).
@@ -8160,6 +8172,7 @@ $id('toqueTela').addEventListener('click', () => {
   if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; const p = player.play(); if (p && p.catch) p.catch(() => {}); return; }
   toqueEsconder();
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8I') { tocarFaixa(idxFaixa('dialogo1.8J')); return; }   // (v1.410) o 1.8J já começa com "vamos pros oxiácidos": pula o 1.8I1
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
 });
 player.addEventListener('ended', () => {
