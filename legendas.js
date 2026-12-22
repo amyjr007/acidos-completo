@@ -2,6 +2,18 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo4_v2": [
+    [0.00, 6.80, "Certo, amigos. Pra fechar, deixa eu te mostrar quem são os oxiácidos que são exceções à regra de nomenclatura."],
+    [7.35, 11.20, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
+    [11.32, 14.00, "é só colocar o nome direto, sem pensar muito."],
+    [14.56, 19.52, "Não terá prefixo, e a terminação sempre será ICO. São eles:"],
+  ],
+  "dialogo4.1": [
+    [0.00, 5.20, "Então, galera… chegamos ao fim do nosso aplicativo sobre ácidos inorgânicos!"],
+    [5.28, 7.56, "Espero muito que você tenha gostado."],
+    [8.14, 12.72, "Faça o último quiz aí pra ver o que você aprendeu sobre a nomenclatura dos ácidos,"],
+    [12.80, 17.04, "e a gente se vê na próxima aula audiovisual interativa. Valeu!"],
+  ],
   "quiz5-6": [
     [0.00, 6.00, "Aproveitando que você calculou o NOX do elemento central em alguns oxiácidos, vamos dar nome a eles?"],
     [6.32, 9.28, "Vou deixar o NOX que você já calculou pra te ajudar."],

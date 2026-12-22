@@ -1885,6 +1885,19 @@
   #cena17 .c17-pal + .c17-pal { transform-origin: 0 50%; }   /* cresce pra direita: não cobre o H */
   /* ---- Cena do dialogo1.8: força dos ácidos (subtítulo "c)") ---- */
   #cena18 { position: fixed; inset: 0; z-index: 43; pointer-events: none; }
+  /* (v1.471) dialogo4: exceções da nomenclatura */
+  #exc4 { position: fixed; inset: 0; z-index: 43; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); opacity: 0; transition: opacity .6s ease; }
+  #exc4.on { opacity: 1; }
+  #exc4Tit, #exc4Sub, .exc4-it { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  #exc4Tit.show, #exc4Sub.show, .exc4-it.show { opacity: 1; transform: none; }
+  #exc4Tit { font-weight: 800; color: #ffd21e; font-size: clamp(24px, 6.5vw, 44px); }
+  #exc4Sub { font-weight: 700; color: #f2fbe4; font-size: clamp(15px, 4.2vw, 24px); margin-top: 2px; }
+  #exc4Sub b, .exc4-it b { color: #ff5c93; }
+  #exc4Lista { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .exc4-it { display: flex; align-items: center; gap: 12px; }
+  .exc4-it img { height: clamp(90px, 17vh, 160px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+  .exc4-it span { font-weight: 800; color: #f2fbe4; font-size: clamp(20px, 5.6vw, 34px); white-space: nowrap; }
   #cena18 .c18-sub {
     position: absolute; top: 16%; left: 0; right: 0; text-align: center;
     font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.4vw, 25px);
@@ -2783,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.470.0</div>
+<div id="versao">v1.471.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2822,7 +2835,9 @@
 <button id="quizFBtn">Quiz</button>
 <button id="quiz3Btn">Quiz</button>
 
-<!-- Botão "Quiz" do encerramento (fim do dialogo4) -> abre o Quiz 5 -->
+<!-- (v1.471) dialogo4: as exceções da nomenclatura -->
+<div id="exc4"><div id="exc4Tit">Exceções</div><div id="exc4Sub">sem prefixo · terminação <b>ICO</b></div><div id="exc4Lista"></div></div>
+<!-- Botão "Quiz" do encerramento (fim do dialogo4.1) -> abre o Quiz 5 -->
 <button id="quiz5Btn">Quiz</button>
 
 <!-- Quiz 5: identificar nome pela fórmula (e vice-versa), frasco a frasco -->
@@ -6698,7 +6713,8 @@ const FAIXAS = [
   { id: 'dialogo3B',     arquivo: 'audios/dialogo3B_v2.mp3',     titulo: 'Diálogo 3B' },
   { id: 'dialogo3BR',    arquivo: 'audios/dialogo3BR_v2.mp3',    titulo: 'Diálogo 3B (acerto) — Ácido Hiperiódico' },
   { id: 'dialogo3BW',    arquivo: 'audios/dialogo3BW_v4.mp3',    titulo: 'Diálogo 3B (erro)' },
-  { id: 'dialogo4',      arquivo: 'audios/dialogo4.mp3',      titulo: 'Diálogo 4 — Encerramento' },
+  { id: 'dialogo4',      arquivo: 'audios/dialogo4_v2.mp3',   titulo: 'Diálogo 4 — Exceções da nomenclatura', toque: true },   // (v1.471) novo: carbônico, bórico, silícico
+  { id: 'dialogo4.1',    arquivo: 'audios/dialogo4.1.mp3',    titulo: 'Diálogo 4.1 — Encerramento' },   // (v1.471) o encerramento regravado (era o dialogo4)
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1_v4.mp3',       titulo: 'Quiz 5 — Questão 01 (nome dos hidrácidos)' },
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2_v4.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
   { id: 'quiz5-4',       arquivo: 'audios/quiz5-4_v3.mp3',       titulo: 'Quiz 5 — Q02 item c (Ácido Cianídrico)' },
@@ -7758,15 +7774,38 @@ const EVENTOS = {
     { t: 26.0, fn: () => c3PrefTrocar('per') },                    // "usar per"
     { t: 28.56, fn: () => { $id('c3cNome2').classList.add('show'); c19Digitar('c3c2Nome', 'Ácido Periódico', 28.56, 30.08); } },   // "ácido periódico" -> 2ª linha
   ]),
-  'dialogo4': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
+  // (v1.471) dialogo4: as exceções da nomenclatura (frascos com a fórmula e o nome à direita); termina em "Toque na tela" -> 4.1
+  'dialogo4': () => rodarStory([
+    { t: 0.0,   fn: () => { dialogo4Some(); exc4Reset(); } },
+    { t: 4.72,  fn: () => $id('exc4Tit').classList.add('show') },     // "exceções à regra de nomenclatura"
+    { t: 14.56, fn: () => $id('exc4Sub').classList.add('show') },     // "Não terá prefixo, e a terminação sempre será ICO"
+    { t: 18.64, fn: () => exc4Mostrar(0) },                           // "São eles:"
+    { t: 19.04, fn: () => exc4Mostrar(1) },
+    { t: 19.44, fn: () => exc4Mostrar(2) },
+  ]),
+  'dialogo4.1': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
     { t: 0.0, fn: () => {
-      dialogo4Some();
+      dialogo4Some(); exc4Some();
       irParaCamera({ theta: -1.62, phi: 1.447, dist: 17.08, target: [0.36, 11.41, 2.25] }, true, 4000);   // ~90% mais lento que o padrão
       if (typeof quadroFoto === 'function') quadroFoto('imagens/amauri_jr.jpg', 'Professor Amauri Junior');
     } },
-    { t: 4.5, fn: () => irParaCamera({ theta: -1.752, phi: 1.467, dist: 5, target: [0.75, 13.54, 1.32] }, true, 9000) },   // depois: aproxima bem devagar (zoom lento até a foto)
+    { t: 4.9, fn: () => irParaCamera({ theta: -1.752, phi: 1.467, dist: 5, target: [0.75, 13.54, 1.32] }, true, 9000) },   // "inorgânicos!" -> aproxima bem devagar (zoom lento até a foto)
   ]),
 };
+// (v1.471) exceções do dialogo4: frascos 3D fotografados (fotoFrasco) com o nome à direita
+const EXC4 = [['H2CO3', 'ác. carbônico', 'Ácido carbôn'], ['H3BO3', 'ác. bórico', 'Ácido bór'], ['H4SiO4', 'ác. silícico', 'Ácido silíc']];
+function exc4Reset() {
+  const el = $id('exc4'); el.classList.add('on');
+  el.querySelectorAll('.show').forEach(e => e.classList.remove('show'));
+  const lista = $id('exc4Lista');
+  if (!lista.children.length) EXC4.forEach(([f, n, raiz]) => {
+    const li = document.createElement('div'); li.className = 'exc4-it';
+    li.innerHTML = '<img alt="' + f + '" src="' + fotoFrasco(f, n) + '"><span>' + raiz + '<b>ico</b></span>';
+    lista.appendChild(li);
+  });
+}
+function exc4Mostrar(i) { const it = $id('exc4Lista').children[i]; if (it) it.classList.add('show'); }
+function exc4Some() { const el = $id('exc4'); if (el) el.classList.remove('on'); }
 // dialogo4: some tudo que está na tela (esquema/nomes do HIO4 + "b) Regra..."; a família dos oxiácidos já sai no esconderNomenTransicao)
 function dialogo4Some() {
   const f = $id('c3Formula'); if (f) { f.style.transition = 'opacity .5s ease'; f.classList.remove('show'); }
@@ -8161,6 +8200,7 @@ function tocarFaixa(i) {
     else irParaCamera(CAM_PADRAO, false);
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
+  if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();   // (v1.471) as exceções só no dialogo4
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
   if (f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && typeof limparTornassol === 'function') {   // papel só na cena dos indicadores
     if (f.id === 'dialogo1.5' && typeof papel !== 'undefined' && papel && typeof dissolverTornassol === 'function') dissolverTornassol();   // ao ir pra equação: some em fade
@@ -8408,7 +8448,7 @@ player.addEventListener('ended', () => {
   // fim do 3BR/3BW: o play aparece e leva ao dialogo4 (o 3BR pula o 3BW — ver click do playBtn)
   if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3BR' || FAIXAS[faixaAtual].id === 'dialogo3BW')) { $id('playBtn').style.display = ''; return; }
   // fim do dialogo4 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
-  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4.1') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
   // faixas do Quiz 5 (interativas): sem play ao terminar o áudio
   if (FAIXAS[faixaAtual] && /^quiz5/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }
   // fim do 1.5D: em vez do play, aparece o botão "Quiz" (abre a questão 1)
