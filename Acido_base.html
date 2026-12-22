@@ -2746,7 +2746,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.453.0</div>
+<div id="versao">v1.454.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7538,7 +7538,7 @@ const EVENTOS = {
     { t: 17.84, fn: () => $id('c19hN4').classList.add('on') },       // +4 (azul)
     { t: 20.8, fn: () => $id('c19hBaixo').classList.add('on') },    // escreve "baixo"
     { t: 25.68, fn: () => $id('c19hOso').classList.add('on') },      // coloca "oso"
-    { t: 26.24, fn: () => pausarAudio(1000) },                       // pausa de 1s
+    { t: 27.2, fn: () => pausarAudio(1000) },                        // (v1.454) pausa de 1s no silêncio depois de "Pegou?" (termina 26.88; "E, se além" começa 27.76)
     { t: 28.56, fn: () => c19hPulse('c19hBaixo') },                  // pulsa "baixo"
     { t: 30.56, fn: () => c19hBig('c19hN1', true) },                 // aumenta o +1
     { t: 31.28, fn: () => { c19hBig('c19hN1', false); $id('c19hN2').classList.add('on'); } },   // +1 normal + aparece o "+2" do lado
