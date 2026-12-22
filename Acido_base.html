@@ -1912,6 +1912,8 @@
   /* (v1.413) a exceção do H₂CO₃: a fórmula e o α ao lado */
   #cena18 #c18jLista .c18j-carb { display: flex; align-items: baseline; justify-content: center; gap: .6em; margin-top: .45em; }
   #cena18 #c18jLista .c18j-carb sub { font-size: .6em; }
+  #cena18 #c18jLista .c18j-carbcol { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }   /* (v1.417) "fraco" embaixo do H₂CO₃ */
+  #cena18 #c18jLista #c18jCarbFx { font-size: .85em; }
   #cena18 #c18jLista .c18j-alfa { color: #ffd21e; white-space: nowrap; }
   /* 1.8J: Forte/Moderado/Fraco em 2 colunas — palavras alinhadas à esquerda e os "= …" na mesma coluna */
   #cena18 #c18jLista .c18j-forcas { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: .5em; row-gap: .16em; text-align: left; }
@@ -2723,7 +2725,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.416.0</div>
+<div id="versao">v1.417.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3124,7 +3126,7 @@
       <span id="c18jMod">Moderado</span><span class="v" id="c18jV2">= 1</span>
       <span id="c18jFraco">Fraco</span><span class="v" id="c18jV3">= 0</span>
     </div>
-    <div class="c18j-carb"><span id="c18jCarbF">H<sub>2</sub>CO<sub>3</sub></span><span class="c18j-alfa" id="c18jCarbA">&#945; = 0,18%</span></div>   <!-- (v1.413) a exceção do ácido carbônico -->
+    <div class="c18j-carb"><div class="c18j-carbcol"><span id="c18jCarbF">H<sub>2</sub>CO<sub>3</sub></span><span id="c18jCarbFx">fraco</span></div><span class="c18j-alfa" id="c18jCarbA">&#945; = 0,18%</span></div>   <!-- (v1.413) a exceção do ácido carbônico -->
   </div>
   <!-- 1.8K/1.8L: exemplos aplicando a regra dos oxiácidos (embaixo, lado esquerdo) -->
   <div class="c18k-ex">
@@ -7369,10 +7371,11 @@ const EVENTOS = {
     { t: 34.96, fn: () => c18eTabShow('c18jV3') },                      // "zero": = 0
     { t: 36.0,  fn: () => c18eTabShow('c18jFraco') },                   // "fraco"
     { t: 40.32, fn: () => c18eTabShow('c18jCarbF') },                   // "carbônico": H₂CO₃
+    { t: 45.12, fn: () => c18eTabShow('c18jCarbFx') },                  // "ele é fraco": "fraco" embaixo do H₂CO₃
     { t: 48.16, fn: () => c18eTabShow('c18jCarbA') },                   // "grau de ionização aqui": α = 0,18% (no fim: "Toque na tela" → 1.8K)
   ]),
   'dialogo1.8K':  () => rodarStory([   // (v1.414) regravado (v2)
-    { t: 0.0,   fn: () => ['c18jCarbF', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
+    { t: 0.0,   fn: () => ['c18jCarbF', 'c18jCarbFx', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
     { t: 1.52,  fn: () => c18eTabShow('c18kRot1') },     // "exemplo": "Ex:" embaixo, à esquerda
     { t: 2.96,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // "sulfúrico": H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
     { t: 5.96,  fn: () => $id('c18kO4').classList.add('grande') },   // "quatro oxigênios": cresce o O4
