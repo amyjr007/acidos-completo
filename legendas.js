@@ -1093,6 +1093,17 @@ var LEGENDAS = {
     [39.14, 42.88, "Pronto, falta só o nox do fósforo."],
     [42.88, 47.8, "Sabendo que a soma aqui em cima deve ser zero, qual deve ser o nox do fósforo?"]
   ],
+  "dialogo2_v2": [
+    [0, 3.44, "Próximo exemplo: H₃PO₄."],
+    [4.45, 9.44, "Antes de dar o nome, precisamos do NOX do elemento central, que aqui é o fósforo."],
+    [9.84, 15.92, "Vamos lá: o oxigênio é menos 2. Só que tem 4 oxigênios na molécula…"],
+    [15.96, 20.56, "Ou seja… menos 2 vezes 4… dáááá… menos 8!"],
+    [20.96, 24, "A carga total dos oxigênios é menos 8!"],
+    [24.71, 28.16, "O hidrogênio tem NOX fixo nos ácidos: mais 1."],
+    [28.56, 34.32, "Só que são 3 hidrogênios, ou seja, mais 1 vezes 3 ééééé… mais 3!"],
+    [34.72, 37.44, "Pronto… Falta só o NOX do fósforo."],
+    [37.97, 42, "Sabendo que a soma tem que dar zero, qual deve ser o NOX do fósforo?"]
+  ],
   "dialogo2A": [
     [0.0, 4.22, "Muito bem, agora vamos usar a tabela para dar nome ao ácido."],
     [5.5, 8.48, "O NOX do fósforo calculado é mais 5."],
@@ -1129,6 +1140,9 @@ var LEGENDAS = {
     [2.42, 4.6, "Você calculou o NOX do fósforo."],
     [4.6, 5.76, "Mais 5!"]
   ],
+  "dialogo2R_v2": [
+    [0, 4.8, "Exatamente! Você calculou o NOX do fósforo: mais 5!"]
+  ],
   "dialogo2W": [
     [0.0, 4.42, "Tá, você não entendeu bem o cálculo do NOX, então vou te dar uma solução rápida para"],
     [4.42, 5.84, "você não errar mais."],
@@ -1137,6 +1151,12 @@ var LEGENDAS = {
     [15.8, 21.52, "Aí você subtrai do número de hidrogênios aqui, 8 menos 3 dá 5."],
     [21.52, 24.36, "Pronto, tá aí o NOX do elemento central."],
     [24.36, 25.56, "Legal, né?"]
+  ],
+  "dialogo2W_v2": [
+    [0, 4.32, "Tá, deixa eu te dar um atalho pra você não errar mais. É assim:"],
+    [4.4, 8.08, "Pega o número de oxigênios na molécula e multiplica por 2."],
+    [8.24, 15.32, "Ou seja, 4… vezes 2… dá… 8! Depois, subtrai o número de hidrogênios."],
+    [15.52, 22.56, "8 menos 3 dá… 5! Pronto, tá aí o NOX do fósforo: mais 5! Legal, né?"]
   ],
   "dialogo3": [
     [0.0, 4.22, "Ok, vamos para mais um exemplo, o H e O₄."],
