@@ -2,6 +2,10 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz4-1_v5": [
+    [0.00, 1.12, "Vamo pra questão 1:"],
+    [2.08, 7.84, "Organize os ácidos das prateleiras abaixo de acordo com a presença ou não de oxigênio."]
+  ],
   "dialogo1.7B_v4": [
     [0, 2.24, "Muito bem, vamos ver se você entendeu."],
     [2.88, 6.16, "Questão 1: esse ácido aqui é…"]
@@ -57,11 +61,6 @@ var LEGENDAS = {
     [6.48, 7.92, "As categorias são essas."],
     [8.94, 10.24, "Agora é sua vez."],
     [10.36, 13.12, "Arraste um por um para o quadro corretamente."]
-  ],
-  "quiz4-1_v4": [
-    [0, 2.24, "Muito bem! Questão 1:"],
-    [2.32, 6.72, "olhe atentamente para todos os ácidos abaixo e me ajude a organizá-los"],
-    [6.76, 8.64, "de acordo com o que você aprendeu."]
   ],
   "quiz3_v4": [
     [0, 5.44, "Questão 4: observando a molécula do ácido bromídrico, HBr,"],
@@ -251,10 +250,6 @@ var LEGENDAS = {
   ],
   "quiz4-1Eo_v2": [
     [0.0, 5.44, "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra? Tenta de novo."]
-  ],
-  "quiz4-1A_v3": [
-    [0, 2.92, "Certo, e a primeira organização é essa."],
-    [2.92, 8.64, "Arraste um a um os frascos com os hidrácidos e oxiácidos nas prateleiras corretamente."]
   ],
   "dica3_v3": [
     [0, 3.84, "O íon liberado pelos ácidos é sempre o H⁺."],

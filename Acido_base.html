@@ -1047,16 +1047,14 @@
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 4;
     opacity: 0; pointer-events: none; cursor: grab; user-select: none; touch-action: none;
     transition: opacity .3s ease;
-    padding: .42em 1.05em; border-radius: 7px; border: 2px solid #c9b587;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 52%, rgba(90, 70, 40, .18)), #efe4c6;
-    color: #2c2013; font-family: system-ui, sans-serif; font-weight: 800; letter-spacing: .01em;
-    font-size: clamp(26px, 8vw, 44px);
-    box-shadow: 0 9px 24px rgba(0, 0, 0, .5);
+    filter: drop-shadow(0 9px 14px rgba(0, 0, 0, .55));
   }
+  /* (v1.431) o arrastável da Questão 2 é o frasco com a fórmula no rótulo (igual aos da Questão 1) */
+  #qf2chip svg { display: block; height: clamp(150px, 26vh, 230px); width: auto; overflow: visible; }
   #qf2chip sub { font-size: .58em; vertical-align: sub; }
   #qf2chip sup { font-size: .58em; vertical-align: super; }
   #quizF.q2-chip #qf2chip { opacity: 1; pointer-events: auto; }
-  #qf2chip.arrastando { cursor: grabbing; border-color: #b59a63; box-shadow: 0 14px 32px rgba(0, 0, 0, .6); }
+  #qf2chip.arrastando { cursor: grabbing; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .65)); }
   /* ---- Questão 3 (múltipla escolha) e Questão 4 (béqueres) ---- */
   #qf3, #qf4, #qf5, #qff {
     position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
@@ -2737,7 +2735,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.430.0</div>
+<div id="versao">v1.431.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10127,7 +10125,7 @@ function pausarTodoAudio() {
   try { player.pause(); } catch (e) {}
   try { calarAvisoAgua(); } catch (e) {}
   [exLavaia1a, quiz1Audio, quiz2ExtraAudio, quiz2Audio, quiz3Audio, dica1Audio, dica2Audio, dica3Audio, proximaAudio, maisumaAudio].forEach(a => { try { a.pause(); } catch (e) {} });
-  try { [quizF41, quizF41A, quizF42, quizF43, quizF44, quizF45, essaagoraAudio, qfApplause].forEach(a => a.pause()); } catch (e) {}
+  try { [quizF41, quizF42, quizF43, quizF44, quizF45, essaagoraAudio, qfApplause].forEach(a => a.pause()); } catch (e) {}
   try { Object.values(sfx).forEach(a => a.pause()); } catch (e) {}
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausarTodoAudio(); });
@@ -10667,8 +10665,7 @@ $id('qfContinuar').addEventListener('click', () => {
 // pras 2 prateleiras (Hidrácidos em cima, Oxiácidos embaixo). Mesma pegada do
 // minigame do 1.1E (arraste + sons de acerto/erro), mas SEM card de nota.
 // =================================================================================
-const quizF41  = new Audio('audios/quiz4-1_v4.mp3');    // enunciado (toca ao entrar no quiz)
-const quizF41A = new Audio('audios/quiz4-1A_v3.mp3');
+const quizF41  = new Audio('audios/quiz4-1_v5.mp3');    // (v1.431) enunciado único: "Vamo pra questão 1: Organize os ácidos das prateleiras..."
 const quizF41Eh = new Audio('audios/quiz4-1Eh.mp3');   // (v1.420) errou um hidrácido: "Pera. Lembra que hidrácido não tem oxigênio…"
 const quizF41Eo = new Audio('audios/quiz4-1Eo_v2.mp3');   // (v1.429) errou um oxiácido: "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra?…"
 let qfDicaTimer = 0;
@@ -10801,7 +10798,7 @@ function qfDown(e, i) {
   if (!qfState.interativo || qfState.drag || qfBottles[i].placed) return;
   qfPararDicas();   // (v1.420) regra 9: pegou outro frasco -> a dica do erro para
   if (!qfState.pulou41) {   // (v1.307) regra 9: pegou um frasco durante o 4-1/4-1A -> corta, e as prateleiras entram já
-    qfState.pulou41 = true; pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A);
+    qfState.pulou41 = true; pararAudioQuiz(quizF41);
     $id('quizF').classList.add('shelves-on'); vib18(8);
   }
   const g = qfBottles[i].el, p = qfToSvg(e.clientX, e.clientY);
@@ -10837,7 +10834,7 @@ function qfAvaliar(i) {
 }
 function qfVoltar(i) { qfTween(i, qfBottles[i].hx, qfBottles[i].hy, 340); }
 function qfAcerto(i, cat) {
-  pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A); qfPararDicas();   // encaixou um frasco -> corta a narração
+  pararAudioQuiz(quizF41); qfPararDicas();   // encaixou um frasco -> corta a narração
   playSfx('right');
   const slot = Math.min(qfState.placed[cat], 3);
   const L = QFL || qfLayout(), tx = QF_COLS[slot] + L.dx[cat], ty = L.row[cat];
@@ -10852,7 +10849,7 @@ function qfAcerto(i, cat) {
 }
 function qfErro(i) {
   playSfx('error');
-  pararAudioQuiz(quizF41); pararAudioQuiz(quizF41A); qfPararDicas();   // (v1.420) a dica do erro corta a narração (e a dica anterior)
+  pararAudioQuiz(quizF41); qfPararDicas();   // (v1.420) a dica do erro corta a narração (e a dica anterior)
   const dica = qfBottles[i].cat === 0 ? quizF41Eh : quizF41Eo;         // hidrácido na prateleira errada / oxiácido na prateleira errada
   qfDicaTimer = setTimeout(() => { if (qfState.questao === 1) tocarAudioQuiz(dica); }, 350);
   const qf = $id('quizF'); qf.classList.remove('shake'); void qf.getBoundingClientRect(); qf.classList.add('shake');
@@ -10916,7 +10913,12 @@ function qf2Montar() {
 function qf2SetFormula(item) {
   qf2Atual = item;
   const chip = $id('qf2chip');
-  chip.innerHTML = fmtFormula(item.f); chip.dataset.cat = item.cat;
+  const k = QF2_ITENS.findIndex(x => x.f === item.f);
+  const base = (QF_ACIDS.find(a => a.cfg.f === item.f) || QF_ACIDS[(k < 0 ? 0 : k) % QF_ACIDS.length]).cfg;
+  const cfg = Object.assign({}, base, { f: item.f, hs: 0.62, ff: item.f.length > 5 ? 16 : 18, lw: 74, n: '' }), defs = [];
+  const frasco = fnFrasco(0, 0, cfg, 'q2f' + (qfUid++), defs);   // (v1.431) frasco com a fórmula, no lugar da etiqueta solta
+  chip.innerHTML = '<svg viewBox="-46 -136 92 140" xmlns="http://www.w3.org/2000/svg"><defs>' + SHELF_GRADS + defs.join('') + '</defs>' + frasco + '</svg>';
+  chip.dataset.cat = item.cat;
   chip.style.transition = 'none'; chip.style.transform = 'translate(-50%, -50%)'; chip.style.opacity = '';
   void chip.getBoundingClientRect(); chip.style.transition = '';
 }
@@ -11311,24 +11313,15 @@ function abrirQuizF() {
   $id('quizFParabens').classList.remove('show');
   qf.classList.add('show');
   qfState.pulou41 = false;
-  tocarAudioQuiz(quizF41);                                        // já toca o quiz4-1
-  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2320);   // "Olhe" -> 8 frascos + já libera arrastar (v1.316: quiz4-1_v4)
+  tocarAudioQuiz(quizF41);                                        // já toca o quiz4-1_v5
+  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2080);   // "Organize" -> 8 frascos + já libera arrastar
+  setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 3440);                                // "prateleiras" -> prateleiras
   const onEnd41 = () => {
     quizF41.removeEventListener('ended', onEnd41);
     if (tok !== qfToken) return;
-    setTimeout(() => {                                            // 1s de delay -> quiz4-1A
-      if (tok !== qfToken || qfState.pulou41) return;
-      tocarAudioQuiz(quizF41A);
-      setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 1600);   // "organização" -> prateleiras
-    }, 1000);
-  };
-  quizF41.addEventListener('ended', onEnd41);
-  const onEnd41A = () => {
-    quizF41A.removeEventListener('ended', onEnd41A);
-    if (tok !== qfToken) return;
     qf.classList.add('shelves-on');                              // garante as prateleiras
   };
-  quizF41A.addEventListener('ended', onEnd41A);
+  quizF41.addEventListener('ended', onEnd41);
 }
 function mostrarQuizFBtn() { $id('quizFBtn').classList.add('show'); }
 function fecharQuizF() {
@@ -11339,7 +11332,7 @@ function fecharQuizF() {
   $id('quizF').classList.remove('show', 'bottles-on', 'shelves-on', 'trocando', 'shake', 'q2', 'q2-boxes', 'q2-chip', 'q3', 'q4', 'q5', 'qforca', 'fim');
   $id('quizFParabens').classList.remove('show');
   $id('quizFBtn').classList.remove('show');
-  [quizF41, quizF41A, quizF42, quizF43, quizF44, quizF45, proximaAudio, essaagoraAudio, qfApplause].forEach(pararAudioQuiz);
+  [quizF41, quizF42, quizF43, quizF44, quizF45, proximaAudio, essaagoraAudio, qfApplause].forEach(pararAudioQuiz);
 }
 // sumário (item "Quiz 4"): pula direto pro quiz4-1
 function irParaQuizF() {
