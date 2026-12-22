@@ -1645,6 +1645,15 @@
   }
   .nomOpcoes .nom-opt.certo { border-color: #59d94f; color: #bff5b5; }
   .nomOpcoes .nom-opt.errado { border-color: #e05a5a; color: #f3b7b7; }
+  /* (v1.464) cards de resposta: efeito de toque e de resposta antes de sumir */
+  #c19gOpcoes .cg-opt, .nomOpcoes .nom-opt { transition: transform .12s ease, background-color .25s ease, border-color .25s ease, color .25s ease, opacity .3s ease, box-shadow .25s ease; -webkit-tap-highlight-color: transparent; }
+  #c19gOpcoes .cg-opt:active:not(:disabled), .nomOpcoes .nom-opt:active:not(:disabled) { transform: scale(.92); }
+  #c19gOpcoes .cg-opt:disabled, .nomOpcoes .nom-opt:disabled { cursor: default; }
+  #c19gOpcoes .cg-opt:disabled:not(.certo):not(.errado), .nomOpcoes .nom-opt:disabled:not(.certo):not(.errado) { opacity: .4; }
+  #c19gOpcoes .cg-opt.certo, .nomOpcoes .nom-opt.certo { background: rgba(89, 217, 79, .28); border-color: #59d94f; color: #eaffdf; box-shadow: 0 0 18px rgba(89, 217, 79, .55); animation: optCerto .5s cubic-bezier(.3, 1.6, .5, 1); }
+  #c19gOpcoes .cg-opt.errado, .nomOpcoes .nom-opt.errado { background: rgba(224, 90, 90, .28); border-color: #e05a5a; color: #ffe1e1; box-shadow: 0 0 18px rgba(224, 90, 90, .5); animation: optErrado .45s ease; }
+  @keyframes optCerto { 0% { transform: scale(.92); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @keyframes optErrado { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
   .nomOpcoes .nom-opt.c2fim-lg { font-size: 18px; padding: 10px 16px; }   /* "Repetir o raciocínio" (texto maior) */
   /* pergunta que aparece acima das opções (some junto com elas) */
   #c19hPergunta {
@@ -2754,7 +2763,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.463.0</div>
+<div id="versao">v1.464.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11557,12 +11566,12 @@ function responderCargaCl(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     const cl = $id('cgCl'); if (cl) { cl.classList.remove('cg-incognita'); cl.textContent = '+1'; }   // revela a carga (some o retângulo pontilhado)
-    setTimeout(() => { if (o) o.classList.remove('show'); }, 800);   // (v1.453) a comemoração entra no início do 1.9GR ("Exatamente!")
+    setTimeout(() => { if (o) o.classList.remove('show'); }, 1400);   // (v1.453) a comemoração entra no início do 1.9GR ("Exatamente!")
     const i = idxFaixa('dialogo1.9GR'); if (i >= 0) setTimeout(() => tocarFaixa(i), 1000);
   } else {
     playSfx('error'); tremerTela();
     ['cgH', 'cgCl', 'cgO', 'cgEq', 'cgSoma'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on'); });   // some os números; fica só "Carga total"
-    setTimeout(() => { if (o) o.classList.remove('show'); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);
     const i = idxFaixa('dialogo1.9GW'); if (i >= 0) setTimeout(() => tocarFaixa(i), 1200);
   }
 }
@@ -11611,12 +11620,12 @@ function _responderNom(o, certo, btn, corr, faixaR, faixaW) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 800);   // pergunta some junto com as opções
+    setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 1400);   // pergunta some junto com as opções
     setTimeout(() => tocarFaixa(idxFaixa(faixaR)), 1000);
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     const c = o.querySelector('.nom-opt[data-v="' + corr + '"]'); if (c) c.classList.add('certo');
-    setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 900);   // pergunta some junto com as opções
+    setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 1600);   // pergunta some junto com as opções
     setTimeout(() => tocarFaixa(idxFaixa(faixaW)), 1200);
   }
 }
@@ -11680,11 +11689,11 @@ function responderC2(v, btn) {
   const pinc = $id('c2Pinc');
   if (certo) {
     if (pinc) { pinc.classList.remove('c2incog'); pinc.textContent = '+5'; pinc.classList.add('on'); }
-    setTimeout(() => { if (o) o.classList.remove('show'); }, 900);   // (v1.461) a comemoração entra no início do 2R ("Exatamente!")
+    setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);   // (v1.461) a comemoração entra no início do 2R ("Exatamente!")
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2R')), 1000);
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
-    setTimeout(() => { if (o) o.classList.remove('show'); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2W')), 1200);
   }
 }
@@ -11749,12 +11758,12 @@ function responderC2A(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 800);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2AR')), 1000);
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="alto"]'); if (c) c.classList.add('certo'); }
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2AW')), 1200);
   }
 }
@@ -11771,12 +11780,12 @@ function responderC2B(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 800);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2BR')), 1000);
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="nao"]'); if (c) c.classList.add('certo'); }
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo2BW')), 1200);
   }
 }
@@ -11834,12 +11843,12 @@ function responderC3A(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 800);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo3AR')), 1000);
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="alto"]'); if (c) c.classList.add('certo'); }
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo3AW')), 1200);
   }
 }
@@ -11855,12 +11864,12 @@ function responderC3B(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 800);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo3BR')), 1000);
   } else {
     playSfx('error'); tremerVermelho();
     if (o) { const c = o.querySelector('.nom-opt[data-v="sim"]'); if (c) c.classList.add('certo'); }
-    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 900);
+    setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
     setTimeout(() => tocarFaixa(idxFaixa('dialogo3BW')), 1200);
   }
 }
