@@ -714,7 +714,7 @@
   #q5alts .q5alt sub { font-size: .65em; }
   #q5alts .q5alt:active { transform: scale(.97); }
   #q5alts .q5alt.certo { border-color: #59d94f; color: #bff5b5; background: rgba(60, 150, 60, .25); }
-  #q5alts .q5alt.errado { border-color: #e05a5a; color: #f3b7b7; }
+  #q5alts .q5alt.errado { border-color: #e05a5a; color: #f3b7b7; opacity: .55; }   /* (v1.467) a errada fica apagada e não clica mais */
   /* ---- Questão 1 (frascos com íons) ---- */
   #quiz1 {
     position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
@@ -2763,7 +2763,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.466.0</div>
+<div id="versao">v1.467.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11934,6 +11934,10 @@ const QUIZ5 = [
     ] },
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
+// (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
+const q5Dicas = [new Audio('audios/quiz5-1E.mp3'), new Audio('audios/quiz5-2E.mp3'), new Audio('audios/quiz5-3E.mp3')];
+let q5DicaTimer = 0;
+function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); }
 function q5RenderFrasco(disp, modo) {
   if (modo === 'nome') {   // Questão 2: só o nome numa etiqueta larga (sem frasco)
     $id('q5svg').innerHTML = '<div class="q5etiqueta">' + subFormula(disp) + '</div>';
@@ -11999,18 +12003,27 @@ function abrirQuiz5() {
   const Q0 = QUIZ5[0]; q5TocarFaixaRevelar(Q0.faixa, Q0.revelarEm);   // toca quiz5-1 e revela o 1º item no tempo certo
 }
 function q5Responder(i, btn) {
-  if (q5.resp) return; q5.resp = true;
+  if (q5.resp || btn.disabled) return;
+  q5PararDicas();   // (v1.467) a nova escolha corta a dica que estiver tocando (regra 9)
   cortarAudiosQuiz(); pararAudioQuiz(proximaAudio); pararAudioQuiz(maisumaAudio); vib18(10);   // (v1.307) regra 9
   const it = QUIZ5[q5.qi].itens[q5.ii], alts = $id('q5alts');
-  alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
   const certo = (i === it.correta);
-  btn.classList.add(certo ? 'certo' : 'errado');
-  if (certo) { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); }
-  else { playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho(); const c = alts.querySelector('.q5alt[data-i="' + it.correta + '"]'); if (c) c.classList.add('certo'); }
-  setTimeout(q5Avancar, certo ? 1100 : 1300);
+  if (!certo) {   // (v1.467) erro: marca só a errada (fica desativada), toca a dica e deixa escolher de novo
+    btn.classList.add('errado'); btn.disabled = true;
+    playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
+    const qi = q5.qi, ii = q5.ii;
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) tocarAudioQuiz(q5Dicas[qi]); }, 350);
+    return;
+  }
+  q5.resp = true;
+  alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
+  btn.classList.add('certo');
+  playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
+  setTimeout(q5Avancar, 1100);
 }
 function q5Som(a) { if (!a) return; try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function q5Avancar() {
+  q5PararDicas();
   const Q = QUIZ5[q5.qi];
   if (q5.ii < Q.itens.length - 1) {
     q5.ii++;

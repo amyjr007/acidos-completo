@@ -2,6 +2,17 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-1E": [
+    [0.00, 7.44, "Quase! Lembra da regra dos hidrácidos: ácido, mais o nome do elemento ligado ao H, mais ídrico."],
+    [7.48, 10.96, "E alguns elementos usam o nome em latim. Tenta de novo."],
+  ],
+  "quiz5-2E": [
+    [0.00, 6.48, "Pera. Se o nome termina em ídrico, é um hidrácido, e hidrácido não tem oxigênio na fórmula."],
+    [6.96, 10.00, "Confere também o símbolo do elemento. Tenta de novo."],
+  ],
+  "quiz5-3E": [
+    [0.00, 7.76, "Calma. Usa o atalho: número de oxigênios vezes 2, menos o número de hidrogênios. Tenta de novo."],
+  ],
   "quiz4-1_v5": [
     [0.00, 1.12, "Vamo pra questão 1:"],
     [2.08, 7.84, "Organize os ácidos das prateleiras abaixo de acordo com a presença ou não de oxigênio."]
