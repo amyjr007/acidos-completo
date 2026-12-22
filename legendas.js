@@ -249,8 +249,8 @@ var LEGENDAS = {
   "quiz4-1Eh": [
     [0.0, 5.28, "Pera. Lembra que hidrácido não tem oxigênio na fórmula. Tenta de novo."]
   ],
-  "quiz4-1Eo": [
-    [0.0, 4.8, "Não, calma. Oxiácido tem oxigênio na fórmula. Tenta de novo."]
+  "quiz4-1Eo_v2": [
+    [0.0, 5.44, "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra? Tenta de novo."]
   ],
   "quiz4-1A_v3": [
     [0, 2.92, "Certo, e a primeira organização é essa."],
