@@ -1055,6 +1055,12 @@
   #qf2chip sup { font-size: .58em; vertical-align: super; }
   #quizF.q2-chip #qf2chip { opacity: 1; pointer-events: auto; }
   #qf2chip.arrastando { cursor: grabbing; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .65)); }
+  /* (v1.434) também dá pra tocar no frasco e depois na caixa: frasco selecionado brilha e as caixas viram botões */
+  #qf2chip svg { transition: transform .2s ease; }
+  #qf2chip.selecionado { filter: drop-shadow(0 0 10px rgba(166, 229, 52, .95)) drop-shadow(0 9px 14px rgba(0, 0, 0, .55)); }
+  #qf2chip.selecionado svg { transform: scale(1.08); }
+  #quizF.q2-chip .qf2box { pointer-events: auto; cursor: pointer; }
+  #quizF.q2-chip.q2-sel .qf2box { border-color: rgba(166, 229, 52, .95); }
   /* ---- Questão 3 (múltipla escolha) e Questão 4 (béqueres) ---- */
   #qf3, #qf4, #qf5, #qff {
     position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
@@ -2735,7 +2741,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.433.0</div>
+<div id="versao">v1.434.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -10712,7 +10718,8 @@ const QF2_ITENS = [
   { f: 'H4P2O7', cat: 'tetra' },
   { f: 'H4SiO4', cat: 'tetra' },
 ];
-let qf2Drag = null, qf2Atual = null;
+let qf2Drag = null, qf2Atual = null, qf2Sel = false;   // (v1.434) qf2Sel: frasco selecionado por toque (toca na caixa em seguida)
+function qf2Selecionar(on) { qf2Sel = on; $id('qf2chip').classList.toggle('selecionado', on); $id('quizF').classList.toggle('q2-sel', on); }
 const qf2State = { interativo: false, fila: [], total: 0, feitos: 0 };
 // 8 ácidos: cat 0 = hidrácido (sem O), cat 1 = oxiácido (com O). Vidro âmbar (estilo dos ácidos).
 const QF_ACIDS = [
@@ -10917,7 +10924,7 @@ function qf2Montar() {
 }
 // coloca a fórmula da vez no chip (centralizado)
 function qf2SetFormula(item) {
-  qf2Atual = item;
+  qf2Atual = item; qf2Selecionar(false);
   const chip = $id('qf2chip');
   const k = QF2_ITENS.findIndex(x => x.f === item.f);
   const base = (QF_ACIDS.find(a => a.cfg.f === item.f) || QF_ACIDS[(k < 0 ? 0 : k) % QF_ACIDS.length]).cfg;
@@ -10964,7 +10971,10 @@ function qf2Up(e) {
   chip.classList.remove('arrastando');
   const box = qf2BoxUnder(e.clientX, e.clientY);
   $id('qf2').querySelectorAll('.qf2box').forEach(x => x.classList.remove('alvo'));
+  const andou = Math.hypot(e.clientX - qf2Drag.sx, e.clientY - qf2Drag.sy) > 10;
   qf2Drag = null;
+  if (!andou) { qf2VoltarChip(); qf2Selecionar(!qf2Sel); return; }   // (v1.434) só tocou no frasco: seleciona (ou desmarca); a caixa tocada em seguida responde
+  qf2Selecionar(false);
   if (!box) { qf2VoltarChip(); return; }                      // soltou fora das caixas: volta, sem punir
   if (qf2Atual && box.dataset.cat === qf2Atual.cat) qf2Acerto(box);
   else qf2Erro();
@@ -11010,6 +11020,12 @@ function qf2Erro() {
   qf2VoltarChip();
 }
 $id('qf2chip').addEventListener('pointerdown', qf2Down);
+// (v1.434) toque no frasco e depois na caixa = mesmo que arrastar até ela
+document.querySelectorAll('#qf2 .qf2box').forEach(b => b.addEventListener('click', () => {
+  if (!qf2State.interativo || qf2Drag || !qf2Sel || !qf2Atual) return;
+  vib18(10); qf2Selecionar(false); pararAudioQuiz(quizF42); qfPararDicas();   // regra 9
+  if (b.dataset.cat === qf2Atual.cat) qf2Acerto(b); else qf2Erro();
+}));
 
 // transição da Q1 pra Q2: fade-out da Q1, some o "Parabéns", entram as caixas (5s) e a fórmula (9s)
 function qfQuestao2() {
@@ -12447,6 +12463,7 @@ function c18Pronto() {
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {
   if (typeof c18jTitParede === 'function') c18jTitParede(false);   // (v1.418) o "Oxiácidos" da parede sai
+  if (typeof c19TitQuadro === 'function') c19TitQuadro(false);    // (v1.434) e o "Nomenclatura dos ácidos" do quadro (não aparece atrás do quiz)
   if (typeof c18dRotulos === 'function') { c18dRotulos(false); c18dLupasPar(false); }
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
