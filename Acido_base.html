@@ -2754,7 +2754,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.457.0</div>
+<div id="versao">v1.458.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7589,6 +7589,7 @@ const EVENTOS = {
     { t: 10.4, fn: () => c19hBig('c19hHipo', true) },             // "hipo" -> aumenta "hipo"
   ]),
   'dialogo1.9H3':  () => rodarStory([       // monta o nome "Ácido Hipocloroso"
+    { t: 0.0,  fn: () => { const n = $id('c19h3Nome'); if (n) n.classList.remove('show', 'pulse'); ['c19h3Acido', 'c19h3Hipo', 'c19h3Cloro', 'c19h3Oso'].forEach(c19Limpar); } },   // (v1.458) ouvir de novo: começa sem o nome antigo (evita "Hipoclorooso")
     { t: 5.88, fn: () => { $id('c19h3Nome').classList.add('show'); c19Digitar('c19h3Acido', 'Ácido', 5.88, 6.96); } },   // "Ácido" (digitação)
     { t: 7.08, fn: () => c19Digitar('c19h3Cloro', 'cloro', 7.08, 8.16) },   // "cloro"
     { t: 9.2,  fn: () => c19Digitar('c19h3Hipo', 'hipo', 9.2, 9.92) },     // "hipo" antes de "cloro"
