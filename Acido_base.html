@@ -1939,6 +1939,8 @@
   /* cada termo tem seu número por cima (mesma posição): a largura do slot é a do termo, então o número não empurra nada */
   #cena18 #c18jFrameb .c18j-slot { position: relative; display: inline-flex; align-items: baseline; opacity: 1; }   /* (v1.419) o slot em si fica visível (antes herdava o opacity 0 dos spans do frame e escondia o 4 e o − 2) */
   #cena18 #c18jFrameb .c18j-slot .num { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+  #cena18 #c18jFrameb .c18j-slot .num.fixo { position: static; }   /* (v1.424) o termo saiu: o número ocupa o lugar e o retângulo encolhe */
+  #cena18 #c18jFrameb { overflow: hidden; }
   #cena18 .c18j-frame sub { font-size: .56em; }
   #cena18 .c18j-frame .off { display: none; }              /* termo substituído sai do layout */
   #cena18 .c18j-frame .num { color: #ffd21e; }             /* números da conta (4 − 2 = 2) */
@@ -1969,6 +1971,7 @@
     display: flex; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .4s ease;
   }
   #c18kOpcoes.show { opacity: 1; pointer-events: auto; }
+  @media (orientation: portrait) { #c18kOpcoes { translate: .3vw -3.2vh; } }   /* (v1.424) celular: posição do professor (→ 1px, ↑ 25px em 384×783), vale pro 1.8K, 1.8L e 1.8M */
   #c18kOpcoes button {
     font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(14px, 4vw, 19px);
     color: #f2fbe4; background: rgba(10, 16, 8, .92); border: 1.5px solid rgba(166, 229, 52, .5);
@@ -2732,7 +2735,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.423.0</div>
+<div id="versao">v1.424.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7387,8 +7390,8 @@ const EVENTOS = {
     { t: 2.96,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // "sulfúrico": H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
     { t: 5.96,  fn: () => $id('c18kO4').classList.add('grande') },   // "quatro oxigênios": cresce o O4
     { t: 7.36,  fn: () => { $id('c18kO4').classList.remove('grande'); $id('c18kH2').classList.add('grande'); } },   // "dois hidrogênios": o O4 volta e cresce o H2 (um de cada vez)
-    { t: 10.32, fn: () => { c18jFade('c18jOxb'); c18jNum('c18jOxNb', '4'); } },   // "quatro...": na cópia, "Nº de Oxigênio" sai e entra o 4
-    { t: 11.28, fn: () => { c18jFade('c18jHb'); c18jNum('c18jHNb', '&minus; 2'); } },   // "menos dois": entra o "− 2"
+    { t: 10.32, fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '4'); } },   // "quatro...": na cópia, "Nº de Oxigênio" sai e entra o 4
+    { t: 11.28, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 2'); } },   // "menos dois": entra o "− 2"
     { t: 12.48, fn: () => c18jNum('c18jIgb', '=') },     // "igual": =
     { t: 13.68, fn: () => c18jNum('c18jResb', '2') },    // "dois!": 2
     { t: 14.36, fn: () => ['c18kO4', 'c18kH2'].forEach(id => $id(id).classList.remove('grande')) },   // "Pronto!": o que estava aumentado volta ao normal
@@ -7402,8 +7405,8 @@ const EVENTOS = {
     { t: 2.8,   fn: () => { c18eTabShow('c18kRot2'); c18eTabShow('c18kForm2'); } },   // "fosfórico": Ex2: H3PO4
     { t: 4.8,   fn: () => $id('c18kO4b').classList.add('grande') },   // "quatro oxigênios": cresce o O4
     { t: 6.32,  fn: () => { $id('c18kO4b').classList.remove('grande'); $id('c18kH3').classList.add('grande'); } },   // "três hidrogênios": o O4 volta e cresce o H3
-    { t: 9.32,  fn: () => { c18jFade('c18jOxb'); c18jNum('c18jOxNb', '4'); } },   // "quatro…": na cópia, Nº de Oxigênio -> 4
-    { t: 10.28, fn: () => { c18jFade('c18jHb'); c18jNum('c18jHNb', '&minus; 3'); } },   // "menos três": − 3
+    { t: 9.32,  fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '4'); } },   // "quatro…": na cópia, Nº de Oxigênio -> 4
+    { t: 10.28, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 3'); } },   // "menos três": − 3
     { t: 11.52, fn: () => c18jNum('c18jIgb', '=') },     // "dá…": =
     { t: 12.36, fn: () => c18jNum('c18jResb', '1') },    // "um!": 1
     { t: 13.57, fn: () => $id('c18kH3').classList.remove('grande') },   // "E,": o H3 volta ao normal
@@ -7414,8 +7417,8 @@ const EVENTOS = {
     { t: 2.96,  fn: () => { c18eTabShow('c18kRot3'); c18eTabShow('c18kForm3'); } },   // "hipocloroso": Ex3: HClO
     { t: 5.92,  fn: () => $id('c18kOm').classList.add('grande') },   // "um oxigênio": cresce o O
     { t: 7.2,   fn: () => { $id('c18kOm').classList.remove('grande'); $id('c18kHm').classList.add('grande'); } },   // "um hidrogênio": o O volta e cresce o H
-    { t: 10.08, fn: () => { c18jFade('c18jOxb'); c18jNum('c18jOxNb', '1'); } },   // "um…": na cópia, Nº de Oxigênio -> 1
-    { t: 10.76, fn: () => { c18jFade('c18jHb'); c18jNum('c18jHNb', '&minus; 1'); } },   // "menos um": − 1
+    { t: 10.08, fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '1'); } },   // "um…": na cópia, Nº de Oxigênio -> 1
+    { t: 10.76, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 1'); } },   // "menos um": − 1
     { t: 11.68, fn: () => c18jNum('c18jIgb', '=') },     // "dá…": =
     { t: 12.56, fn: () => c18jNum('c18jResb', '0') },    // "zero!": 0
     { t: 13.16, fn: () => $id('c18kHm').classList.remove('grande') },   // "Pronto…": o H volta ao normal
@@ -7787,7 +7790,27 @@ function c18jPreparar() {
 }
 // ---- 1.8K: substituições no frame da regra + quiz do exemplo ----
 function c18jSome(id) { const e = $id(id); if (!e) return; e.classList.remove('show'); setTimeout(() => e.classList.add('off'), 620); }   // termo sai em fade e colapsa
-function c18jNum(id, txt) { const e = $id(id); if (!e) return; if (txt != null) e.innerHTML = txt; e.classList.remove('off'); e.classList.add('show'); }   // número entra no lugar
+function c18jNum(id, txt) { const e = $id(id); if (!e) return; c18jFrameW(() => { if (txt != null) e.innerHTML = txt; e.classList.remove('off'); e.classList.add('show'); }); }   // número entra no lugar
+// (v1.424) o retângulo da conta (1.8K/L/M) acompanha o tamanho da conta: mede antes e depois da mudança e anima a largura
+function c18jFrameW(fn) {
+  const f = $id('c18jFrameb');
+  if (!f || !f.classList.contains('show')) { fn(); return; }
+  clearTimeout(f._wT); f.style.transition = 'none'; f.style.width = '';
+  const w0 = f.getBoundingClientRect().width; fn(); const w1 = f.getBoundingClientRect().width;
+  if (Math.abs(w1 - w0) < 1) return;
+  f.style.width = w0 + 'px'; void f.offsetWidth;
+  f.style.transition = 'width .45s ease'; f.style.width = w1 + 'px';
+  f._wT = setTimeout(() => { f.style.transition = ''; f.style.width = ''; }, 500);
+}
+// (v1.424) o termo sai em fade com o número entrando por cima; depois o termo colapsa e o número fica no lugar dele (o retângulo encolhe)
+function c18jTroca(termId, numId, txt) {
+  c18jFade(termId); c18jNum(numId, txt);
+  setTimeout(() => {
+    const t = $id(termId), n = $id(numId);
+    if (!t || !n || t.classList.contains('show') || !n.classList.contains('show')) return;   // já voltou (reset): não mexe
+    c18jFrameW(() => { t.classList.add('off'); n.classList.add('fixo'); });
+  }, 620);
+}
 // (v1.418) "Oxiácidos" chapado na parede escura: um plano 3D no mesmo lugar e tamanho do título da tela vistos da
 // câmera do 1.8J (CAM_8J). Ele já está lá quando a câmera vira; o título da tela (#c18jTit) não aparece.
 let tit8J = null, tit8JTela = '';
@@ -7842,10 +7865,10 @@ function c18ExReset(rotId, formId, growIds) {
   growIds.forEach(id => { const e = $id(id); if (e) e.classList.remove('grande'); });
   ['c18jV1', 'c18jV2', 'c18jV3'].forEach(id => { const v = $id(id); if (v) v.classList.remove('maior'); });   // (v1.415) qualquer valor em destaque volta
   ['c18jOxNb', 'c18jHNb', 'c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });   // números da cópia somem em fade...
-  setTimeout(() => {
-    ['c18jOxNb', 'c18jHNb', 'c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) e.classList.add('off'); });
+  setTimeout(() => c18jFrameW(() => {
+    ['c18jOxNb', 'c18jHNb', 'c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) { e.classList.add('off'); e.classList.remove('fixo'); } });
     ['c18jOxb', 'c18jHb'].forEach(id => { const e = $id(id); if (e) { e.classList.remove('off'); e.classList.add('show'); } });   // ...e os termos da cópia voltam (a regra original nunca muda)
-  }, 650);
+  }), 650);
 }
 // quiz dos exemplos (K/L/M): resposta certa por exercício e qual faixa toca depois
 const C18EX = {
@@ -12408,6 +12431,8 @@ function c18LimparTextos() {
   ['c18iLista', 'c18jLista'].forEach(id => { const li = $id(id); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); });   // listas dos hidrácidos (1.8I) e oxiácidos (1.8J)
   const fb = $id('c18jFrameb'); if (fb) { fb.classList.remove('show'); fb.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // frame-cópia (1.8K/L/M) — fora da lista, limpa aqui
   ['c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) e.classList.add('off'); });   // "=" e resultado voltam a colapsar
+  ['c18jOxNb', 'c18jHNb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('fixo'); });   // (v1.424)
+  if (fb) { fb.style.width = ''; fb.style.transition = ''; }
   ['c18jOxb', 'c18jHb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('off'); });   // termos da cópia voltam pro layout
   ['c18kRot1', 'c18kForm1', 'c18kRot2', 'c18kForm2', 'c18kRot3', 'c18kForm3'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });   // exemplos (1.8K/L/M)
   ['c18kH2', 'c18kO4', 'c18kH3', 'c18kO4b', 'c18kHm', 'c18kOm'].forEach(id => { const e = $id(id); if (e) e.classList.remove('grande'); });
