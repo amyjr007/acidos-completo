@@ -2802,7 +2802,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.481.0</div>
+<div id="versao">v1.482.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6720,7 +6720,7 @@ const FAIXAS = [
   { id: 'dialogo3BR',    arquivo: 'audios/dialogo3BR_v2.mp3',    titulo: 'Diálogo 3B (acerto) — Ácido Hiperiódico' },
   { id: 'dialogo3BW',    arquivo: 'audios/dialogo3BW_v4.mp3',    titulo: 'Diálogo 3B (erro)' },
   // (v1.481) Ex.04: H2SO3 — mesma estrutura do HIO4 (atalho -> baixo/alto -> menores? -> nome)
-  { id: 'dialogo3C',     arquivo: 'audios/dialogo3C.mp3',     titulo: 'Diálogo 3C — Ex.04 H2SO3 (nox pelo atalho)', toque: true },
+  { id: 'dialogo3C',     arquivo: 'audios/dialogo3C_v2.mp3',  titulo: 'Diálogo 3C — Ex.04 H2SO3 (nox pelo atalho)', toque: true },
   { id: 'dialogo3D',     arquivo: 'audios/dialogo3D.mp3',     titulo: 'Diálogo 3D — H2SO3: alto ou baixo?' },
   { id: 'dialogo3DR',    arquivo: 'audios/dialogo3DR.mp3',    titulo: 'Diálogo 3D (acerto)' },
   { id: 'dialogo3DW',    arquivo: 'audios/dialogo3DW.mp3',    titulo: 'Diálogo 3D (erro)' },
@@ -7790,17 +7790,17 @@ const EVENTOS = {
   ]),
   // (v1.481) Ex.04: H2SO3 — o HIO4 sai pra direita e o H2SO3 entra; nox do S pelo atalho (6 - 2 = +4)
   'dialogo3C': () => rodarStory([
-    { t: 0.0,  fn: () => c3Trocar('H2SO3') },              // HIO4 sai; H2SO3 entra pela esquerda
-    { t: 6.72, fn: () => c2Pulse('c3s4') },                // "três oxigênios" -> pulsa o 3 (do O)
-    { t: 8.08, fn: () => c2Big('c3s4', true) },            // "Três…" -> aumenta o 3
-    { t: 8.96, fn: () => c2Show('c3x') },                  // "vezes" -> ×
-    { t: 9.36, fn: () => c2Show('c3n2') },                 // "dois…" -> 2
-    { t: 11.12, fn: () => { c2Show('c38'); c2Big('c3s4', false); } },   // "seis!" -> 6 em cima do O (o 3 volta ao normal)
-    { t: 13.71, fn: () => c2Pulse('c3H') },                // "hidrogênios" -> pulsa o H2
-    { t: 16.0, fn: () => c2cgPulse('c38') },               // "Seis…" -> pulsa o 6
-    { t: 16.84, fn: () => c2Show('c3m1') },                // "menos dois" -> -2 ao lado do 6
-    { t: 18.68, fn: () => c2Show('c37') },                 // "quatro!" -> "= +4"
-    { t: 21.6, fn: () => { c2Show('c3i7'); c2cgPulse('c3i7', 3); ['c38', 'c3m1', 'c3x', 'c3n2', 'c37'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on'); }); } },   // "mais quatro" -> +4 em cima do S; o cálculo some
+    { t: 0.0,  fn: () => c3Trocar('H2SO3', Math.max(1050, (2.48 - player.currentTime) * 1000)) },   // (v1.482) HIO4 sai já; o H2SO3 entra pela esquerda em "agá dois ésse ó três" (2.48)
+    { t: 9.76, fn: () => c2Pulse('c3s4') },                // "três oxigênios" -> pulsa o 3 (do O)
+    { t: 11.2, fn: () => c2Big('c3s4', true) },            // "Três…" -> aumenta o 3
+    { t: 12.0, fn: () => c2Show('c3x') },                  // "vezes" -> ×
+    { t: 12.4, fn: () => c2Show('c3n2') },                 // "dois…" -> 2
+    { t: 13.96, fn: () => { c2Show('c38'); c2Big('c3s4', false); } },   // "seis!" -> 6 em cima do O (o 3 volta ao normal)
+    { t: 16.56, fn: () => c2Pulse('c3H') },                // "hidrogênios" -> pulsa o H2
+    { t: 18.88, fn: () => c2cgPulse('c38') },               // "Seis…" -> pulsa o 6
+    { t: 19.6, fn: () => c2Show('c3m1') },                // "menos dois" -> -2 ao lado do 6
+    { t: 21.32, fn: () => c2Show('c37') },                 // "quatro!" -> "= +4"
+    { t: 24.32, fn: () => { c2Show('c3i7'); c2cgPulse('c3i7', 3); ['c38', 'c3m1', 'c3x', 'c3n2', 'c37'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on'); }); } },   // "mais quatro" -> +4 em cima do S; o cálculo some
   ]),
   'dialogo3D':  () => rodarStory([
     { t: 1.56, fn: () => c2cgBig('c3i7', true) },          // "mais quatro" -> aumenta o +4 (pergunta baixo/alto no fim)
@@ -11997,7 +11997,7 @@ function c3AplicarModo(m) {
   const ic = $id('c3Ico'); if (ic) ic.classList.toggle('baixo', M.azul);
   const ci = $id('c3cIco'); if (ci) ci.className = M.azul ? 'c3c-azul' : 'c3c-crimson';
 }
-function c3Trocar(m) {
+function c3Trocar(m, ms) {
   const ease = 'transform 1s cubic-bezier(.4,0,.2,1)';
   const f = $id('c3Formula');
   if (f && f.classList.contains('show')) { f.style.transition = ease; f.style.transform = 'translateX(125vw)'; }
@@ -12014,7 +12014,7 @@ function c3Trocar(m) {
     ['c3H', 'c3I', 'c3O', 'c3s4'].forEach(id => { const e = $id(id); if (e) { e.classList.remove('cbig'); e.style.animation = ''; } });
     if (f) { f.style.transition = 'none'; f.classList.remove('show'); f.style.transform = ''; void f.offsetWidth; f.style.transition = ''; f.classList.add('show'); }
     setTimeout(() => { ['c3Ico', 'c3cNome', 'c3cNome2'].forEach(id => { const e = $id(id); if (e) e.style.transition = ''; }); posicionarC3(); }, 1100);
-  }, 1050);
+  }, ms || 1050);
 }
 // ---- dialogo3A: quiz baixo/alto (correto = alto) -> 3AR/3AW ----
 let c3aResp = false;

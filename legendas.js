@@ -2,12 +2,13 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
-  "dialogo3C": [
-    [0.0, 4.64, "Vamo fazer mais um exemplo? A gente pode usar o atalho do NOX pra ser mais rápido."],
-    [5.27, 11.52, "Vamo lá! Aqui tem 3 oxigênios. 3… vezes 2… dá… 6!"],
-    [12.14, 15.92, "Agora, subtrai o número de hidrogênios: aqui tem 2."],
-    [16.0, 22.8, "6… menos 2… dá… 4! Pronto, o NOX do enxofre é +4."],
-    [22.94, 24.4, "Agora, vamos pro nome."]
+  "dialogo3C_v2": [
+    [0.0, 4.72, "Vamo fazer mais um exemplo? Que tal o H₂SO₃ aqui?"],
+    [4.96, 7.68, "A gente pode usar o atalho do NOX pra ser mais rápido."],
+    [8.23, 14.4, "Vamo lá! Aqui tem 3 oxigênios. 3… vezes 2… dá… 6!"],
+    [15.02, 18.8, "Agora, subtrai o número de hidrogênios: aqui tem 2."],
+    [18.88, 25.04, "6… menos 2… dá… 4! Pronto, o NOX do enxofre é +4."],
+    [25.66, 27.2, "Agora, vamos pro nome."]
   ],
   "dialogo3D": [
     [0.0, 5.2, "O NOX do enxofre é +4. Esse NOX é alto ou baixo?"]
