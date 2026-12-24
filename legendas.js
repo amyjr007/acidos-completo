@@ -1205,14 +1205,14 @@ var LEGENDAS = {
     [8.24, 15.32, "Ou seja, 4… vezes 2… dá… 8! Depois, subtrai o número de hidrogênios."],
     [15.52, 22.56, "8 menos 3 dá… 5! Pronto, tá aí o NOX do fósforo: mais 5! Legal, né?"]
   ],
-  "dialogo3_v2": [
-    [0, 4, "Ok, vamos pra mais um exemplo: o HIO₄."],
-    [4.72, 6.96, "Vamos começar pelo NOX do iodo!"],
-    [7.58, 10.12, "Mas ó, deixa eu te dar um atalho pro NOX."],
-    [10.32, 15.76, "É útil e muito prático, mas só funciona pra oxiácidos com um único átomo central"],
-    [16, 18, "e é beeeeemmm fácil:"],
-    [18.07, 22.8, "É assim: Pega o número de oxigênios na molécula e multiplica por 2…"],
-    [22.88, 27.36, "depois, subtrai o número de hidrogênios. Só isso! Bora testar?"]
+  "dialogo3_v3": [
+    [0.00, 4.00, "Ok, vamos pra mais um exemplo: o HIO₄."],
+    [4.72, 6.80, "Vamos começar pelo NOX do iodo."],
+    [7.42, 9.84, "Mas ó, deixa eu te dar um atalho pro NOX."],
+    [10.24, 15.68, "É útil e muito prático, mas só funciona pra oxiácidos com um único átomo central"],
+    [15.92, 18.00, "e é beeeeemmm fácil:"],
+    [18.07, 22.72, "É assim: pega o número de oxigênios na molécula e multiplica por 2…"],
+    [22.80, 27.44, "depois, subtrai o número de hidrogênios. Só isso! Bora testar?"]
   ],
   "dialogo3N": [
     [0, 5.92, "Aqui tem 4 oxigênios. 4… vezes 2… dá… 8!"],

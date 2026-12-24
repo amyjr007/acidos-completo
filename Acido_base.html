@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.473.0</div>
+<div id="versao">v1.474.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6705,7 +6705,7 @@ const FAIXAS = [
   { id: 'dialogo2BR',    arquivo: 'audios/dialogo2BR_v2.mp3',    titulo: 'Diálogo 2B (acerto)' },
   { id: 'dialogo2BW',    arquivo: 'audios/dialogo2BW_v2.mp3',    titulo: 'Diálogo 2B (erro)' },
   { id: 'dialogo2C',     arquivo: 'audios/dialogo2C_v2.mp3',     titulo: 'Diálogo 2C — Ácido Fosfórico' },
-  { id: 'dialogo3',      arquivo: 'audios/dialogo3_v2.mp3',      titulo: 'Diálogo 3 — Ex.03 HIO4 (atalho)', toque: true },   // (v1.465) Toque na tela -> 3N
+  { id: 'dialogo3',      arquivo: 'audios/dialogo3_v3.mp3',      titulo: 'Diálogo 3 — Ex.03 HIO4 (atalho)', toque: true },   // (v1.474) Toque na tela -> 3N
   { id: 'dialogo3N',     arquivo: 'audios/dialogo3N.mp3',     titulo: 'Diálogo 3N — Nox do iodo pelo atalho', toque: true },   // (v1.465) faixa nova (o cálculo saiu do dialogo3); Toque na tela -> 3A
   { id: 'dialogo3A',     arquivo: 'audios/dialogo3A_v2.mp3',     titulo: 'Diálogo 3A — HIO4 na tabela' },
   { id: 'dialogo3AR',    arquivo: 'audios/dialogo3AR_v2.mp3',    titulo: 'Diálogo 3A (acerto)' },
@@ -7719,7 +7719,7 @@ const EVENTOS = {
   ]),
   'dialogo3': () => rodarStory([       // Ex.03: HIO4 — apresenta o atalho (2xO - H = Nox central) — v2 (o cálculo agora fica no dialogo3N)
     { t: 0.0,  fn: c3Inicio },                             // exemplo anterior sai pra direita; HIO4 entra pela esquerda
-    { t: 18.92, fn: () => c19Digitar('c3Texto', '(Nº de oxigênios × 2) - Nº de Hidrogênios', 18.92, 25.44) },   // "Pega o número de oxigênios… subtrai o número de hidrogênios" (digitação)
+    { t: 18.96, fn: () => c19Digitar('c3Texto', '(Nº de oxigênios × 2) - Nº de Hidrogênios', 18.96, 25.56) },   // "Pega o número de oxigênios… subtrai o número de hidrogênios" (digitação)
   ]),
   'dialogo3N': () => rodarStory([       // (v1.465) o cálculo do nox do iodo pelo atalho (8 - 1 = +7)
     { t: 0.76, fn: () => c2Pulse('c3s4') },                // "quatro oxigênios" -> pulsa o 4 (do O)
