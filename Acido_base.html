@@ -2802,7 +2802,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.483.0</div>
+<div id="versao">v1.484.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6735,7 +6735,7 @@ const FAIXAS = [
   { id: 'dialogo3H',     arquivo: 'audios/dialogo3H.mp3',     titulo: 'Diálogo 3H — HClO4: o maior?' },
   { id: 'dialogo3HR',    arquivo: 'audios/dialogo3HR.mp3',    titulo: 'Diálogo 3H (acerto) — Ácido Perclórico' },
   { id: 'dialogo3HW',    arquivo: 'audios/dialogo3HW.mp3',    titulo: 'Diálogo 3H (erro)' },
-  { id: 'dialogo4',      arquivo: 'audios/dialogo4_v3.mp3',   titulo: 'Diálogo 4 — Exceções da nomenclatura', toque: true },   // (v1.471) novo: carbônico, bórico, silícico
+  { id: 'dialogo4',      arquivo: 'audios/dialogo4_v4.mp3',   titulo: 'Diálogo 4 — Exceções da nomenclatura', toque: true },   // (v1.471) novo: carbônico, bórico, silícico
   { id: 'dialogo4.1',    arquivo: 'audios/dialogo4.1.mp3',    titulo: 'Diálogo 4.1 — Encerramento' },   // (v1.471) o encerramento regravado (era o dialogo4)
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1_v4.mp3',       titulo: 'Quiz 5 — Questão 01 (nome dos hidrácidos)' },
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2_v4.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
@@ -7895,11 +7895,11 @@ const EVENTOS = {
   // (v1.471) dialogo4: as exceções da nomenclatura (frascos com a fórmula e o nome à direita); termina em "Toque na tela" -> 4.1
   'dialogo4': () => rodarStory([
     { t: 0.0,   fn: () => { dialogo4Some(); exc4Reset(); } },
-    { t: 5.52,  fn: () => $id('exc4Tit').classList.add('show') },     // "exceções à regra de nomenclatura"
-    { t: 15.12, fn: () => $id('exc4Sub').classList.add('show') },     // "Não terá prefixo, e a terminação sempre será ICO"
-    { t: 19.2, fn: () => exc4Mostrar(0) },                           // "São eles:"
-    { t: 19.6, fn: () => exc4Mostrar(1) },
-    { t: 20.0, fn: () => exc4Mostrar(2) },
+    { t: 5.44,  fn: () => $id('exc4Tit').classList.add('show') },     // "exceções à regra de nomenclatura"
+    { t: 15.04, fn: () => $id('exc4Sub').classList.add('show') },     // "Não terá prefixo, e a terminação sempre será ICO"
+    { t: 20.64, fn: () => exc4Mostrar(0) },   // (v1.484) "Ácido carbônico"                           // "São eles:"
+    { t: 22.96, fn: () => exc4Mostrar(1) },   // "Ácido bórico"
+    { t: 25.04, fn: () => exc4Mostrar(2) },   // "E ácido silícico"
   ]),
   'dialogo4.1': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
     { t: 0.0, fn: () => {

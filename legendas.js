@@ -71,12 +71,13 @@ var LEGENDAS = {
     [20.48, 21.84, "como no ácido sulfídrico."],
     [22.32, 28.24, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
   ],
-  "dialogo4_v3": [
-    [0.0, 3.44, "Certo, amigos. Pra encerrar o app, falta só eu te mostrar"],
-    [3.6, 7.6, "quais são os oxiácidos que são exceções à regra de nomenclatura."],
-    [7.92, 11.92, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
-    [12.04, 14.88, "é só colocar o nome direto, sem pensar muito."],
-    [15.12, 20.08, "Não terá prefixo, e a terminação sempre será ICO. São eles:"]
+  "dialogo4_v4": [
+    [0.0, 3.36, "Certo, amigos. Pra encerrar o app, falta só eu te mostrar"],
+    [3.52, 7.92, "quais são os oxiácidos que são exceções à regra de nomenclatura."],
+    [7.96, 11.92, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
+    [12.04, 14.96, "é só colocar o nome direto, sem pensar muito."],
+    [15.04, 20.08, "Não terá prefixo, e a terminação sempre será ICO. São eles:"],
+    [20.64, 26.56, "Ácido carbônico. Ácido bórico. E ácido silícico."]
   ],
   "dialogo4.1": [
     [0.00, 5.20, "Então, galera… chegamos ao fim do nosso aplicativo sobre ácidos inorgânicos!"],
