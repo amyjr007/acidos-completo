@@ -2800,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.477.0</div>
+<div id="versao">v1.478.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7558,6 +7558,8 @@ const EVENTOS = {
   'dialogo1.9G':  () => rodarStory([
     { t: 0.0,  fn: c19gInicio },                                    // prepara a cena (HClO no centro, cargas escondidas)
     { t: 0.76, fn: () => atPulsa3('c19gCl') },                      // (v1.450 dialogo1.9G_v7) "nox do elemento central" -> 3 pulsadas no Cl (~2s)
+    { t: 5.08, fn: () => { atBig('c19gH', true); atBig('c19gO', true); } },   // (v1.478) "das pontas" -> H e O crescem juntos por 1 s (pedido do professor: os dois juntos)
+    { t: 6.08, fn: () => { atBig('c19gH', false); atBig('c19gO', false); } },
     { t: 8.64, fn: () => atBig('c19gH', true) },                    // "o hidrogênio" -> aumenta o H
     { t: 9.6, fn: () => { atBig('c19gH', false); atBig('c19gO', true); } },   // "e o oxigênio" -> diminui o H e aumenta o O
     { t: 10.32, fn: () => atBig('c19gO', false) },                  // fim de "oxigênio." -> o O volta ao normal
@@ -8574,7 +8576,7 @@ const SUMARIO = [
   { titulo: 'Quiz 4',                        faixa: idxFaixa('dialogo1.8M'), acao: irParaQuizF },
   { titulo: 'Nomenclatura dos Hidrácidos',   faixa: idxFaixa('dialogo1.9') },
   { titulo: 'Nomenclatura dos Oxiácidos',    faixa: idxFaixa('dialogo1.9E'), acao: irParaNomenOxi },
-  { titulo: 'Ex.01 - HClO',                  faixa: idxFaixa('dialogo1.9G'), acao: irParaCargaHClO },   // [TEMPORÁRIO - dev] pula direto pra carga total do HClO (1.9G)
+  { titulo: 'O nox do elem. central no HClO', faixa: idxFaixa('dialogo1.9G'), acao: irParaCargaHClO },   // (v1.478) renomeado pelo professor
   { titulo: 'A tabela de Nox pra nomenclatura de oxiácidos', faixa: idxFaixa('dialogo1.9H'), acao: irParaTabelaNox },
   { titulo: 'Aplicação da tabela no HClO',   faixa: idxFaixa('dialogo1.9H1'), acao: irParaAplicaTabela },
   { titulo: 'A nomenclatura do H<sub>3</sub>PO<sub>4</sub>', faixa: idxFaixa('dialogo2'), acao: irParaNomeH3PO4 },
