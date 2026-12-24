@@ -2,6 +2,39 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo3F": [
+    [0.0, 4.64, "Pra fechar, vamos fazer mais um exemplo: o HClO₄."],
+    [5.6, 7.68, "Vamos usar o atalho do NOX de novo."],
+    [8.0, 13.36, "Aqui tem 4 oxigênios. 4… vezes 2… dá… 8!"],
+    [14.08, 17.6, "Agora, subtrai o número de hidrogênios: aqui só tem um."],
+    [18.08, 24.0, "8… menos 1… dá… 7! Pronto, o NOX do cloro é +7."],
+    [24.72, 26.32, "Agora, vamos pro nome."]
+  ],
+  "dialogo3G": [
+    [0.0, 5.04, "O NOX do cloro é +7. Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo3GR": [
+    [0.0, 3.52, "Isso! Se é alto, a terminação é ICO."]
+  ],
+  "dialogo3GW": [
+    [0.0, 5.76, "Calma, vamos lembrar: de +5 em diante, o NOX é considerado alto."],
+    [5.88, 9.44, "E, se o NOX é alto, a terminação é ICO, não é?"]
+  ],
+  "dialogo3H": [
+    [0.0, 3.68, "E, além de alto, é o maior NOX possível?"]
+  ],
+  "dialogo3HR": [
+    [0.0, 4.88, "Perfeito! Se é o maior NOX possível, usamos o prefixo PER,"],
+    [5.0, 8.16, "que, lembra, é o mais usado no lugar de HIPER."],
+    [9.07, 14.48, "Prooonto… Já temos tudo pra dar nome ao ácido: prefixo PER e terminação ICO!"],
+    [15.25, 21.76, "Então o nome dele é ácido… per… cloro… ico… Ácido perclórico! Tá aí!"]
+  ],
+  "dialogo3HW": [
+    [0.24, 6.56, "Não, pensa bem: o NOX do cloro é +7, e esse é o maior NOX possível!"],
+    [6.68, 8.72, "Então tem o prefixo PER, né?"],
+    [8.97, 14.48, "Muito bem… Já temos tudo pra dar nome ao ácido: prefixo PER e terminação ICO!"],
+    [14.56, 20.64, "Então o nome dele é ácido… per… cloro… ico… Ácido perclórico! Tá aí!"]
+  ],
   "dialogo3C_v2": [
     [0.0, 4.72, "Vamo fazer mais um exemplo? Que tal o H₂SO₃ aqui?"],
     [4.96, 7.68, "A gente pode usar o atalho do NOX pra ser mais rápido."],
@@ -38,11 +71,12 @@ var LEGENDAS = {
     [20.48, 21.84, "como no ácido sulfídrico."],
     [22.32, 28.24, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
   ],
-  "dialogo4_v2": [
-    [0.00, 6.80, "Certo, amigos. Pra fechar, deixa eu te mostrar quem são os oxiácidos que são exceções à regra de nomenclatura."],
-    [7.35, 11.20, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
-    [11.32, 14.00, "é só colocar o nome direto, sem pensar muito."],
-    [14.56, 19.52, "Não terá prefixo, e a terminação sempre será ICO. São eles:"],
+  "dialogo4_v3": [
+    [0.0, 3.44, "Certo, amigos. Pra encerrar o app, falta só eu te mostrar"],
+    [3.6, 7.6, "quais são os oxiácidos que são exceções à regra de nomenclatura."],
+    [7.92, 11.92, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
+    [12.04, 14.88, "é só colocar o nome direto, sem pensar muito."],
+    [15.12, 20.08, "Não terá prefixo, e a terminação sempre será ICO. São eles:"]
   ],
   "dialogo4.1": [
     [0.00, 5.20, "Então, galera… chegamos ao fim do nosso aplicativo sobre ácidos inorgânicos!"],

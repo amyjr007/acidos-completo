@@ -2802,7 +2802,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.482.0</div>
+<div id="versao">v1.483.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6727,7 +6727,15 @@ const FAIXAS = [
   { id: 'dialogo3E',     arquivo: 'audios/dialogo3E.mp3',     titulo: 'Diálogo 3E — H2SO3: um dos menores?' },
   { id: 'dialogo3ER',    arquivo: 'audios/dialogo3ER.mp3',    titulo: 'Diálogo 3E (acerto) — Ácido Sulfuroso' },
   { id: 'dialogo3EW',    arquivo: 'audios/dialogo3EW.mp3',    titulo: 'Diálogo 3E (erro)' },
-  { id: 'dialogo4',      arquivo: 'audios/dialogo4_v2.mp3',   titulo: 'Diálogo 4 — Exceções da nomenclatura', toque: true },   // (v1.471) novo: carbônico, bórico, silícico
+  // (v1.483) Ex.05: HClO4 — mesma estrutura (atalho -> baixo/alto -> maior? -> Ácido Perclórico)
+  { id: 'dialogo3F',     arquivo: 'audios/dialogo3F.mp3',     titulo: 'Diálogo 3F — Ex.05 HClO4 (nox pelo atalho)', toque: true },
+  { id: 'dialogo3G',     arquivo: 'audios/dialogo3G.mp3',     titulo: 'Diálogo 3G — HClO4: alto ou baixo?' },
+  { id: 'dialogo3GR',    arquivo: 'audios/dialogo3GR.mp3',    titulo: 'Diálogo 3G (acerto)' },
+  { id: 'dialogo3GW',    arquivo: 'audios/dialogo3GW.mp3',    titulo: 'Diálogo 3G (erro)' },
+  { id: 'dialogo3H',     arquivo: 'audios/dialogo3H.mp3',     titulo: 'Diálogo 3H — HClO4: o maior?' },
+  { id: 'dialogo3HR',    arquivo: 'audios/dialogo3HR.mp3',    titulo: 'Diálogo 3H (acerto) — Ácido Perclórico' },
+  { id: 'dialogo3HW',    arquivo: 'audios/dialogo3HW.mp3',    titulo: 'Diálogo 3H (erro)' },
+  { id: 'dialogo4',      arquivo: 'audios/dialogo4_v3.mp3',   titulo: 'Diálogo 4 — Exceções da nomenclatura', toque: true },   // (v1.471) novo: carbônico, bórico, silícico
   { id: 'dialogo4.1',    arquivo: 'audios/dialogo4.1.mp3',    titulo: 'Diálogo 4.1 — Encerramento' },   // (v1.471) o encerramento regravado (era o dialogo4)
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1_v4.mp3',       titulo: 'Quiz 5 — Questão 01 (nome dos hidrácidos)' },
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2_v4.mp3',       titulo: 'Quiz 5 — Questão 02 (fórmula do ácido)' },
@@ -7834,14 +7842,64 @@ const EVENTOS = {
     { t: 26.16, fn: () => c3cFinal2('Sulfur', 'oso', 26.16, 27.48) },       // "Ácido sulfuroso!"
     { t: 27.6, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // "Tá aí!"
   ]),
+  // (v1.483) Ex.05: HClO4 — o H2SO3 sai pra direita e o HClO4 entra em "agá cê éli ó quatro"; nox do Cl pelo atalho (8 - 1 = +7)
+  'dialogo3F': () => rodarStory([
+    { t: 0.0,  fn: () => c3Trocar('HClO4', Math.max(1050, (3.0 - player.currentTime) * 1000)) },   // H2SO3 sai já; HClO4 entra em "agá cê éli ó quatro" (3.00)
+    { t: 8.72, fn: () => c2Pulse('c3s4') },                // "quatro oxigênios" -> pulsa o 4
+    { t: 10.24, fn: () => c2Big('c3s4', true) },           // "Quatro…" -> aumenta o 4
+    { t: 11.04, fn: () => c2Show('c3x') },                 // "vezes" -> ×
+    { t: 11.44, fn: () => c2Show('c3n2') },                // "dois…" -> 2
+    { t: 12.96, fn: () => { c2Show('c38'); c2Big('c3s4', false); } },   // "oito!" -> 8 em cima do O
+    { t: 15.68, fn: () => c2Pulse('c3H') },                // "hidrogênios" -> pulsa o H
+    { t: 18.08, fn: () => c2cgPulse('c38') },              // "Oito…" -> pulsa o 8
+    { t: 18.8, fn: () => c2Show('c3m1') },                 // "menos um" -> -1
+    { t: 20.4, fn: () => c2Show('c37') },                  // "sete!" -> "= +7"
+    { t: 23.28, fn: () => { c2Show('c3i7'); c2cgPulse('c3i7', 3); ['c38', 'c3m1', 'c3x', 'c3n2', 'c37'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on'); }); } },   // "mais sete" -> +7 em cima do Cl; o cálculo some
+  ]),
+  'dialogo3G':  () => rodarStory([
+    { t: 1.36, fn: () => c2cgBig('c3i7', true) },          // "mais sete" -> aumenta o +7
+  ]),
+  'dialogo3GR': () => rodarStory([
+    { t: 2.88, fn: () => { c2cgBig('c3i7', false); const e = $id('c3Ico'); if (e) e.classList.add('show'); } },   // "ico" -> "ico" (rosa)
+  ]),
+  'dialogo3GW': () => rodarStory([
+    { t: 8.56, fn: () => { c2cgBig('c3i7', false); const e = $id('c3Ico'); if (e) e.classList.add('show'); } },   // "ico" -> "ico" (rosa)
+  ]),
+  'dialogo3H':  () => rodarStory([]),   // opções Sim/Não no fim (correto = Sim)
+  'dialogo3HR': () => rodarStory([
+    { t: 0.0,  fn: c3brInicio },
+    { t: 1.44, fn: () => c2cgBig('c3i7', true) },                   // "maior nox" -> aumenta o +7
+    { t: 4.32, fn: () => { c2cgBig('c3i7', false); c3PrefShow('per'); $id('c3PrefT').classList.add('per'); } },   // "prefixo per" -> "per" à esquerda do "ico"
+    { t: 12.8, fn: () => $id('c3PrefT').classList.add('big') },     // "prefixo per e…" -> aumenta "per"
+    { t: 13.36, fn: () => { $id('c3PrefT').classList.remove('big'); $id('c3IcoT').classList.add('big'); } },   // "terminação ico" -> aumenta "ico"
+    { t: 16.48, fn: () => { $id('c3IcoT').classList.remove('big'); $id('c3cNome').classList.add('show'); c19Digitar('c3cAcido', 'Ácido', 16.48, 17.44); } },   // "ácido…"
+    { t: 17.64, fn: () => c19Digitar('c3cHiper', 'per', 17.64, 18.08) },    // "per…"
+    { t: 18.16, fn: () => c19Digitar('c3cIodo', 'cloro', 18.16, 18.88) },   // "cloro…"
+    { t: 19.04, fn: () => c19Digitar('c3cIco', 'ico', 19.04, 19.68) },      // "ico…"
+    { t: 19.76, fn: () => c3cFinalP('Per', 'clór', 'ico', 19.76, 21.12) },  // "Ácido perclórico!"
+    { t: 21.16, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // "Tá aí!"
+  ]),
+  'dialogo3HW': () => rodarStory([
+    { t: 0.0,  fn: c3brInicio },
+    { t: 3.16, fn: () => c2cgBig('c3i7', true) },                   // "mais sete" -> aumenta o +7
+    { t: 7.32, fn: () => { c3PrefShow('per'); $id('c3PrefT').classList.add('per'); } },   // "tem o prefixo per" -> "per"
+    { t: 12.48, fn: () => { c2cgBig('c3i7', false); $id('c3PrefT').classList.add('big'); } },   // "prefixo per e…" -> aumenta "per" (o +7 volta)
+    { t: 13.04, fn: () => { $id('c3PrefT').classList.remove('big'); $id('c3IcoT').classList.add('big'); } },   // "terminação ico"
+    { t: 15.84, fn: () => { $id('c3IcoT').classList.remove('big'); $id('c3cNome').classList.add('show'); c19Digitar('c3cAcido', 'Ácido', 15.84, 16.64); } },   // "ácido…"
+    { t: 16.84, fn: () => c19Digitar('c3cHiper', 'per', 16.84, 17.28) },    // "per…"
+    { t: 17.36, fn: () => c19Digitar('c3cIodo', 'cloro', 17.36, 18.0) },    // "cloro…"
+    { t: 18.16, fn: () => c19Digitar('c3cIco', 'ico', 18.16, 18.72) },      // "ico…"
+    { t: 18.8, fn: () => c3cFinalP('Per', 'clór', 'ico', 18.8, 20.16) },    // "Ácido perclórico!"
+    { t: 20.2, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },    // "Tá aí!"
+  ]),
   // (v1.471) dialogo4: as exceções da nomenclatura (frascos com a fórmula e o nome à direita); termina em "Toque na tela" -> 4.1
   'dialogo4': () => rodarStory([
     { t: 0.0,   fn: () => { dialogo4Some(); exc4Reset(); } },
-    { t: 4.72,  fn: () => $id('exc4Tit').classList.add('show') },     // "exceções à regra de nomenclatura"
-    { t: 14.56, fn: () => $id('exc4Sub').classList.add('show') },     // "Não terá prefixo, e a terminação sempre será ICO"
-    { t: 18.64, fn: () => exc4Mostrar(0) },                           // "São eles:"
-    { t: 19.04, fn: () => exc4Mostrar(1) },
-    { t: 19.44, fn: () => exc4Mostrar(2) },
+    { t: 5.52,  fn: () => $id('exc4Tit').classList.add('show') },     // "exceções à regra de nomenclatura"
+    { t: 15.12, fn: () => $id('exc4Sub').classList.add('show') },     // "Não terá prefixo, e a terminação sempre será ICO"
+    { t: 19.2, fn: () => exc4Mostrar(0) },                           // "São eles:"
+    { t: 19.6, fn: () => exc4Mostrar(1) },
+    { t: 20.0, fn: () => exc4Mostrar(2) },
   ]),
   'dialogo4.1': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
     { t: 0.0, fn: () => {
@@ -8285,7 +8343,7 @@ function tocarFaixa(i) {
   if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A1B', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
-  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3N', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW', 'dialogo3C', 'dialogo3D', 'dialogo3DR', 'dialogo3DW', 'dialogo3E', 'dialogo3ER', 'dialogo3EW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
+  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3N', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW', 'dialogo3C', 'dialogo3D', 'dialogo3DR', 'dialogo3DW', 'dialogo3E', 'dialogo3ER', 'dialogo3EW', 'dialogo3F', 'dialogo3G', 'dialogo3GR', 'dialogo3GW', 'dialogo3H', 'dialogo3HR', 'dialogo3HW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
   if (f.id !== 'dialogo1.7B' && typeof esconderQuizMini2 === 'function') esconderQuizMini2();
   if (f.id !== 'quizForca' && typeof esconderQuizForca === 'function') esconderQuizForca();   // (v1.380)   // quiz dos H ionizáveis só no 1.7B
@@ -8335,8 +8393,10 @@ $id('playBtn').addEventListener('click', () => {
     if (_cur && _cur.id === 'dialogo1.9GR') { const h = idxFaixa('dialogo1.9H'); if (h >= 0) { tocarFaixa(h); return; } }
     // fim do 3BR (acerto): o play pula o 3BW (erro) e vai direto pro H2SO3 (dialogo3C)
     if (_cur && _cur.id === 'dialogo3BR') { const d = idxFaixa('dialogo3C'); if (d >= 0) { tocarFaixa(d); return; } }
-    // fim do 3ER (acerto): o play pula o 3EW (erro) e vai direto pro dialogo4
-    if (_cur && _cur.id === 'dialogo3ER') { const d = idxFaixa('dialogo4'); if (d >= 0) { tocarFaixa(d); return; } }
+    // fim do 3ER (acerto): o play pula o 3EW (erro) e vai direto pro HClO4 (dialogo3F)
+    if (_cur && _cur.id === 'dialogo3ER') { const d = idxFaixa('dialogo3F'); if (d >= 0) { tocarFaixa(d); return; } }
+    // fim do 3HR (acerto): o play pula o 3HW (erro) e vai direto pro dialogo4
+    if (_cur && _cur.id === 'dialogo3HR') { const d = idxFaixa('dialogo4'); if (d >= 0) { tocarFaixa(d); return; } }
     if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
     return;
   }
@@ -8497,15 +8557,16 @@ player.addEventListener('ended', () => {
   // fim do dialogo2C: o play aparece e leva ao dialogo3 (fluxo padrão, sem case aqui)
   // fim do dialogo3: o play aparece e leva ao dialogo3A (fluxo padrão, sem case aqui)
   // fim do dialogo3A: entram as opções "baixo"/"alto" (correto = alto)
-  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3A' || FAIXAS[faixaAtual].id === 'dialogo3D')) { $id('playBtn').style.display = 'none'; c3aOpcoesMostrar(); return; }   // (v1.481) 3D = H2SO3
+  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3A' || FAIXAS[faixaAtual].id === 'dialogo3D' || FAIXAS[faixaAtual].id === 'dialogo3G')) { $id('playBtn').style.display = 'none'; c3aOpcoesMostrar(); return; }   // (v1.481) 3D = H2SO3
   // fim do dialogo3AR (acerto): segue automaticamente pro dialogo3B
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo3AR') { $id('playBtn').style.display = 'none'; setTimeout(() => tocarFaixa(idxFaixa('dialogo3B')), 800); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo3DR') { $id('playBtn').style.display = 'none'; setTimeout(() => tocarFaixa(idxFaixa('dialogo3E')), 800); return; }   // (v1.481)
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo3GR') { $id('playBtn').style.display = 'none'; setTimeout(() => tocarFaixa(idxFaixa('dialogo3H')), 800); return; }   // (v1.483)
   // fim do dialogo3AW (erro): NÃO avança sozinho — aparece o play (que leva ao 3B)
   // fim do dialogo3B: entram as opções "Sim"/"Não"
-  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3B' || FAIXAS[faixaAtual].id === 'dialogo3E')) { $id('playBtn').style.display = 'none'; c3bOpcoesMostrar(); return; }   // (v1.481) 3E = H2SO3
+  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3B' || FAIXAS[faixaAtual].id === 'dialogo3E' || FAIXAS[faixaAtual].id === 'dialogo3H')) { $id('playBtn').style.display = 'none'; c3bOpcoesMostrar(); return; }   // (v1.481) 3E = H2SO3
   // fim do 3BR/3BW: o play aparece e leva ao dialogo4 (o 3BR pula o 3BW — ver click do playBtn)
-  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3BR' || FAIXAS[faixaAtual].id === 'dialogo3BW' || FAIXAS[faixaAtual].id === 'dialogo3ER' || FAIXAS[faixaAtual].id === 'dialogo3EW')) { $id('playBtn').style.display = ''; return; }
+  if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo3BR' || FAIXAS[faixaAtual].id === 'dialogo3BW' || FAIXAS[faixaAtual].id === 'dialogo3ER' || FAIXAS[faixaAtual].id === 'dialogo3EW' || FAIXAS[faixaAtual].id === 'dialogo3HR' || FAIXAS[faixaAtual].id === 'dialogo3HW')) { $id('playBtn').style.display = ''; return; }
   // fim do dialogo4 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4.1') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
   // faixas do Quiz 5 (interativas): sem play ao terminar o áudio
@@ -8642,6 +8703,7 @@ const SUMARIO = [
   { titulo: 'A nomenclatura do H<sub>3</sub>PO<sub>4</sub>', faixa: idxFaixa('dialogo2'), acao: irParaNomeH3PO4 },
   { titulo: 'A nomenclatura do HIO<sub>4</sub>', faixa: idxFaixa('dialogo3'), acao: irParaNomeHIO4 },
   { titulo: 'O exemplo do H<sub>2</sub>SO<sub>3</sub>', faixa: idxFaixa('dialogo3C'), acao: irParaNomeH2SO3 },   // (v1.481)
+  { titulo: 'O exemplo do HClO<sub>4</sub>', faixa: idxFaixa('dialogo3F'), acao: () => irParaNomeH2SO3('dialogo3F') },   // (v1.483)
   { titulo: 'Quiz 5', faixa: idxFaixa('quiz5-1'), acao: abrirQuiz5 },
 ];
 
@@ -11585,6 +11647,14 @@ function c3cFinal2(raiz, term, t0, t1) {
   c19Digitar('c3cIodo', raiz, t0, ta);
   setTimeout(() => c19Digitar('c3cIco', term, ta, t1), Math.max(0, (ta - player.currentTime) * 1000));
 }
+// (v1.483) final do nome com prefixo: "Ácido" + Prefixo (cor) + raiz (branco) + terminação (cor), ex.: Ácido Perclórico
+function c3cFinalP(pref, raiz, term, t0, t1) {
+  ['c3cHiper', 'c3cIodo', 'c3cIco'].forEach(c19Limpar);
+  const n = pref.length + raiz.length + term.length, ta = t0 + (t1 - t0) * pref.length / n, tb = t0 + (t1 - t0) * (pref.length + raiz.length) / n;
+  c19Digitar('c3cHiper', pref, t0, ta);
+  setTimeout(() => c19Digitar('c3cIodo', raiz, ta, tb), Math.max(0, (ta - player.currentTime) * 1000));
+  setTimeout(() => c19Digitar('c3cIco', term, tb, t1), Math.max(0, (tb - player.currentTime) * 1000));
+}
 function c19h3Final(t0, t1) {
   ['c19h3Hipo', 'c19h3Cloro', 'c19h3Oso'].forEach(c19Limpar);
   const d = (t1 - t0) / 11, ta = t0 + 4 * d, tb = t0 + 8 * d;
@@ -11988,6 +12058,9 @@ const C3MODOS = {
   H2SO3: { H: 'H<sub>2</sub>', X: 'S', sub: '3', n8: '6', m1: '\u22122', eq: '= +4', nox: '+4', ico: 'oso', azul: true,
            pergA: 'O nox do enxofre calculado é +4. Isso é:', certoA: 'baixo', fA: ['dialogo3DR', 'dialogo3DW'],
            pergB: 'O nox +4 é um dos menores nox possíveis?', certoB: 'nao', fB: ['dialogo3ER', 'dialogo3EW'] },
+  HClO4: { H: 'H', X: 'Cl', sub: '4', n8: '8', m1: '\u22121', eq: '= +7', nox: '+7', ico: 'ico', azul: false,   // (v1.483)
+           pergA: 'O nox do cloro calculado é +7. Isso é:', certoA: 'alto', fA: ['dialogo3GR', 'dialogo3GW'],
+           pergB: 'O nox +7 é o maior nox possível?', certoB: 'sim', fB: ['dialogo3HR', 'dialogo3HW'] },
 };
 let c3Modo = 'HIO4';
 function c3AplicarModo(m) {
@@ -13709,7 +13782,7 @@ function irParaNomeHIO4() {
   if (i >= 0) tocarFaixa(i);
 }
 // (v1.481) navegação rápida "O exemplo do H2SO3": limpa a cena anterior e toca o dialogo3C (H2SO3 entra pela esquerda)
-function irParaNomeH2SO3() {
+function irParaNomeH2SO3(faixaId) {   // (v1.483) também serve pro HClO4 (faixaId = 'dialogo3F')
   irParaCamera(CAM_8J, false);
   if (typeof esconderNomenH === 'function') esconderNomenH();
   if (typeof c19hReset === 'function') { c19hAtivo = false; c19hReset(); }
@@ -13718,7 +13791,7 @@ function irParaNomeH2SO3() {
   const cn = $id('c2cNome'); if (cn) cn.classList.remove('show');
   const reta = $id('c19hReta'); if (reta) { reta.style.transition = 'none'; reta.style.transform = 'translateX(200vw)'; }
   const b = $id('c19bOxi'); if (b) b.classList.add('show');
-  const i = idxFaixa('dialogo3C');
+  const i = idxFaixa(typeof faixaId === 'string' ? faixaId : 'dialogo3C');
   if (i >= 0) tocarFaixa(i);
 }
 // [PROVISÓRIO - dev] "Nome do HIO4": reconstrói o fim do 3A (HIO4 + "+7" + "ico") e vai direto pro dialogo3B
