@@ -2800,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.478.0</div>
+<div id="versao">v1.479.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -8204,7 +8204,8 @@ function tocarFaixa(i) {
     else irParaCamera(CAM_PADRAO, false);
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
-  if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();   // (v1.471) as exceções só no dialogo4
+  if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();
+  if (!/^dialogo1\.9[GH]/.test(f.id) && typeof c19gAtivo !== 'undefined' && c19gAtivo) esconderC19G();   // (v1.479) cargas + opções do HClO só do 1.9G ao 1.9H3 (navegação pelo sumário)   // (v1.471) as exceções só no dialogo4
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
   if (f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && typeof limparTornassol === 'function') {   // papel só na cena dos indicadores
     if (f.id === 'dialogo1.5' && typeof papel !== 'undefined' && papel && typeof dissolverTornassol === 'function') dissolverTornassol();   // ao ir pra equação: some em fade
@@ -11609,18 +11610,21 @@ function posicionarCargas() {
   const H = $id('c19gH'), Cl = $id('c19gCl'), O = $id('c19gO');
   if (!H || !Cl || !O) return;
   const rH = H.getBoundingClientRect(), rCl = Cl.getBoundingClientRect(), rO = O.getBoundingClientRect();
-  const y = Math.round(rH.top - 18);   // (v1.447) CENTRO da linha das cargas, logo acima do HClO (os spans são centralizados nela)
+  // (v1.479) posição FIXA: ignora o aumento/pulso dos átomos (scale com origem no centro-baixo), pra os números não mudarem de lugar
+  const cont = $id('c19clHClO'), k = (cont && cont.offsetHeight) ? cont.getBoundingClientRect().height / cont.offsetHeight : 1;
+  const y = Math.round(rH.bottom - H.offsetHeight * k - 18);   // (v1.447) CENTRO da linha das cargas, logo acima do HClO (os spans são centralizados nela)
   const cH = rH.left + rH.width / 2, cCl = rCl.left + rCl.width / 2, cO = rO.left + rO.width / 2;
+  const oDir = cO + O.offsetWidth * k / 2;   // borda direita do O sem o aumento
   const put = (id, left, top) => { const e = $id(id); if (!e) return; e.style.top = Math.round(top) + 'px'; e.style.left = Math.round(left) + 'px'; e.style.transform = _cgTx[id]; };
   put('cgH', cH, y);
   put('cgCl', cCl, y);
   put('cgO', cO, y);
   const tot = $id('cgTotal'), wTot = tot ? tot.getBoundingClientRect().width : 0;
   put('cgTotal', Math.min(rH.left - 14, Math.max(rH.left - 50, wTot + 8)), y);   // "Carga total" à esquerda do +1 (H); (v1.447) 50 px de afastamento (era 14), sem sair da tela no celular
-  put('cgEq', rO.right + 14, y);      // "= 0" à direita do -2 (O)
+  put('cgEq', oDir + 14, y);      // "= 0" à direita do -2 (O)
   put('cgSoma', (cH + cCl) / 2, y - 30);   // "+2" acima e entre os dois +1 (H e Cl)
 }
-function cgMostrar(id) { const e = $id(id); if (e) e.classList.add('on'); }   // posições fixadas no t=0 (átomos normais); não recalcula (evita ler átomo ampliado)
+function cgMostrar(id) { posicionarCargas(); const e = $id(id); if (e) e.classList.add('on'); }   // (v1.479) reposiciona antes (posição fixa, independe do aumento dos átomos)   // posições fixadas no t=0 (átomos normais); não recalcula (evita ler átomo ampliado)
 function _cgReset() {
   const c = $id('c19gCarga'); if (c) { c.classList.remove('amarelo'); c.querySelectorAll('span').forEach(s => { s.classList.remove('on'); }); }
   ['cgH', 'cgCl', 'cgO', 'cgSoma', 'cgEq', 'cgTotal'].forEach(id => cgBig(id, false));
