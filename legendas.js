@@ -2,6 +2,41 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo3C": [
+    [0.0, 4.64, "Vamo fazer mais um exemplo? A gente pode usar o atalho do NOX pra ser mais rápido."],
+    [5.27, 11.52, "Vamo lá! Aqui tem 3 oxigênios. 3… vezes 2… dá… 6!"],
+    [12.14, 15.92, "Agora, subtrai o número de hidrogênios: aqui tem 2."],
+    [16.0, 22.8, "6… menos 2… dá… 4! Pronto, o NOX do enxofre é +4."],
+    [22.94, 24.4, "Agora, vamos pro nome."]
+  ],
+  "dialogo3D": [
+    [0.0, 5.2, "O NOX do enxofre é +4. Esse NOX é alto ou baixo?"]
+  ],
+  "dialogo3DR": [
+    [0.0, 4.56, "Isso! Se é baixo, lembre-se: a terminação é OSO."]
+  ],
+  "dialogo3DW": [
+    [0.0, 5.96, "Calma, vamos lembrar: de +1 a +4, o NOX é considerado baixo."],
+    [6.16, 9.92, "E, se o NOX é baixo, a terminação é OSO, não é?"]
+  ],
+  "dialogo3E": [
+    [0.0, 4.0, "E, além de baixo, é um dos menores NOX possíveis?"]
+  ],
+  "dialogo3ER": [
+    [0.0, 5.2, "Perfeito! O +4 não é um dos menores, então não tem o prefixo HIPO."],
+    [6.11, 12.24, "Prooonto… Já temos tudo pra dar nome ao ácido: sem prefixo e com a terminação OSO!"],
+    [12.64, 16.96, "Só lembra que, pro enxofre, a gente usa o nome em latim, sulfur,"],
+    [17.08, 18.48, "como no ácido sulfídrico."],
+    [19.17, 25.28, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
+  ],
+  "dialogo3EW": [
+    [0.16, 7.2, "Não, pensa bem: os menores NOX são +1 e +2, e o do enxofre é +4."],
+    [7.44, 9.36, "Então não tem o prefixo HIPO, né?"],
+    [10.12, 15.6, "Muito bem… Já temos tudo pra dar nome ao ácido: sem prefixo e com a terminação OSO!"],
+    [16.23, 20.4, "Só lembra que, pro enxofre, a gente usa o nome em latim, sulfur,"],
+    [20.48, 21.84, "como no ácido sulfídrico."],
+    [22.32, 28.24, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
+  ],
   "dialogo4_v2": [
     [0.00, 6.80, "Certo, amigos. Pra fechar, deixa eu te mostrar quem são os oxiácidos que são exceções à regra de nomenclatura."],
     [7.35, 11.20, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
