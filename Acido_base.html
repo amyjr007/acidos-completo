@@ -1422,7 +1422,7 @@
   #gameHud .pts { color: var(--acid); }
   #gameHud .sep { opacity: .4; }
   /* confetes */
-  #gameConfetti { position: fixed; inset: 0; z-index: 48; pointer-events: none; overflow: hidden; }
+  #gameConfetti { position: fixed; inset: 0; z-index: 61;   /* (v1.485) era 48: ficava atrás do véu escuro dos quizzes (z 58–60) */ pointer-events: none; overflow: hidden; }
   .confete { position: absolute; width: 9px; height: 14px; border-radius: 2px;
     will-change: transform, opacity;
     animation: confeteCai var(--dur,1.2s) cubic-bezier(.2,.6,.3,1) forwards;
@@ -2802,7 +2802,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.484.0</div>
+<div id="versao">v1.485.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
