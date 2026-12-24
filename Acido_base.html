@@ -2363,6 +2363,21 @@
   #qzFim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
   #qzFim .qfSec:hover { background: rgba(166, 229, 52, .12); }
   #qzFim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
+  /* (v1.488) card de nota do Quiz 5 (mesmo visual do qzFim) */
+  #q5Fim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
+  #q5Fim.show { opacity: 1; pointer-events: auto; }
+  #q5Fim .qfCard { text-align: center; width: 100%; max-width: 420px; }
+  #q5Fim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
+  #q5Fim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
+  #q5Fim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
+  #q5Fim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
+  #q5Fim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  #q5Fim .qfBtns button { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+  #q5Fim .qfBtns button:active { transform: scale(.95); }
+  #q5Fim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
+  #q5Fim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
+  #q5Fim .qfSec:hover { background: rgba(166, 229, 52, .12); }
+  #q5Fim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
   #quizForca { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; font-family: system-ui, sans-serif; }
   #quizForca.show { display: block; }
   @media (orientation: portrait) { #quizForca .qf-num { top: 23.5%; } #quizForca .qf-enun { top: calc(23.5% + 1.7em); } #quizForca .qf-palco { top: 35%; } }   /* no celular, abaixo do "c)" */
@@ -2802,7 +2817,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.487.0</div>
+<div id="versao">v1.488.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3289,6 +3304,17 @@
     <button class="qf-opt" data-v="3">Forte</button>
   </div>
   <button id="qzConfirmar" class="qf-conf">Confirmar</button>
+</div>
+<div id="q5Fim">   <!-- (v1.488) fim do Quiz 5: nota + áudio de retorno -->
+  <div class="qfCard">
+    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfNota" id="q5FimNota">0,0<small>/10</small></div>
+    <div class="qfSub" id="q5FimSub">0 de 16 acertos</div>
+    <div class="qfBtns">
+      <button id="q5Refazer" class="qfSec">Refazer</button>
+      <button id="q5Sumario" class="qfPrim">Sumário</button>
+    </div>
+  </div>
 </div>
 <div id="qzFim">
   <div class="qfCard">
@@ -8319,6 +8345,7 @@ function tocarFaixa(i) {
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
   if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();
+  if (!/^quiz5-/.test(f.id) && typeof esconderQuiz5 === 'function') esconderQuiz5();   // (v1.488) sair do Quiz 5 (ou do card de nota) pelo sumário
   if (!/^dialogo1\.9[GH]/.test(f.id) && typeof c19gAtivo !== 'undefined' && c19gAtivo) esconderC19G();   // (v1.479) cargas + opções do HClO só do 1.9G ao 1.9H3 (navegação pelo sumário)   // (v1.471) as exceções só no dialogo4
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
   if (f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && typeof limparTornassol === 'function') {   // papel só na cena dos indicadores
@@ -12281,6 +12308,8 @@ function abrirQuiz5() {
   if (typeof CAM_1 !== 'undefined') irParaCamera(CAM_1, true, 1500);   // vai pra posição 1
   const inner = $id('q5inner'); if (inner) { inner.style.transition = 'none'; inner.style.transform = ''; inner.style.opacity = '1'; }
   $id('quiz5').classList.add('show');
+  $id('q5Fim').classList.remove('show');
+  q5.ac = [0, 0, 0, 0]; q5.errou = false;   // (v1.488) acertos de primeira por questão
   q5MontarQuestao(0);
   const Q0 = QUIZ5[0]; q5TocarFaixaRevelar(Q0.faixa, Q0.revelarEm);   // toca quiz5-1 e revela o 1º item no tempo certo
 }
@@ -12291,13 +12320,14 @@ function q5Responder(i, btn) {
   const it = QUIZ5[q5.qi].itens[q5.ii], alts = $id('q5alts');
   const certo = (i === it.correta);
   if (!certo) {   // (v1.467) erro: marca só a errada (fica desativada), toca a dica e deixa escolher de novo
-    btn.classList.add('errado'); btn.disabled = true;
+    btn.classList.add('errado'); btn.disabled = true; q5.errou = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
     q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { if (it.dicaExc) { tocarAudioQuiz(q5DicaExc); return; } tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); if (qi === 3) $id('q5tabela').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;
+  if (!q5.errou && q5.ac) q5.ac[q5.qi]++; q5.errou = false;   // (v1.488) só conta o acerto de primeira
   alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
   btn.classList.add('certo');
   playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
@@ -12338,7 +12368,30 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
     const Q = QUIZ5[qi]; q5TocarFaixaRevelar(Q.faixa, Q.revelarEm);   // toca o áudio da nova questão e revela no tempo certo
   }, 520);
 }
-function q5Fim() { const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true); }   // (mais questões a caminho)
+// (v1.488) fim do Quiz 5: card de nota (acerto de primeira conta) + áudio de retorno conforme a nota e a parte mais fraca
+const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot.mp3'), hi: new Audio('audios/quiz5-fim-hi.mp3'), nx: new Audio('audios/quiz5-fim-nx.mp3'), ox: new Audio('audios/quiz5-fim-ox.mp3') };
+let q5FimTimer = null;
+function q5Fim() {
+  const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
+  const tot = QUIZ5.reduce((n, Q) => n + Q.itens.length, 0), ac = q5.ac || [0, 0, 0, 0];
+  const acertos = ac.reduce((a, b) => a + b, 0), nota = tot ? acertos / tot * 10 : 10;
+  $id('q5FimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
+  $id('q5FimSub').textContent = acertos + ' de ' + tot + ' acertos';
+  const n = QUIZ5.map(Q => Q.itens.length);
+  const partes = [['hi', (ac[0] + ac[1]) / (n[0] + n[1])], ['nx', ac[2] / n[2]], ['ox', ac[3] / n[3]]];
+  const chave = nota >= 8 ? 'ot' : partes.reduce((m, x) => (x[1] < m[1] ? x : m))[0];   // nota baixa: revisa a parte com menos acertos
+  setTimeout(() => {
+    $id('quiz5').classList.remove('show');
+    $id('q5Fim').classList.add('show'); playSfx('statistics'); if (nota >= 6) festaConfete();
+    clearTimeout(q5FimTimer); q5FimTimer = setTimeout(() => { if ($id('q5Fim').classList.contains('show')) tocarAudioQuiz(q5FimAudios[chave]); }, 900);
+  }, 1100);
+}
+function esconderQuiz5() {
+  clearTimeout(q5FimTimer); q5PararDicas(); Object.values(q5FimAudios).forEach(pararAudioQuiz);
+  $id('q5Fim').classList.remove('show'); $id('quiz5').classList.remove('show');
+}
+$id('q5Refazer').addEventListener('click', () => { vib18(10); esconderQuiz5(); abrirQuiz5(); });
+$id('q5Sumario').addEventListener('click', () => { vib18(20); Object.values(q5FimAudios).forEach(pararAudioQuiz); abrirSumario(); });
 function mostrarQuiz5Btn() { const b = $id('quiz5Btn'); if (b) b.classList.add('show'); }
 if ($id('q5alts')) $id('q5alts').querySelectorAll('.q5alt').forEach(b => b.addEventListener('click', () => q5Responder(parseInt(b.dataset.i, 10), b)));
 if ($id('quiz5Btn')) $id('quiz5Btn').addEventListener('click', abrirQuiz5);

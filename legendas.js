@@ -2,6 +2,29 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-fim-ot": [
+    [0.0, 1.0, "Parabéns!"],
+    [1.12, 6.32, "Você mandou muito bem no quiz e já tá dando nome aos ácidos como um profissional!"],
+    [6.36, 7.52, "Tá craque, hein?!"]
+  ],
+  "quiz5-fim-hi": [
+    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
+    [2.88, 6.72, "Mas ó, a nomenclatura dos hidrácidos ainda pode melhorar."],
+    [6.76, 9.44, "Que tal voltar no sumário e revisar essa parte?"],
+    [9.52, 12.64, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  ],
+  "quiz5-fim-nx": [
+    [0.0, 2.32, "Muito bem, você chegou até o fim!"],
+    [2.72, 7.28, "Mas ó, o cálculo do NOX do elemento central ainda pode melhorar."],
+    [7.52, 12.72, "Que tal voltar no sumário e revisar o exemplo do HClO e o atalho do NOX?"],
+    [12.84, 16.08, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  ],
+  "quiz5-fim-ox": [
+    [0.0, 2.68, "Muito bem, você chegou até o fim!"],
+    [2.88, 7.12, "Mas ó, a nomenclatura dos oxiácidos ainda pode melhorar."],
+    [7.16, 11.28, "Que tal voltar no sumário e revisar a tabela do NOX e os exemplos?"],
+    [11.4, 14.64, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  ],
   "quiz5-4Ec": [
     [0.0, 5.92, "Ei, calma, essa é uma das exceções à regra. O nome é ácido carbônico."]
   ],
