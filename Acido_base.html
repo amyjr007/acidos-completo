@@ -2802,7 +2802,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.486.0</div>
+<div id="versao">v1.487.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12181,7 +12181,7 @@ const QUIZ5 = [
   // (v1.470) Questão 4: nome dos 5 oxiácidos da Questão 3, com o NOX já calculado ao lado do frasco; a pergunta é digitada durante a fala
   { faixa: 'quiz5-6', titulo: 'Questão 04: Observando o nox do elemento central, qual o nome desses oxiácidos?', modo: 'frasco', revelarEm: 10.48,   // "Lá vai o primeiro" do quiz5-6; (v1.486) a pergunta aparece pronta (não é mais digitada)
     itens: [
-      { disp: 'H2CO3', el: 'C',  nox: '+4', alts: ['ácido carbonoso', 'ácido carbônico', 'ácido hipocarbonoso'], correta: 1 },   // exceção: C forma um único oxiácido
+      { disp: 'H2CO3', el: 'C',  nox: '+4', alts: ['ácido carbonoso', 'ácido carbônico', 'ácido hipocarbonoso'], correta: 1, dicaExc: true },   // (v1.487) erro: dica própria (exceção), sem a tabela   // exceção: C forma um único oxiácido
       { disp: 'H2SO4', el: 'S',  nox: '+6', alts: ['ácido sulfuroso', 'ácido persulfúrico', 'ácido sulfúrico'],  correta: 2 },
       { disp: 'HClO',  el: 'Cl', nox: '+1', alts: ['ácido hipocloroso', 'ácido cloroso', 'ácido clórico'],      correta: 0 },
       { disp: 'HNO3',  el: 'N',  nox: '+5', alts: ['ácido nitroso', 'ácido nítrico', 'ácido pernítrico'],      correta: 1 },
@@ -12211,7 +12211,8 @@ function q5AtalhoDigitar(a) {
     q5AtalhoRaf = requestAnimationFrame(passo);
   })();
 }
-function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); }
+const q5DicaExc = new Audio('audios/quiz5-4Ec.mp3');   // (v1.487) "Ei, calma, essa é uma das exceções à regra…" (H2CO3 da Questão 4)
+function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); pararAudioQuiz(q5DicaExc); }
 function q5RenderFrasco(disp, modo) {
   if (modo === 'nome') {   // Questão 2: só o nome numa etiqueta larga (sem frasco)
     $id('q5svg').innerHTML = '<div class="q5etiqueta">' + subFormula(disp) + '</div>';
@@ -12293,7 +12294,7 @@ function q5Responder(i, btn) {
     btn.classList.add('errado'); btn.disabled = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
-    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); if (qi === 3) $id('q5tabela').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { if (it.dicaExc) { tocarAudioQuiz(q5DicaExc); return; } tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); if (qi === 3) $id('q5tabela').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;

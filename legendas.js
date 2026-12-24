@@ -2,6 +2,9 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-4Ec": [
+    [0.0, 5.92, "Ei, calma, essa é uma das exceções à regra. O nome é ácido carbônico."]
+  ],
   "dialogo3F": [
     [0.0, 4.64, "Pra fechar, vamos fazer mais um exemplo: o HClO₄."],
     [5.6, 7.68, "Vamos usar o atalho do NOX de novo."],
