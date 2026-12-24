@@ -2800,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.476.0</div>
+<div id="versao">v1.477.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7572,7 +7572,6 @@ const EVENTOS = {
     { t: 33.2, fn: () => cgMostrar('cgCl') },                      // "aqui em cima do cloro" -> caixa pontilhada acima do Cl
   ]),
   'dialogo1.9GR': () => rodarStory([       // acerto (+1) — v3
-    { t: 0.0, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // (v1.453) "Exatamente!" -> comemoração junto com o início da fala
     { t: 4.16, fn: () => cgPulsa('cgCl') },                         // "mais um!" -> pulsa o +1 do Cl
   ]),
   'dialogo1.9GW': () => rodarStory([       // erro: re-deduz as cargas passo a passo — v3
@@ -7673,7 +7672,6 @@ const EVENTOS = {
     { t: 41.28, fn: () => c2Show('c2Pinc') },              // retângulo pontilhado acima do P (incógnita)
   ]),
   'dialogo2R': () => rodarStory([       // acerto (+5) — v2
-    { t: 0.0, fn: () => { playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete(); } },   // (v1.461) "Exatamente!" -> comemoração junto com o início da fala
     { t: 3.76, fn: () => c2cgPulse('c2Pinc') },   // "mais cinco!" -> pulsa o +5
   ]),
   'dialogo2W': () => rodarStory([       // erro: some o cálculo anterior e re-deduz pelo atalho (2×O − H = +5 no P) — v2
@@ -8256,15 +8254,10 @@ function largarPreCapa(arquivo) {
 }
 // pré-carrega o áudio da próxima faixa em segundo plano
 let audioPreload = null;
-function preloadProxima(i) {
-  const nxt = FAIXAS[i + 1];
-  if (!nxt) { audioPreload = null; return; }
-  try {
-    audioPreload = new Audio();
-    audioPreload.preload = 'auto';
-    audioPreload.src = nxt.arquivo;
-    audioPreload.load();
-  } catch (e) { audioPreload = null; }
+function preloadProxima(i) {   // (v1.477) baixa as DUAS próximas: depois de uma pergunta vêm a fala do acerto e a do erro, e a resposta toca sem espera
+  audioPreload = [FAIXAS[i + 1], FAIXAS[i + 2]].filter(Boolean).map(nxt => {
+    try { const a = new Audio(); a.preload = 'auto'; a.src = nxt.arquivo; a.load(); return a; } catch (e) { return null; }
+  });
 }
 
 // Botão play:
@@ -11645,13 +11638,14 @@ function responderCargaCl(v, btn) {
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) {
     const cl = $id('cgCl'); if (cl) { cl.classList.remove('cg-incognita'); cl.textContent = '+1'; }   // revela a carga (some o retângulo pontilhado)
+    playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();   // (v1.477) comemoração já no clique (feedback imediato)
     setTimeout(() => { if (o) o.classList.remove('show'); }, 1400);   // (v1.453) a comemoração entra no início do 1.9GR ("Exatamente!")
-    const i = idxFaixa('dialogo1.9GR'); if (i >= 0) setTimeout(() => tocarFaixa(i), 1000);
+    const i = idxFaixa('dialogo1.9GR'); if (i >= 0) setTimeout(() => tocarFaixa(i), 150);   // (v1.477) feedback imediato: "Exatamente!" + comemoração logo no clique
   } else {
     playSfx('error'); tremerTela();
     ['cgH', 'cgCl', 'cgO', 'cgEq', 'cgSoma'].forEach(id => { const e = $id(id); if (e) e.classList.remove('on'); });   // some os números; fica só "Carga total"
     setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);
-    const i = idxFaixa('dialogo1.9GW'); if (i >= 0) setTimeout(() => tocarFaixa(i), 1200);
+    const i = idxFaixa('dialogo1.9GW'); if (i >= 0) setTimeout(() => tocarFaixa(i), 400);   // (v1.477) era 1200
   }
 }
 if ($id('c19gOpcoes')) $id('c19gOpcoes').querySelectorAll('.cg-opt').forEach(b => b.addEventListener('click', () => responderCargaCl(parseInt(b.dataset.v, 10), b)));
@@ -11700,12 +11694,12 @@ function _responderNom(o, certo, btn, corr, faixaR, faixaW) {
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 1400);   // pergunta some junto com as opções
-    setTimeout(() => tocarFaixa(idxFaixa(faixaR)), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa(faixaR)), 600);   // (v1.477) era 1000
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     const c = o.querySelector('.nom-opt[data-v="' + corr + '"]'); if (c) c.classList.add('certo');
     setTimeout(() => { o.classList.remove('show'); _perguntaEsconder(); }, 1600);   // pergunta some junto com as opções
-    setTimeout(() => tocarFaixa(idxFaixa(faixaW)), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa(faixaW)), 600);   // (v1.477) era 1200
   }
 }
 function c19hFadeOut(ids) { ids.forEach(id => { const e = $id(id); if (e) e.classList.add('some'); }); }   // some com fade out (mantém a posição)
@@ -11768,12 +11762,13 @@ function responderC2(v, btn) {
   const pinc = $id('c2Pinc');
   if (certo) {
     if (pinc) { pinc.classList.remove('c2incog'); pinc.textContent = '+5'; pinc.classList.add('on'); }
+    playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();   // (v1.477) comemoração já no clique (feedback imediato)
     setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);   // (v1.461) a comemoração entra no início do 2R ("Exatamente!")
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2R')), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2R')), 150);   // (v1.477) feedback imediato
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     setTimeout(() => { if (o) o.classList.remove('show'); }, 1600);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2W')), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2W')), 400);   // (v1.477) era 1200
   }
 }
 function c2Esconder() {
@@ -11838,12 +11833,12 @@ function responderC2A(v, btn) {
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2AR')), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2AR')), 600);   // (v1.477) era 1000
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="alto"]'); if (c) c.classList.add('certo'); }
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2AW')), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2AW')), 600);   // (v1.477) era 1200
   }
 }
 if ($id('c2aOpcoes')) $id('c2aOpcoes').querySelectorAll('.nom-opt').forEach(b => b.addEventListener('click', () => responderC2A(b.dataset.v, b)));
@@ -11860,12 +11855,12 @@ function responderC2B(v, btn) {
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2BR')), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2BR')), 600);   // (v1.477) era 1000
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="nao"]'); if (c) c.classList.add('certo'); }
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo2BW')), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo2BW')), 600);   // (v1.477) era 1200
   }
 }
 if ($id('c2bOpcoes')) $id('c2bOpcoes').querySelectorAll('.nom-opt').forEach(b => b.addEventListener('click', () => responderC2B(b.dataset.v, b)));
@@ -11923,12 +11918,12 @@ function responderC3A(v, btn) {
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo3AR')), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo3AR')), 600);   // (v1.477) era 1000
   } else {
     playSfx('error'); if (typeof tremerTela === 'function') tremerTela();
     if (o) { const c = o.querySelector('.nom-opt[data-v="alto"]'); if (c) c.classList.add('certo'); }
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo3AW')), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo3AW')), 600);   // (v1.477) era 1200
   }
 }
 if ($id('c3aOpcoes')) $id('c3aOpcoes').querySelectorAll('.nom-opt').forEach(b => b.addEventListener('click', () => responderC3A(b.dataset.v, b)));
@@ -11944,12 +11939,12 @@ function responderC3B(v, btn) {
   if (certo) {
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1400);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo3BR')), 1000);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo3BR')), 600);   // (v1.477) era 1000
   } else {
     playSfx('error'); tremerVermelho();
     if (o) { const c = o.querySelector('.nom-opt[data-v="sim"]'); if (c) c.classList.add('certo'); }
     setTimeout(() => { if (o) o.classList.remove('show'); _perguntaEsconder(); }, 1600);
-    setTimeout(() => tocarFaixa(idxFaixa('dialogo3BW')), 1200);
+    setTimeout(() => tocarFaixa(idxFaixa('dialogo3BW')), 600);   // (v1.477) era 1200
   }
 }
 if ($id('c3bOpcoes')) $id('c3bOpcoes').querySelectorAll('.nom-opt').forEach(b => b.addEventListener('click', () => responderC3B(b.dataset.v, b)));
