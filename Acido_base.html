@@ -1744,14 +1744,17 @@
   .c2cg {
     position: fixed; z-index: 43; opacity: 0; pointer-events: none; white-space: nowrap; transform: translateX(-50%);
     transition: opacity .5s ease, transform .4s cubic-bezier(.2, .9, .3, 1.5);
-    font-family: system-ui, sans-serif; font-weight: 700; font-size: 15.5px; color: #ffd21e; text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+    font-family: system-ui, sans-serif; font-weight: 700; font-size: 19.7px; color: #ffd21e; text-shadow: 0 1px 3px rgba(0, 0, 0, .55);   /* (v1.476) 15,5 -> 19,7 px (1,27×) */
   }
   .c2cg.on { opacity: 1; }
   .c2cg.pulse { animation: c2cgPulsa .7s ease; }
   @keyframes c2cgPulsa { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.5); } }
-  #c2Total { font-size: 14.4px; }
-  #c3x, #c3n2, #c38, #c3m1, #c37, #c3i7 { font-size: 19.7px; }   /* (v1.475) números do cálculo do HIO₄: 1,27× (ajuste do professor no 8) */
-  .c2cg.c2incog { color: transparent; width: 30px; height: 21px; box-sizing: border-box; border: 2px dashed #ffd21e; border-radius: 6px; text-shadow: none; }
+  #c2Total { font-size: 18.3px; }   /* (v1.476) 14,4 -> 18,3 px (1,27×) */
+  @media (max-width: 600px) {   /* (v1.476) no celular a fórmula do H₃PO₄ é estreita: as cargas de P e O encostariam */
+    #c2Total { font-size: 15px; } #c2H1, #c2O2, #c2Htot, #c2Otot, #c2Pinc, #c2Eq, #c2wX2, #c2w8, #c2w5 { font-size: 16px; }
+  }
+  .c2cg.c2incog { color: transparent; width: 38px; height: 27px; box-sizing: border-box; border: 2px dashed #ffd21e; border-radius: 6px; text-shadow: none; }
+  @media (max-width: 600px) { .c2cg.c2incog { width: 31px; height: 22px; } }   /* (v1.476) caixa do NOX do P menor no celular */
   .c2cg.c2pulsaLento { animation: c2PulsaLento 1.4s ease-in-out infinite; }   /* +5 do P pulsa devagar até responder (2A/2B) */
   @keyframes c2PulsaLento { 0%, 100% { transform: translateX(-50%) scale(1.4); } 50% { transform: translateX(-50%) scale(1.72); } }
   /* nome do oxiácido montado (dialogo2C): Ácido + fósforo/ico -> Fosfórico */
@@ -2797,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.475.0</div>
+<div id="versao">v1.476.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
