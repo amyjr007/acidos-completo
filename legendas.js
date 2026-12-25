@@ -1275,17 +1275,17 @@ var LEGENDAS = {
     [39.14, 42.88, "Pronto, falta só o nox do fósforo."],
     [42.88, 47.8, "Sabendo que a soma aqui em cima deve ser zero, qual deve ser o nox do fósforo?"]
   ],
-  "dialogo2_v4": [
+  "dialogo2_v5": [
     [0.00, 3.00, "Tá, vamo continuar aplicando nos exemplos a seguir."],
-    [3.20, 6.72, "O próximo exemplo: H₃PO₄."],
-    [7.68, 13.12, "Antes de dar o nome, precisamos do NOX do elemento central, que aqui é o fósforo."],
-    [13.16, 19.20, "Vamos lá: o oxigênio é menos 2. Só que tem 4 oxigênios na molécula…"],
-    [19.25, 24.16, "Ou seja… menos 2 vezes 4… dáááá… menos 8!"],
-    [24.24, 27.17, "A carga total dos oxigênios é menos 8!"],
-    [28.00, 31.84, "O hidrogênio tem NOX fixo nos ácidos: mais 1."],
-    [31.88, 37.80, "Só que são 3 hidrogênios, ou seja, mais 1 vezes 3 ééééé… mais 3!"],
-    [38.00, 40.43, "Pronto… Falta só o NOX do fósforo."],
-    [41.40, 45.44, "Sabendo que a soma tem que dar zero, qual deve ser o NOX do fósforo?"]
+    [3.20, 6.40, "O próximo é o H₃PO₄."],
+    [7.49, 12.24, "Antes de dar o nome, precisamos do NOX do elemento central, que aqui é o fósforo."],
+    [12.56, 18.48, "Vamos lá: o oxigênio é menos 2. Só que tem 4 oxigênios na molécula…"],
+    [18.52, 23.36, "Ou seja… menos 2 vezes 4… dáááá… menos 8!"],
+    [23.40, 26.88, "A carga total dos oxigênios é menos 8!"],
+    [26.96, 30.64, "O hidrogênio tem NOX fixo nos ácidos: mais 1."],
+    [30.67, 36.32, "Só que são 3 hidrogênios, ou seja, mais 1 vezes 3 ééééé… mais 3!"],
+    [36.36, 39.20, "Pronto… Falta só o NOX do fósforo."],
+    [39.28, 43.36, "Sabendo que a soma tem que dar zero, qual deve ser o NOX do fósforo?"]
   ],
   "dialogo2A": [
     [0.0, 4.22, "Muito bem, agora vamos usar a tabela para dar nome ao ácido."],
