@@ -2,6 +2,71 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.9T0": [
+    [0.0, 4.68, "Certo, antes de seguirmos, vamos revisar a tabela de NOX pros ácidos."],
+    [4.88, 7.12, "Ela é a base pra nossa nomenclatura."],
+    [8.16, 13.76, "Vou colocar aqui duas bolinhas que você vai poder mudar a carga arrastando elas, assim:"]
+  ],
+  "dialogo1.9T1": [
+    [0.0, 5.04, "Tá, lá vai a primeira: o NOX varia de +1 até…?"]
+  ],
+  "dialogo1.9T1W": [
+    [0.0, 7.36, "Quase! O NOX do elemento central nos oxiácidos vai de +1 até +7. Tenta de novo!"]
+  ],
+  "dialogo1.9T2": [
+    [0.0, 3.92, "Agora mova a bolinha até um NOX considerado baixo."]
+  ],
+  "dialogo1.9T2W": [
+    [0.0, 5.92, "Calma: de +1 a +4, o NOX é considerado baixo. Tenta de novo!"]
+  ],
+  "dialogo1.9T3": [
+    [0.0, 4.8, "Agora arraste as duas bolinhas pros NOX mais baixos possíveis."]
+  ],
+  "dialogo1.9T3W": [
+    [0.0, 6.16, "Pensa bem: os menores NOX possíveis são +1 e +2. Tenta de novo!"]
+  ],
+  "dialogo1.9T3R": [
+    [0.0, 8.08, "Isso, +1 e +2 são os menores NOX possíveis. Nesse caso, no nome, teremos um prefixo…"]
+  ],
+  "dialogo1.9T3RW": [
+    [0.0, 7.76, "Não… quando o NOX é um dos menores, +1 ou +2, o prefixo é HIPO. Tenta de novo!"]
+  ],
+  "dialogo1.9T4": [
+    [0.0, 3.92, "Agora arraste a bolinha pra um NOX considerado alto."]
+  ],
+  "dialogo1.9T4W": [
+    [0.0, 5.84, "Calma: de +5 a +7, o NOX é considerado alto. Tenta de novo!"]
+  ],
+  "dialogo1.9T4R": [
+    [0.0, 4.48, "Certo, quando o NOX é alto, a terminação do nome vai ser…"]
+  ],
+  "dialogo1.9T4RW": [
+    [0.0, 5.2, "Não… quando o NOX é alto, a terminação é ICO. Tenta de novo!"]
+  ],
+  "dialogo1.9T5": [
+    [0.0, 4.32, "Agora, tem um NOX que é o máximo possível no caso dos ácidos."],
+    [4.72, 7.2, "Arraste a bolinha até esse NOX."]
+  ],
+  "dialogo1.9T5W": [
+    [0.0, 5.92, "Lembra: o maior NOX possível nos oxiácidos é +7. Tenta de novo!"]
+  ],
+  "dialogo1.9T5R": [
+    [0.0, 4.32, "Isso! Quando é o máximo, o prefixo usado no nome é…"]
+  ],
+  "dialogo1.9T5RW": [
+    [0.0, 6.4, "Não… quando o NOX é o máximo, o prefixo é HIPER, ou PER, que é o mais usado."],
+    [6.44, 7.36, "Tenta de novo!"]
+  ],
+  "dialogo1.9T6": [
+    [0.0, 6.08, "Perfeito. Pra fechar, coloque uma bolinha num NOX baixo e a outra num NOX alto."]
+  ],
+  "dialogo1.9T6W": [
+    [0.0, 7.36, "Lembra: de +1 a +4 é baixo, e de +5 a +7 é alto. Tenta de novo!"]
+  ],
+  "dialogo1.9T7": [
+    [0.0, 4.76, "Muito bem! Agora você está mais preparado pra dar nome aos oxiácidos."],
+    [4.96, 6.96, "Vamos treinar com mais exemplos."]
+  ],
   "quiz5-fim-ot": [
     [0.0, 1.0, "Parabéns!"],
     [1.12, 6.32, "Você mandou muito bem no quiz e já tá dando nome aos ácidos como um profissional!"],
