@@ -2380,7 +2380,8 @@
   .tnBola { position: absolute; top: 73px; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; cursor: grab; touch-action: none;
     background: radial-gradient(circle at 35% 30%, #ffffff, #b9c4b9 45%, #6f7a6f); box-shadow: 0 3px 10px rgba(0,0,0,.55);
     transition: left .35s cubic-bezier(.2,.9,.3,1.2), background .3s ease, box-shadow .3s ease, opacity .4s ease; display: none; }
-  .tnBola.on { display: block; }
+  .tnBola.on { display: block; animation: tnBolaIn .45s cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes tnBolaIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
   .tnBola.arrastando { transition: background .3s ease, box-shadow .3s ease; cursor: grabbing; }
   .tnBola.baixo { background: radial-gradient(circle at 35% 30%, #e3f1ff, #6fb7ff 45%, #2d6fb0); box-shadow: 0 0 16px rgba(111,183,255,.75), 0 3px 10px rgba(0,0,0,.5); }
   .tnBola.alto  { background: radial-gradient(circle at 35% 30%, #ffd9e6, #ff5c93 45%, #a3144a); box-shadow: 0 0 16px rgba(255,92,147,.75), 0 3px 10px rgba(0,0,0,.5); }
@@ -2847,7 +2848,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.491.0</div>
+<div id="versao">v1.492.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7756,7 +7757,8 @@ const EVENTOS = {
   // (v1.490) revisão da tabela de NOX (bolinhas)
   'dialogo1.9T0': () => rodarStory([
     { t: 0.0, fn: tnInicio },                                   // HClO, tabela e nome deslizam pra direita
-    { t: 9.12, fn: () => tnMostrar(true) },                      // "duas bolinhas" -> régua 0..+7 + bolinhas no 0 e no +1
+    { t: 2.8, fn: tnMostrarTabela },                             // (v1.492) "tabela de nox" -> régua 0..+7 com o título "Tabela de NOX" (sem bolinhas)
+    { t: 9.12, fn: () => tnMostrar(true) },                      // "duas bolinhas" -> as bolinhas entram no 0 e no +1
     { t: 13.16, fn: tnDemo },                                     // "assim:" -> a mãozinha arrasta uma pro baixo e a outra pro alto (repete a cada 3 s)
   ]),
   'dialogo1.9T1': () => rodarStory([{ t: 0.0, fn: () => tnPasso(1) }]),
@@ -12492,9 +12494,13 @@ function tnTitulo(txt, pergunta) {
   t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca');
   t.textContent = txt; t.classList.toggle('perg', !!pergunta);
 }
+function tnMostrarTabela() {   // (v1.492) só a régua e o título, sem as bolinhas
+  tnMontar(); $id('tnox').classList.add('show'); tnTitulo('Tabela de NOX', false);
+  ['A', 'B'].forEach(id => $id('tn' + id).classList.remove('on'));
+}
 function tnMostrar(duas) {
   tnMontar();
-  const tr = $id('tnox'); tr.classList.add('show'); tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
+  const tr = $id('tnox'); const ja = tr.classList.contains('show'); tr.classList.add('show'); if (!ja || $id('tnTit').textContent !== 'Tabela de NOX') tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
   ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', id === 'A' || duas));
   tnPor('A', 0, false); tnPor('B', 1, false);
 }
