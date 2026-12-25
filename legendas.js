@@ -2329,9 +2329,9 @@ var LEGENDAS = {
     [54.55, 57.84, "Agora, vamos usar a tabela aí pra dar nome pro ácido."],
     [57.92, 59.68, "Toque na tela pra gente continuar."]
   ],
-  "dialogo1.9H1_v3": [
-    [0, 4.08, "Pronto… Agora, vamos usar a tabela pra dar nome ao ácido."],
-    [4.56, 9.2, "O NOX do cloro é mais 1. Esse NOX é alto ou baixo?"]
+  "dialogo1.9H1_v4": [
+    [0.0, 5.12, "Certo, vamo seguir com a nomenclatura. Antes, o NOX do cloro é +1."],
+    [5.52, 8.0, "Esse NOX é alto ou baixo?"]
   ],
   "dialogo1.9H1R_v3": [
     [0, 3.52, "Certo! Se é baixo, a terminação é OSO."]

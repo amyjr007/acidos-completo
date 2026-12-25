@@ -1614,6 +1614,8 @@
     opacity: 0; pointer-events: none; transition: opacity .6s ease;
   }
   #c19fNox.show { opacity: 1; }
+  #c19fNoxW { display: inline-block; transform-origin: center bottom; transition: transform .35s cubic-bezier(.2, .9, .3, 1.5), color .35s ease, text-shadow .35s ease; }   /* (v1.489) */
+  #c19fNoxW.brilho { transform: scale(1.35); color: #ffd21e; text-shadow: 0 0 12px rgba(255, 210, 30, .95), 0 0 26px rgba(255, 210, 30, .6); }
   /* átomos do HClO destacáveis individualmente (dialogo1.9G) */
   #c19clHClO .cga-at { display: inline-block; transition: transform .4s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
   #c19clHClO .cga-at.at-big { transform: scale(1.28); }   /* (v1.445) era 1.4 */
@@ -2817,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.488.0</div>
+<div id="versao">v1.489.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3091,7 +3093,7 @@
   <div class="c19cl-ex" id="c19clHClO4">H<span class="c19el">Cl</span>O<sub>4</sub></div>
 </div>
 <!-- "Precisamos do Nox do átomo central" (dialogo1.9F, posição 1) -->
-<div id="c19fNox">Precisamos do Nox do átomo central</div>
+<div id="c19fNox">Precisamos do <span id="c19fNoxW">Nox</span> do átomo central</div>
 <!-- Carga total do HClO (dialogo1.9G): cada carga fica acima do seu átomo (posicionadas por JS) -->
 <div id="c19gCarga">
   <span id="cgTotal">carga total</span>
@@ -6720,7 +6722,7 @@ const FAIXAS = [
   { id: 'dialogo1.9GR', arquivo: 'audios/dialogo1.9GR_v3.mp3', titulo: 'Diálogo 1.9G (acerto)', toque: true },   // (v1.451) o toque leva ao 1.9H (pula o 1.9GW)
   { id: 'dialogo1.9GW', arquivo: 'audios/dialogo1.9GW_v3.mp3', titulo: 'Diálogo 1.9G (erro)', toque: true },    // (v1.451) o toque leva ao 1.9H
   { id: 'dialogo1.9H',  arquivo: 'audios/dialogo1.9H_v4.mp3',  titulo: 'Diálogo 1.9H — Reta dos Nox', toque: true },   // (v1.452) termina com Toque na tela -> 1.9H1
-  { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1_v3.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
+  { id: 'dialogo1.9H1',  arquivo: 'audios/dialogo1.9H1_v4.mp3',  titulo: 'Diálogo 1.9H1 — baixo/alto?' },
   { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R_v3.mp3', titulo: 'Diálogo 1.9H1 (acerto)' },
   { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W_v3.mp3', titulo: 'Diálogo 1.9H1 (erro)' },
   { id: 'dialogo1.9H2',  arquivo: 'audios/dialogo1.9H2_v4.mp3',  titulo: 'Diálogo 1.9H2 — sim/não?' },
@@ -7596,6 +7598,8 @@ const EVENTOS = {
   'dialogo1.9F':  () => rodarStory([
     { t: 0.0,  fn: nomen1_9Finicio },                               // mantém "Oxiácidos do cloro" + exemplos visíveis e limpos; "Nox..." escondido
     { t: 3.04, fn: () => $id('c19fNox').classList.add('show') },    // (v1.450 dialogo1.9F_v6) "número de oxidação" -> "Precisamos do Nox do átomo central" (fade in)
+    { t: 4.72, fn: () => c19fNoxBrilho() },                          // (v1.489) "o nox," -> "Nox" aumenta com brilho por 1 s
+    { t: 11.44, fn: () => c19fNoxBrilho() },                         // (v1.489) "calcular o nox" -> idem
     { t: 18.48, fn: () => $id('c19fNox').classList.remove('show') }, // fim de "bem facinho." -> some
     { t: 31.04, fn: c19fFimOxi },                                   // "este exemplo aqui" -> somem os oxiácidos; o HClO aumenta 50% e vai pro centro da tela
   ]),
@@ -7659,8 +7663,8 @@ const EVENTOS = {
     { t: 47.36, fn: () => c19hPulse('c19hN7') },                     // pulsa o +7
     { t: 49.84, fn: () => $id('c19hHiper').classList.add('on') },    // escreve "hiper" (acima-direita do +7)
   ]),
-  'dialogo1.9H1':  () => rodarStory([       // v3
-    { t: 5.92, fn: () => cgPulsaLento(true) },   // "é mais um" -> +1 do Cl pulsa devagar até o usuário escolher baixo/alto
+  'dialogo1.9H1':  () => rodarStory([       // v4 (v1.489)
+    { t: 4.4, fn: () => cgPulsaLento(true) },   // "é mais um" -> +1 do Cl pulsa devagar até o usuário escolher baixo/alto
   ]),
   'dialogo1.9H1R': () => rodarStory([       // acerto: "baixo" — v3
     { t: 1.24, fn: () => c19hBig('c19hBaixo', true) },             // "baixo" -> aumenta "baixo"
@@ -12368,6 +12372,8 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
     const Q = QUIZ5[qi]; q5TocarFaixaRevelar(Q.faixa, Q.revelarEm);   // toca o áudio da nova questão e revela no tempo certo
   }, 520);
 }
+// (v1.489) "Nox" do 1.9F aumenta com brilho por 1 s
+function c19fNoxBrilho() { const w = $id('c19fNoxW'); if (!w) return; w.classList.add('brilho'); clearTimeout(c19fNoxBrilho._t); c19fNoxBrilho._t = setTimeout(() => w.classList.remove('brilho'), 1000); }
 // (v1.488) fim do Quiz 5: card de nota (acerto de primeira conta) + áudio de retorno conforme a nota e a parte mais fraca
 const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot.mp3'), hi: new Audio('audios/quiz5-fim-hi.mp3'), nx: new Audio('audios/quiz5-fim-nx.mp3'), ox: new Audio('audios/quiz5-fim-ox.mp3') };
 let q5FimTimer = null;
