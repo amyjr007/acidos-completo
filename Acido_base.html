@@ -2382,6 +2382,7 @@
     transition: left .35s cubic-bezier(.2,.9,.3,1.2), background .3s ease, box-shadow .3s ease, opacity .4s ease; display: none; }
   .tnBola.on { display: block; animation: tnBolaIn .45s cubic-bezier(.2,.9,.3,1.4); }
   @keyframes tnBolaIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+  .tnBola.travada { cursor: not-allowed; outline: 3px solid rgba(255, 255, 255, .55); outline-offset: 3px; }   /* (v1.493) fixa no +1 */
   .tnBola.arrastando { transition: background .3s ease, box-shadow .3s ease; cursor: grabbing; }
   .tnBola.baixo { background: radial-gradient(circle at 35% 30%, #e3f1ff, #6fb7ff 45%, #2d6fb0); box-shadow: 0 0 16px rgba(111,183,255,.75), 0 3px 10px rgba(0,0,0,.5); }
   .tnBola.alto  { background: radial-gradient(circle at 35% 30%, #ffd9e6, #ff5c93 45%, #a3144a); box-shadow: 0 0 16px rgba(255,92,147,.75), 0 3px 10px rgba(0,0,0,.5); }
@@ -2848,7 +2849,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.492.0</div>
+<div id="versao">v1.493.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7761,7 +7762,10 @@ const EVENTOS = {
     { t: 9.12, fn: () => tnMostrar(true) },                      // "duas bolinhas" -> as bolinhas entram no 0 e no +1
     { t: 13.16, fn: tnDemo },                                     // "assim:" -> a mãozinha arrasta uma pro baixo e a outra pro alto (repete a cada 3 s)
   ]),
-  'dialogo1.9T1': () => rodarStory([{ t: 0.0, fn: () => tnPasso(1) }]),
+  'dialogo1.9T1': () => rodarStory([
+    { t: 0.0, fn: () => tnPasso(1) },
+    { t: 3.28, fn: tnT1Mais1 },   // (v1.493) "de mais um" -> uma bolinha vai pro +1 (travada) e a outra pro +2
+  ]),
   'dialogo1.9T2': () => rodarStory([{ t: 0.0, fn: () => tnPasso(2) }]),
   'dialogo1.9T3': () => rodarStory([{ t: 0.0, fn: () => tnPasso(3) }]),
   'dialogo1.9T4': () => rodarStory([{ t: 0.0, fn: () => tnPasso(4) }]),
@@ -12449,7 +12453,7 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
 }
 // ================= (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis =================
 const TN_PASSOS = {   // (v1.491) 'X' = a bolinha ativa (a que foi pro +7 no passo 1); perguntas na tela, acima da régua
-  1: { bolas: 2, ini: { A: 0, B: 1 }, perg: 'O NOX varia de +1 até…?', ok: v => v.A === 7 || v.B === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },
+  1: { bolas: 2, ini: { A: 0, B: 1 }, perg: 'O NOX varia de +1 até…?', ok: v => v.B === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },   // (v1.493) a do +1 fica travada; a outra vai pro +7
   2: { bolas: 1, perg: 'Mova a bolinha até um NOX baixo', ok: v => v.X >= 1 && v.X <= 4, W: 'dialogo1.9T2W', prox: 'dialogo1.9T3' },
   3: { bolas: 2, ini: { A: 5, B: 6 }, perg: 'Arraste as duas bolinhas pros NOX mais baixos possíveis', ok: v => Math.min(v.A, v.B) === 1 && Math.max(v.A, v.B) === 2, W: 'dialogo1.9T3W', R: 'dialogo1.9T3R',
        pergOp: 'Nesse caso, no nome, teremos o prefixo:', ops: ['hipo', 'hiper', 'per'], certa: 0, RW: 'dialogo1.9T3RW', prox: 'dialogo1.9T4' },
@@ -12500,6 +12504,7 @@ function tnMostrarTabela() {   // (v1.492) só a régua e o título, sem as boli
 }
 function tnMostrar(duas) {
   tnMontar();
+  tnTravar(null);
   const tr = $id('tnox'); const ja = tr.classList.contains('show'); tr.classList.add('show'); if (!ja || $id('tnTit').textContent !== 'Tabela de NOX') tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
   ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', id === 'A' || duas));
   tnPor('A', 0, false); tnPor('B', 1, false);
@@ -12542,11 +12547,19 @@ function tnPasso(n) {
   if (P.ini) Object.keys(P.ini).forEach(id => tnPor(id === 'X' ? tn.ativa : id, P.ini[id]));
   if (P.bolas === 2 && tn.v.B === tn.v.A) tnPor('B', tn.v.A === 7 ? 6 : tn.v.A + 1);
   tn.ini = { A: tn.v.A, B: tn.v.B };
+  if (n !== 1) tnTravar(null);
   tnTitulo(P.perg, true);
 }
+// (v1.493) passo 1: em "de mais um", a bolinha A vai pro +1 e fica travada; a B vai pro +2
+function tnT1Mais1() {
+  if (tn.passo !== 1) return;
+  tnPor('A', 1); tnPor('B', 2); tnTravar('A');
+  tn.ini = { A: 1, B: 2 };
+}
+function tnTravar(id) { tn.travada = id; ['A', 'B'].forEach(k => $id('tn' + k).classList.toggle('travada', k === id)); }
 function tnLiberar() { if (!tn.passo) return; tn.livre = true; $id('tnox').classList.add('ativo'); }
 function tnDragIni(e, id) {
-  if (!tn.livre || tn.resp || !$id('tn' + id).classList.contains('on')) return;
+  if (!tn.livre || tn.resp || !$id('tn' + id).classList.contains('on') || tn.travada === id) return;
   e.preventDefault();
   tnCortarAudio();   // regra 9: arrastar corta a dica que estiver tocando
   const b = $id('tn' + id); b.classList.add('arrastando'); try { b.setPointerCapture(e.pointerId); } catch (er) {}
@@ -12554,7 +12567,13 @@ function tnDragIni(e, id) {
   const mover = ev => {
     if (!tn.drag) return;
     const r = $id('tnox').getBoundingClientRect();
-    const x = Math.max(0, Math.min(r.width, ev.clientX - r.left));
+    let lo = 0, hi = r.width;
+    const outroId = id === 'A' ? 'B' : 'A';
+    if ($id('tn' + outroId).classList.contains('on')) {   // (v1.493) uma bolinha não passa pro outro lado da outra nem para em cima dela
+      const vo = tn.v[outroId];
+      if (tn.drag.de < vo) hi = r.width * (vo - 1) / 7; else lo = r.width * (vo + 1) / 7;
+    }
+    const x = Math.max(lo, Math.min(hi, ev.clientX - r.left));
     b.style.left = x + 'px';
     const v = Math.round(x / r.width * 7);
     if (v !== tn.v[id]) { tn.v[id] = v; tnCor(id, v); vib18(4); }
@@ -12579,7 +12598,7 @@ function tnConfirmar() {
   const P = TN_PASSOS[tn.passo]; if (!P) return;
   vib18(20); tnCortarAudio(); $id('tnConf').classList.remove('show');
   if (P.ok({ A: tn.v.A, B: tn.v.B, X: tn.v[tn.ativa] })) {
-    if (tn.passo === 1) tn.ativa = tn.v.A === 7 ? 'A' : 'B';   // a bolinha que foi pro +7 segue nos passos de uma bolinha só
+    if (tn.passo === 1) { tn.ativa = 'B'; tnTravar(null); }   // a bolinha que foi pro +7 segue nos passos de uma bolinha só
     tn.resp = true; tn.livre = false; $id('tnox').classList.remove('ativo');
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     const prox = P.R || P.prox;
