@@ -20,8 +20,8 @@ var LEGENDAS = {
   "dialogo1.9T2W": [
     [0.0, 5.92, "Calma: de +1 a +4, o NOX é considerado baixo. Tenta de novo!"]
   ],
-  "dialogo1.9T3": [
-    [0.0, 4.8, "Agora arraste as duas bolinhas pros NOX mais baixos possíveis."]
+  "dialogo1.9T3_v2": [
+    [0.0, 6.16, "No caso do NOX do elemento central em ácidos, quais são os NOX mais baixos possíveis?"]
   ],
   "dialogo1.9T3W": [
     [0.0, 6.16, "Pensa bem: os menores NOX possíveis são +1 e +2. Tenta de novo!"]
