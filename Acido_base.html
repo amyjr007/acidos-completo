@@ -1685,6 +1685,9 @@
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
   }
   #c19hPergunta.show { opacity: 1; }
+  /* (v1.502) pergunta e opções do dialogo1.9H2 mais acima: ← 0,1% / ↑ 8,7% e ↑ 4,4% da tela */
+  #c19hPergunta.pos2 { bottom: calc(150px + 8.7vh + env(safe-area-inset-bottom)); transform: translateX(-0.1vw); }
+  #c19h2Opcoes { bottom: calc(84px + 4.4vh + env(safe-area-inset-bottom)); }
   /* nome do oxiácido montado (dialogo1.9H3): Ácido + hipo/cloro/oso -> Hipocloroso */
   #c19h3Nome {
     position: fixed; left: 0; right: 0; top: 70%; text-align: center; z-index: 42; pointer-events: none; padding: 0 12px;
@@ -2854,7 +2857,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.501.0</div>
+<div id="versao">v1.502.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11940,10 +11943,10 @@ addEventListener('resize', () => { if (c19hAtivo) posicionarReta(); });   // rep
 // ---- Quiz "baixo/alto" (fim do 1.9H1) e "Sim/Não" (fim do 1.9H2) ----
 let c19h1Resp = false, c19h2Resp = false;
 function cgPulsaLento(on) { const e = $id('cgCl'); if (e) e.classList.toggle('cg-pulsaLento', !!on); }   // pulso lento do +1 do Cl até responder
-function _perguntaMostrar(txt) { const p = $id('c19hPergunta'); if (p) { p.textContent = txt; p.classList.add('show'); } }
+function _perguntaMostrar(txt) { const p = $id('c19hPergunta'); if (p) { p.textContent = txt; p.classList.remove('pos2'); p.classList.add('show'); } }
 function _perguntaEsconder() { const p = $id('c19hPergunta'); if (p) p.classList.remove('show'); }
 function c19h1OpcoesMostrar() { c19h1Resp = false; _perguntaMostrar('O nox do cloro na molécula é:'); const o = $id('c19h1Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
-function c19h2OpcoesMostrar() { c19h2Resp = false; _perguntaMostrar('Tá entre os menores nox possíveis?'); const o = $id('c19h2Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
+function c19h2OpcoesMostrar() { c19h2Resp = false; _perguntaMostrar('Tá entre os menores nox possíveis?'); $id('c19hPergunta').classList.add('pos2'); const o = $id('c19h2Opcoes'); if (o) { o.querySelectorAll('.nom-opt').forEach(b => { b.classList.remove('certo', 'errado'); b.disabled = false; }); o.classList.add('show'); } }
 function _responderNom(o, certo, btn, corr, faixaR, faixaW) {
   cortarAudiosQuiz(); vib18(10);   // (v1.307) regra 9
   cgPulsaLento(false);                 // para o pulso do +1 ao responder
