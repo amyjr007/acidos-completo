@@ -2850,7 +2850,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.497.0</div>
+<div id="versao">v1.498.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12554,6 +12554,8 @@ function tnPasso(n) {
   tn.ini = { A: tn.v.A, B: tn.v.B };
   if (n !== 1) tnTravar(null);
   tnTitulo(P.perg, true);
+  // (v1.498) as bolinhas já se movem enquanto a fala toca; o Confirmar corta a fala
+  tn.livre = true; $id('tnox').classList.add('ativo'); $id('playBtn').style.display = 'none';
 }
 // (v1.494) a pergunta do passo 1 é digitada na fala; no fim (ou se o aluno já agir) fica pronta, sem o cursor
 // (v1.496) vale para todo passo com pergDig (passos 1 e 3)
@@ -12569,8 +12571,7 @@ function tnLiberar() { if (!tn.passo) return; tnPergPronta(); tn.livre = true; $
 function tnDragIni(e, id) {
   if (!tn.livre || tn.resp || !$id('tn' + id).classList.contains('on') || tn.travada === id) return;
   e.preventDefault();
-  tnPergPronta();
-  tnCortarAudio();   // regra 9: arrastar corta a dica que estiver tocando
+  tnCortarAudio(false);   // arrastar corta só a dica (W); a fala do passo continua (v1.498)
   const b = $id('tn' + id); b.classList.add('arrastando'); try { b.setPointerCapture(e.pointerId); } catch (er) {}
   tn.drag = { id, de: tn.v[id], pid: e.pointerId }; vib18(8);
   const mover = ev => {
@@ -12598,14 +12599,15 @@ function tnDragIni(e, id) {
   };
   b.addEventListener('pointermove', mover); b.addEventListener('pointerup', soltar); b.addEventListener('pointercancel', soltar);
 }
-function tnCortarAudio() {
+function tnCortarAudio(tudo) {
   const f = FAIXAS[faixaAtual];
-  if (f && /^dialogo1\.9T\d+R?W$/.test(f.id) && !player.paused) { player.pause(); }
+  const re = tudo ? /^dialogo1\.9T[1-6](R?W)?$/ : /^dialogo1\.9T\d+R?W$/;   // (v1.498) Confirmar corta também a fala do passo
+  if (f && re.test(f.id) && !player.paused) { player.pause(); }
 }
 function tnConfirmar() {
   if (!tn.livre || tn.resp) return;
   const P = TN_PASSOS[tn.passo]; if (!P) return;
-  vib18(20); tnCortarAudio(); $id('tnConf').classList.remove('show');
+  vib18(20); tnCortarAudio(true); tnPergPronta(); $id('tnConf').classList.remove('show');
   if (P.ok({ A: tn.v.A, B: tn.v.B, X: tn.v[tn.ativa] })) {
     if (tn.passo === 1) { tn.ativa = 'B'; tnTravar(null); }   // a bolinha que foi pro +7 segue nos passos de uma bolinha só
     tn.resp = true; tn.livre = false; $id('tnox').classList.remove('ativo');
