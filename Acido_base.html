@@ -2393,7 +2393,8 @@
     background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); transition: opacity .3s ease, transform .3s ease; }
   #tnConf.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
   #tnConf:active { transform: translateX(-50%) scale(.94); }
-  #tnOpcoes { flex-wrap: wrap; justify-content: center; width: max-content; max-width: 94vw; }
+  #tnOpcoes { flex-wrap: wrap; justify-content: center; width: max-content; max-width: 94vw;
+    bottom: calc(84px + 12.7vh + env(safe-area-inset-bottom)); transform: translateX(calc(-50% - 0.4vw)); }   /* (v1.497) ← 0,4% e ↑ 12,7% da tela */
   #tnOpcoes .nom-opt { font-size: clamp(17px, 4.8vw, 25px); padding: 10px 20px; }
   /* (v1.488) card de nota do Quiz 5 (mesmo visual do qzFim) */
   #q5Fim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
@@ -2849,7 +2850,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.496.0</div>
+<div id="versao">v1.497.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
