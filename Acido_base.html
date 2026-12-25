@@ -2849,7 +2849,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.494.0</div>
+<div id="versao">v1.495.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12463,7 +12463,7 @@ const TN_PASSOS = {   // (v1.491) 'X' = a bolinha ativa (a que foi pro +7 no pas
        pergOp: 'Quando o NOX é o máximo, o prefixo é:', ops: ['hipo', 'oso', 'hiper ou per'], certa: 2, RW: 'dialogo1.9T5RW', prox: 'dialogo1.9T6' },
   6: { bolas: 2, ini: { A: 3, B: 4 }, perg: 'Coloque uma bolinha num NOX baixo e a outra num NOX alto', ok: v => { const a = v.A, b = v.B, lo = x => x >= 1 && x <= 4, hi = x => x >= 5 && x <= 7; return (lo(a) && hi(b)) || (hi(a) && lo(b)); }, W: 'dialogo1.9T6W', prox: 'dialogo1.9T7' },
 };
-const tn = { v: { A: 0, B: 1 }, ativa: 'A', passo: 0, ini: null, livre: false, resp: false, drag: null, demoT: [] };
+const tn = { v: { A: 0, B: 1 }, cor: false, ativa: 'A', passo: 0, ini: null, livre: false, resp: false, drag: null, demoT: [] };
 function tnX(val) { const tr = $id('tnox'); return tr ? tr.clientWidth * val / 7 : 0; }
 function tnPor(id, val, anim) {
   const b = $id('tn' + id); if (!b) return;
@@ -12473,7 +12473,8 @@ function tnPor(id, val, anim) {
 }
 function tnCor(id, val) {
   const b = $id('tn' + id); if (!b) return;
-  b.classList.toggle('baixo', val >= 1 && val <= 4); b.classList.toggle('alto', val >= 5);
+  // (v1.495) sem cor enquanto o aluno escolhe; a cor só aparece no acerto, como confirmação
+  b.classList.toggle('baixo', tn.cor && val >= 1 && val <= 4); b.classList.toggle('alto', tn.cor && val >= 5);
   b.querySelector('.tnV').textContent = val === 0 ? '0' : '+' + val;
 }
 function tnMontar() {
@@ -12507,7 +12508,7 @@ function tnMostrar(duas) {
   tnTravar(null);
   const tr = $id('tnox'); const ja = tr.classList.contains('show'); tr.classList.add('show'); if (!ja || $id('tnTit').textContent !== 'Tabela de NOX') tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
   ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', id === 'A' || duas));
-  tnPor('A', 0, false); tnPor('B', 1, false);
+  tn.cor = false; tnPor('A', 0, false); tnPor('B', 1, false);
 }
 function tnEsconder(manterLimpo, paraId) {
   if (paraId && /^dialogo[234]/.test(paraId) && $id('tnox') && $id('tnox').classList.contains('show')) { const bo = $id('c19bOxi'); if (bo) bo.classList.add('show'); }   // (v1.491) o "b)" volta no H3PO4
@@ -12540,7 +12541,7 @@ function tnDemo() {
 function tnBolaXAlvo(id, v) { const tr = $id('tnox').getBoundingClientRect(); return tr.left + tnX(v); }
 // passos
 function tnPasso(n) {
-  tnDemoParar(); const P = TN_PASSOS[n]; tn.passo = n; tn.resp = false; tn.livre = false;
+  tnDemoParar(); const P = TN_PASSOS[n]; tn.passo = n; tn.resp = false; tn.livre = false; tn.cor = false; ['A', 'B'].forEach(id => tnCor(id, tn.v[id]));
   tnMontar(); $id('tnox').classList.add('show'); $id('tnox').classList.remove('ativo');
   $id('tnConf').classList.remove('show'); $id('tnOpcoes').classList.remove('show');
   ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', P.bolas === 2 || id === tn.ativa));
@@ -12604,6 +12605,7 @@ function tnConfirmar() {
   if (P.ok({ A: tn.v.A, B: tn.v.B, X: tn.v[tn.ativa] })) {
     if (tn.passo === 1) { tn.ativa = 'B'; tnTravar(null); }   // a bolinha que foi pro +7 segue nos passos de uma bolinha só
     tn.resp = true; tn.livre = false; $id('tnox').classList.remove('ativo');
+    tn.cor = true; ['A', 'B'].forEach(id => tnCor(id, tn.v[id]));   // (v1.495) acertou: as bolinhas ganham a cor
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     const prox = P.R || P.prox;
     setTimeout(() => tocarFaixa(idxFaixa(prox)), P.R ? 400 : 1300);
