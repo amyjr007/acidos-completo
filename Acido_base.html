@@ -2370,7 +2370,10 @@
     opacity: 0; pointer-events: none; transition: opacity .5s ease; font-family: system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
   #tnox.show { opacity: 1; }
   #tnox.ativo { pointer-events: auto; }
-  #tnTit { position: absolute; left: 0; right: 0; top: -58px; text-align: center; font-weight: 800; font-size: clamp(18px, 5vw, 26px); color: #ffd21e; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
+  #tnTit { position: absolute; left: -4vw; right: -4vw; bottom: 100%; margin-bottom: 14px; text-align: center; font-weight: 800; font-size: clamp(18px, 5vw, 26px); line-height: 1.25; color: #ffd21e; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
+  #tnTit.perg { color: #f2fbe4; font-size: clamp(18px, 4.8vw, 25px); }   /* (v1.491) a pergunta de cada passo, acima da régua */
+  #tnTit.troca { animation: tnTitIn .45s ease; }
+  @keyframes tnTitIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   #tnTrilho { position: absolute; left: 0; right: 0; top: 70px; height: 6px; border-radius: 3px; background: rgba(234, 247, 217, .35); }
   .tnTick { position: absolute; top: 62px; width: 2px; height: 22px; margin-left: -1px; background: rgba(234, 247, 217, .55); border-radius: 1px; }
   .tnLab { position: absolute; top: 90px; transform: translateX(-50%); font-weight: 800; font-size: clamp(14px, 3.8vw, 19px); color: #eaf7d9; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
@@ -2844,7 +2847,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.490.0</div>
+<div id="versao">v1.491.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -8413,7 +8416,7 @@ function tocarFaixa(i) {
   const f = FAIXAS[i];
   if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();
   if (!/^quiz5-/.test(f.id) && typeof esconderQuiz5 === 'function') esconderQuiz5();
-  if (!/^dialogo1\.9T/.test(f.id) && typeof tnEsconder === 'function') tnEsconder();   // (v1.490)
+  if (!/^dialogo1\.9T/.test(f.id) && typeof tnEsconder === 'function') tnEsconder(false, f.id);   // (v1.490)
   if (/^dialogo1\.9T/.test(f.id) && typeof tnDemoParar === 'function' && f.id !== 'dialogo1.9T0') tnDemoParar();   // (v1.488) sair do Quiz 5 (ou do card de nota) pelo sumário
   if (!/^dialogo1\.9[GH]/.test(f.id) && typeof c19gAtivo !== 'undefined' && c19gAtivo) esconderC19G();   // (v1.479) cargas + opções do HClO só do 1.9G ao 1.9H3 (navegação pelo sumário)   // (v1.471) as exceções só no dialogo4
   if (f.id !== 'dialogo1.3B' && f.id !== 'dialogo1.3B1') $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
@@ -12443,18 +12446,18 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
   }, 520);
 }
 // ================= (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis =================
-const TN_PASSOS = {
-  1: { bolas: ['A'], ini: { A: 0 }, ok: v => v.A === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },
-  2: { bolas: ['A'], ok: v => v.A >= 1 && v.A <= 4, W: 'dialogo1.9T2W', prox: 'dialogo1.9T3' },
-  3: { bolas: ['A', 'B'], ini: { A: 5, B: 6 }, ok: v => Math.min(v.A, v.B) === 1 && Math.max(v.A, v.B) === 2, W: 'dialogo1.9T3W', R: 'dialogo1.9T3R',
-       perg: 'Nesse caso, no nome, teremos o prefixo:', ops: ['hipo', 'hiper', 'per'], certa: 0, RW: 'dialogo1.9T3RW', prox: 'dialogo1.9T4' },
-  4: { bolas: ['A'], ok: v => v.A >= 5 && v.A <= 7, W: 'dialogo1.9T4W', R: 'dialogo1.9T4R',
-       perg: 'Quando o nox é alto, a terminação é:', ops: ['oso', 'ico', 'hiper'], certa: 1, RW: 'dialogo1.9T4RW', prox: 'dialogo1.9T5' },
-  5: { bolas: ['A'], ini: { A: 4 }, ok: v => v.A === 7, W: 'dialogo1.9T5W', R: 'dialogo1.9T5R',
-       perg: 'Quando o nox é o máximo, o prefixo é:', ops: ['hipo', 'oso', 'hiper ou per'], certa: 2, RW: 'dialogo1.9T5RW', prox: 'dialogo1.9T6' },
-  6: { bolas: ['A', 'B'], ini: { A: 3, B: 4 }, ok: v => { const a = v.A, b = v.B, lo = x => x >= 1 && x <= 4, hi = x => x >= 5 && x <= 7; return (lo(a) && hi(b)) || (hi(a) && lo(b)); }, W: 'dialogo1.9T6W', prox: 'dialogo1.9T7' },
+const TN_PASSOS = {   // (v1.491) 'X' = a bolinha ativa (a que foi pro +7 no passo 1); perguntas na tela, acima da régua
+  1: { bolas: 2, ini: { A: 0, B: 1 }, perg: 'O NOX varia de +1 até…?', ok: v => v.A === 7 || v.B === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },
+  2: { bolas: 1, perg: 'Mova a bolinha até um NOX baixo', ok: v => v.X >= 1 && v.X <= 4, W: 'dialogo1.9T2W', prox: 'dialogo1.9T3' },
+  3: { bolas: 2, ini: { A: 5, B: 6 }, perg: 'Arraste as duas bolinhas pros NOX mais baixos possíveis', ok: v => Math.min(v.A, v.B) === 1 && Math.max(v.A, v.B) === 2, W: 'dialogo1.9T3W', R: 'dialogo1.9T3R',
+       pergOp: 'Nesse caso, no nome, teremos o prefixo:', ops: ['hipo', 'hiper', 'per'], certa: 0, RW: 'dialogo1.9T3RW', prox: 'dialogo1.9T4' },
+  4: { bolas: 1, perg: 'Arraste a bolinha pra um NOX alto', ok: v => v.X >= 5 && v.X <= 7, W: 'dialogo1.9T4W', R: 'dialogo1.9T4R',
+       pergOp: 'Quando o NOX é alto, a terminação é:', ops: ['oso', 'ico', 'hiper'], certa: 1, RW: 'dialogo1.9T4RW', prox: 'dialogo1.9T5' },
+  5: { bolas: 1, ini: { X: 4 }, perg: 'Arraste a bolinha até o NOX máximo', ok: v => v.X === 7, W: 'dialogo1.9T5W', R: 'dialogo1.9T5R',
+       pergOp: 'Quando o NOX é o máximo, o prefixo é:', ops: ['hipo', 'oso', 'hiper ou per'], certa: 2, RW: 'dialogo1.9T5RW', prox: 'dialogo1.9T6' },
+  6: { bolas: 2, ini: { A: 3, B: 4 }, perg: 'Coloque uma bolinha num NOX baixo e a outra num NOX alto', ok: v => { const a = v.A, b = v.B, lo = x => x >= 1 && x <= 4, hi = x => x >= 5 && x <= 7; return (lo(a) && hi(b)) || (hi(a) && lo(b)); }, W: 'dialogo1.9T6W', prox: 'dialogo1.9T7' },
 };
-const tn = { v: { A: 0, B: 1 }, passo: 0, ini: null, livre: false, resp: false, drag: null, demoT: [] };
+const tn = { v: { A: 0, B: 1 }, ativa: 'A', passo: 0, ini: null, livre: false, resp: false, drag: null, demoT: [] };
 function tnX(val) { const tr = $id('tnox'); return tr ? tr.clientWidth * val / 7 : 0; }
 function tnPor(id, val, anim) {
   const b = $id('tn' + id); if (!b) return;
@@ -12481,15 +12484,22 @@ function tnInicio() {
   const reta = $id('c19hReta'); if (reta) { reta.style.transition = ease; reta.style.transform = 'translateX(125vw) translateX(-50%) scale(1.035)'; }
   const nomeH3 = $id('c19h3Nome'); if (nomeH3) { nomeH3.style.transition = ease; nomeH3.style.transform = 'translateX(125vw)'; }
   const cl = $id('cgCl'); if (cl) cl.classList.remove('on');
+  const bo = $id('c19bOxi'); if (bo) bo.classList.remove('show');   // (v1.491) sem o "b) Regra para os Oxiácidos" na revisão
   tnEsconder(true);
+}
+function tnTitulo(txt, pergunta) {
+  const t = $id('tnTit'); if (!t) return;
+  t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca');
+  t.textContent = txt; t.classList.toggle('perg', !!pergunta);
 }
 function tnMostrar(duas) {
   tnMontar();
-  const tr = $id('tnox'); tr.classList.add('show');
+  const tr = $id('tnox'); tr.classList.add('show'); tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
   ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', id === 'A' || duas));
   tnPor('A', 0, false); tnPor('B', 1, false);
 }
-function tnEsconder(manterLimpo) {
+function tnEsconder(manterLimpo, paraId) {
+  if (paraId && /^dialogo[234]/.test(paraId) && $id('tnox') && $id('tnox').classList.contains('show')) { const bo = $id('c19bOxi'); if (bo) bo.classList.add('show'); }   // (v1.491) o "b)" volta no H3PO4
   tnDemoParar(); tn.livre = false; tn.drag = null; tn.passo = 0;
   const tr = $id('tnox'); if (tr) tr.classList.remove('show', 'ativo');
   const c = $id('tnConf'); if (c) c.classList.remove('show');
@@ -12522,11 +12532,11 @@ function tnPasso(n) {
   tnDemoParar(); const P = TN_PASSOS[n]; tn.passo = n; tn.resp = false; tn.livre = false;
   tnMontar(); $id('tnox').classList.add('show'); $id('tnox').classList.remove('ativo');
   $id('tnConf').classList.remove('show'); $id('tnOpcoes').classList.remove('show');
-  if (typeof _perguntaEsconder === 'function') _perguntaEsconder();
-  ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', P.bolas.includes(id)));
-  if (P.ini) Object.keys(P.ini).forEach(id => tnPor(id, P.ini[id]));
-  if (P.bolas.includes('B') && tn.v.B === tn.v.A) tnPor('B', tn.v.A === 7 ? 6 : tn.v.A + 1);
+  ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', P.bolas === 2 || id === tn.ativa));
+  if (P.ini) Object.keys(P.ini).forEach(id => tnPor(id === 'X' ? tn.ativa : id, P.ini[id]));
+  if (P.bolas === 2 && tn.v.B === tn.v.A) tnPor('B', tn.v.A === 7 ? 6 : tn.v.A + 1);
   tn.ini = { A: tn.v.A, B: tn.v.B };
+  tnTitulo(P.perg, true);
 }
 function tnLiberar() { if (!tn.passo) return; tn.livre = true; $id('tnox').classList.add('ativo'); }
 function tnDragIni(e, id) {
@@ -12562,7 +12572,8 @@ function tnConfirmar() {
   if (!tn.livre || tn.resp) return;
   const P = TN_PASSOS[tn.passo]; if (!P) return;
   vib18(20); tnCortarAudio(); $id('tnConf').classList.remove('show');
-  if (P.ok(tn.v)) {
+  if (P.ok({ A: tn.v.A, B: tn.v.B, X: tn.v[tn.ativa] })) {
+    if (tn.passo === 1) tn.ativa = tn.v.A === 7 ? 'A' : 'B';   // a bolinha que foi pro +7 segue nos passos de uma bolinha só
     tn.resp = true; tn.livre = false; $id('tnox').classList.remove('ativo');
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
     const prox = P.R || P.prox;
@@ -12577,7 +12588,7 @@ function tnConfirmar() {
 function tnOpcoesMostrar() {
   const P = TN_PASSOS[tn.passo]; if (!P || !P.ops) return;
   tn.respOp = false;
-  _perguntaMostrar(P.perg);
+  tnTitulo(P.pergOp, true);
   const o = $id('tnOpcoes');
   o.querySelectorAll('.nom-opt').forEach((b, i) => { b.textContent = P.ops[i]; b.classList.remove('certo', 'errado'); b.disabled = false; });
   o.classList.add('show');
@@ -12588,7 +12599,7 @@ function tnResponderOp(i, btn) {
   if (i === P.certa) {
     tn.respOp = true; btn.classList.add('certo'); $id('tnOpcoes').querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
     playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { $id('tnOpcoes').classList.remove('show'); _perguntaEsconder(); tocarFaixa(idxFaixa(P.prox)); }, 1300);
+    setTimeout(() => { $id('tnOpcoes').classList.remove('show'); tocarFaixa(idxFaixa(P.prox)); }, 1300);
   } else {
     btn.classList.add('errado'); btn.disabled = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
@@ -12604,7 +12615,6 @@ function irParaRevisaoNox() {
   if (typeof esconderNomenH === 'function') esconderNomenH();
   if (typeof c19hReset === 'function') { c19hAtivo = false; c19hReset(); }
   const cloro = $id('c19cloro'); if (cloro) cloro.classList.remove('show');
-  const b = $id('c19bOxi'); if (b) b.classList.add('show');
   const i = idxFaixa('dialogo1.9T0'); if (i >= 0) tocarFaixa(i);
 }
 // (v1.489) "Nox" do 1.9F aumenta com brilho por 1 s
