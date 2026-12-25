@@ -1773,18 +1773,22 @@
   #c2cNome .caret { color: #fff; font-weight: 400; animation: caretBlink .8s steps(1) infinite; }
   /* Reta dos Nox -> prefixo/sufixo dos oxiácidos (dialogo1.9H): montada conforme o áudio avança */
   #c19hReta { position: fixed; left: 50%; transform: translateX(-50%) scale(1.035); z-index: 42; pointer-events: none; width: 330px; height: 130px; }   /* +15% e depois -10% em toda a tabela */
-  #c19hReta .c19h-eixo { position: absolute; left: 0; top: 46px; width: 330px; height: 26px; opacity: 0; transition: opacity .9s ease; }
-  #c19hReta.show .c19h-eixo { opacity: 1; }
+  /* (v1.501) régua: trilho azul (+1…+4) e rosa (+5…+7), marca em cada NOX, painel de fundo */
+  #c19hReta .c19h-fundo { position: absolute; left: clamp(-24px, calc((330px - 100vw) / 2 + 6px), -8px); right: clamp(-24px, calc((330px - 100vw) / 2 + 6px), -8px); top: -42px; bottom: 14px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(14, 24, 16, .78), rgba(8, 14, 10, .72)); border: 1px solid rgba(234, 247, 217, .14);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); opacity: 0; transition: opacity .6s ease; }
+  #c19hReta.show .c19h-fundo, #c19hReta.nasce .c19h-fundo { opacity: 1; }
+  #c19hReta .c19h-eixo { position: absolute; left: 0; top: 46px; width: 330px; height: 26px; opacity: 0; transition: opacity .6s ease; }
+  #c19hReta.show .c19h-eixo, #c19hReta.nasce .c19h-eixo { opacity: 1; }
+  #c19hReta .c19h-trilho { position: absolute; left: 10px; right: 10px; top: 10px; height: 6px; border-radius: 3px; transform-origin: left center;
+    background: linear-gradient(90deg, #6fb7ff 0%, #6fb7ff 57.3%, rgba(234, 247, 217, .25) 57.3%, rgba(234, 247, 217, .25) 59.3%, #e0306f 59.3%, #e0306f 100%);
+    box-shadow: 0 0 12px rgba(111, 183, 255, .35); clip-path: inset(-6px 0 -6px 0); transition: clip-path .9s cubic-bezier(.4, 0, .2, 1); }
+  #c19hReta .c19h-tick { position: absolute; top: 4px; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: rgba(234, 247, 217, .6);
+    transition: opacity .35s ease calc(var(--i) * .1s); }
+  #c19hReta.nasce .c19h-trilho { clip-path: inset(-6px 97% -6px 0); }   /* só o comecinho, no +1 */
+  #c19hReta.nasce .c19h-tick { opacity: 0; transition: none; }
+  #c19hReta.nasce .c19h-tick:first-of-type { opacity: 1; }
   /* (v1.455) a seta nasce pequena no "mais 1" (.nasce) e cresce até o fim no "mais 7" (.show) */
-  #c19hReta .c19h-linha { transform-box: view-box; transform-origin: 6px 13px; transition: transform .9s cubic-bezier(.4,0,.2,1); }
-  #c19hReta .c19h-ponta { transform-box: view-box; transition: transform .9s cubic-bezier(.4,0,.2,1); }
-  #c19hReta .c19h-div { transition: opacity .5s ease .5s; }
-  #c19hReta.nasce .c19h-eixo { opacity: 1; transition: opacity .35s ease; }
-  #c19hReta.nasce .c19h-linha { transform: scaleX(.12); }
-  #c19hReta.nasce .c19h-ponta { transform: translateX(-259px); }
-  #c19hReta.nasce .c19h-div { opacity: 0; transition: none; }
-  #c19hReta .c19h-linha, #c19hReta .c19h-ponta { fill: none; stroke: #e9edd6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  #c19hReta .c19h-div { stroke: rgba(233, 237, 214, .4); stroke-width: 2; }   /* divisória discreta no meio */
   #c19hReta .c19h-num {
     position: absolute; top: 20px; transform: translate(-50%, 8px); opacity: 0;
     font: 700 18px system-ui, sans-serif; color: #ffd21e; text-shadow: 0 1px 3px rgba(0, 0, 0, .55);   /* -2pt (era 20px) */
@@ -1794,13 +1798,13 @@
   #c19hReta .c19h-num.big { transform: translate(-50%, 0) scale(1.35); }   /* aumenta e mantém (dialogo1.9H) */
   #c19hReta .c19h-num.pulse { animation: c19hPulse .8s ease; }
   @keyframes c19hPulse { 0%, 100% { transform: translate(-50%, 0) scale(1); } 50% { transform: translate(-50%, 0) scale(1.42); } }
-  #c19hReta #c19hN1 { left: 16px; color: #6fb7ff; }    /* +1 e +4 azuis (mesma cor de "baixo") */
-  #c19hReta #c19hN4 { left: 130px; color: #6fb7ff; }
-  #c19hReta #c19hN5 { left: 175px; color: #d81b60; }   /* +5 e +7 rosa carmim (mesma cor de "alto"/"ico") */
-  #c19hReta #c19hN7 { left: 292px; color: #d81b60; }
+  #c19hReta #c19hN1 { left: 10.0px; color: #6fb7ff; }    /* +1 e +4 azuis (mesma cor de "baixo") */
+  #c19hReta #c19hN4 { left: 165.0px; color: #6fb7ff; }
+  #c19hReta #c19hN5 { left: 216.7px; color: #d81b60; }   /* +5 e +7 rosa carmim (mesma cor de "alto"/"ico") */
+  #c19hReta #c19hN7 { left: 320.0px; color: #d81b60; }
   /* "baixo"/"alto" (acima) e "oso"/"ico" (abaixo) — espelhados; entrada dramática por transição, pulso por keyframe */
   #c19hReta .c19h-cima, #c19hReta .c19h-suf {
-    position: absolute; left: 73px; opacity: 0;
+    position: absolute; left: 87.5px; opacity: 0;
     font: 800 23px Georgia, serif; color: #6fb7ff; letter-spacing: 1px; text-shadow: 0 0 16px rgba(111, 183, 255, .5);   /* -1pt (era 24px) */
     transition: opacity .4s ease, transform .7s cubic-bezier(.2, .8, .2, 1.5);
   }
@@ -1810,12 +1814,12 @@
   #c19hReta .c19h-cima.big, #c19hReta .c19h-suf.big { transform: translateX(-50%) scale(1.315); }   /* aumenta e mantém (dialogo1.9H1/H2) */
   #c19hReta .c19h-cima.pulse, #c19hReta .c19h-suf.pulse { animation: c19hPulseWord .8s ease; }
   @keyframes c19hPulseWord { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.35); } }
-  #c19hReta #c19hAlto { left: 234px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }   /* "alto"/"ico" rosa carmim, à direita, entre +5 e +7 */
-  #c19hReta #c19hIco  { left: 234px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }
-  #c19hReta #c19hN2 { left: 54px; color: #6fb7ff; }   /* "+2" (azul) que aparece ao lado do +1 (dialogo1.9H, t33.7) */
+  #c19hReta #c19hAlto { left: 268.3px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }   /* "alto"/"ico" rosa carmim, à direita, entre +5 e +7 */
+  #c19hReta #c19hIco { left: 268.3px; color: #d81b60; text-shadow: 0 0 16px rgba(216, 27, 96, .55); }
+  #c19hReta #c19hN2 { left: 61.7px; color: #6fb7ff; }   /* "+2" (azul) que aparece ao lado do +1 (dialogo1.9H, t33.7) */
   /* "hipo" (azul, acima-esquerda do +1) e "hiper" (carmim, acima-direita do +7) — 1pt menor que os números (19px) */
-  #c19hReta #c19hHipo  { left: -2px;  top: -16px; font-size: 15px; color: #6fb7ff; text-shadow: 0 0 12px rgba(111, 183, 255, .5); }
-  #c19hReta #c19hHiper { left: 316px; top: -16px; font-size: 15px; color: #d81b60; text-shadow: 0 0 12px rgba(216, 27, 96, .55); }
+  #c19hReta #c19hHipo  { left: 35.8px; top: -34px; font-size: 15px; color: #6fb7ff; text-shadow: 0 0 12px rgba(111, 183, 255, .5); }
+  #c19hReta #c19hHiper { left: 320.0px; top: -34px; font-size: 15px; color: #d81b60; text-shadow: 0 0 12px rgba(216, 27, 96, .55); }
   #c19hReta .some { opacity: 0 !important; }   /* some com fade out (some junto após responder) */
   #cena19 .c19-regra {
     position: absolute; top: 26%; left: 0; right: 0; text-align: center;
@@ -2850,7 +2854,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.500.0</div>
+<div id="versao">v1.501.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3195,11 +3199,8 @@
 <div id="c3bOpcoes" class="nomOpcoes"><button class="nom-opt" data-v="sim">Sim</button><button class="nom-opt" data-v="nao">Não</button></div>
 <!-- Reta dos Nox -> prefixo/sufixo (dialogo1.9H): posicionada por JS abaixo do HClO; montada conforme o áudio -->
 <div id="c19hReta" aria-hidden="true">
-  <svg class="c19h-eixo" viewBox="0 0 330 26" preserveAspectRatio="none">
-    <line class="c19h-linha" x1="6" y1="13" x2="300" y2="13"/>
-    <path class="c19h-ponta" d="M300 5 L320 13 L300 21"/>
-    <line class="c19h-div" x1="153" y1="3" x2="153" y2="23"/>
-  </svg>
+  <div class="c19h-fundo"></div>
+  <div class="c19h-eixo"><div class="c19h-trilho"></div><span class="c19h-tick" style="left:10.0px;--i:0"></span><span class="c19h-tick" style="left:61.7px;--i:1"></span><span class="c19h-tick" style="left:113.3px;--i:2"></span><span class="c19h-tick" style="left:165.0px;--i:3"></span><span class="c19h-tick" style="left:216.7px;--i:4"></span><span class="c19h-tick" style="left:268.3px;--i:5"></span><span class="c19h-tick" style="left:320.0px;--i:6"></span></div>   <!-- (v1.501) régua no estilo da revisão da tabela (sumário 30) -->
   <span class="c19h-cima" id="c19hBaixo">baixo</span>
   <span class="c19h-cima" id="c19hAlto">alto</span>
   <span class="c19h-num" id="c19hN1">+1</span>
@@ -11923,7 +11924,7 @@ function c19hReset() {
 }
 function c19hSetaNasce() {   // (v1.455) seta pequena, sem animar o encolhimento
   const r = $id('c19hReta'); if (!r) return;
-  const ps = r.querySelectorAll('.c19h-linha, .c19h-ponta'); ps.forEach(e => e.style.transition = 'none');
+  const ps = r.querySelectorAll('.c19h-trilho, .c19h-tick'); ps.forEach(e => e.style.transition = 'none');
   r.classList.remove('show'); r.classList.add('nasce'); void r.offsetWidth;
   ps.forEach(e => e.style.transition = '');
 }
