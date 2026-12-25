@@ -7,8 +7,9 @@ var LEGENDAS = {
     [4.88, 7.12, "Ela é a base pra nossa nomenclatura."],
     [8.16, 13.76, "Vou colocar aqui duas bolinhas que você vai poder mudar a carga arrastando elas, assim:"]
   ],
-  "dialogo1.9T1": [
-    [0.0, 5.04, "Tá, lá vai a primeira: o NOX varia de +1 até…?"]
+  "dialogo1.9T1_v2": [
+    [0.0, 6.24, "Tá, lá vai a primeira: Pra dar nome aos ácidos, precisamos do NOX do elemento central."],
+    [6.95, 10.8, "O NOX do elemento central varia de quanto até quanto?"]
   ],
   "dialogo1.9T1W": [
     [0.0, 7.36, "Quase! O NOX do elemento central nos oxiácidos vai de +1 até +7. Tenta de novo!"]

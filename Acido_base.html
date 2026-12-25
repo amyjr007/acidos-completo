@@ -2849,7 +2849,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.493.0</div>
+<div id="versao">v1.494.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6766,7 +6766,7 @@ const FAIXAS = [
   { id: 'dialogo1.9H3',  arquivo: 'audios/dialogo1.9H3_v3.mp3',  titulo: 'Diálogo 1.9H3 — Ácido Hipocloroso' },
   // (v1.490) revisão da tabela de NOX com duas bolinhas arrastáveis (entre o HClO e o H3PO4)
   { id: 'dialogo1.9T0', arquivo: 'audios/dialogo1.9T0.mp3', titulo: 'Diálogo 1.9T0 — Revisão da tabela de NOX (bolinhas)', toque: true },
-  { id: 'dialogo1.9T1', arquivo: 'audios/dialogo1.9T1.mp3', titulo: 'Diálogo 1.9T1 — NOX vai de +1 até…' },
+  { id: 'dialogo1.9T1', arquivo: 'audios/dialogo1.9T1_v2.mp3', titulo: 'Diálogo 1.9T1 — NOX vai de +1 até…' },
   { id: 'dialogo1.9T1W', arquivo: 'audios/dialogo1.9T1W.mp3', titulo: 'Diálogo 1.9T1W — NOX vai de +1 até… (dica)', semPlay: true },
   { id: 'dialogo1.9T2', arquivo: 'audios/dialogo1.9T2.mp3', titulo: 'Diálogo 1.9T2 — NOX baixo' },
   { id: 'dialogo1.9T2W', arquivo: 'audios/dialogo1.9T2W.mp3', titulo: 'Diálogo 1.9T2W — NOX baixo (dica)', semPlay: true },
@@ -7764,7 +7764,7 @@ const EVENTOS = {
   ]),
   'dialogo1.9T1': () => rodarStory([
     { t: 0.0, fn: () => tnPasso(1) },
-    { t: 3.28, fn: tnT1Mais1 },   // (v1.493) "de mais um" -> uma bolinha vai pro +1 (travada) e a outra pro +2
+    { t: 6.95, fn: () => { tnTitulo('', true); c19Digitar('tnTit', TN_PERG1, 6.95, 10.8); } },   // (v1.494) a pergunta é digitada junto com a fala
   ]),
   'dialogo1.9T2': () => rodarStory([{ t: 0.0, fn: () => tnPasso(2) }]),
   'dialogo1.9T3': () => rodarStory([{ t: 0.0, fn: () => tnPasso(3) }]),
@@ -12453,7 +12453,7 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
 }
 // ================= (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis =================
 const TN_PASSOS = {   // (v1.491) 'X' = a bolinha ativa (a que foi pro +7 no passo 1); perguntas na tela, acima da régua
-  1: { bolas: 2, ini: { A: 0, B: 1 }, perg: 'O NOX varia de +1 até…?', ok: v => v.B === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },   // (v1.493) a do +1 fica travada; a outra vai pro +7
+  1: { bolas: 2, ini: { A: 0, B: 1 }, perg: '', ok: v => v.A === 1 && v.B === 7, W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },   // (v1.494) as duas se movem: uma no +1 e a outra no +7 (a pergunta é digitada na fala)
   2: { bolas: 1, perg: 'Mova a bolinha até um NOX baixo', ok: v => v.X >= 1 && v.X <= 4, W: 'dialogo1.9T2W', prox: 'dialogo1.9T3' },
   3: { bolas: 2, ini: { A: 5, B: 6 }, perg: 'Arraste as duas bolinhas pros NOX mais baixos possíveis', ok: v => Math.min(v.A, v.B) === 1 && Math.max(v.A, v.B) === 2, W: 'dialogo1.9T3W', R: 'dialogo1.9T3R',
        pergOp: 'Nesse caso, no nome, teremos o prefixo:', ops: ['hipo', 'hiper', 'per'], certa: 0, RW: 'dialogo1.9T3RW', prox: 'dialogo1.9T4' },
@@ -12550,6 +12550,9 @@ function tnPasso(n) {
   if (n !== 1) tnTravar(null);
   tnTitulo(P.perg, true);
 }
+// (v1.494) a pergunta do passo 1 é digitada na fala; no fim (ou se o aluno já agir) fica pronta, sem o cursor
+const TN_PERG1 = 'O NOX do elemento central varia de quanto até quanto?';
+function tnPergT1Pronta() { if (typeof c19Limpar === 'function') c19Limpar('tnTit'); const t = $id('tnTit'); if (t) { t.textContent = TN_PERG1; t.classList.add('perg'); } }
 // (v1.493) passo 1: em "de mais um", a bolinha A vai pro +1 e fica travada; a B vai pro +2
 function tnT1Mais1() {
   if (tn.passo !== 1) return;
@@ -12557,10 +12560,11 @@ function tnT1Mais1() {
   tn.ini = { A: 1, B: 2 };
 }
 function tnTravar(id) { tn.travada = id; ['A', 'B'].forEach(k => $id('tn' + k).classList.toggle('travada', k === id)); }
-function tnLiberar() { if (!tn.passo) return; tn.livre = true; $id('tnox').classList.add('ativo'); }
+function tnLiberar() { if (!tn.passo) return; if (tn.passo === 1) tnPergT1Pronta(); tn.livre = true; $id('tnox').classList.add('ativo'); }
 function tnDragIni(e, id) {
   if (!tn.livre || tn.resp || !$id('tn' + id).classList.contains('on') || tn.travada === id) return;
   e.preventDefault();
+  if (tn.passo === 1) tnPergT1Pronta();
   tnCortarAudio();   // regra 9: arrastar corta a dica que estiver tocando
   const b = $id('tn' + id); b.classList.add('arrastando'); try { b.setPointerCapture(e.pointerId); } catch (er) {}
   tn.drag = { id, de: tn.v[id], pid: e.pointerId }; vib18(8);
