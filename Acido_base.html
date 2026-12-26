@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.506.0</div>
+<div id="versao">v1.507.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6967,11 +6967,14 @@ const EVENTOS = {
   // (v1.229) dialogo1_v5: "Um – O que são…" na voz 2 (Leonardo); 1 s de silêncio; o resto na voz 1 (Lendário).
   // Termina com "toque na tela" (FAIXAS: toque) — o toque leva ao dialogo1.1.
   'dialogo1': () => rodarStory([       // (v1.506) dialogo1_v7
-    { t: 0.0,  fn: () => { $id('veuD1').classList.remove('on'); irParaCamera(CAM_D1, true, 1600, true); } },      // (v1.505) posição do professor (vindo do Começar da capa ou do play do fim do tutorial)
+    { t: 0.0,  fn: () => $id('veuD1').classList.remove('on') },          // (v1.507) a câmera fica onde está (capa ou fim do tutorial)
     { t: 3.72, fn: () => $id('veuD1').classList.add('on') },              // "sobre esse assunto": escurece
     { t: 6.04, fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "o que são…"
     { t: 8.61, fn: stSair },                                                // antes de "Desde que a química"
+    { t: 9.16, fn: () => { $id('veuD1').classList.remove('on'); if (pratAtual) prateleira(null); irParaCamera(CAM_D1A, true, 1800); } },   // (v1.507) "Desde que a química se firmou": clareia e a câmera vai pro laboratório
     { t: 11.36, fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
+    { t: 13.28, fn: () => irParaCamera(CAM_D1B, true, 1500) },           // (v1.507) "os químicos de todo o mundo": chega perto, na ponta esquerda
+    { t: 14.80, fn: () => irParaCamera(CAM_D1B_FIM, true, 5200, false, true) },   // pan lento pra direita com 10% de zoom out, até "E aqui"
     { t: 19.99, fn: stSair },                                                // depois de "diferentes!"
     // (v1.505) "E aqui, no nosso laboratório, você vê algumas delas": a câmera abre no laboratório e desliza pela bancada cheia de frascos
     { t: 20.12, fn: () => { $id('veuD1').classList.remove('on'); if (pratAtual) prateleira(null); irParaCamera(CAM_LAB_ABRE, true, 1800); } },   // "E aqui": clareia e abre no laboratório
@@ -8465,7 +8468,10 @@ const $id = s => document.getElementById(s);
 const CAM_1 = { theta: -0.012, phi: 1.534, dist: 9.03,  target: [0.32, 10.93, 0.42] };   // posição 1 — vista padrão do lab
 const CAM_CAPA = { theta: 0.435, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // fundo da capa (o cenário atrás do título)
 const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };
-const CAM_D1 = { theta: -0.007, phi: 1.436, dist: 5, target: [-10.23, 11.11, -7.9] };   // (v1.505) Começar → dialogo1 (posição do professor)   // parede da frente: botão Começar / início do dialogo1
+const CAM_D1 = { theta: -0.007, phi: 1.436, dist: 5, target: [-10.23, 11.11, -7.9] };
+const CAM_D1A = { theta: -0.001, phi: 1.428, dist: 22.97, target: [-1.9, 11.41, -10.34] };   // (v1.507) dialogo1, "Desde que a química…" (posição do professor)
+const CAM_D1B = { theta: -0.001, phi: 1.428, dist: 5.47, target: [-18.07, 9.95, -10.14] };   // (v1.507) dialogo1, "os químicos de todo o mundo" (posição do professor)
+const CAM_D1B_FIM = { ...CAM_D1B, dist: 5.47 * 1.1, target: [-8, 9.95, -10.14] };              // fim do pan (10% mais longe)   // (v1.505) Começar → dialogo1 (posição do professor)   // parede da frente: botão Começar / início do dialogo1
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 // 1.3, "Essa aqui…": posição do professor (mostra os dois béqueres). Com a tela em pé só cabe um: o mesmo zoom, centrado em x
@@ -8847,7 +8853,7 @@ $id('btnComecar').addEventListener('click', () => {
   const s = { theta, phi, dist, t: target.clone() };
   tocarFaixa(idxFaixa('dialogo1'));
   theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // a câmera sai da capa…
-  irParaCamera(CAM_D1, true, 1600, true);   // …e vai pra posição do dialogo1 já no clique (v1.505)
+  // (v1.507) a câmera fica onde está; ela só se move em "Desde que a química…"
 });
 $id('homeBtn').addEventListener('click', () => { if ($id('veuD1')) $id('veuD1').classList.remove('on');
   player.pause(); calarAvisoAgua(); c18gAguaParar(); okEsconder();
