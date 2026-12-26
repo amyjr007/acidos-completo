@@ -2773,20 +2773,20 @@ var LEGENDAS = {
     [20.69, 25.49, "Eu também vou te mostrar a forma mais moderna, em que a água participa da reação,"],
     [25.49, 29.37, "mas o nosso foco aqui é a abordagem de Arrhenius, tá bom?!"]
   ],
-  "dialogo1_v6": [
-    [0.00, 5.20, "Certo, vamo começar nossa aula respondendo uma pergunta que parece óbvia, mas não é:"],
-    [5.97, 8.75, "afinal, o que são substâncias inorgânicas?"],
-    [9.88, 14.08, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
-    [14.16, 19.04, "os químicos de todo o mundo já descobriram ou criaram mais de cem milhões"],
-    [19.12, 21.04, "de substâncias diferentes!"],
-    [21.11, 24.48, "E aqui, no nosso laboratório, você vê algumas delas."],
-    [24.56, 28.56, "Mas elas não são nem uma gota nesse oceano de substâncias!"],
-    [28.63, 33.84, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos."],
-    [33.92, 37.68, "De um lado, as substâncias orgânicas, que, simplificando,"],
-    [37.76, 40.64, "são aquelas formadas principalmente por carbono,"],
-    [40.72, 45.12, "com átomos ligados em cadeias espantosas, que podem ser enormes!"],
-    [45.50, 48.08, "Do outro, as substâncias inorgânicas,"],
-    [48.12, 51.20, "que reúnem quase todo o resto da tabela periódica."]
+  "dialogo1_v7": [
+    [0.00, 5.12, "Certo, vamo começar nossa aula já abordando uma questão-chave sobre esse assunto:"],
+    [5.33, 8.10, "afinal, o que são substâncias inorgânicas?"],
+    [9.16, 13.20, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
+    [13.28, 18.08, "os químicos de todo o mundo já descobriram ou criaram mais de cem milhões"],
+    [18.16, 19.55, "de substâncias diferentes!"],
+    [20.12, 23.16, "E aqui, no nosso laboratório, você vê algumas delas."],
+    [23.36, 27.04, "Mas elas não são nem uma gota nesse oceano de substâncias!"],
+    [27.55, 32.48, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos."],
+    [32.79, 36.40, "De um lado, as substâncias orgânicas, que, simplificando,"],
+    [36.48, 39.20, "são aquelas formadas principalmente por carbono,"],
+    [39.28, 43.68, "com átomos ligados em cadeias espantosas, que podem ser enormes!"],
+    [44.00, 46.48, "Do outro, as substâncias inorgânicas,"],
+    [46.52, 49.60, "que reúnem quase todo o resto da tabela periódica."]
   ],
   "dialogo1.1E_v3": [
     [0.0, 3.56, "Certo, agora vamos juntar tudo num joguinho!"],

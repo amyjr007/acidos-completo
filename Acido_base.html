@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.505.0</div>
+<div id="versao">v1.506.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6756,7 +6756,7 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false, passeio = fal
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
 const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
-  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v6.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
+  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v7.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1', toque: true },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v4.mp3',  titulo: 'Diálogo 1.1B', ok: true },
@@ -6966,28 +6966,27 @@ const EVENTOS = {
   ]),
   // (v1.229) dialogo1_v5: "Um – O que são…" na voz 2 (Leonardo); 1 s de silêncio; o resto na voz 1 (Lendário).
   // Termina com "toque na tela" (FAIXAS: toque) — o toque leva ao dialogo1.1.
-  'dialogo1': () => rodarStory([       // (v1.505) dialogo1_v6
+  'dialogo1': () => rodarStory([       // (v1.506) dialogo1_v7
     { t: 0.0,  fn: () => { $id('veuD1').classList.remove('on'); irParaCamera(CAM_D1, true, 1600, true); } },      // (v1.505) posição do professor (vindo do Começar da capa ou do play do fim do tutorial)
-    { t: 4.64, fn: () => $id('veuD1').classList.add('on') },              // "mas não é": escurece
-    { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },            // "Certo, vamo começar"
-    { t: 6.64, fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "o que são…"
-    { t: 9.25, fn: stSair },                                                // antes de "Desde que a química"
-    { t: 12.08, fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
-    { t: 21.06, fn: stSair },                                                // depois de "diferentes!"
+    { t: 3.72, fn: () => $id('veuD1').classList.add('on') },              // "sobre esse assunto": escurece
+    { t: 6.04, fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "o que são…"
+    { t: 8.61, fn: stSair },                                                // antes de "Desde que a química"
+    { t: 11.36, fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
+    { t: 19.99, fn: stSair },                                                // depois de "diferentes!"
     // (v1.505) "E aqui, no nosso laboratório, você vê algumas delas": a câmera abre no laboratório e desliza pela bancada cheia de frascos
-    { t: 21.11, fn: () => { $id('veuD1').classList.remove('on'); if (pratAtual) prateleira(null); irParaCamera(CAM_LAB_ABRE, true, 1800); } },   // "E aqui": clareia e abre no laboratório
-    { t: 23.36, fn: () => irParaCamera(CAM_BANCADA_ESQ, true, 1300) },            // "algumas delas": desce pra bancada, na ponta esquerda
-    { t: 24.76, fn: () => irParaCamera(CAM_BANCADA_DIR, true, 3769, false, true) },   // "elas não são nem uma gota…": desliza pela bancada até a pia
-    { t: 28.63, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "Pra facilitar": volta pra parede da frente
-    { t: 32.16, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
-    { t: 34.96, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "as substâncias orgânicas"
-    { t: 38.36, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
-    { t: 40.24, fn: cadeiasPassar },                                         // "com átomos ligados em cadeias…": moléculas completas sobem
-    { t: 40.72, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">com átomos ligados em cadeias</span>'); } },   // "com átomos ligados"
-    { t: 44.57, fn: cadeiasParar },                                         // no fim de "enormes!" a tela já está livre
-    { t: 45.30, fn: () => { stSair(); esconderSubstTd(); } },                // "Do outro…"
-    { t: 46.24, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
-    { t: 48.24, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto da tabela periódica"
+    { t: 20.12, fn: () => { $id('veuD1').classList.remove('on'); if (pratAtual) prateleira(null); irParaCamera(CAM_LAB_ABRE, true, 1800); } },   // "E aqui": clareia e abre no laboratório
+    { t: 22.28, fn: () => irParaCamera(CAM_BANCADA_ESQ, true, 1300) },            // "algumas delas": desce pra bancada, na ponta esquerda
+    { t: 23.60, fn: () => irParaCamera(CAM_BANCADA_DIR, true, 3850, false, true) },   // "elas não são nem uma gota…": desliza pela bancada até a pia
+    { t: 27.55, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "Pra facilitar": volta pra parede da frente
+    { t: 31.04, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
+    { t: 33.76, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "as substâncias orgânicas"
+    { t: 36.96, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
+    { t: 38.60, fn: cadeiasPassar },                                         // "com átomos ligados em cadeias…": moléculas completas sobem
+    { t: 39.28, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">com átomos ligados em cadeias</span>'); } },   // "com átomos ligados"
+    { t: 43.05, fn: cadeiasParar },                                         // no fim de "enormes!" a tela já está livre
+    { t: 43.78, fn: () => { stSair(); esconderSubstTd(); } },                // "Do outro…"
+    { t: 44.72, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
+    { t: 46.64, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto da tabela periódica"
   ]),
   // (v1.233) dialogo1.1_v3: regravado na voz 1 (Lendário) · (v1.234) a cena é na estante 3D, com a mesa do centro transparente
   'dialogo1.1':   () => rodarStory([
