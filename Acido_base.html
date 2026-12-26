@@ -2857,7 +2857,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.503.0</div>
+<div id="versao">v1.504.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4242,7 +4242,21 @@ const SUBST_LAB = {
     ['CuCl2', 'cloreto de cobre II', 0x4fa86a, 'p'], ['C14H10', 'antraceno', 0xf4f1d8, 'p']],
   bancaFrente: [['H3PO4', 'ácido fosfórico', 0xe8f1f4, 'l'], ['C3H6O2', 'ácido propanoico', 0xe9f2f4, 'l'], ['ZnO', 'óxido de zinco', 0xfbfbf8, 'p'], ['C2H4Cl2', 'dicloroetano', 0xeef2ee, 'la'],
     ['KOH', 'hidróxido de potássio', 0xf2f2ec, 'p'], ['C6H6O2', 'hidroquinona', 0xf6f3ea, 'pa'], ['Al2O3', 'óxido de alumínio', 0xf6f6f3, 'p'], ['FeSO4', 'sulfato de ferro II', 0xa9cfae, 'p'],
-    ['CaCl2', 'cloreto de cálcio', 0xf8f8f6, 'p'], ['Na2B4O7', 'bórax', 0xfafaf8, 'p'], ['Pb(NO3)2', 'nitrato de chumbo II', 0xf5f5f2, 'p'], ['Na2S2O3', 'tiossulfato de sódio', 0xf6f6f3, 'p']]
+    ['CaCl2', 'cloreto de cálcio', 0xf8f8f6, 'p'], ['Na2B4O7', 'bórax', 0xfafaf8, 'p'], ['Pb(NO3)2', 'nitrato de chumbo II', 0xf5f5f2, 'p'], ['Na2S2O3', 'tiossulfato de sódio', 0xf6f6f3, 'p']],
+  // (v1.504) os que vão pros espaços livres que sobram na bancada (a posição é achada medindo o que já está lá)
+  bancaVaos: [['C7H8O', 'álcool benzílico', 0xeef3f2, 'l'], ['NaNO3', 'nitrato de sódio', 0xf6f6f3, 'p'], ['C8H10', 'xileno', 0xeef2ee, 'la'], ['KBr', 'brometo de potássio', 0xfafafa, 'p'],
+    ['C5H5N', 'piridina', 0xece6c8, 'la'], ['LiCl', 'cloreto de lítio', 0xf8f8f6, 'p'], ['C2H3N', 'acetonitrila', 0xe9f2f4, 'l'], ['SrCl2', 'cloreto de estrôncio', 0xf7f7f5, 'p'],
+    ['C3H7NO2', 'alanina', 0xf8f7f2, 'p'], ['BaSO4', 'sulfato de bário', 0xfcfcfa, 'p'], ['C2H5NO2', 'glicina', 0xf9f8f3, 'p'], ['CaSO4', 'sulfato de cálcio', 0xf2f0ea, 'p'],
+    ['C18H36O2', 'ácido esteárico', 0xf6f3e8, 'p'], ['Al2(SO4)3', 'sulfato de alumínio', 0xf6f6f3, 'p'], ['C16H32O2', 'ácido palmítico', 0xf5f2e6, 'p'], ['MgCl2', 'cloreto de magnésio', 0xf8f8f6, 'p'],
+    ['C5H10O5', 'ribose', 0xf8f6ee, 'p'], ['MgO', 'óxido de magnésio', 0xf8f8f6, 'p'], ['C3H6O3', 'ácido lático', 0xf1eedc, 'l'], ['CaO', 'óxido de cálcio', 0xf1f1ec, 'p'],
+    ['C4H6O5', 'ácido málico', 0xf8f8f3, 'p'], ['SiO2', 'dióxido de silício', 0xf2f0e8, 'p'], ['C4H6O6', 'ácido tartárico', 0xf9f9f4, 'p'], ['TiO2', 'dióxido de titânio', 0xfdfdfd, 'p'],
+    ['C10H16O', 'cânfora', 0xf7f7f2, 'p'], ['PbO', 'óxido de chumbo II', 0xe0b63a, 'p'], ['C8H8', 'estireno', 0xedf2ee, 'la'], ['SnCl2', 'cloreto de estanho II', 0xf6f6f2, 'p'],
+    ['CH2Cl2', 'diclorometano', 0xeef2ef, 'la'], ['Cr2O3', 'óxido de cromo III', 0x3f7a45, 'p'], ['C7H6O', 'benzaldeído', 0xf1ecd2, 'la'], ['Co(NO3)2', 'nitrato de cobalto II', 0xc0405a, 'p'],
+    ['C4H8O', 'tetra-hidrofurano', 0xe9f2f4, 'l'], ['NH4NO3', 'nitrato de amônio', 0xf9f9f9, 'p'], ['C6H5NO2', 'nitrobenzeno', 0xe9d98a, 'la'], ['(NH4)2SO4', 'sulfato de amônio', 0xf8f8f6, 'p'],
+    ['C8H6O4', 'ácido ftálico', 0xf8f8f4, 'p'], ['NaClO', 'hipoclorito de sódio', 0xeef3c8, 'l'], ['C2HCl3', 'tricloroetileno', 0xeef2ef, 'la'], ['H3BO3', 'ácido bórico', 0xfafaf7, 'p'],
+    ['C6H13NO2', 'leucina', 0xf8f7f2, 'p'], ['KSCN', 'tiocianato de potássio', 0xf8f8f6, 'p'], ['C12H10', 'bifenila', 0xf5f4ee, 'p'], ['NaNO2', 'nitrito de sódio', 0xf6f2d8, 'p'],
+    ['C6H6O3', 'pirogalol', 0xf2ece0, 'pa'], ['Na3PO4', 'fosfato de sódio', 0xf8f8f6, 'p'], ['C3H4O4', 'ácido malônico', 0xf9f9f4, 'p'], ['KH2PO4', 'fosfato de potássio', 0xf8f8f6, 'p'],
+    ['MnSO4', 'sulfato de manganês II', 0xf0d9d6, 'p'], ['CuCO3', 'carbonato de cobre II', 0x4f9a7a, 'p']]
 };
 const _filaSubst = [];
 (function () {
@@ -4253,6 +4267,10 @@ const _filaSubst = [];
   [-22.8, -21.3, -17.6, -13.0, -11.5, -6.9, -5.4, -0.7, 0.8, 4.5, 5.9, 9.8].forEach((x, i) => _filaSubst.push([SUBST_LAB.bancaFrente[i], x, 0.15, z + 5.0, 0.68, false]));   // fileira da frente, só nos vãos entre os equipamentos
 })();
 function _montarSubst() {   // monta 3 frascos por vez, depois que a página carregou (sem engasgar)
+  _montarSubstSo();
+  if (_filaSubst.length) setTimeout(_montarSubst, 60); else setTimeout(_preencherVaosBancada, 120);
+}
+function _montarSubstSo() {
   for (let k = 0; k < 3 && _filaSubst.length; k++) {
     const [[f, n, cor, tp], x, y, z, esc, naPrat] = _filaSubst.shift();
     const fr = frascoComRotulo(f, n, cor, { liquido: tp[0] === 'l', ambar: tp.length > 1, nivel: tp[0] === 'l' ? 0.7 : 0.6, tampa: tp[0] === 'l' ? matMadeiraEsc : matPlastico, peq: true });
@@ -4261,8 +4279,31 @@ function _montarSubst() {   // monta 3 frascos por vez, depois que a página car
     if (naPrat) { o.visible = !pratAtual; o.userData.esc = esc; }
     o.traverse(m => { if (m.isMesh && m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); });
   }
-  if (_filaSubst.length) setTimeout(_montarSubst, 60);
 }
+// (v1.504) enche o que sobrou da bancada do fundo: testa uma grade de posições e só põe o frasco onde não encosta em nada
+function _preencherVaosBancada() {
+  const z0 = SALA.z0, ocup = [], bx = new THREE.Box3();
+  scene.children.forEach(o => {
+    if (!o.visible && !o.isGroup) return;
+    bx.setFromObject(o); if (bx.isEmpty()) return;
+    const w = bx.max.x - bx.min.x;
+    if (bx.max.z < z0 || bx.min.z > z0 + 6.2 || bx.min.y > 4 || bx.max.y < 0.3 || w > 9) return;   // só o que está em cima da bancada (o tampo, a parede e os armários ficam de fora)
+    ocup.push([bx.min.x, bx.max.x, bx.min.z, bx.max.z]);
+  });
+  ocup.push([16.9, 24, z0, z0 + 6]);   // a pia e a torneira
+  const r = 0.95 * 0.55 + 0.05, livres = [];
+  for (let z = z0 + 1.6; z <= z0 + 5.32; z += 0.12) {   // grade fina: de trás pra frente, da esquerda pra direita
+    for (let x = -23.4; x <= 16.4; x += 0.12) {
+      if (ocup.some(([a, b, c, d]) => x + r > a && x - r < b && z + r > c && z - r < d)) continue;
+      livres.push([x, z]); ocup.push([x - r, x + r, z - r, z + r]);
+    }
+  }
+  const lista = SUBST_LAB.bancaVaos;
+  livres.slice(0, lista.length).forEach(([x, z], i) => _filaSubst.push([lista[i], x, 0.15, z, 0.55, false]));
+  window._vaosBancada = livres.length;
+  if (_filaSubst.length) _montarSubst2();
+}
+function _montarSubst2() { const n = _filaSubst.length; _montarSubstSo(); if (_filaSubst.length && _filaSubst.length < n) setTimeout(_montarSubst2, 60); }
 addEventListener('load', () => setTimeout(_montarSubst, 400));
 
 // (v1.238) as mesmas prateleiras só com ÁCIDOS INORGÂNICOS, para o dialogo1.1A: [fórmula, nome, cor, opções]
