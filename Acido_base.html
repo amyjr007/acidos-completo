@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.507.0</div>
+<div id="versao">v1.508.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4304,10 +4304,10 @@ function _preencherVaosBancada() {
   const lista = SUBST_LAB.bancaVaos;
   livres.slice(0, lista.length).forEach(([x, z], i) => _filaSubst.push([lista[i], x, 0.15, z, 0.55, false]));
   window._vaosBancada = livres.length;
-  if (_filaSubst.length) _montarSubst2();
+  while (_filaSubst.length) _montarSubstSo();   // (v1.508) tudo de uma vez
 }
 function _montarSubst2() { const n = _filaSubst.length; _montarSubstSo(); if (_filaSubst.length && _filaSubst.length < n) setTimeout(_montarSubst2, 60); }
-addEventListener('load', () => setTimeout(_montarSubst, 400));
+
 
 // (v1.238) as mesmas prateleiras só com ÁCIDOS INORGÂNICOS, para o dialogo1.1A: [fórmula, nome, cor, opções]
 const PRAT_ACIDOS = [
@@ -4372,6 +4372,9 @@ function vidroNH3(aparece) {   // o vidro de amônia do 1.1B: fica montado e esc
 }
 function prepararPrat(qual) { const c = pratConj[qual]; if (c.fila.length) { montarFrascoPrat(c); setTimeout(prepararPrat, 90, qual); } }   // aos poucos, durante o começo da fala
 let pratAtual = null, trocaPrat = 0;   // null = os frascos e vidrarias de sempre
+// (v1.508) monta tudo já no início (antes era aos poucos, depois do load, e os frascos apareciam tarde)
+while (_filaSubst.length) _montarSubstSo();
+_preencherVaosBancada();
 function prateleira(qual, aVista = false) {   // 'acidos', 'bases', 'oxidos', 'sais' ou null. aVista: a câmera está olhando, então um jogo encolhe e o outro cresce
   const meu = ++trocaPrat, antes = pratAtual;
   const objs = q => q ? pratConj[q].g.children : pratComum;
