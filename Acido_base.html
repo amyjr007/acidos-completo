@@ -2857,7 +2857,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.502.0</div>
+<div id="versao">v1.503.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4098,8 +4098,8 @@ function desenharFormula(g, f, cx, cy, px) {
   let x = cx - w / 2; g.fillStyle = '#2a2017'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   partes.forEach(([c, s]) => { g.font = s ? fS : fN; g.fillText(c, x, cy + (s ? px * 0.42 : px * 0.34)); x += g.measureText(c).width; });
 }
-function rotulo(formula, nome, r, h, alturaY) {
-  const cv = _cv(512, 300), g = cv.getContext('2d');
+function rotulo(formula, nome, r, h, alturaY, peq) {   // peq (v1.503): textura 256×150, para os muitos frascos das prateleiras/bancada
+  const cv = peq ? _cv(256, 150) : _cv(512, 300), g = cv.getContext('2d'); if (peq) g.scale(.5, .5);
   const gr = g.createLinearGradient(0, 0, 0, 300); gr.addColorStop(0, '#f7f0dc'); gr.addColorStop(1, '#e6d8b8');
   g.fillStyle = gr; g.fillRect(0, 0, 512, 300);
   g.strokeStyle = 'rgba(110,80,45,0.55)'; g.lineWidth = 7; g.strokeRect(16, 16, 480, 268);
@@ -4107,7 +4107,7 @@ function rotulo(formula, nome, r, h, alturaY) {
   g.fillStyle = '#1f3d2a'; g.fillRect(16, 224, 480, 60);                // faixa verde (cor dominante)
   g.fillStyle = '#eef4ea'; g.font = '600 34px "Segoe UI", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(nome, 256, 255);
-  _ruido(g, 512, 300, 1500, 0.05, false);
+  if (!peq) _ruido(g, 512, 300, 1500, 0.05, false);
   const t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
   const L = 1.7;   // abertura do rótulo (rad)
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.015, r * 1.015, h * 0.34, 32, 1, true, Math.PI / 2 - L / 2, L),
@@ -4118,7 +4118,7 @@ function rotulo(formula, nome, r, h, alturaY) {
 function frascoComRotulo(formula, nome, conteudo, op) {
   const r = 0.95, h = 2.7, ambar = op.ambar, liquido = !!op.liquido;
   const g = frascoReagente(r, h, ambar ? vidroAmbar : vidroLab, conteudo, op.nivel ?? 0.72, liquido, op.tampa || matPlastico);
-  g.add(rotulo(formula, nome, r, h, h * 0.4));
+  g.add(rotulo(formula, nome, r, h, h * 0.4, op.peq));
   return g;
 }
 
@@ -4220,18 +4220,50 @@ poe(pisseta(), 16.6, YT, ZB + 0.9);
 // vidrarias e frascos nas prateleiras de parede
 const pratComum = [];   // o que fica ali normalmente (sai enquanto os ácidos do 1.1A estão na prateleira)
 function poePrat(...a) { const o = poe(...a); pratComum.push(o); return o; }
-[[-17, 0x6fc3df], [-14.6, 0xf3d36b], [-12.4, 0xe57373]].forEach(([x, c], i) => poePrat(erlenmeyer(0.75, c, 0.4 + i * 0.1), x, 10.7, SALA.z0 + 1.2));
-[[-8.8, 'H₂O', 'água destilada'], [-6.4, 'C2H5OH', 'etanol'], [-4.0, 'CH3COOH', 'ácido acético']].forEach(([x, f, n], i) => {
-  const fr = frascoComRotulo(f.replace('₂', '2'), n, i === 0 ? 0xdff1ff : 0xf2e6c8, { liquido: true, ambar: i > 0, nivel: 0.7, tampa: i ? matMadeiraEsc : matPlastico });
-  poePrat(fr, x, 10.7, SALA.z0 + 1.2, -Math.PI / 2);
-});
-[0.6, 2.2, 3.8].forEach((x, i) => poePrat(becker(0.7 + i * 0.12, null, 0), x, 10.7, SALA.z0 + 1.2));
-[[6.6, 0x6fd3a0], [9.0, 0xa98bdc]].forEach(([x, c]) => poePrat(proveta(0.85, c, 0.5), x, 10.7, SALA.z0 + 1.2));
-[[-15, 'NaHCO3', 'bicarbonato'], [-12.4, 'CaCO3', 'calcário'], [-9.8, 'KMnO4', 'permanganato']].forEach(([x, f, n], i) => {
-  poePrat(frascoComRotulo(f, n, [0xf4f4f0, 0xe9e6df, 0x5b1f6b][i], { ambar: i === 2, nivel: 0.6, tampa: matPlastico }), x, 15.17, SALA.z0 + 1.2, -Math.PI / 2);
-});
-[[-5, 0xf0f8ff], [-2.4, 0xcfeaff]].forEach(([x, c]) => poePrat(balaoFundoRedondo(0.7, c), x, 15.17, SALA.z0 + 1.2));
-[1.2, 3.4, 5.6, 7.8].forEach((x, i) => poePrat(erlenmeyer(0.6, [0xd9f0ff, 0xffe08a, 0xc5f2c0, 0xffc6a8][i], 0.45), x, 15.17, SALA.z0 + 1.2));
+// (v1.503) prateleiras e bancada do fundo CHEIAS de substâncias orgânicas e inorgânicas: [fórmula, nome, cor, tipo]
+// tipo: 'l' líquido, 'la' líquido em vidro âmbar, 'p' pó/sólido, 'pa' pó em vidro âmbar
+const SUBST_LAB = {
+  prat15: [['NaCl', 'cloreto de sódio', 0xffffff, 'p'], ['C6H12O6', 'glicose', 0xf7f4ea, 'p'], ['CuSO4', 'sulfato de cobre II', 0x2a7fd4, 'p'], ['CH3OH', 'metanol', 0xe6f2f6, 'l'],
+    ['H2SO4', 'ácido sulfúrico', 0xf2f2ee, 'l'], ['C3H6O', 'acetona', 0xe9f3f7, 'l'], ['NaOH', 'hidróxido de sódio', 0xf7f7f2, 'p'], ['C12H22O11', 'sacarose', 0xfbfaf5, 'p'],
+    ['KMnO4', 'permanganato de potássio', 0x4a1a5e, 'pa'], ['C6H6', 'benzeno', 0xeef3f0, 'la'], ['FeCl3', 'cloreto de ferro III', 0xc98a1f, 'p'], ['CH4N2O', 'ureia', 0xf9f9f6, 'p'],
+    ['K2Cr2O7', 'dicromato de potássio', 0xe8641b, 'p'], ['C7H8', 'tolueno', 0xecf2ee, 'la'], ['HNO3', 'ácido nítrico', 0xf6edd0, 'la'], ['C6H8O7', 'ácido cítrico', 0xf8f8f2, 'p'],
+    ['NiSO4', 'sulfato de níquel II', 0x3fae7a, 'p'], ['CHCl3', 'clorofórmio', 0xeaf0ef, 'la'], ['S', 'enxofre', 0xf2d21a, 'p'], ['C10H8', 'naftaleno', 0xf4f4f0, 'p']],
+  prat10: [['H2O', 'água destilada', 0xdff1ff, 'l'], ['C2H5OH', 'etanol', 0xf2e6c8, 'la'], ['CH3COOH', 'ácido acético', 0xf2e6c8, 'la'], ['NaHCO3', 'bicarbonato de sódio', 0xf4f4f0, 'p'],
+    ['C3H8O3', 'glicerina', 0xeef4f2, 'l'], ['CaCO3', 'carbonato de cálcio', 0xe9e6df, 'p'], ['HCl', 'ácido clorídrico', 0xf4e6b0, 'l'], ['C6H5OH', 'fenol', 0xf6efe6, 'pa'],
+    ['AgNO3', 'nitrato de prata', 0xf4f4f4, 'pa'], ['C7H6O3', 'ácido salicílico', 0xfafaf6, 'p'], ['KI', 'iodeto de potássio', 0xfafafa, 'p'], ['C6H14', 'hexano', 0xeef3f6, 'l'],
+    ['Fe2O3', 'óxido de ferro III', 0x8f2e17, 'p'], ['C4H10O', 'éter etílico', 0xeef2ee, 'la'], ['CoCl2', 'cloreto de cobalto II', 0x4f7fd0, 'p'], ['C2H2O4', 'ácido oxálico', 0xf8f8f4, 'p'],
+    ['H2O2', 'peróxido de hidrogênio', 0xe6f2f6, 'la'], ['C9H8O4', 'ácido acetilsalicílico', 0xfafaf7, 'p'], ['I2', 'iodo', 0x3a2a3a, 'pa'], ['C6H5NH2', 'anilina', 0xe7d9a8, 'la']],
+  bancaTras: [['KCl', 'cloreto de potássio', 0xfafafa, 'p'], ['HCOOH', 'ácido fórmico', 0xe6f2f6, 'l'], ['MgSO4', 'sulfato de magnésio', 0xf6f6f6, 'p'], ['C3H7OH', 'propanol', 0xe9f2f4, 'l'],
+    ['Na2CO3', 'carbonato de sódio', 0xf7f7f4, 'p'], ['C4H8O2', 'acetato de etila', 0xeef3f4, 'l'], ['KNO3', 'nitrato de potássio', 0xf3f3ef, 'p'], ['C6H5COOH', 'ácido benzoico', 0xf8f8f3, 'p'],
+    ['BaCl2', 'cloreto de bário', 0xf6f6f2, 'p'], ['C2H6O2', 'etilenoglicol', 0xeaf3f0, 'l'], ['ZnSO4', 'sulfato de zinco', 0xf5f5f5, 'p'], ['C6H12', 'ciclo-hexano', 0xeef3f6, 'l'],
+    ['CuO', 'óxido de cobre II', 0x232323, 'p'], ['C20H14O4', 'fenolftaleína', 0xf6f4ee, 'p'], ['MnO2', 'dióxido de manganês', 0x2b2724, 'p'], ['C4H9OH', 'butanol', 0xebf2f2, 'l'],
+    ['Ca(OH)2', 'hidróxido de cálcio', 0xf4f4f4, 'p'], ['CH2O', 'formaldeído', 0xe6f2f6, 'la'], ['NH4Cl', 'cloreto de amônio', 0xf9f9f9, 'p'], ['C8H18', 'octano', 0xeef2f4, 'l'],
+    ['K2CrO4', 'cromato de potássio', 0xf0d21f, 'p'], ['C5H12', 'pentano', 0xeef3f6, 'l'], ['Na2SO4', 'sulfato de sódio', 0xf8f8f8, 'p'], ['C6H10O5', 'amido', 0xf7f5ee, 'p'],
+    ['CuCl2', 'cloreto de cobre II', 0x4fa86a, 'p'], ['C14H10', 'antraceno', 0xf4f1d8, 'p']],
+  bancaFrente: [['H3PO4', 'ácido fosfórico', 0xe8f1f4, 'l'], ['C3H6O2', 'ácido propanoico', 0xe9f2f4, 'l'], ['ZnO', 'óxido de zinco', 0xfbfbf8, 'p'], ['C2H4Cl2', 'dicloroetano', 0xeef2ee, 'la'],
+    ['KOH', 'hidróxido de potássio', 0xf2f2ec, 'p'], ['C6H6O2', 'hidroquinona', 0xf6f3ea, 'pa'], ['Al2O3', 'óxido de alumínio', 0xf6f6f3, 'p'], ['FeSO4', 'sulfato de ferro II', 0xa9cfae, 'p'],
+    ['CaCl2', 'cloreto de cálcio', 0xf8f8f6, 'p'], ['Na2B4O7', 'bórax', 0xfafaf8, 'p'], ['Pb(NO3)2', 'nitrato de chumbo II', 0xf5f5f2, 'p'], ['Na2S2O3', 'tiossulfato de sódio', 0xf6f6f3, 'p']]
+};
+const _filaSubst = [];
+(function () {
+  const z = SALA.z0;
+  SUBST_LAB.prat15.forEach((a, i) => _filaSubst.push([a, -19.6 + i * 1.72, 15.17, z + 1.2, 0.8, true]));
+  SUBST_LAB.prat10.forEach((a, i) => _filaSubst.push([a, -19.6 + i * 1.72, 10.7, z + 1.2, 0.8, true]));
+  SUBST_LAB.bancaTras.forEach((a, i) => _filaSubst.push([a, -23.2 + i * 1.55, 0.15, z + 0.85, 0.72, false]));   // fileira de trás, encostada na parede
+  [-22.8, -21.3, -17.6, -13.0, -11.5, -6.9, -5.4, -0.7, 0.8, 4.5, 5.9, 9.8].forEach((x, i) => _filaSubst.push([SUBST_LAB.bancaFrente[i], x, 0.15, z + 5.0, 0.68, false]));   // fileira da frente, só nos vãos entre os equipamentos
+})();
+function _montarSubst() {   // monta 3 frascos por vez, depois que a página carregou (sem engasgar)
+  for (let k = 0; k < 3 && _filaSubst.length; k++) {
+    const [[f, n, cor, tp], x, y, z, esc, naPrat] = _filaSubst.shift();
+    const fr = frascoComRotulo(f, n, cor, { liquido: tp[0] === 'l', ambar: tp.length > 1, nivel: tp[0] === 'l' ? 0.7 : 0.6, tampa: tp[0] === 'l' ? matMadeiraEsc : matPlastico, peq: true });
+    fr.scale.setScalar(esc);
+    const o = naPrat ? poePrat(fr, x, y, z, -Math.PI / 2) : poe(fr, x, y, z, -Math.PI / 2);
+    if (naPrat) { o.visible = !pratAtual; o.userData.esc = esc; }
+    o.traverse(m => { if (m.isMesh && m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); });
+  }
+  if (_filaSubst.length) setTimeout(_montarSubst, 60);
+}
+addEventListener('load', () => setTimeout(_montarSubst, 400));
 
 // (v1.238) as mesmas prateleiras só com ÁCIDOS INORGÂNICOS, para o dialogo1.1A: [fórmula, nome, cor, opções]
 const PRAT_ACIDOS = [
@@ -6896,9 +6928,11 @@ const EVENTOS = {
     { t: 0.6,  fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "O que são…"
     { t: 3.9,  fn: stSair },                                                // antes de "Desde que a química"
     { t: 7.0,  fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
-    { t: 12.5, fn: () => mostrarImg2('imagens/lab.png', { fit: 'cover', pos: '0% 50%', from: 'scale(1.06)', w: 'calc(min(74vw, 320px) * 1.21)', h: 'calc(min(74vw, 320px) * 1.56)' }) },   // "mais de cem milhões": a imagem aparece
-    { t: 13.0, fn: () => kenBurns(5500, { transform: 'scale(1.06)', pos: '100% 50%' }) },   // pan esq→dir, completo até a imagem sumir
-    { t: 18.0, fn: () => { esconderImg2(); stSair(); } },                   // fade out da imagem; o texto do topo sai junto
+    // (v1.503) no lugar da imagem do laboratório: a câmera vira pras prateleiras cheias e passeia por elas
+    { t: 9.0,  fn: () => { if (pratAtual) prateleira(null); irParaCamera(CAM_PRAT_PERTO, true, 1900); } },   // "os químicos de todo o mundo"
+    { t: 10.9, fn: () => irParaCamera(CAM_PASSEIO_D1, true, 6500, false, true) },   // passeia pra direita, pelas duas prateleiras
+    { t: 17.5, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "diferentes!": volta pra parede da frente
+    { t: 18.0, fn: stSair },                                                // o texto do topo sai
     { t: 19.8, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
     { t: 23.08, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "De um lado, as substâncias orgânicas"
     { t: 26.4, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
@@ -9400,6 +9434,7 @@ const CAM_PRAT = { theta: 0.093, phi: 1.296, dist: 5, target: [-12.79, 16.71, -1
 // nos óxidos ("bem de perto") a câmera chega mais perto
 const CAM_PRAT_PERTO = { theta: 0.093, phi: 1.296, dist: 5, target: [-13.2, 16.55, -17.87] };
 const CAM_PRAT_PERTO_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [5, 16.55, -17.87] };
+const CAM_PASSEIO_D1 = { theta: 0.093, phi: 1.296, dist: 5, target: [10, 16.55, -17.87] };   // (v1.503) fim do passeio do dialogo1
 const CAM_PRAT_12 = { theta: 0.093, phi: 1.296, dist: 5, target: [-7.4, 16.71, -13.87] };   // 1.2: onde o passeio para em "a palavra ácido"
 const CAM_ARRHENIUS = { theta: 1.706, phi: 1.365, dist: 7.46, target: [-17.55, 1.31, -5.12] };   // cavalete do Arrhenius (posição do professor: theta -4.577; aqui +2π, o mesmo enquadramento, para vir da prateleira pelo caminho curto)
 const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
@@ -14694,7 +14729,7 @@ function rodarStory(cues) {
 }
 
 // pré-carrega as imagens das narrações (evita demora quando entram)
-['imagens/lab.png', 'imagens/everyday_acids.png', 'imagens/arrhenius.jpeg', 'imagens/amauri_jr.jpg'].forEach(s => { const im = new Image(); im.src = s; });
+['imagens/everyday_acids.png', 'imagens/arrhenius.jpeg', 'imagens/amauri_jr.jpg'].forEach(s => { const im = new Image(); im.src = s; });
 
 // ---------- PWA: registra o service worker ----------
 let swReg = null;
