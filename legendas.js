@@ -2773,16 +2773,20 @@ var LEGENDAS = {
     [20.69, 25.49, "Eu também vou te mostrar a forma mais moderna, em que a água participa da reação,"],
     [25.49, 29.37, "mas o nosso foco aqui é a abordagem de Arrhenius, tá bom?!"]
   ],
-  "dialogo1_v5": [
-    [0.0, 3.59, "Um – O que são substâncias inorgânicas?"],
-    [4.28, 9.0, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
-    [9.0, 14.04, "os químicos de todo o mundo já descobriram ou criaram mais de cem milhões de"],
-    [14.04, 16.51, "substâncias diferentes!"],
-    [16.51, 22.0, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos."],
-    [22.04, 25.96, "De um lado, as substâncias orgânicas, que, simplificando,"],
-    [25.96, 31.08, "são aquelas formadas principalmente por carbono, com seus átomos ligados em cadeias"],
-    [31.08, 34.2, "espantosas, que podem ser enormes!"],
-    [34.2, 40.32, "Do outro, as substâncias inorgânicas, que reúnem quase todo o resto da tabela."]
+  "dialogo1_v6": [
+    [0.00, 5.20, "Certo, vamo começar nossa aula respondendo uma pergunta que parece óbvia, mas não é:"],
+    [5.97, 8.75, "afinal, o que são substâncias inorgânicas?"],
+    [9.88, 14.08, "Desde que a química se firmou como ciência, lá pelo fim do século 18,"],
+    [14.16, 19.04, "os químicos de todo o mundo já descobriram ou criaram mais de cem milhões"],
+    [19.12, 21.04, "de substâncias diferentes!"],
+    [21.11, 24.48, "E aqui, no nosso laboratório, você vê algumas delas."],
+    [24.56, 28.56, "Mas elas não são nem uma gota nesse oceano de substâncias!"],
+    [28.63, 33.84, "Pra facilitar o estudo, esse mundo gigante foi dividido em dois grandes grupos."],
+    [33.92, 37.68, "De um lado, as substâncias orgânicas, que, simplificando,"],
+    [37.76, 40.64, "são aquelas formadas principalmente por carbono,"],
+    [40.72, 45.12, "com átomos ligados em cadeias espantosas, que podem ser enormes!"],
+    [45.50, 48.08, "Do outro, as substâncias inorgânicas,"],
+    [48.12, 51.20, "que reúnem quase todo o resto da tabela periódica."]
   ],
   "dialogo1.1E_v3": [
     [0.0, 3.56, "Certo, agora vamos juntar tudo num joguinho!"],

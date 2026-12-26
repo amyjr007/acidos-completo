@@ -342,6 +342,8 @@
   #veuTut { position: fixed; inset: 0; z-index: 39; pointer-events: none;
     background: rgba(2,6,3,.90); opacity: 0; transition: opacity .8s ease; }
   #veuTut.on { opacity: 1; }
+  #veuD1 { position: fixed; inset: 0; z-index: 39; pointer-events: none; background: rgba(2,6,3,.90); opacity: 0; transition: opacity 1.2s ease; }   /* (v1.505) dialogo1: escurece em "mas não é" e clareia em "E aqui" */
+  #veuD1.on { opacity: 1; }
   /* (v1.229) "TOQUE NA TELA": a tela inteira espera o dedo (abaixo do Home e da navegação),
      com o convite respirando embaixo; o play some enquanto isso (regra 7) */
   #toqueTela { position: fixed; inset: 0; z-index: 57; cursor: pointer; display: none;
@@ -2857,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.504.0</div>
+<div id="versao">v1.505.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3406,6 +3408,7 @@
 
 <!-- Mãozinha do tutorial (dialogo0) -->
 <div id="veuTut" aria-hidden="true"></div>
+<div id="veuD1" aria-hidden="true"></div>
 <div id="toqueTela" role="button" aria-label="Toque na tela para continuar"><span>Toque na tela para continuar</span></div>
 <button id="okBtn" type="button">OK</button>
 <button id="proxTopico" type="button">OK</button>
@@ -6753,7 +6756,7 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false, passeio = fal
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
 const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
-  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v5.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
+  { id: 'dialogo1',     arquivo: 'audios/dialogo1_v6.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
   { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1', toque: true },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
   { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v4.mp3',  titulo: 'Diálogo 1.1B', ok: true },
@@ -6963,26 +6966,28 @@ const EVENTOS = {
   ]),
   // (v1.229) dialogo1_v5: "Um – O que são…" na voz 2 (Leonardo); 1 s de silêncio; o resto na voz 1 (Lendário).
   // Termina com "toque na tela" (FAIXAS: toque) — o toque leva ao dialogo1.1.
-  'dialogo1': () => rodarStory([
-    { t: 0.0,  fn: () => irParaCamera(CAM_COMECO, true, 1600, true) },      // parede da frente (vindo do Começar da capa ou do play do fim do tutorial)
-    { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },            // "Um"
-    { t: 0.6,  fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "O que são…"
-    { t: 3.9,  fn: stSair },                                                // antes de "Desde que a química"
-    { t: 7.0,  fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
-    // (v1.503) no lugar da imagem do laboratório: a câmera vira pras prateleiras cheias e passeia por elas
-    { t: 9.0,  fn: () => { if (pratAtual) prateleira(null); irParaCamera(CAM_PRAT_PERTO, true, 1900); } },   // "os químicos de todo o mundo"
-    { t: 10.9, fn: () => irParaCamera(CAM_PASSEIO_D1, true, 6500, false, true) },   // passeia pra direita, pelas duas prateleiras
-    { t: 17.5, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "diferentes!": volta pra parede da frente
-    { t: 18.0, fn: stSair },                                                // o texto do topo sai
-    { t: 19.8, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
-    { t: 23.08, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "De um lado, as substâncias orgânicas"
-    { t: 26.4, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
-    { t: 29.0, fn: cadeiasPassar },                                         // "com seus átomos ligados em cadeias…": moléculas completas sobem; a última, enorme, acaba de sair da tela aos 33,6
-    { t: 29.48, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">com átomos ligados em cadeias</span>'); } },   // "com seus átomos ligados em cadeias"
-    { t: 33.65, fn: cadeiasParar },                                         // no fim de "enormes!" a tela já está livre
-    { t: 34.0, fn: () => { stSair(); esconderSubstTd(); } },                // "Do outro…"
-    { t: 35.96, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
-    { t: 37.2, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela') },   // "que reúnem quase todo o resto da tabela"
+  'dialogo1': () => rodarStory([       // (v1.505) dialogo1_v6
+    { t: 0.0,  fn: () => { $id('veuD1').classList.remove('on'); irParaCamera(CAM_D1, true, 1600, true); } },      // (v1.505) posição do professor (vindo do Começar da capa ou do play do fim do tutorial)
+    { t: 4.64, fn: () => $id('veuD1').classList.add('on') },              // "mas não é": escurece
+    { t: 0.0,  fn: () => stShow('top', 'Parte 1', 'st-parte') },            // "Certo, vamo começar"
+    { t: 6.64, fn: () => stShow('center', 'O que são substâncias<br><span class="maior">inorgânicas?</span>', 'st-pergunta') },   // "o que são…"
+    { t: 9.25, fn: stSair },                                                // antes de "Desde que a química"
+    { t: 12.08, fn: () => stShow('top', 'Desde o fim do séc. XVIII', 'st-parte') },   // "lá pelo fim do século 18"
+    { t: 21.06, fn: stSair },                                                // depois de "diferentes!"
+    // (v1.505) "E aqui, no nosso laboratório, você vê algumas delas": a câmera abre no laboratório e desliza pela bancada cheia de frascos
+    { t: 21.11, fn: () => { $id('veuD1').classList.remove('on'); if (pratAtual) prateleira(null); irParaCamera(CAM_LAB_ABRE, true, 1800); } },   // "E aqui": clareia e abre no laboratório
+    { t: 23.36, fn: () => irParaCamera(CAM_BANCADA_ESQ, true, 1300) },            // "algumas delas": desce pra bancada, na ponta esquerda
+    { t: 24.76, fn: () => irParaCamera(CAM_BANCADA_DIR, true, 3769, false, true) },   // "elas não são nem uma gota…": desliza pela bancada até a pia
+    { t: 28.63, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "Pra facilitar": volta pra parede da frente
+    { t: 32.16, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
+    { t: 34.96, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "as substâncias orgânicas"
+    { t: 38.36, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
+    { t: 40.24, fn: cadeiasPassar },                                         // "com átomos ligados em cadeias…": moléculas completas sobem
+    { t: 40.72, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">com átomos ligados em cadeias</span>'); } },   // "com átomos ligados"
+    { t: 44.57, fn: cadeiasParar },                                         // no fim de "enormes!" a tela já está livre
+    { t: 45.30, fn: () => { stSair(); esconderSubstTd(); } },                // "Do outro…"
+    { t: 46.24, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
+    { t: 48.24, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto da tabela periódica"
   ]),
   // (v1.233) dialogo1.1_v3: regravado na voz 1 (Lendário) · (v1.234) a cena é na estante 3D, com a mesa do centro transparente
   'dialogo1.1':   () => rodarStory([
@@ -8460,7 +8465,8 @@ const $id = s => document.getElementById(s);
 // posições de câmera nomeadas
 const CAM_1 = { theta: -0.012, phi: 1.534, dist: 9.03,  target: [0.32, 10.93, 0.42] };   // posição 1 — vista padrão do lab
 const CAM_CAPA = { theta: 0.435, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // fundo da capa (o cenário atrás do título)
-const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };   // parede da frente: botão Começar / início do dialogo1
+const CAM_COMECO = { theta: 3.135, phi: 1.551, dist: 9.03, target: [0.32, 10.93, 0.42] };
+const CAM_D1 = { theta: -0.007, phi: 1.436, dist: 5, target: [-10.23, 11.11, -7.9] };   // (v1.505) Começar → dialogo1 (posição do professor)   // parede da frente: botão Começar / início do dialogo1
 const CAM_2 = { theta: -1.565, phi: 1.534, dist: 7.99,  target: [15.94, 11.16, 5.76] };  // posição 2 — quadro/slide
 const CAM_3 = { theta: 0.043,  phi: 1.534, dist: 21.93, target: [-0.84, 1.91, -1.62] };  // posição 3
 // 1.3, "Essa aqui…": posição do professor (mostra os dois béqueres). Com a tela em pé só cabe um: o mesmo zoom, centrado em x
@@ -8486,6 +8492,7 @@ const CAM_PADRAO = CAM_1;
 
 function tocarFaixa(i) {
   if (i < 0 || i >= FAIXAS.length) return;
+  if (FAIXAS[i].id !== 'dialogo1' && $id('veuD1')) $id('veuD1').classList.remove('on');   // (v1.505)
   faixaAtual = i;
   faixaTerminou = false;
   jogarPronto = false; playVira(null);
@@ -8841,9 +8848,9 @@ $id('btnComecar').addEventListener('click', () => {
   const s = { theta, phi, dist, t: target.clone() };
   tocarFaixa(idxFaixa('dialogo1'));
   theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // a câmera sai da capa…
-  irParaCamera(CAM_COMECO, true, 1600, true);   // …e vira para a parede da frente já no clique
+  irParaCamera(CAM_D1, true, 1600, true);   // …e vai pra posição do dialogo1 já no clique (v1.505)
 });
-$id('homeBtn').addEventListener('click', () => {
+$id('homeBtn').addEventListener('click', () => { if ($id('veuD1')) $id('veuD1').classList.remove('on');
   player.pause(); calarAvisoAgua(); c18gAguaParar(); okEsconder();
   limparStory();
   prateleira(null);
@@ -9475,7 +9482,10 @@ const CAM_PRAT = { theta: 0.093, phi: 1.296, dist: 5, target: [-12.79, 16.71, -1
 // nos óxidos ("bem de perto") a câmera chega mais perto
 const CAM_PRAT_PERTO = { theta: 0.093, phi: 1.296, dist: 5, target: [-13.2, 16.55, -17.87] };
 const CAM_PRAT_PERTO_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [5, 16.55, -17.87] };
-const CAM_PASSEIO_D1 = { theta: 0.093, phi: 1.296, dist: 5, target: [10, 16.55, -17.87] };   // (v1.503) fim do passeio do dialogo1
+const CAM_PASSEIO_D1 = { theta: 0.093, phi: 1.296, dist: 5, target: [10, 16.55, -17.87] };
+const CAM_LAB_ABRE = { theta: 0.0, phi: 1.42, dist: 22, target: [-3, 9, -12] };        // (v1.505) dialogo1: o laboratório aberto (prateleiras + bancada do fundo)
+const CAM_BANCADA_ESQ = { theta: 0.0, phi: 1.38, dist: 9, target: [-19, 2.4, -21.5] };   // (v1.505) dialogo1: bancada do fundo, ponta esquerda
+const CAM_BANCADA_DIR = { theta: 0.0, phi: 1.38, dist: 9, target: [13, 2.4, -21.5] };    // (v1.505) ... até perto da pia   // (v1.503) fim do passeio do dialogo1
 const CAM_PRAT_12 = { theta: 0.093, phi: 1.296, dist: 5, target: [-7.4, 16.71, -13.87] };   // 1.2: onde o passeio para em "a palavra ácido"
 const CAM_ARRHENIUS = { theta: 1.706, phi: 1.365, dist: 7.46, target: [-17.55, 1.31, -5.12] };   // cavalete do Arrhenius (posição do professor: theta -4.577; aqui +2π, o mesmo enquadramento, para vir da prateleira pelo caminho curto)
 const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
